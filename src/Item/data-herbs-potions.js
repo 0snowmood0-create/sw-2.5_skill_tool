@@ -3,7 +3,7 @@ export const herbsPotionsData = [
   {
     "name": "救命草",
     "nameJp": "救命草",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 10,
     "addValue": "-",
@@ -13,7 +13,7 @@ export const herbsPotionsData = [
   {
     "name": "救難草",
     "nameJp": "救難草",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 50,
     "addValue": "-",
@@ -23,7 +23,7 @@ export const herbsPotionsData = [
   {
     "name": "魔香草",
     "nameJp": "魔香草",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 0,
     "addValue": "-",
@@ -33,7 +33,7 @@ export const herbsPotionsData = [
   {
     "name": "魔海草",
     "nameJp": "魔海草",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 10,
     "addValue": "-",
@@ -43,7 +43,7 @@ export const herbsPotionsData = [
   {
     "name": "治療藥水",
     "nameJp": "ヒーリングポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 20,
     "addValue": "-",
@@ -53,7 +53,7 @@ export const herbsPotionsData = [
   {
     "name": "治療藥水+1",
     "nameJp": "ヒーリングポーション+1",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 20,
     "addValue": "+1",
@@ -63,7 +63,7 @@ export const herbsPotionsData = [
   {
     "name": "痊癒藥水",
     "nameJp": "トリートポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": 30,
     "addValue": "-",
@@ -73,7 +73,7 @@ export const herbsPotionsData = [
   {
     "name": "魔香水",
     "nameJp": "魔香水",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -83,7 +83,7 @@ export const herbsPotionsData = [
   {
     "name": "喚醒藥水",
     "nameJp": "アウェイクポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -93,7 +93,7 @@ export const herbsPotionsData = [
   {
     "name": "解毒藥水",
     "nameJp": "アンチドーテポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -103,7 +103,7 @@ export const herbsPotionsData = [
   {
     "name": "解毒藥水II",
     "nameJp": "アンチドーテポーションII",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -113,7 +113,7 @@ export const herbsPotionsData = [
   {
     "name": "解毒藥水III",
     "nameJp": "アンチドーテポーションIII",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -123,7 +123,7 @@ export const herbsPotionsData = [
   {
     "name": "猩紅藥水",
     "nameJp": "スカーレットポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -133,7 +133,7 @@ export const herbsPotionsData = [
   {
     "name": "解除石化藥水",
     "nameJp": "キュアストーンポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -143,7 +143,7 @@ export const herbsPotionsData = [
   {
     "name": "解除石化藥水ＩＩ",
     "nameJp": "キュアストーンポーションＩＩ",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -153,7 +153,7 @@ export const herbsPotionsData = [
   {
     "name": "靈活藥水",
     "nameJp": "デクスタリティポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -163,7 +163,7 @@ export const herbsPotionsData = [
   {
     "name": "速度藥水",
     "nameJp": "スピードポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -173,7 +173,7 @@ export const herbsPotionsData = [
   {
     "name": "反魔法藥水",
     "nameJp": "アンチマジックポーション",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -183,7 +183,7 @@ export const herbsPotionsData = [
   {
     "name": "狂熱之酒",
     "nameJp": "熱狂の酒",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -193,7 +193,7 @@ export const herbsPotionsData = [
   {
     "name": "<夢幻之藥>",
     "nameJp": "夢幻の薬",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -229,7 +229,7 @@ export const herbsPotionsData = [
   {
     "name": "保健藥",
     "nameJp": "気付け薬",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -239,7 +239,7 @@ export const herbsPotionsData = [
   {
     "name": "氯酶",
     "nameJp": "クロロ酵素",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -249,7 +249,7 @@ export const herbsPotionsData = [
   {
     "name": "嗜睡的香",
     "nameJp": "眠慈の香",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -277,7 +277,7 @@ export const herbsPotionsData = [
   {
     "name": "七色蜂蜜",
     "nameJp": "七色ハチミツ",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
@@ -287,11 +287,85 @@ export const herbsPotionsData = [
   {
     "name": "強力塔彼特蘿蔔",
     "nameJp": "強力タピットにんじん",
-    "category": "藥草藥水",
+    "category": "藥水/煉金卡片",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "1600 G",
     "effect": "塔彼特專用，不用魔法發動體就可以以1D+3行使魔法，效果3小時，一根可分12口"
+  }
+];
+export const alchemyMaterialCardsData = [
+  // ==================== 正規原質卡（商店購買） ====================
+  {
+    id: 'mat_card_b',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'B',
+    name: '〈原質卡（B級）〉',
+    nameJp: '〈マテリアルカード（Bランク）〉',
+    price: 20,
+    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
+    effect: '煉金術師施展賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+  },
+  {
+    id: 'mat_card_a',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'A',
+    name: '〈原質卡（A級）〉',
+    nameJp: '〈マテリアルカード（Aランク）〉',
+    price: 200,
+    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
+    effect: '煉金術師施展高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+  },
+  {
+    id: 'mat_card_s',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'S',
+    name: '〈原質卡（S級）〉',
+    nameJp: '〈マテリアルカード（Sランク）〉',
+    price: 2000,
+    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
+    effect: '煉金術師施展高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+  },
+  {
+    id: 'mat_card_ss',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'SS',
+    name: '〈原質卡（SS級）〉',
+    nameJp: '〈マテリアルカード（SSランク）〉',
+    price: 20000,
+    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
+    effect: '煉金術師施展最高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+  },
+  // ==================== 煉金輔助道具 ====================
+  {
+    id: 'alch_tool_01',
+    category: "藥水/煉金卡片",
+    subCategory: '煉金道具',
+    rank: '-',
+    name: '〈煉金套件〉',
+    nameJp: '〈アルケミーキット〉',
+    price: 200,
+    effect: '使用煉金術師技能（賦予術）與「粗製卡製作」時必須持有的工具組。佔用飾品欄位（任意）。',
+    remarks: '裝備部位：任意'
+  },
+  {
+    id: 'alch_tool_02',
+    category: "藥水/煉金卡片",
+    subCategory: '煉金道具',
+    rank: '-',
+    name: '〈卡片匣〉',
+    nameJp: '〈カードケース〉',
+    price: 100,
+    effect: '可收納最多 30 張原質卡的專用收納盒，方便戰鬥中快速抽取。',
+    remarks: '裝備部位：任意（腰帶等）'
   }
 ];

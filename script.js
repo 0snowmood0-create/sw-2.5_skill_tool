@@ -91,36 +91,101 @@ function isMagitechProsthesisItem(item) {
     );
 }
 
+// ==================== 道具分類雙向等效群組（完全對齊 HTML 階層選單與資料集所有名稱） ====================
+const ITEM_CATEGORY_EQUIVALENT_GROUPS = [
+    // 冒險與通用道具
+    ['一般冒險道具', '一般道具', '冒險道具', '特殊道具'],
+    ['魔導書'],
+    ['技能道具', '冒險技能用道具', '職業道具', '聖印', '發動體', '魔動機'],
+    ['生活與交通工具', '生活與住宿', '交通工具', '照明', '工具'],
+    ['藥水/煉金卡片', '藥水 / 煉金卡片', '藥水/練金卡片', '藥水 / 練金卡片', '藥水', '練金卡片', '煉金卡片', '藥草', '藥品'],
+    ['彈藥/消耗品', '箭矢子彈', '彈藥', '消耗品', '箭矢', '子彈'],
+    ['樂器/吟遊詩人', '特殊樂器', '樂器', '吟遊詩人'],
+    ['魔像/強化物件', '魔像', '魔像強化道具', '魔像強化物件', '魔像素材'],
+    ['地貌儀'],
+
+    // 武器分類
+    ['武器-劍', '劍'],
+    ['武器-斧', '斧'],
+    ['武器-槍', '槍'],
+    ['武器-釘頭槌','釘頭槌'],
+    ['武器-戰錘', '戰錘'],
+    ['武器-長杖', '長杖', '杖'],
+    ['武器-弓', '弓'],
+    ['武器-弩', '十字弓', '弩'],
+    ['武器-魔導槍', '魔動機槍', '魔導槍', '槍械'],
+    ['武器-魔導武器', '魔導武器'],
+    ['武器-連枷', '連枷'],
+    ['武器-格鬥/抓握', '格鬥', '格鬥/抓握', '投擲/格鬥'],
+    ['武器-投擲', '扔擲', '投擲'],
+
+    // 防具分類
+    ['防具-金屬鎧甲', '金屬鎧', '金屬鎧甲'],
+    ['防具-非金屬鎧甲', '非金屬鎧', '非金屬鎧甲'],
+    ['防具-盾牌', '盾', '盾牌'],
+    ['魔導義肢'],
+
+    // 飾品與騎獸
+    ['飾品裝備', '裝飾品', '飾品'],
+    ['騎獸', '騎獸裝備', '騎獸契約書', '騎獸縮小符']
+];
+
+const ITEM_CATEGORY_LOOKUP = (() => {
+    const map = new Map();
+    ITEM_CATEGORY_EQUIVALENT_GROUPS.forEach(group => {
+        const set = new Set(group);
+        group.forEach(name => map.set(name, set));
+    });
+    return map;
+})();
+
+function getEquivalentCategories(selectedValue) {
+    if (!selectedValue) return null;
+    if (ITEM_CATEGORY_LOOKUP.has(selectedValue)) {
+        return ITEM_CATEGORY_LOOKUP.get(selectedValue);
+    }
+    // 相容前綴（例如選了「武器-XXX」也同時匹配「XXX」，反之亦然）
+    const stripped = selectedValue.replace(/^(武器|防具)-/, '');
+    const set = new Set([selectedValue, stripped, `武器-${stripped}`, `防具-${stripped}`]);
+    return set;
+}
+
+// 只在原有階層選單缺少「魔導武器 / 魔導義肢」時精準插入對應 <optgroup>，絕不往底部亂塞未分組選項
 function syncItemCategorySelectOptions(dataset) {
     const categoryFilter = document.getElementById('item-category-filter');
-    if (!categoryFilter || categoryFilter.dataset.magiSynced === '1') return;
+    if (!categoryFilter || !Array.isArray(dataset) || dataset.length === 0) return;
 
     const existingValues = new Set(Array.from(categoryFilter.options).map(opt => opt.value));
-    const priorityCategories = existingValues.has('武器-魔導武器')
-        ? ['魔導義肢']
-        : ['魔導武器', '魔導義肢'];
+    const optgroups = Array.from(categoryFilter.querySelectorAll('optgroup'));
 
-    priorityCategories.forEach(cat => {
-        if (!existingValues.has(cat)) {
-            const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
+    const hasMagitechWeapon = dataset.some(isMagitechWeaponItem);
+    const hasMagitechProsthesis = dataset.some(isMagitechProsthesisItem);
+
+    if (hasMagitechWeapon && !existingValues.has('武器-魔導武器') && !existingValues.has('魔導武器')) {
+        const weaponGroup = optgroups.find(g => (g.label || '').includes('武器'));
+        const opt = document.createElement('option');
+        opt.value = '武器-魔導武器';
+        opt.textContent = '武器-魔導武器';
+        if (weaponGroup) {
+            weaponGroup.appendChild(opt);
+        } else {
             categoryFilter.appendChild(opt);
-            existingValues.add(cat);
         }
-    });
+        existingValues.add('武器-魔導武器');
+    }
 
-    dataset.forEach(item => {
-        if (item?.category && !existingValues.has(item.category)) {
-            const opt = document.createElement('option');
-            opt.value = item.category;
-            opt.textContent = item.category;
+    if (hasMagitechProsthesis && !existingValues.has('魔導義肢')) {
+        const armorGroup = optgroups.find(g => (g.label || '').includes('防具'));
+        const opt = document.createElement('option');
+        opt.value = '魔導義肢';
+        opt.textContent = '魔導義肢';
+        if (armorGroup) {
+            armorGroup.appendChild(opt);
+        } else {
             categoryFilter.appendChild(opt);
-            existingValues.add(item.category);
         }
-    });
-
-    categoryFilter.dataset.magiSynced = '1';
+        existingValues.add('魔導義肢');
+    }
 }
 
 // ==================== 自定義頁面（收藏與快捷牌組）核心管理 ====================
@@ -529,29 +594,40 @@ function executeItemFilter() {
 
     if (!container) return;
 
-    // 1. 快取正規化後的資料集，避免每次篩選或切頁重複計算
-    if (!cachedNormalizedItems) {
-        cachedNormalizedItems = getNormalizedItemsDataset();
+    const latestDataset = getNormalizedItemsDataset();
+    if (!cachedNormalizedItems || cachedNormalizedItems.length !== latestDataset.length) {
+        cachedNormalizedItems = latestDataset;
+        itemCategorySynced = false;
     }
     const dataset = cachedNormalizedItems;
 
-    // 2. 分類下拉選單只需初始化同步一次
-    if (!itemCategorySynced) {
+    if (!itemCategorySynced && dataset.length > 0) {
         syncItemCategorySelectOptions(dataset);
         itemCategorySynced = true;
     }
 
     const rawQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
     const selectedCategory = categoryFilter ? categoryFilter.value : '';
+    const allowedCategories = getEquivalentCategories(selectedCategory);
 
     currentFilteredItems = dataset.filter(item => {
         if (!item) return false;
 
-        let matchesCategory = !selectedCategory || item.category === selectedCategory;
-        if (selectedCategory === '魔導武器' || selectedCategory === '武器-魔導武器') {
-            matchesCategory = isMagitechWeaponItem(item);
-        } else if (selectedCategory === '魔導義肢') {
-            matchesCategory = isMagitechProsthesisItem(item);
+        let matchesCategory = true;
+        if (selectedCategory) {
+            if (selectedCategory === '魔導武器' || selectedCategory === '武器-魔導武器') {
+                matchesCategory = isMagitechWeaponItem(item);
+            } else if (selectedCategory === '魔導義肢') {
+                matchesCategory = isMagitechProsthesisItem(item);
+            } else {
+                const itemCat = String(item.category || '').trim();
+                const itemSub = String(getSkillSubType(item) || '').trim();
+                matchesCategory =
+                    (allowedCategories && (allowedCategories.has(itemCat) || allowedCategories.has(itemSub))) ||
+                    itemCat === selectedCategory ||
+                    itemSub === selectedCategory ||
+                    (selectedCategory === '騎獸' && itemCat.startsWith('騎獸'));
+            }
         }
 
         const extraValues = (item.extra && typeof item.extra === 'object') ? Object.values(item.extra).join(' ') : '';
@@ -610,7 +686,6 @@ function renderItemsPage(isNewSearch = false) {
     container.appendChild(fragment.content);
 }
 
-// 捲動到底部自動載入下一批道具（請將 'sec-items' 對應為你道具頁籤容器的實際 id）
 window.addEventListener('scroll', () => {
     const secItems = document.getElementById('sec-items');
     if (secItems && !secItems.classList.contains('hidden')) {
@@ -694,7 +769,7 @@ export function renderItemCard(item) {
     const subType = getSkillSubType(item);
     const isMagitechWeapon = isMagitechWeaponItem(item);
     const isMagitechProsthesis = isMagitechProsthesisItem(item);
-    const isWeapon = isMagitechWeapon || ["劍", "槍", "斧", "打擊", "拋射", "格鬥", "扔擲", "魔動機槍", "魔導武器", "武器-劍", "武器-斧", "武器-槍", "武器-鈍器/錘", "武器-戰錘", "武器-長杖", "武器-弓", "武器-弩", "武器-魔導槍", "武器-魔導武器", "武器-連枷", "武器-格鬥/抓握", "武器-投擲"].includes(item.category);
+    const isWeapon = isMagitechWeapon || ["劍", "槍", "斧", "打擊", "拋射", "格鬥", "扔擲", "魔動機槍", "魔導武器", "十字弓", "連枷", "釘頭槌", "槍械", "武器-劍", "武器-斧", "武器-槍", "武器-鈍器/錘", "武器-戰錘", "武器-長杖", "武器-弓", "武器-弩", "武器-魔導槍", "武器-魔導武器", "武器-連枷", "武器-格鬥/抓握", "武器-投擲"].includes(item.category);
     const isArmor = ["非金屬鎧", "金屬鎧", "盾", "防具-金屬鎧甲", "防具-非金屬鎧甲", "防具-盾牌"].includes(item.category);
     const isAccessory =
         item.category === "裝飾品" ||
@@ -1362,7 +1437,12 @@ window.addEventListener('scroll', () => {
 // ==================== 9. 頁面初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
     updateCustomBadgeCount();
-    syncItemCategorySelectOptions(getNormalizedItemsDataset());
+    const initialItems = getNormalizedItemsDataset();
+    if (initialItems.length > 0) {
+        cachedNormalizedItems = initialItems;
+        syncItemCategorySelectOptions(initialItems);
+        itemCategorySynced = true;
+    }
     switchMainTab('bards');
     initCharSheetQuickAddObserver();
 });
@@ -2073,7 +2153,6 @@ window.renderCustomPage = function() {
 };
 
 // ==================== 12. 戰鬥特技互動習得樹／等級篩選分頁 ====================
-// ==================== 12. 戰鬥特技互動習得樹／等級篩選分頁 ====================
 const featTreeState = {
     query: '',
     type: '',
@@ -2691,7 +2770,14 @@ export function initDemonActionSimulator(tableData) {
                     <div>召喚消耗：<span class="text-cyan-300 font-bold">MP ${d.summonCostMp}</span></div>
                     <div>取消成本：<span class="text-rose-300 font-bold">MP ${d.cancelCostMp}</span></div>
                     <div>送還供物：<span class="text-amber-300 font-bold">${d.returnOfferingPrice.toLocaleString()}G</span></div>
-                    <div>送還減值：<span class="text-pink-300 font-bold">${state.summonPenaltyStack}</span></div>
+                    <div class="flex items-center justify-between gap-1">
+                        <span>送還減值：<span class="text-pink-300 font-bold font-mono">${state.summonPenaltyStack}</span></span>
+                        <div class="flex items-center gap-1">
+                            <button id="btn-penalty-dec" type="button" title="減值加深 (-1)" class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-pink-300 font-mono text-[10px] border border-zinc-700">-1</button>
+                            <button id="btn-penalty-inc" type="button" title="減值減輕 (+1)" class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-[10px] border border-zinc-700">+1</button>
+                            <button id="btn-penalty-reset" type="button" title="過日/送還歸零" class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-emerald-300 text-[10px] border border-zinc-700">歸零</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800">
@@ -2750,6 +2836,34 @@ export function initDemonActionSimulator(tableData) {
 
         const displayName = getDemonDisplayName(d);
 
+        // 送還減值手動微調按鈕
+        const penDecBtn = document.getElementById('btn-penalty-dec');
+        if (penDecBtn) {
+            penDecBtn.onclick = () => {
+                state.summonPenaltyStack = Math.max(-8, state.summonPenaltyStack - 1);
+                addLog(`手動調整送還減值：目前累積為 ${state.summonPenaltyStack}（上限 -8）。`, 'zinc');
+                renderCard();
+            };
+        }
+
+        const penIncBtn = document.getElementById('btn-penalty-inc');
+        if (penIncBtn) {
+            penIncBtn.onclick = () => {
+                state.summonPenaltyStack = Math.min(0, state.summonPenaltyStack + 1);
+                addLog(`手動調整送還減值：目前累積為 ${state.summonPenaltyStack}。`, 'zinc');
+                renderCard();
+            };
+        }
+
+        const penResetBtn = document.getElementById('btn-penalty-reset');
+        if (penResetBtn) {
+            penResetBtn.onclick = () => {
+                state.summonPenaltyStack = 0;
+                addLog(`送還減值已歸零（0）。`, 'emerald');
+                renderCard();
+            };
+        }
+
         const rollBtn = document.getElementById('btn-roll-1d');
         if (rollBtn) {
             rollBtn.onclick = () => {
@@ -2793,7 +2907,9 @@ export function initDemonActionSimulator(tableData) {
                     addLog(`召喚失敗：剩餘 MP 不足 ${d.summonCostMp} 點。`, 'rose');
                     return;
                 }
-                addLog(`指定召喚【${displayName}】（Lv.${d.level}），消耗 MP ${d.summonCostMp} 點，必須供物：${d.summonOffering}。`, 'cyan');
+                // 召喚成功後自動累積 -1 送還減值（上限 -8）
+                state.summonPenaltyStack = Math.max(-8, state.summonPenaltyStack - 1);
+                addLog(`指定召喚【${displayName}】（Lv.${d.level}），消耗 MP ${d.summonCostMp} 點（送還減值累積為 ${state.summonPenaltyStack}），必須供物：${d.summonOffering}。`, 'cyan');
                 renderCard();
             };
         }
@@ -2815,7 +2931,8 @@ export function initDemonActionSimulator(tableData) {
 
                 if (success) {
                     adjustMp(d.summonCostMp);
-                    addLog(`送還【${displayName}】成功（2d=${dice2d} + 基準${base} = ${achieved} vs 精神抵抗 ${d.mentalResist}），返還召喚 MP ${d.summonCostMp} 點。`, 'emerald');
+                    state.summonPenaltyStack = 0; // 送還成功後自動重置累積減值
+                    addLog(`送還【${displayName}】成功（2d=${dice2d} + 基準${base} = ${achieved} vs 精神抵抗 ${d.mentalResist}），返還召喚 MP ${d.summonCostMp} 點並重置送還減值為 0。`, 'emerald');
                 } else {
                     const selfDmg = d.level + roll2d();
                     addLog(`送還【${displayName}】失敗（2d=${dice2d} + 基準${base} = ${achieved} vs 精神抵抗 ${d.mentalResist}），術者受到 ${selfDmg} 點確定傷害（魔神 Lv.${d.level} + 2d）。`, 'rose');
