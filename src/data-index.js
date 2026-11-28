@@ -47,6 +47,7 @@ import { swordWeaponsData } from './Item/data-weapons-sword.js';
 import { throwingWeaponsData } from './Item/data-weapons-throwing.js';
 import { warhammerWeaponsData } from './Item/data-weapons-warhammer.js';
 import { magitechWeaponData, magitechWeaponCategoryRules } from './Item/data-magitech_weapon.js';
+import { magitechArmamentData } from './Item/data-magitech-armament.js';
 import {
   mountAnimalData,
   mountMythicalData,
@@ -158,6 +159,7 @@ export const allItemsData = [
   ...toTaggedItems(mountMythicalData, '騎獸-幻獸'),
   ...toTaggedItems(mountMagitechData, '騎獸-魔動機'),
   ...toTaggedItems(mountEquipmentData, '騎獸裝備與道具'),
+  ...toTaggedItems(magitechArmamentData, '魔動兵裝'),
 ];
 
 // ==================== 整合導出 allSkillsData ====================

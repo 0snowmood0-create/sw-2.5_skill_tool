@@ -3819,5 +3819,155 @@ export const ruleSections = [
         </div>
       </div>
     `,
-  }
+  },
+  {
+    id: 'sec-magitech_armament_rules',
+    title: '魔動兵裝規則',
+    icon: 'fa-solid fa-robot',
+    content: `
+        <div class="space-y-6">
+            <!-- 標題區 -->
+            <div class="bg-zinc-900/90 border border-amber-500/30 rounded-xl p-5 shadow-lg flex items-center gap-3">
+                <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400">
+                    <i class="fa-solid fa-robot text-2xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-amber-400 tracking-wider">魔動兵裝（魔動兵装）規則總覽</h2>
+                    <p class="text-xs text-zinc-400">魔動機文明時代開發的外掛式大型兵器，兵裝本身內建魔力動力源，可通用於「分類：魔動機」騎獸與 PC 使役之魔像。</p>
+                </div>
+            </div>
+
+            <!-- 概論與背景 -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-3 text-xs text-zinc-300 leading-relaxed">
+                <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2">
+                    <i class="fa-solid fa-book-open text-amber-500 mr-2"></i>魔動兵裝概述
+                </h3>
+                <p>魔動兵裝是作為魔動機專用裝備而開發的大型兵器。它並非直接內建於魔動機本體中，而是採取從外部裝著的形式。由於兵裝本身即具備作為動力的魔力（MP），因此能通用地讓各式各樣的魔動機使用。</p>
+                <p>到了現代被發掘並重新利用後，冒險者們想出了進一步發揮其通用性的方法——現代冒險者並不像當年開發魔動兵裝的魔動機文明時代居民那樣，對魔法文明時代的魔法抱持排斥感，因此發現了將操靈術產物「魔像（ゴーレム）」與魔動兵裝結合的「秘技」。</p>
+                <div class="bg-zinc-950 border border-amber-500/30 rounded-lg p-3 text-amber-300 font-medium">
+                    <i class="fa-solid fa-circle-info mr-1.5"></i>適用對象：各種魔動兵裝皆可裝備於<span class="font-bold text-cyan-300">「分類：魔動機」的騎獸</span>，以及 <span class="font-bold text-emerald-300">PC 製作並使役的魔像</span>。
+                </div>
+            </div>
+
+            <!-- 裝備對象規則（騎獸 vs 魔像） -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 騎獸裝備規則 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4 text-xs text-zinc-300 leading-relaxed">
+                    <h3 class="text-base font-bold text-cyan-400 border-b border-zinc-800 pb-2">
+                        <i class="fa-solid fa-horse text-cyan-500 mr-2"></i>1. 裝備於「分類：魔動機」的騎獸
+                    </h3>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><span class="font-bold text-zinc-100">基本部位限制：</span>以一般騎獸武裝的裝備規則為基礎，即每個部位最多只能各裝備 <span class="text-amber-300 font-bold">1 個「武器」</span>與 <span class="text-amber-300 font-bold">1 個「防具」</span>。</li>
+                        <li><span class="font-bold text-rose-400">天蓋部位禁止：</span>透過騎獸裝備品〈天蓋（キャノピー）〉所獲得的 <span class="text-rose-300 font-bold">[追加部位：天蓋]</span> 無法裝備魔動兵裝。</li>
+                    </ul>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-2">
+                        <div class="font-bold text-amber-400 text-sm">騎獸等級的限制（適正等級）</div>
+                        <p>讓「分類：魔動機」騎獸裝備魔動兵裝時，會受到騎獸等級的限制。每件魔動兵裝皆設有各自的<span class="text-cyan-300 font-bold">「適正等級」</span>，若騎獸等級未達到該標準，<span class="text-rose-400 font-bold">該魔動兵裝的效果將完全不會發動</span>。</p>
+                        <p class="text-zinc-400">※ 騎獸等級依常規規則判定：「騎手的冒險者等級，但不得超過騎獸自身的適正等級上限」。</p>
+                    </div>
+                </div>
+
+                <!-- 魔像裝備規則 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4 text-xs text-zinc-300 leading-relaxed">
+                    <h3 class="text-base font-bold text-emerald-400 border-b border-zinc-800 pb-2">
+                        <i class="fa-solid fa-cubes text-emerald-500 mr-2"></i>2. 裝備於魔像（ゴーレム）
+                    </h3>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><span class="font-bold text-zinc-100">佔用強化道具上限：</span>為魔像裝備魔動兵裝時，會計入「魔像強化道具」的上限數量（每裝備 1 件魔動兵裝，可使用強化道具的格數便減少 1 個）。</li>
+                        <li><span class="font-bold text-zinc-100">製作與裝備順序：</span>流程為<span class="text-amber-300 font-bold">「製作魔像（此時使用強化道具）」→「裝備魔動兵裝」</span>。若打算裝備魔動兵裝，製作時必須預先控制強化道具的使用數量。</li>
+                        <li><span class="font-bold text-zinc-100">同部位複數裝備：</span>與騎獸不同，只要是<span class="text-emerald-300 font-bold">不同種類的兵裝</span>，魔像的單一部位可以裝備複數的武器或防具（但<span class="text-rose-400 font-bold">不可在同一部位重複裝備相同的魔動兵裝</span>）。</li>
+                        <li><span class="font-bold text-emerald-300">無魔像類型限制：</span>一般強化道具會區分魔像類型，但魔動兵裝沒有類型限制——<span class="text-amber-300 font-bold">只要階級（グレード）一致，所有兵裝皆可用於所有類型的魔像</span>。</li>
+                    </ul>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-2">
+                        <div class="font-bold text-amber-400 text-sm">魔像階級（グレード）限制與等級對照表</div>
+                        <p>魔動兵裝設有 <span class="text-amber-300 font-bold">（大）（中）（小）</span> 三種階級，比照魔像強化道具的階級處理，僅能裝備與該魔像允許階級一致的兵裝：</p>
+                        <table class="w-full text-center border-collapse mt-2">
+                            <thead>
+                                <tr class="bg-zinc-900 text-zinc-400 border-b border-zinc-800">
+                                    <th class="py-1.5 px-3">魔像的等級＊</th>
+                                    <th class="py-1.5 px-3">對應階級（グレード）</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800/80 font-mono">
+                                <tr>
+                                    <td class="py-1.5 px-3 text-zinc-200">1 ～ 4</td>
+                                    <td class="py-1.5 px-3 text-cyan-300 font-bold">（小）</td>
+                                </tr>
+                                <tr class="bg-zinc-900/40">
+                                    <td class="py-1.5 px-3 text-zinc-200">5 ～ 8</td>
+                                    <td class="py-1.5 px-3 text-amber-300 font-bold">（中）</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 px-3 text-zinc-200">9 ～</td>
+                                    <td class="py-1.5 px-3 text-rose-400 font-bold">（大）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-[11px] text-zinc-500">＊參照魔像的「魔物等級」，而非可製作等級。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 魔動兵裝的三大共通特徵 -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4 text-xs text-zinc-300 leading-relaxed">
+                <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2">
+                    <i class="fa-solid fa-gears text-amber-500 mr-2"></i>3. 魔動兵裝的三大共通特徵
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-2">
+                        <div class="font-bold text-emerald-400 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield"></i>視為不會被破壞
+                        </div>
+                        <p>魔動兵裝沒有 HP，也不存在會被破壞的規則。除非發生掉入岩漿中等重大事故（此時 GM 可判定為破壞或無法回收），否則一律視為不會被破壞的物件。</p>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-2">
+                        <div class="font-bold text-cyan-400 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment-dots"></i>需要魔動機文明語會話能力
+                        </div>
+                        <p>原則上，使用效果時騎手或使役者必須能以<span class="text-cyan-300 font-bold">魔動機文明語</span>正確發聲下達命令（不論透過符文民種族、魔動機師／煉金術師附帶習得，或賢者／吟遊詩人選擇習得皆可）。</p>
+                        <p class="text-zinc-400">※ 使用時機點必須處於可發聲狀態；<span class="text-rose-400">[獸變貌] 狀態下的狼人</span>不符合條件；<span class="text-amber-300">使用 [異貌] 的夢魔</span>仍須發聲。</p>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-4 space-y-2">
+                        <div class="font-bold text-purple-400 text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-battery-three-quarters"></i>MP 獨立計算與充填
+                        </div>
+                        <p>每件魔動兵裝各自擁有獨立的 MP，使用效果時消耗自身的 MP；<span class="text-rose-400 font-bold">騎手、使役者、其他兵裝或騎獸／魔像本身的 MP 皆不可代為支付或融通</span>（可安裝〈魔力彈匣（マナカートリッジ）〉）。</p>
+                        <p class="text-zinc-400">※ 消耗的 MP 不會自然恢復。習得 <span class="text-amber-300 font-bold">Lv.1 以上魔動機術技能</span>者，只要接觸裝備該兵裝的騎獸或魔像（騎乘／同乘／搭載亦可），即可消耗 <span class="text-cyan-300 font-bold">1 次主動作</span>，從自身 MP 或〈魔晶石〉向兵裝充填任意點數（不超過其 MP 上限）。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 複數部位使用規則 -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4 text-xs text-zinc-300 leading-relaxed">
+                <h3 class="text-base font-bold text-rose-400 border-b border-zinc-800 pb-2">
+                    <i class="fa-solid fa-layer-group text-rose-500 mr-2"></i>4. 複數部位使用（部位使用數：○）規則
+                </h3>
+                <p>部分魔動兵裝在裝備時需橫跨多個部位，資料上會標註<span class="text-amber-300 font-bold">「部位使用數：○」</span>（○ 為 2 以上整數）。部位數不足的騎獸或魔像無法裝備；若擁有更多部位，則可任意指定要裝備在哪些部位上。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-1.5">
+                        <div class="font-bold text-amber-300">佔用計算方式</div>
+                        <p><span class="text-cyan-300 font-bold">騎獸：</span>所有裝備該兵裝的部位，皆視為已裝備對應的「武器」或「防具」，各該部位皆不可再裝備其他同類武裝。</p>
+                        <p><span class="text-emerald-300 font-bold">魔像：</span>所有裝備該兵裝的部位，各自減少 <span class="text-amber-300 font-bold">1 個</span>強化道具的可使用額度。</p>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-1.5">
+                        <div class="font-bold text-amber-300">使用效果需要所有部位健全</div>
+                        <p>裝備該兵裝的部位中，<span class="text-rose-400 font-bold">只要有任一部位的 HP 降至「0」以下</span>，便無法使用該兵裝的效果。</p>
+                        <p>若效果需以<span class="text-cyan-300 font-bold">主動作</span>發動，則所有裝備部位都必須處於「尚未執行主動作」的狀態；發動後，<span class="text-amber-300 font-bold">所有相關部位皆視為已完成主動作</span>（騎獸必須習得【獅子奮迅】或【八面六臂】騎藝才能執行）。</p>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-3.5 space-y-1.5">
+                        <div class="font-bold text-amber-300">不可跨個體分擔裝備</div>
+                        <p>複數部位使用的魔動兵裝，必須在<span class="text-rose-400 font-bold">單一騎獸或單一魔像</span>上完成裝備；不可讓多隻部位數不足的騎獸或魔像共同分擔裝備。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `
+}
 ];
