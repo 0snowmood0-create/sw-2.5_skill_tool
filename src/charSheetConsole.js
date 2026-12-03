@@ -1132,31 +1132,43 @@ function classifyCardPayload(payload) {
   const data = payload?.data || payload || {};
   const itemType = payload?.itemType || payload?.type || data.itemType || data.type || '';
   const name = String(data.name || payload?.name || '').trim();
-  const cat = String(data.category || data.subCategory || '').trim();
-  const subCat = String(data.subCategory || '').trim();
+  const cat = String(data.category || '').trim();
+  const subCat = String(data.subCategory || data.type || '').trim();
 
-  if (itemType === 'feat' || cat.includes('戰鬥特技')) {
+  // 1. 戰鬥特技 / 秘傳 / 種族特徵 -> 戰鬥特技欄位
+  if (
+    itemType === 'feat' ||
+    ['戰鬥特技', '秘傳', '流派秘傳', '種族特徵'].some(k => cat.includes(k) || subCat.includes(k))
+  ) {
     return { bucket: 'feats', label: name };
   }
+
+  // 2. 道具與裝備 -> 裝備與物品欄位
   if (
     itemType === 'item' ||
     cat.includes('道具') ||
     subCat.includes('道具')
   ) {
-    const isWeapon = cat.includes('武器') || ['劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍'].includes(cat);
+    const isWeapon = cat.includes('武器') || ['劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍', '魔導武器', '十字弓', '連枷', '釘頭槌', '槍械'].includes(cat);
     return { bucket: isWeapon ? 'weapon' : 'item', label: name };
   }
-  if (
-    itemType === 'skill' ||
-    itemType === 'class' ||
-    cat === '技能' ||
-    Object.prototype.hasOwnProperty.call(SKILL_EXP_TABLE_MAP, name) ||
-    MAGIC_SKILLS.has(name)
-  ) {
+
+  // 3. 只有明確標示為「職業等級 (class / 技能)」且沒有魔法或特技類別時，才進入「技能等級與魔力（計算 EXP）」
+  if (itemType === 'class' || cat === '技能') {
     return { bucket: 'skill', label: name };
   }
-  if (['咒歌', '終律', '鼓咆', '陣率', '軍師', '闘理'].includes(cat)) return { bucket: 'songs', label: name };
-  if (['賦術', '練技', '練體士', '騎藝', '騎手'].includes(cat)) return { bucket: 'enhancements', label: name };
+
+  // 4. 咒歌 / 終律 / 鼓咆 / 陣率 / 闘理 -> 戰鬥特技與魔法筆記 (songs)
+  if (['咒歌', '終律', '鼓咆', '陣率', '軍師', '闘理', '闘學士'].some(k => cat.includes(k) || subCat.includes(k))) {
+    return { bucket: 'songs', label: name };
+  }
+
+  // 5. 賦術 / 練技 / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
+  if (['賦術', '練技', '練體士', '操氣', '暗獵者', '騎藝', '騎手', '相域', '天地使'].some(k => cat.includes(k) || subCat.includes(k))) {
+    return { bucket: 'enhancements', label: name };
+  }
+
+  // 6. 其餘所有魔法（真語、操靈、神聖、魔動機術、妖精、深智、奈落、祕奧、咒詛、召異、森羅等）-> 戰鬥特技與魔法筆記 (spells)
   return { bucket: 'spells', label: name };
 }
 
@@ -1213,13 +1225,19 @@ export function addCardToActiveCharacter(encodedPayload) {
   const name = String(data.name || payload.name || '').trim();
   if (!name) return;
 
+  const reqLvText = (data.reqLevel || data.req_level) ? `Lv.${data.reqLevel || data.req_level}` : '';
+  const subTypeText = data.subCategory || data.type || '';
+  const catBadgeText = [data.category, subTypeText !== data.category ? subTypeText : '', reqLvText]
+    .filter(Boolean)
+    .join(' / ');
+
   const cardObj = {
     name,
-    featType: data.featType || data.timing || '',
-    req: data.req || data.requirement || data.restriction || '',
-    cost: data.cost || data.mp || data.timing || '',
+    featType: data.featType || subTypeText || '',
+    req: data.req || data.requirement || data.restriction || data.extra?.prerequisite || '',
+    cost: [catBadgeText, data.cost || data.mp || ''].filter(Boolean).join(' ｜ '),
     range: data.range || data.target || '',
-    riskNote: data.risk || data.riskNote || '',
+    riskNote: data.risk || data.extra?.risk || data.riskNote || '',
     desc: data.effect || data.summary || data.description || ''
   };
 
