@@ -891,7 +891,8 @@ export function renderItemCard(item) {
             </div>
         `;
     } else if (isAccessory) {
-        const slotLabel = subType === "裝飾品" ? "通用／不限" : (subType || "－");
+        const rawSlot = (item.slot || subType || "").trim();
+        const slotLabel = (!rawSlot || rawSlot === "裝飾品") ? "通用／不限" : rawSlot;
         attrTableHTML = `
             <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
                 <span class="text-zinc-500 font-medium">部位</span>
@@ -2191,8 +2192,10 @@ function getCombatFeatsForTree() {
 }
 
 function normalizeFeatBaseName(name) {
-    return (name || '').replace(/「舞」|\(浪\)|\(新技能\)|\/\*\*/g, '').trim();
-}
+    return (name || '')
+      .replace(/「舞」|\(浪\)|（浪）|\(新技能\)|（新技能）|\/\*\*/g, '')
+      .trim();
+  }
 
 function getFeatTreeRelations(feat, allFeats) {
     const p = feat.prerequisite || '';

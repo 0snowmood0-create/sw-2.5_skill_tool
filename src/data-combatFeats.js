@@ -89,7 +89,7 @@ export const combatFeatsData = [
     "subCategory": "宣言",
     "reqLevel": 0,
     "name": "節約卡片",
-    "nameJp": "カード軽减",
+    "nameJp": "カード軽減",
     "cost": "－",
     "target": "－",
     "range": "煉金術師",
@@ -369,8 +369,8 @@ export const combatFeatsData = [
     "duration": "一回的終律演奏",
     "resistance": "－",
     "element": "－",
-    "summary": "[抵抗:半減]的終律變為[抵抗;必中][不會爆擊]",
-    "effect": "此特技在使用[抵抗:半減]的終律時可宣言，[抵抗:半減]的終律變為[抵抗;必中][不會爆擊]",
+    "summary": "[抵抗：半減]的終律變為[抵抗：必中][不會爆擊]",
+    "effect": "此特技在使用[抵抗：半減]的終律時可宣言，[抵抗：半減]的終律變為[抵抗：必中][不會爆擊]",
     "extra": {
       "prerequisite": "咒歌等級9",
       "usage": "咒歌",
@@ -408,7 +408,7 @@ export const combatFeatsData = [
     "cost": "－",
     "target": "－",
     "range": "-",
-    "duration": "1回的進接攻擊",
+    "duration": "1回的近接攻擊",
     "resistance": "－",
     "element": "－",
     "summary": "近接攻擊傷害+4",
@@ -429,11 +429,11 @@ export const combatFeatsData = [
     "cost": "－",
     "target": "－",
     "range": "戰士or拳鬥士或舞鬥士",
-    "duration": "1回的進接攻擊",
+    "duration": "1回的近接攻擊",
     "resistance": "－",
     "element": "－",
     "summary": "近接攻擊傷害+12",
-    "effect": "近接攻擊的傷害＋12點。迴避力－2。複數同時攻擊時選定命中的一名傷害+4。需在傷害判定前選擇",
+    "effect": "近接攻擊的傷害＋12點。迴避力－2。複數同時攻擊時選定命中的一名傷害+12。需在傷害判定前選擇",
     "extra": {
       "prerequisite": "戰士or拳鬥士或舞鬥士等級9、全力攻擊 I",
       "usage": "戰士or拳鬥士或舞鬥士",
@@ -454,7 +454,7 @@ export const combatFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "近接攻擊傷害+20",
-    "effect": "近接攻擊的傷害＋20點。複數同時攻擊時選定命中的一名傷害+12。需在傷害判定前選擇",
+    "effect": "近接攻擊的傷害＋20點。迴避力－2。複數同時攻擊時選定命中的一名傷害+12。需在傷害判定前選擇",
     "extra": {
       "prerequisite": "戰士15、全力攻擊 II",
       "usage": "戰士 2H武器",
@@ -645,7 +645,7 @@ export const combatFeatsData = [
     "summary": "攻擊性魔法的魔法行使判定+2",
     "effect": "攻擊性魔法的魔法行使判定+2，需在魔法行使前使用，1 次效果，如果是不會造成傷害的魔法則不適用",
     "extra": {
-      "prerequisite": "-",
+      "prerequisite": "無",
       "usage": "魔法師技能",
       "risk": "-"
     }
@@ -681,7 +681,7 @@ export const combatFeatsData = [
     "cost": "－",
     "target": "－",
     "range": "-",
-    "duration": "1回的進接攻擊",
+    "duration": "1回的近接攻擊",
     "resistance": "－",
     "element": "－",
     "summary": "威力表查表數字+1",
@@ -702,13 +702,13 @@ export const combatFeatsData = [
     "cost": "－",
     "target": "－",
     "range": "-",
-    "duration": "1回的進接攻擊",
+    "duration": "1回的近接攻擊",
     "resistance": "－",
     "element": "－",
     "summary": "威力表查表數字+1",
     "effect": "宣言此戰鬥特技後一次近接攻擊有效、威力表查表數字+1 爆擊後也持續效果，風險是直到下次行動前迴避力-1。複數攻擊時選 1 名發揮效果",
     "extra": {
-      "prerequisite": "全力攻擊 I、冒險者等級7",
+      "prerequisite": "必殺攻擊 I、冒險者等級7",
       "usage": "-",
       "risk": "迴避力判定-1"
     }
@@ -957,7 +957,7 @@ export const combatFeatsData = [
     "duration": "1次近接攻擊和1次魔法行使",
     "resistance": "－",
     "element": "－",
-    "summary": "同時此用1是近接攻擊和魔法使用",
+    "summary": "同時使用1次近接攻擊與1次魔法行使",
     "effect": "在1次主動作裡，可同時進行近接攻擊與魔法行使。行使的魔法沒有限制，但必須滿足行使魔法的條件。移動也只限於「限制移動」。\n近接攻擊與魔法行使的先後順序自由決定，但無法執行2次近接攻擊，或是2次魔法行使。",
     "extra": {
       "prerequisite": "冒險者等級5",
@@ -1042,7 +1042,7 @@ export const combatFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "一次的戰鬥中使用相同名稱的魔法時達成值+2",
-    "effect": "已經使用的魔法再次使用時達成值+3。\n魔法行使時進行宣言，對該魔法行使1次有效",
+    "effect": "已經使用的魔法再次使用時達成值+2。\n魔法行使時進行宣言，對該魔法行使1次有效",
     "extra": {
       "prerequisite": "無",
       "usage": "魔法使技能",
@@ -1065,7 +1065,7 @@ export const combatFeatsData = [
     "summary": "一次的戰鬥中使用相同名稱的魔法時達成值+3",
     "effect": "已經使用的魔法再次使用時達成值+3。\n魔法行使時進行宣言，對該魔法行使1次有效",
     "extra": {
-      "prerequisite": "無",
+      "prerequisite": "冒險者等級13",
       "usage": "魔法使技能",
       "risk": "-"
     }
@@ -1126,7 +1126,7 @@ export const combatFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "用盾執行令對方有可能摔倒的近接攻擊",
-    "effect": "發動近接攻擊時宣言。將裝備的盾牌當作武器使用，並發動攻擊。\n此戰鬥特技可讓盾當作武器使用。數值如下\n命中力修正: +2\n威力:與盾的{必要筋力}相同\nC值:12\n追加傷害:無\n如果該攻擊命中在給予傷害的同時，如果對方單一部位的角色的化腳的數量及移動方法接不受限制\n此外此特技無法在複數同時攻擊時宣言",
+    "effect": "發動近接攻擊時宣言。將裝備的盾牌當作武器使用，並發動攻擊。\n此戰鬥特技可讓盾當作武器使用。數值如下\n命中力修正: +2\n威力:與盾的{必要筋力}相同\nC值:12\n追加傷害:無\n如果該攻擊命中在給予傷害的同時，如果對方單一部位的角色的話，腳的數量及移動方法皆不受限制\n此外此特技無法在複數同時攻擊時宣言",
     "extra": {
       "prerequisite": "盾衝擊I、冒險者等級5",
       "usage": "盾",
@@ -1322,7 +1322,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級9",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1341,9 +1341,9 @@ export const passiveFeatsData = [
     "summary": "可以對複數對象進行《掩護》（かばう），合計最多可使用3次。",
     "effect": "[掩護]宣言時，可指定複數對象。且可宣言[掩護]執行次數1~3回。掩護的對象必須在適合的位置，可以掩護近接攻擊、遠距離攻擊，又或者是以[迴避力判定:消滅]進行的攻擊，特技使用者可以在1回合內掩護宣言的次數。可一回合全掩護同一人。",
     "extra": {
-      "prerequisite": "冒險者等級5、習得掩護《かばう》",
+      "prerequisite": "冒險者等級5、習得掩護I《かばう》",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1364,7 +1364,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級9、習得守護I",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1385,7 +1385,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "盾",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1406,7 +1406,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級3",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1427,7 +1427,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "輕戰士等級9 or 舞鬥士等級9",
       "usage": "輕戰士或舞鬥士技能",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1448,7 +1448,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "戰士or拳鬥士or輕戰士or舞鬥士等級5以上",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1469,7 +1469,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級11",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1490,7 +1490,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "射手等級7",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1511,7 +1511,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級3",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1532,7 +1532,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級1",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1553,7 +1553,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級7",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1574,7 +1574,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級13",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1595,7 +1595,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1616,7 +1616,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級5",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1637,7 +1637,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "左右開弓",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1658,7 +1658,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1679,7 +1679,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "集中射擊",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1700,7 +1700,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "戰士or拳鬥士等級7 且習得頑強",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1721,7 +1721,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級1",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1742,7 +1742,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1763,7 +1763,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "典籍魔導士等級5、魔導書習熟A",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1784,7 +1784,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "典籍魔導士等級11、魔導書習熟S",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1805,7 +1805,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士等級9",
       "usage": "拳鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1826,7 +1826,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士等級3",
       "usage": "拳鬥士技能",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1847,7 +1847,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "投摔強化I、拳鬥士等級9",
       "usage": "拳鬥士技能",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1868,7 +1868,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級11",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1889,7 +1889,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1910,7 +1910,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "咒歌等級5",
       "usage": "咒歌",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1931,7 +1931,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1948,11 +1948,11 @@ export const passiveFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "任意類別的武器的追加傷害＋2(合計+3)、可裝備S階武器",
-    "effect": "任意類別的武器的追加傷害＋2、可裝備S階武器\n＊＊可選擇「劍」「斧」等其中一種武器的類別。當使用此類別的武器時，傷害永久＋2。緊接著，可使用所選擇武器類別的A階裝備。\n武器類別可自由選擇，不同類別能分別習得。",
+    "effect": "任意類別的武器的追加傷害＋2、可裝備S階武器\n＊＊可選擇「劍」「斧」等其中一種武器的類別。當使用此類別的武器時，傷害永久＋2。緊接著，可使用所選擇武器類別的S階裝備。\n武器類別可自由選擇，不同類別能分別習得。",
     "extra": {
       "prerequisite": "冒險者等級5、武器熟習A/**",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1973,7 +1973,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級11、武器熟習S/**",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -1994,7 +1994,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2015,7 +2015,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級5、防具熟習A/**",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2036,7 +2036,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級11、防具熟習S/**",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2057,7 +2057,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "煉金術師等級3",
       "usage": "煉金術",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2078,7 +2078,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "煉金術師等級9、賦術強化I",
       "usage": "煉金術",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2099,7 +2099,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "煉金術師等級5",
       "usage": "煉金術",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2120,7 +2120,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士等級5",
       "usage": "拳鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2141,7 +2141,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級3",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2162,7 +2162,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士or輕戰士or舞鬥士等級5以上",
       "usage": "拳鬥士or輕戰士or舞鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2179,11 +2179,11 @@ export const passiveFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "一回合可宣言三個宣言特技",
-    "effect": "一回合可宣言兩個宣言特技，可以宣言不同的戰鬥特技，在攻擊2次時可在個別攻擊前宣言同樣的特技，此時減值會累積",
+    "effect": "一回合可宣言三個宣言特技，可以宣言不同的戰鬥特技，在攻擊2次時可在個別攻擊前宣言同樣的特技，此時減值會累積",
     "extra": {
       "prerequisite": "拳鬥士or輕戰士or舞鬥士等級13以上",
       "usage": "拳鬥士or輕戰士or舞鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2204,7 +2204,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級9以上",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2225,7 +2225,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "魔法擴大全",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2246,7 +2246,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2267,7 +2267,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "魔法師系(2系統)等級6",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2288,7 +2288,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "魔力強化I、魔法師系(2系統)等級10",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2309,7 +2309,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級7",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2330,7 +2330,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "命中強化I、冒險者等級13",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2351,7 +2351,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2372,7 +2372,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "煉金術師技能5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2393,7 +2393,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "練體士等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2401,8 +2401,8 @@ export const passiveFeatsData = [
     "category": "戰鬥特技",
     "subCategory": "被動",
     "reqLevel": 0,
-    "name": "MP軽减/**",
-    "nameJp": "MP軽减/**",
+    "name": "MP軽減/**",
+    "nameJp": "MP軽減/**",
     "cost": "－",
     "target": "－",
     "range": "-",
@@ -2414,7 +2414,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2431,11 +2431,11 @@ export const passiveFeatsData = [
     "resistance": "－",
     "element": "－",
     "summary": "盾衝擊(シールドバッシュ)將對手擊倒後追加近接攻擊",
-    "effect": "盾衝擊(シールドバッシュ)將對手擊倒後追加近接攻(武器限制為1H)",
+    "effect": "盾衝擊(シールドバッシュ)將對手擊倒後追加近接攻擊(武器限制為1H)",
     "extra": {
-      "prerequisite": "習得盾衝擊(シールドバッシュ)",
+      "prerequisite": "盾衝擊I",
       "usage": "盾",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2456,7 +2456,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級3",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2477,7 +2477,7 @@ export const passiveFeatsData = [
     "extra": {
       "prerequisite": "冒險者等級11、抵抗強化I",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   }
 ];
@@ -2501,7 +2501,7 @@ export const majorActionFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "射手技能、2H射擊武器",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2522,7 +2522,7 @@ export const majorActionFeatsData = [
     "extra": {
       "prerequisite": "無",
       "usage": "無",
-      "risk": ""
+      "risk": "-"
     }
   }
 ];
@@ -2546,7 +2546,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士等級1",
       "usage": "拳鬥士，1H[格鬥]",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2567,7 +2567,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "拳鬥士等級7",
       "usage": "拳鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2588,7 +2588,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "戰士等級7",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2607,9 +2607,9 @@ export const autoFeatsData = [
     "summary": "對於「形狀:射擊」且「對象:1名」或「形狀:貫通」或「形狀:突破」執行迴避判定時，可用舞鬥士等級做迴避判斷",
     "effect": "對於「形狀:射擊」且「對象:1名」或「形狀:貫通」或「形狀:突破」執行迴避判定時，可用舞鬥士等級做迴避判斷",
     "extra": {
-      "prerequisite": "舞鬥士等級7",
+      "prerequisite": "舞鬥士等級5",
       "usage": "舞鬥士",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2630,7 +2630,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "戰士or拳鬥士等級or舞鬥士13",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2651,7 +2651,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯或遊俠或學者等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2672,7 +2672,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "遊俠等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2693,7 +2693,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "遊俠等級7",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2702,7 +2702,7 @@ export const autoFeatsData = [
     "subCategory": "自動",
     "reqLevel": 0,
     "name": "藥水大師",
-    "nameJp": "ボーショマスター",
+    "nameJp": "ポーションマスター",
     "cost": "－",
     "target": "－",
     "range": "-",
@@ -2714,7 +2714,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "遊俠等級9",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2735,7 +2735,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "遊俠等級12",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2756,7 +2756,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "遊俠等級15",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2765,7 +2765,7 @@ export const autoFeatsData = [
     "subCategory": "自動",
     "reqLevel": 0,
     "name": "尋寶獵人",
-    "nameJp": "トレギャーハート",
+    "nameJp": "トレジャーハント",
     "cost": "－",
     "target": "－",
     "range": "-",
@@ -2777,7 +2777,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2798,7 +2798,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯等級7",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2819,7 +2819,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯等級9",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2828,7 +2828,7 @@ export const autoFeatsData = [
     "subCategory": "自動",
     "reqLevel": 0,
     "name": "尋寶達人",
-    "nameJp": "トレギャーマスター",
+    "nameJp": "トレジャーマスター",
     "cost": "－",
     "target": "－",
     "range": "-",
@@ -2840,7 +2840,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯等級12",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2861,7 +2861,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "斥侯等級15",
       "usage": "斥侯",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2882,7 +2882,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "學者等級5",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2903,7 +2903,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "學者等級7",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2924,7 +2924,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "學者等級9",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2945,7 +2945,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "學者等級12",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2966,7 +2966,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "學者等級15",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   },
   {
@@ -2987,7 +2987,7 @@ export const autoFeatsData = [
     "extra": {
       "prerequisite": "法師系技能等級11",
       "usage": "-",
-      "risk": ""
+      "risk": "-"
     }
   }
 ];

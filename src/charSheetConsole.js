@@ -8,9 +8,9 @@ export const EXP_TABLE_B = [0, 500, 1500, 2500, 4000, 5500, 7500, 10000, 13000, 
 
 const MAGIC_SKILLS = new Set([
   '真語魔法', '操靈魔法', '神聖魔法', '魔動機術', '妖精魔法',
-  '深智魔法', '奈落魔法', '祕奧魔法', '咒詛魔法', '召異魔法',
+  '深智魔法', '奈落魔法', '祕奧魔法', '咒詛魔法', '召異魔法', '森羅魔法',
   '魔術師', '操靈術師', '神官', '魔動機師', '妖精使',
-  '深智魔導師', '奈落魔導師', '咒法師'
+  '深智魔導師', '奈落魔導師', '咒法師', '德魯伊', '召異魔導士', '典籍魔導士'
 ]);
 
 const SKILL_EXP_TABLE_MAP = {
@@ -29,15 +29,21 @@ const SKILL_EXP_TABLE_MAP = {
   '祕奧魔法': 'A',
   '咒詛魔法': 'A',
   '召異魔法': 'A',
+  '森羅魔法': 'B',
   '斥候': 'B',
   '遊俠': 'B',
   '賢者': 'B',
   '吟遊詩人': 'B',
   '練技師': 'B',
+  '練技': 'B',
   '賦術師': 'B',
+  '賦術': 'B',
   '騎士': 'B',
+  '騎藝': 'B',
   '軍師': 'B',
-  '天地使': 'B'
+  '天地使': 'B',
+  '操氣': 'B',
+  '相域': 'B'
 };
 
 // 技能等級達標自動習得能力／特技規則（不占用自選格數）
@@ -1120,7 +1126,10 @@ function parseCardPayload(encodedOrObj) {
 }
 
 function inferAccessorySlotFromData(data) {
-  const raw = `${data.subCategory || ''} ${data.type || ''} ${data.usage || ''} ${data.name || ''}`;
+  if (data.slot && ACCESSORY_SLOTS.includes(String(data.slot).trim())) {
+    return String(data.slot).trim();
+  }
+  const raw = `${data.slot || ''} ${data.subCategory || ''} ${data.type || ''} ${data.usage || ''} ${data.name || ''}`;
   for (const s of ['頭', '臉', '耳', '首', '背', '右手', '左手', '腰', '足']) {
     if (raw.includes(s)) return s;
   }
@@ -1143,32 +1152,42 @@ function classifyCardPayload(payload) {
     return { bucket: 'feats', label: name };
   }
 
-  // 2. 道具與裝備 -> 裝備與物品欄位
+  // 2. 武器類 -> 武器欄位
+  const isWeapon = cat.includes('武器') || ['劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍', '魔導武器', '十字弓', '連枷', '釘頭槌', '槍械'].includes(cat);
+  if (isWeapon) {
+    return { bucket: 'weapon', label: name };
+  }
+
+  // 3. 防具、裝飾品與一般道具 -> 裝備與物品欄位
   if (
     itemType === 'item' ||
     cat.includes('道具') ||
-    subCat.includes('道具')
+    subCat.includes('道具') ||
+    cat.includes('鎧甲') ||
+    cat.includes('盾') ||
+    cat === '裝飾品' ||
+    cat === '飾品裝備' ||
+    Boolean(data.slot)
   ) {
-    const isWeapon = cat.includes('武器') || ['劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍', '魔導武器', '十字弓', '連枷', '釘頭槌', '槍械'].includes(cat);
-    return { bucket: isWeapon ? 'weapon' : 'item', label: name };
+    return { bucket: 'item', label: name };
   }
 
-  // 3. 只有明確標示為「職業等級 (class / 技能)」且沒有魔法或特技類別時，才進入「技能等級與魔力（計算 EXP）」
+  // 4. 只有明確標示為「職業等級 (class / 技能)」且沒有魔法或特技類別時，才進入「技能等級與魔力（計算 EXP）」
   if (itemType === 'class' || cat === '技能') {
     return { bucket: 'skill', label: name };
   }
 
-  // 4. 咒歌 / 終律 / 鼓咆 / 陣率 / 闘理 -> 戰鬥特技與魔法筆記 (songs)
+  // 5. 咒歌 / 終律 / 鼓咆 / 陣率 / 闘理 -> 戰鬥特技與魔法筆記 (songs)
   if (['咒歌', '終律', '鼓咆', '陣率', '軍師', '闘理', '闘學士'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'songs', label: name };
   }
 
-  // 5. 賦術 / 練技 / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
+  // 6. 賦術 / 練技 / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
   if (['賦術', '練技', '練體士', '操氣', '暗獵者', '騎藝', '騎手', '相域', '天地使'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'enhancements', label: name };
   }
 
-  // 6. 其餘所有魔法（真語、操靈、神聖、魔動機術、妖精、深智、奈落、祕奧、咒詛、召異、森羅等）-> 戰鬥特技與魔法筆記 (spells)
+  // 7. 其餘所有魔法（真語、操靈、神聖、魔動機術、妖精、深智、奈落、祕奧、咒詛、召異、森羅等）-> 戰鬥特技與魔法筆記 (spells)
   return { bucket: 'spells', label: name };
 }
 
@@ -1185,10 +1204,11 @@ function applyFeatEntry(featsArray, entry, ignoreIdx = -1) {
     });
 
     if (matchIdx >= 0) {
-      const oldParsed = parseReplacementFeat(normalizeAbilityCardItem(featsArray[matchIdx]).name);
+      const oldName = normalizeAbilityCardItem(featsArray[matchIdx]).name;
+      const oldParsed = parseReplacementFeat(oldName);
       if (parsedNew.rank > oldParsed.rank) {
         featsArray[matchIdx] = normEntry;
-        return { action: 'replaced', replacedFrom: featsArray[matchIdx]?.name || oldParsed.baseName };
+        return { action: 'replaced', replacedFrom: oldName || oldParsed.baseName };
       }
       if (parsedNew.rank === oldParsed.rank) {
         return { action: 'duplicate_rank' };
@@ -1255,11 +1275,11 @@ export function addCardToActiveCharacter(encodedPayload) {
       char.equipment.weapons.push({
         name,
         usage: data.usage || '1H',
-        reqStr: parseInt(data.req_str, 10) || 0,
-        hitMod: parseInt(data.acc, 10) || 0,
+        reqStr: parseInt(data.reqStr ?? data.req_str, 10) || 0,
+        hitMod: parseInt(data.hitMod ?? data.acc, 10) || 0,
         power: parseInt(data.power, 10) || 10,
         crit: parseInt(data.crit, 10) || 10,
-        extraDmg: 0,
+        extraDmg: parseInt(data.extraDmg ?? data.extra_dmg, 10) || 0,
         equipped: true
       });
     }
@@ -1269,8 +1289,8 @@ export function addCardToActiveCharacter(encodedPayload) {
       char.equipment.armor = {
         name,
         category: cat,
-        reqStr: parseInt(data.req_str, 10) || 0,
-        evasionMod: parseInt(data.evasion, 10) || 0,
+        reqStr: parseInt(data.reqStr ?? data.req_str, 10) || 0,
+        evasionMod: parseInt(data.evasionMod ?? data.evasion, 10) || 0,
         defense: parseInt(data.defense, 10) || 0,
         equipped: true
       };
@@ -1278,12 +1298,12 @@ export function addCardToActiveCharacter(encodedPayload) {
       char.equipment.shield = {
         name,
         category: cat,
-        reqStr: parseInt(data.req_str, 10) || 0,
-        evasionMod: parseInt(data.evasion, 10) || 0,
+        reqStr: parseInt(data.reqStr ?? data.req_str, 10) || 0,
+        evasionMod: parseInt(data.evasionMod ?? data.evasion, 10) || 0,
         defense: parseInt(data.defense, 10) || 0,
         equipped: true
       };
-    } else if (cat === '裝飾品' || cat === '飾品裝備') {
+    } else if (cat === '裝飾品' || cat === '飾品裝備' || Boolean(data.slot)) {
       const slot = inferAccessorySlotFromData(data);
       char.equipment.accessories.push({
         slot,
@@ -1556,6 +1576,7 @@ const CONSOLE_TEMPLATE = `
                 <option value="奈落魔法|A">奈落魔法 (表A)</option>
                 <option value="祕奧魔法|A">祕奧魔法 (表A)</option>
                 <option value="咒詛魔法|A">咒詛魔法 (表A)</option>
+                <option value="森羅魔法|B">森羅魔法 (表B)</option>
               </optgroup>
               <optgroup label="其他技能">
                 <option value="斥候|B">斥候 (表B)</option>
