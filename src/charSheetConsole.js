@@ -17,9 +17,9 @@ const SKILL_EXP_TABLE_MAP = {
   '戰士': 'A',
   '拳鬥士': 'A',
   '舞鬥士': 'A',
+  '闘學士': 'A',
   '輕戰士': 'B',
   '射手': 'B',
-  '生命工匠': 'A',
   '真語魔法': 'A',
   '操靈魔法': 'A',
   '神聖魔法': 'A',
@@ -45,6 +45,15 @@ const SKILL_EXP_TABLE_MAP = {
   '操氣': 'B',
   '相域': 'B'
 };
+
+// 生命工匠（ヴァイタルスミス）唯一可作為前提習得・使用的戰鬥特技
+const VITAL_SMITH_ALLOWED_FEATS = new Set([
+  '回避行動Ⅱ', '迴避行動Ⅱ', '回避行動2', '迴避行動2',
+  '頑強',
+  '変幻自在Ⅰ', '變幻自在Ⅰ', '変幻自在1', '變幻自在1', '変幻自在I', '變幻自在I'
+]);
+
+const OTHER_WARRIOR_SKILLS = new Set(['戰士', '輕戰士', '拳鬥士', '舞鬥士', '射手']);
 
 // 技能等級達標自動習得能力／特技規則（不占用自選格數）
 const AUTO_FEATS_BY_SKILL = [
@@ -98,7 +107,8 @@ function parseReplacementFeat(name) {
   return { baseName, rank, isReplacement: rank > 0 };
 }
 
-const EVASION_SKILLS = new Set(['戰士', '輕戰士', '拳鬥士', '舞鬥士']);
+// 可用於迴避力判定的技能（包含戰士系中的「生命工匠／闘學士」）
+const EVASION_SKILLS = new Set(['戰士', '輕戰士', '拳鬥士', '舞鬥士', '生命工匠', '闘學士']);
 
 const ACCESSORY_SLOTS = ['頭', '臉', '耳', '首', '背', '右手', '左手', '腰', '足', '其他'];
 
@@ -376,6 +386,53 @@ const SCOPED_CSS = `
 .sw25-cc-field label { font-size: 0.76rem; color: var(--cc-muted); }
 .sw25-cc-field input, .sw25-cc-field select { width: 100%; }
 
+.sw25-cc-racial-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cc-border);
+}
+.sw25-cc-racial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.sw25-cc-racial-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cc-cyan);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sw25-cc-racial-form {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 2.2fr auto;
+  gap: 6px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .sw25-cc-racial-form { grid-template-columns: 1fr; }
+}
+.sw25-cc-racial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+.sw25-cc-racial-card {
+  background: #09090b;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.sw25-cc-racial-card.editing {
+  border-color: var(--cc-accent);
+  box-shadow: 0 0 0 1px var(--cc-accent);
+}
+
 .sw25-cc-equip-box {
   background: #09090b;
   border: 1px solid var(--cc-border);
@@ -600,6 +657,20 @@ function normalizeAbilityInput(ab) {
   };
 }
 
+function normalizeRacialFeatureItem(item) {
+  if (typeof item === 'string') {
+    return { name: item, timing: '常時', desc: '' };
+  }
+  if (item && typeof item === 'object') {
+    return {
+      name: String(item.name || ''),
+      timing: String(item.timing || item.cost || '常時'),
+      desc: String(item.desc || item.effect || item.note || '')
+    };
+  }
+  return { name: '', timing: '常時', desc: '' };
+}
+
 function normalizeAbilityCardItem(item) {
   if (typeof item === 'string') {
     return { name: item, featType: '', req: '', cost: '', range: '', riskNote: '', desc: '' };
@@ -639,6 +710,7 @@ function countSlotConsumingFeats(feats = []) {
 }
 
 // 依技能等級計算自動習得戰鬥特技（不占用自選特技格數，亦不能用習得格選擇習得）
+// 註：生命工匠（ヴァイタルスミス）無自動習得之戰鬥特技
 function getAutoFeatsForSkills(skills = []) {
   const skillLvMap = new Map();
   let casterSum = 0;
@@ -675,14 +747,29 @@ function getAutoFeatsForSkills(skills = []) {
   return list;
 }
 
-function evaluateFeatRequirement(reqText, char) {
+function evaluateFeatRequirement(reqText, char, featName = '') {
   const raw = String(reqText || '').trim();
+  const skills = char.skills || [];
+
+  // 生命工匠（ヴァイタルスミス）戰鬥特技限制檢查：
+  // 若角色僅擁有生命工匠而無其他戰士系技能，僅可習得《回避行動Ⅱ》《頑強》《変幻自在Ⅰ》
+  const hasVitalSmith = skills.some(s => (s.name === '生命工匠' || s.name === '闘學士') && (s.level ?? 0) >= 1);
+  const hasOtherWarrior = skills.some(s => OTHER_WARRIOR_SKILLS.has(s.name) && (s.level ?? 0) >= 1);
+  if (hasVitalSmith && !hasOtherWarrior && raw.includes('戰士系')) {
+    const cleanFeat = String(featName || '').replace(/[《》〈〉]/g, '').trim();
+    if (cleanFeat && !VITAL_SMITH_ALLOWED_FEATS.has(cleanFeat)) {
+      return {
+        status: 'unmet',
+        text: '生命工匠僅可習得《回避行動Ⅱ》《頑強》《変幻自在Ⅰ》'
+      };
+    }
+  }
+
   if (!raw) return { status: 'none', text: '' };
 
   const advLv = char.computed?.adventurerLevel ?? 0;
   const totals = char.computed?.abilityTotals || {};
   const mods = char.computed?.abilityMods || {};
-  const skills = char.skills || [];
 
   const statNameMap = {
     '靈巧': 'dex', '靈巧度': 'dex',
@@ -791,6 +878,7 @@ export function createDefaultCharacter(overrides = {}) {
     meta: {
       name: '未命名冒險者',
       race: '人類',
+      racialFeatures: [],
       gender: '',
       age: '',
       portrait: '',
@@ -837,7 +925,13 @@ export function createDefaultCharacter(overrides = {}) {
   const merged = {
     ...baseChar,
     ...overrides,
-    meta: { ...baseChar.meta, ...(overrides.meta || {}) },
+    meta: {
+      ...baseChar.meta,
+      ...(overrides.meta || {}),
+      racialFeatures: Array.isArray(overrides.meta?.racialFeatures)
+        ? overrides.meta.racialFeatures.map(normalizeRacialFeatureItem)
+        : []
+    },
     abilities: {
       dex: normalizeAbilityInput(overrides.abilities?.dex),
       agi: normalizeAbilityInput(overrides.abilities?.agi),
@@ -894,11 +988,14 @@ function getBuffSum(activeBuffs, statKey) {
 export function recalculateCharacter(rawChar, options = {}) {
   const char = JSON.parse(JSON.stringify(rawChar || {}));
   char.meta = {
-    name: '未命名冒險者', race: '人類', gender: '', age: '', portrait: '',
+    name: '未命名冒險者', race: '人類', racialFeatures: [], gender: '', age: '', portrait: '',
     expTotal: 3000, expUsed: 0, honorPoints: 0, honorRank: '無名', moneyG: 1200, notes: '',
     ...(char.meta || {})
   };
   char.meta.portrait = String(char.meta.portrait || '').trim();
+  char.meta.racialFeatures = (Array.isArray(char.meta.racialFeatures) ? char.meta.racialFeatures : [])
+    .map(normalizeRacialFeatureItem);
+
   char.abilities = {
     dex: normalizeAbilityInput(char.abilities?.dex),
     agi: normalizeAbilityInput(char.abilities?.agi),
@@ -1111,6 +1208,377 @@ export function saveCharacter(updatedChar, options = {}) {
   return normalized;
 }
 
+// ==================== 匯出列印用 Excel (.xls) 角色卡 ====================
+export function exportCharacterToPrintableExcel(rawChar) {
+  const char = recalculateCharacter(rawChar);
+  const m = char.meta || {};
+  const d = char.derived || {};
+  const c = char.computed || {};
+  const eq = char.equipment || {};
+
+  const esc = (v) => String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const nl2br = (v) => esc(v).replace(/\r?\n/g, '<br style="mso-data-placement:same-cell;"/>');
+
+  const racialRows = (m.racialFeatures || []).length > 0
+    ? m.racialFeatures.map(r => `
+      <tr>
+        <td colspan="2" class="bold">${esc(r.name)}</td>
+        <td class="center">${esc(r.timing || '常時')}</td>
+        <td colspan="5">${nl2br(r.desc)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" class="muted center">（無登錄種族特徵）</td></tr>`;
+
+  const skillRows = (char.skills || []).length > 0
+    ? char.skills.map(sk => {
+        const isMagic = MAGIC_SKILLS.has(sk.name);
+        return `
+        <tr>
+          <td colspan="3" class="bold">${esc(sk.name)}</td>
+          <td class="center">${esc(sk.expTable)}</td>
+          <td class="center bold">Lv.${sk.level}</td>
+          <td class="center">${getExpCost(sk.expTable, sk.level)}</td>
+          <td colspan="2" class="center">${isMagic ? `魔力 ${sk.magicPower}` : '-'}</td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="8" class="muted center">（無技能資料）</td></tr>`;
+
+  const autoFeats = c.autoFeats || [];
+  const manualFeats = (char.feats || []).map(normalizeAbilityCardItem);
+  const featRows = [];
+
+  autoFeats.forEach(af => {
+    featRows.push(`
+      <tr>
+        <td class="center">自動</td>
+        <td colspan="2" class="bold">${esc(af.name)}</td>
+        <td class="center">${esc(af.autoSource)}</td>
+        <td class="center">${esc(af.cost || '-')}</td>
+        <td colspan="3">${nl2br(af.desc)}</td>
+      </tr>`);
+  });
+
+  manualFeats.forEach(ft => {
+    const tag = doesNotConsumeFeatSlot(ft.name) ? '不占格' : (ft.featType || '自選');
+    const detail = [ft.riskNote ? `[${ft.riskNote}]` : '', ft.desc].filter(Boolean).join(' ');
+    featRows.push(`
+      <tr>
+        <td class="center">${esc(tag)}</td>
+        <td colspan="2" class="bold">${esc(ft.name)}</td>
+        <td class="center">${esc(ft.req || '-')}</td>
+        <td class="center">${esc(ft.cost || '-')}</td>
+        <td colspan="3">${nl2br(detail)}</td>
+      </tr>`);
+  });
+
+  const allFeatRowsHtml = featRows.length > 0
+    ? featRows.join('')
+    : `<tr><td colspan="8" class="muted center">（無登錄戰鬥特技）</td></tr>`;
+
+  const abilityItems = [];
+  const kindLabelMap = { spells: '魔法', songs: '咒歌/鼓咆', enhancements: '練技/賦術/闘理' };
+  ['spells', 'songs', 'enhancements'].forEach(k => {
+    (char.learnedAbilities?.[k] || []).forEach(item => {
+      abilityItems.push({ kindLabel: kindLabelMap[k], ...normalizeAbilityCardItem(item) });
+    });
+  });
+
+  const abilityRowsHtml = abilityItems.length > 0
+    ? abilityItems.map(it => `
+      <tr>
+        <td class="center">${esc(it.kindLabel)}</td>
+        <td colspan="2" class="bold">${esc(it.name)}</td>
+        <td class="center">${esc(it.cost || '-')}</td>
+        <td class="center">${esc(it.range || '-')}</td>
+        <td colspan="3">${nl2br(it.desc)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" class="muted center">（無登錄魔法／咒歌／練技／闘理筆記）</td></tr>`;
+
+  const weapons = eq.weapons || [];
+  const weaponRowsHtml = weapons.length > 0
+    ? weapons.map(w => `
+      <tr>
+        <td class="center">${w.equipped !== false ? '裝備中' : '未裝備'}</td>
+        <td colspan="2" class="bold">${esc(w.name)}</td>
+        <td class="center">${esc(w.usage || '1H')}</td>
+        <td class="center">${w.reqStr}</td>
+        <td class="center">${w.hitMod >= 0 ? '+' + w.hitMod : w.hitMod}</td>
+        <td class="center">威力 ${w.power} / C${w.crit}</td>
+        <td class="center">${(w.extraDmg ?? 0) >= 0 ? '+' + (w.extraDmg ?? 0) : (w.extraDmg ?? 0)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" class="muted center">（無武器裝備）</td></tr>`;
+
+  const accessories = eq.accessories || [];
+  const accRowsHtml = accessories.length > 0
+    ? accessories.map(a => `
+      <tr>
+        <td class="center">${a.equipped !== false ? '裝備中' : '收納'}</td>
+        <td class="center bold">${esc(a.slot)}</td>
+        <td colspan="2" class="bold">${esc(a.name)}</td>
+        <td colspan="4">${nl2br(a.note)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" class="muted center">（無裝飾品）</td></tr>`;
+
+  const miscItems = eq.miscItems || [];
+  const miscRowsHtml = miscItems.length > 0
+    ? miscItems.map(item => `
+      <tr>
+        <td class="center">${item.equipped ? `裝備(${esc(item.slot || '其他')})` : '持有'}</td>
+        <td colspan="2" class="bold">${esc(item.name)}</td>
+        <td class="center">x${toSafeNumber(item.qty, 0)}</td>
+        <td colspan="4">${nl2br(item.note)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="8" class="muted center">（無其他物品）</td></tr>`;
+
+  const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8" />
+<!--[if gte mso 9]>
+<xml>
+  <x:ExcelWorkbook>
+    <x:ExcelWorksheets>
+      <x:ExcelWorksheet>
+        <x:Name>SW2.5角色卡</x:Name>
+        <x:WorksheetOptions>
+          <x:PageSetup>
+            <x:Layout x:Orientation="Portrait"/>
+            <x:PageMargins x:Bottom="0.4" x:Left="0.4" x:Right="0.4" x:Top="0.4"/>
+          </x:PageSetup>
+          <x:FitToPage/>
+          <x:Print>
+            <x:FitWidth>1</x:FitWidth>
+            <x:FitHeight>0</x:FitHeight>
+            <x:ValidPrinterInfo/>
+          </x:Print>
+          <x:Selected/>
+          <x:ProtectContents>False</x:ProtectContents>
+          <x:ProtectObjects>False</x:ProtectObjects>
+          <x:ProtectScenarios>False</x:ProtectScenarios>
+        </x:WorksheetOptions>
+      </x:ExcelWorksheet>
+    </x:ExcelWorksheets>
+  </x:ExcelWorkbook>
+</xml>
+<![endif]-->
+<style>
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; font-size: 10pt; color: #111827; }
+  table { border-collapse: collapse; width: 720px; table-layout: fixed; }
+  th, td { border: 1px solid #374151; padding: 5px 6px; vertical-align: middle; word-wrap: break-word; }
+  .title { background: #1e293b; color: #ffffff; font-size: 13pt; font-weight: bold; text-align: center; padding: 8px; }
+  .sec { background: #e2e8f0; color: #0f172a; font-weight: bold; font-size: 10.5pt; text-align: left; }
+  .lbl { background: #f8fafc; color: #334155; font-weight: bold; text-align: center; }
+  .center { text-align: center; }
+  .bold { font-weight: bold; }
+  .muted { color: #6b7280; }
+  .spacer td { border: none; height: 8px; }
+</style>
+</head>
+<body>
+<table>
+  <col style="width:85px"/>
+  <col style="width:95px"/>
+  <col style="width:95px"/>
+  <col style="width:85px"/>
+  <col style="width:85px"/>
+  <col style="width:85px"/>
+  <col style="width:95px"/>
+  <col style="width:95px"/>
+
+  <tr><td colspan="8" class="title">SWORD WORLD 2.5 冒險者角色卡</td></tr>
+  <tr>
+    <td class="lbl">角色名稱</td>
+    <td colspan="3" class="bold">${esc(m.name || '')}</td>
+    <td class="lbl">種族</td>
+    <td>${esc(m.race || '')}</td>
+    <td class="lbl">性別 / 年齡</td>
+    <td class="center">${esc([m.gender, m.age].filter(Boolean).join(' / ') || '-')}</td>
+  </tr>
+  <tr>
+    <td class="lbl">冒險者等級</td>
+    <td class="center bold">Lv.${c.adventurerLevel ?? 0}</td>
+    <td class="lbl">經驗值 (EXP)</td>
+    <td colspan="2" class="center">剩餘 ${c.expRemaining ?? 0}（已用 ${m.expUsed ?? 0} / 總計 ${m.expTotal ?? 0}）</td>
+    <td class="lbl">所持金 / 名譽</td>
+    <td colspan="2" class="center">${m.moneyG ?? 0} G ／ ${m.honorPoints ?? 0} 點</td>
+  </tr>
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">一、戰鬥派生數值與生命／魔力池</td></tr>
+  <tr>
+    <td class="lbl">最大 HP</td>
+    <td class="center bold">${d.maxHp ?? 0}（目前 ${d.currentHp ?? 0}）</td>
+    <td class="lbl">最大 MP</td>
+    <td class="center bold">${d.maxMp ?? 0}（目前 ${d.currentMp ?? 0}）</td>
+    <td class="lbl">生命抵抗力</td>
+    <td class="center bold">${d.lifeResist ?? 0}</td>
+    <td class="lbl">精神抵抗力</td>
+    <td class="center bold">${d.mindResist ?? 0}</td>
+  </tr>
+  <tr>
+    <td class="lbl">迴避基準</td>
+    <td class="center bold">${d.evasionBase ?? 0}</td>
+    <td class="lbl">總防護點</td>
+    <td class="center bold">${d.totalDefense ?? 0}</td>
+    <td class="lbl">先制值</td>
+    <td class="center bold">${d.initiative ?? 0}</td>
+    <td class="lbl">魔物知識</td>
+    <td class="center bold">${esc(d.monsterKnowledge || '-')}</td>
+  </tr>
+  <tr>
+    <td class="lbl">通常移動</td>
+    <td class="center">${d.moveNormal ?? 0} m</td>
+    <td class="lbl">全力移動</td>
+    <td class="center">${d.moveFull ?? 0} m</td>
+    <td class="lbl">限制移動</td>
+    <td class="center">10 m</td>
+    <td class="lbl">深智魔法</td>
+    <td class="center">${c.wizardLevel > 0 ? `Lv.${c.wizardLevel} (魔力 ${c.wizardPower})` : '-'}</td>
+  </tr>
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">二、六大能力值</td></tr>
+  <tr>
+    <td colspan="2" class="lbl">能力項目</td>
+    <td class="lbl">基礎</td>
+    <td class="lbl">成長</td>
+    <td class="lbl">其他修正</td>
+    <td class="lbl">總值</td>
+    <td colspan="2" class="lbl">能力值加值</td>
+  </tr>
+  ${ABILITY_LABELS.map(([key, label]) => {
+    const ab = char.abilities[key];
+    return `
+    <tr>
+      <td colspan="2" class="bold center">${label}</td>
+      <td class="center">${ab.base}</td>
+      <td class="center">${ab.growth}</td>
+      <td class="center">${ab.misc}</td>
+      <td class="center bold">${c.abilityTotals[key]}</td>
+      <td colspan="2" class="center bold">+${c.abilityMods[key]}</td>
+    </tr>`;
+  }).join('')}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">三、種族特徵（不占用戰鬥特技自選格數）</td></tr>
+  <tr>
+    <td colspan="2" class="lbl">特徵名稱</td>
+    <td class="lbl">時機 / 強化</td>
+    <td colspan="5" class="lbl">效果說明</td>
+  </tr>
+  ${racialRows}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">四、技能等級與魔力</td></tr>
+  <tr>
+    <td colspan="3" class="lbl">技能名稱</td>
+    <td class="lbl">經驗表</td>
+    <td class="lbl">等級</td>
+    <td class="lbl">消耗 EXP</td>
+    <td colspan="2" class="lbl">施法魔力</td>
+  </tr>
+  ${skillRows}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">五、戰鬥特技（自選 ${c.featSlotUsed ?? 0} / 上限 ${c.featMaxSlots ?? 0} 格，自動習得 ${autoFeats.length} 項）</td></tr>
+  <tr>
+    <td class="lbl">類別</td>
+    <td colspan="2" class="lbl">特技名稱</td>
+    <td class="lbl">前提 / 來源</td>
+    <td class="lbl">適用時機</td>
+    <td colspan="3" class="lbl">效果與風險說明</td>
+  </tr>
+  ${allFeatRowsHtml}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">六、魔法／咒歌／練技／闘理筆記</td></tr>
+  <tr>
+    <td class="lbl">分類</td>
+    <td colspan="2" class="lbl">名稱</td>
+    <td class="lbl">消耗 / 條件</td>
+    <td class="lbl">射程 / 對象</td>
+    <td colspan="3" class="lbl">效果說明</td>
+  </tr>
+  ${abilityRowsHtml}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">七、武器與防具欄</td></tr>
+  <tr>
+    <td class="lbl">狀態</td>
+    <td colspan="2" class="lbl">武裝名稱</td>
+    <td class="lbl">分類 / 用法</td>
+    <td class="lbl">必筋</td>
+    <td class="lbl">命中 / 迴避修正</td>
+    <td class="lbl">威力 / 防護點</td>
+    <td class="lbl">追加傷害</td>
+  </tr>
+  ${weaponRowsHtml}
+  <tr>
+    <td class="center">${eq.armor?.equipped !== false && eq.armor?.name ? '裝備中' : '未裝備'}</td>
+    <td colspan="2" class="bold">${esc(eq.armor?.name || '（無鎧甲）')}</td>
+    <td class="center">鎧甲</td>
+    <td class="center">${eq.armor?.reqStr ?? 0}</td>
+    <td class="center">${(eq.armor?.evasionMod ?? 0) >= 0 ? '+' + (eq.armor?.evasionMod ?? 0) : (eq.armor?.evasionMod ?? 0)}</td>
+    <td class="center">防護 ${eq.armor?.defense ?? 0}</td>
+    <td class="center">-</td>
+  </tr>
+  <tr>
+    <td class="center">${eq.shield?.equipped !== false && eq.shield?.name ? '裝備中' : '未裝備'}</td>
+    <td colspan="2" class="bold">${esc(eq.shield?.name || '（無盾牌）')}</td>
+    <td class="center">盾牌</td>
+    <td class="center">${eq.shield?.reqStr ?? 0}</td>
+    <td class="center">${(eq.shield?.evasionMod ?? 0) >= 0 ? '+' + (eq.shield?.evasionMod ?? 0) : (eq.shield?.evasionMod ?? 0)}</td>
+    <td class="center">防護 ${eq.shield?.defense ?? 0}</td>
+    <td class="center">-</td>
+  </tr>
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">八、裝飾品欄位</td></tr>
+  <tr>
+    <td class="lbl">狀態</td>
+    <td class="lbl">部位</td>
+    <td colspan="2" class="lbl">飾品名稱</td>
+    <td colspan="4" class="lbl">效果備註</td>
+  </tr>
+  ${accRowsHtml}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">九、其他物品與消耗品</td></tr>
+  <tr>
+    <td class="lbl">狀態</td>
+    <td colspan="2" class="lbl">物品名稱</td>
+    <td class="lbl">數量</td>
+    <td colspan="4" class="lbl">用途 / 備註</td>
+  </tr>
+  ${miscRowsHtml}
+
+  <tr class="spacer"><td colspan="8"></td></tr>
+  <tr><td colspan="8" class="sec">十、冒險筆記與備忘</td></tr>
+  <tr>
+    <td colspan="8" style="height:56px; vertical-align:top;">${nl2br(m.notes || '（無筆記內容）')}</td>
+  </tr>
+</table>
+</body>
+</html>`;
+
+  const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = (m.name || 'sw25_character').replace(/[\/:*?"<>|]/g, '_');
+  a.href = url;
+  a.download = `${safeName}_角色卡.xls`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 // ==================== 供「技能檢索 / 道具檢索」快捷加入 ====================
 function parseCardPayload(encodedOrObj) {
   if (encodedOrObj && typeof encodedOrObj === 'object') {
@@ -1144,10 +1612,18 @@ function classifyCardPayload(payload) {
   const cat = String(data.category || '').trim();
   const subCat = String(data.subCategory || data.type || '').trim();
 
-  // 1. 戰鬥特技 / 秘傳 / 種族特徵 -> 戰鬥特技欄位
+  // 0. 種族特徵 -> 獨立種族特徵欄位（不占用戰鬥特技格數）
+  if (
+    itemType === 'racial' ||
+    ['種族特徵', '種族能力'].some(k => cat.includes(k) || subCat.includes(k))
+  ) {
+    return { bucket: 'racial', label: name };
+  }
+
+  // 1. 戰鬥特技 / 秘傳 -> 戰鬥特技欄位
   if (
     itemType === 'feat' ||
-    ['戰鬥特技', '秘傳', '流派秘傳', '種族特徵'].some(k => cat.includes(k) || subCat.includes(k))
+    ['戰鬥特技', '秘傳', '流派秘傳'].some(k => cat.includes(k) || subCat.includes(k))
   ) {
     return { bucket: 'feats', label: name };
   }
@@ -1177,13 +1653,13 @@ function classifyCardPayload(payload) {
     return { bucket: 'skill', label: name };
   }
 
-  // 5. 咒歌 / 終律 / 鼓咆 / 陣率 / 闘理 -> 戰鬥特技與魔法筆記 (songs)
-  if (['咒歌', '終律', '鼓咆', '陣率', '軍師', '闘理', '闘學士'].some(k => cat.includes(k) || subCat.includes(k))) {
+  // 5. 咒歌 / 終律 / 鼓咆 / 陣率 -> 戰鬥特技與魔法筆記 (songs)
+  if (['咒歌', '終律', '鼓咆', '陣率', '軍師'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'songs', label: name };
   }
 
-  // 6. 賦術 / 練技 / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
-  if (['賦術', '練技', '練體士', '操氣', '暗獵者', '騎藝', '騎手', '相域', '天地使'].some(k => cat.includes(k) || subCat.includes(k))) {
+  // 6. 賦術 / 練技 / 闘理(生命工匠) / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
+  if (['賦術', '練技', '練體士', '闘理', '生命工匠', '闘學士', '操氣', '暗獵者', '騎藝', '騎手', '相域', '天地使'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'enhancements', label: name };
   }
 
@@ -1261,7 +1737,16 @@ export function addCardToActiveCharacter(encodedPayload) {
     desc: data.effect || data.summary || data.description || ''
   };
 
-  if (info.bucket === 'skill') {
+  if (info.bucket === 'racial') {
+    char.meta.racialFeatures = char.meta.racialFeatures || [];
+    if (!char.meta.racialFeatures.some(r => r.name === name)) {
+      char.meta.racialFeatures.push({
+        name,
+        timing: data.cost || subTypeText || '常時',
+        desc: data.effect || data.summary || data.description || ''
+      });
+    }
+  } else if (info.bucket === 'skill') {
     const existing = char.skills.find(s => s.name === name);
     const expTable = (data.expTable === 'A' || data.expTable === 'B')
       ? data.expTable
@@ -1412,6 +1897,7 @@ const CONSOLE_TEMPLATE = `
       <select id="cc-char-select" title="切換角色卡"></select>
       <button type="button" class="primary sm" id="cc-btn-new-char">＋ 新角色</button>
       <button type="button" class="sm" id="cc-btn-dup-char">複製</button>
+      <button type="button" class="sm" id="cc-btn-export-excel">📊 匯出列印 Excel</button>
       <button type="button" class="sm" id="cc-btn-import-file">📂 匯入檔案</button>
       <button type="button" class="sm" id="cc-btn-io-modal">匯出 / 檢視 JSON</button>
       <input type="file" id="cc-file-import-input" accept=".json,application/json" style="display:none;" />
@@ -1534,15 +2020,38 @@ const CONSOLE_TEMPLATE = `
             <input type="text" id="cc-meta-portrait-url" placeholder="或貼上圖片網址 (https://...)" style="font-size:0.76rem; padding:5px 7px;" />
           </div>
 
-          <div class="sw25-cc-meta-grid">
-            <div class="sw25-cc-field"><label>角色名稱</label><input type="text" id="cc-meta-name" /></div>
-            <div class="sw25-cc-field"><label>種族</label><input type="text" id="cc-meta-race" /></div>
-            <div class="sw25-cc-field"><label>性別</label><input type="text" id="cc-meta-gender" /></div>
-            <div class="sw25-cc-field"><label>年齡</label><input type="text" id="cc-meta-age" /></div>
-            <div class="sw25-cc-field"><label>總經驗值 (EXP)</label><input type="number" id="cc-meta-expTotal" step="500" /></div>
-            <div class="sw25-cc-field"><label>已消耗 EXP</label><input type="number" id="cc-meta-expUsed" readonly /></div>
-            <div class="sw25-cc-field"><label>所持金 (G)</label><input type="number" id="cc-meta-moneyG" step="100" /></div>
-            <div class="sw25-cc-field"><label>名譽點 / 稱號</label><input type="number" id="cc-meta-honorPoints" /></div>
+          <div>
+            <div class="sw25-cc-meta-grid">
+              <div class="sw25-cc-field"><label>角色名稱</label><input type="text" id="cc-meta-name" /></div>
+              <div class="sw25-cc-field"><label>種族</label><input type="text" id="cc-meta-race" /></div>
+              <div class="sw25-cc-field"><label>性別</label><input type="text" id="cc-meta-gender" /></div>
+              <div class="sw25-cc-field"><label>年齡</label><input type="text" id="cc-meta-age" /></div>
+              <div class="sw25-cc-field"><label>總經驗值 (EXP)</label><input type="number" id="cc-meta-expTotal" step="500" /></div>
+              <div class="sw25-cc-field"><label>已消耗 EXP</label><input type="number" id="cc-meta-expUsed" readonly /></div>
+              <div class="sw25-cc-field"><label>所持金 (G)</label><input type="number" id="cc-meta-moneyG" step="100" /></div>
+              <div class="sw25-cc-field"><label>名譽點 / 稱號</label><input type="number" id="cc-meta-honorPoints" /></div>
+            </div>
+
+            <div class="sw25-cc-racial-section">
+              <div class="sw25-cc-racial-header">
+                <div class="sw25-cc-racial-title">
+                  <span>🧬 種族特徵</span>
+                  <span class="sw25-cc-badge" id="cc-racial-count-badge">0 項</span>
+                </div>
+                <span style="font-size:0.75rem; color:var(--cc-muted);">不占用戰鬥特技自選格數（含 Lv.6 / Lv.11 強化）</span>
+              </div>
+              <div class="sw25-cc-racial-form">
+                <input type="text" id="cc-racial-name" placeholder="特徵名稱 (如: 暗視 / 劍之加護)" />
+                <input type="text" id="cc-racial-timing" placeholder="時機/強化 (如: 常時 / Lv.6強化)" />
+                <input type="text" id="cc-racial-desc" placeholder="種族特徵效果說明..." />
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="primary sm" id="cc-btn-add-racial">＋ 新增</button>
+                  <button type="button" class="primary sm" id="cc-btn-save-racial" style="display:none;">儲存</button>
+                  <button type="button" class="sm" id="cc-btn-cancel-racial" style="display:none;">取消</button>
+                </div>
+              </div>
+              <div class="sw25-cc-racial-grid" id="cc-racial-list"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1563,9 +2072,9 @@ const CONSOLE_TEMPLATE = `
                 <option value="戰士|A">戰士 (表A)</option>
                 <option value="拳鬥士|A">拳鬥士 (表A)</option>
                 <option value="舞鬥士|A">舞鬥士 (表A / 特技+1)</option>
+                <option value="生命工匠|A">生命工匠 (表A / 闘理・格闘)</option>
                 <option value="輕戰士|B">輕戰士 (表B)</option>
                 <option value="射手|B">射手 (表B)</option>
-                <option value="生命工匠|A">生命工匠 (表A)</option>
               </optgroup>
               <optgroup label="魔法系 (計入 MP 上限)">
                 <option value="真語魔法|A">真語魔法 (表A)</option>
@@ -1623,7 +2132,7 @@ const CONSOLE_TEMPLATE = `
             </h3>
 
             <div class="sw25-cc-rule-note">
-              <strong>特技規則提示：</strong>奇數冒險者等級獲得 1 個自選格且須當下選滿（不可保留）；含 Ⅰ/Ⅱ/Ⅲ 的<strong>替換型特技</strong>於獲得新格且滿足條件時逐階原地替換，不占新格；<strong>自動習得特技</strong>依技能等級自動獲得，不占自選格。宣言特技原則每手番 1 次，多次宣告時附帶「風險（Risk）」會累積（持續 1 輪至下次手番開始）。
+              <strong>特技規則提示：</strong>奇數冒險者等級獲得 1 個自選格且須當下選滿（不可保留）；含 Ⅰ/Ⅱ/Ⅲ 的<strong>替換型特技</strong>於獲得新格且滿足條件時逐階原地替換，不占新格；<strong>自動習得特技</strong>依技能等級自動獲得，不占自選格。宣言特技原則每手番 1 次（與生命工匠「宣言型闘理」共用宣言次數），多次宣告時附帶「風險（Risk）」會累積（持續 1 輪至下次手番開始）。
             </div>
 
             <div id="cc-auto-feats-wrap" style="margin-bottom:12px;"></div>
@@ -1649,16 +2158,16 @@ const CONSOLE_TEMPLATE = `
             <div id="cc-feats-list"></div>
           </div>
 
-          <h3><span>📖 魔法／咒歌／練技筆記</span></h3>
+          <h3><span>📖 魔法／咒歌／練技／闘理筆記</span></h3>
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:10px;">
             <select id="cc-ability-kind">
               <option value="spells">魔法 / 咒詛 / 深智</option>
-              <option value="songs">咒歌 / 鼓咆 / 闘理</option>
-              <option value="enhancements">練技 / 賦術 / 騎藝</option>
+              <option value="songs">咒歌 / 鼓咆</option>
+              <option value="enhancements">練技 / 賦術 / 闘理 / 騎藝</option>
             </select>
-            <input type="text" id="cc-ability-name" placeholder="名稱 (如: 詛咒箭 / 生命之歌)" />
-            <input type="text" id="cc-ability-cost" placeholder="消耗/條件 (如: MP 5 / 宣言)" />
-            <input type="text" id="cc-ability-range" placeholder="射程/對象 (如: 2(20m)/1體)" />
+            <input type="text" id="cc-ability-name" placeholder="名稱 (如: 詛咒箭 / 生命之歌 / 掌打連擊)" />
+            <input type="text" id="cc-ability-cost" placeholder="消耗/條件 (如: MP 5 / 常時○ / 宣言💬)" />
+            <input type="text" id="cc-ability-range" placeholder="射程/對象 (如: 2(20m)/1體 / 1次近接)" />
           </div>
           <div style="display:flex; gap:8px; margin-bottom:12px; align-items:stretch;">
             <textarea id="cc-ability-desc" rows="2" placeholder="效果說明或威力表..." style="flex:1;"></textarea>
@@ -1711,9 +2220,10 @@ const CONSOLE_TEMPLATE = `
               <option value="1H">1H</option>
               <option value="2H">2H</option>
               <option value="1H/2H">1H/2H</option>
+              <option value="1H拳">1H拳</option>
               <option value="投擲">投擲</option>
             </select>
-            <input type="text" id="cc-wp-name" placeholder="武器名稱 (如: 長劍)" style="flex:1; min-width:120px;" />
+            <input type="text" id="cc-wp-name" placeholder="武器名稱 (如: 長劍 / 掌打)" style="flex:1; min-width:120px;" />
             <input type="number" id="cc-wp-req" placeholder="必筋" style="width:68px;" />
             <input type="number" id="cc-wp-hit" placeholder="命中修正" style="width:80px;" />
             <input type="number" id="cc-wp-pow" placeholder="威力" style="width:68px;" />
@@ -1840,7 +2350,23 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     if (box) box.innerHTML = logHistoryHtml.join('');
   };
 
+  let editingRacialIdx = null;
   let editingFeatIdx = null;
+
+  const resetRacialForm = () => {
+    editingRacialIdx = null;
+    ['cc-racial-name', 'cc-racial-timing', 'cc-racial-desc'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const addBtn = document.getElementById('cc-btn-add-racial');
+    const saveBtn = document.getElementById('cc-btn-save-racial');
+    const cancelBtn = document.getElementById('cc-btn-cancel-racial');
+    if (addBtn) addBtn.style.display = '';
+    if (saveBtn) saveBtn.style.display = 'none';
+    if (cancelBtn) cancelBtn.style.display = 'none';
+    renderRacialFeaturesSection();
+  };
 
   const resetFeatForm = () => {
     editingFeatIdx = null;
@@ -1906,6 +2432,40 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     frameEl.appendChild(img);
   };
 
+  const renderRacialFeaturesSection = () => {
+    const listEl = document.getElementById('cc-racial-list');
+    const badgeEl = document.getElementById('cc-racial-count-badge');
+    if (!listEl || !badgeEl) return;
+
+    const items = (currentChar.meta?.racialFeatures || []).map(normalizeRacialFeatureItem);
+    badgeEl.textContent = `${items.length} 項`;
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div style="color:var(--cc-muted); font-size:0.8rem; grid-column:1/-1;">尚未填寫種族特徵（例如：［暗視］、［劍之加護／運命變轉］等）。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map((rf, idx) => {
+      const isEditing = editingRacialIdx === idx;
+      return `
+        <div class="sw25-cc-racial-card ${isEditing ? 'editing' : ''}">
+          <div class="sw25-cc-ability-top">
+            <div>
+              <strong>${escapeHtml(rf.name)}</strong>
+              ${rf.timing ? `<span class="sw25-cc-badge" style="margin-left:6px;">${escapeHtml(rf.timing)}</span>` : ''}
+              ${isEditing ? '<span class="sw25-cc-badge warn" style="margin-left:6px;">編輯中</span>' : ''}
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="sm" data-cc-edit-racial="${idx}">編輯</button>
+              <button type="button" class="danger sm" data-cc-del-racial="${idx}">移除</button>
+            </div>
+          </div>
+          ${rf.desc ? `<div class="sw25-cc-ability-desc" style="margin-top:4px; font-size:0.8rem;">${escapeHtml(rf.desc)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  };
+
   const renderFeatsSection = () => {
     const listEl = document.getElementById('cc-feats-list');
     const autoWrapEl = document.getElementById('cc-auto-feats-wrap');
@@ -1960,7 +2520,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       const parsedRep = parseReplacementFeat(ft.name);
       const displayNo = noSlot ? '自動/不占格' : `#${++slotCounter}`;
       const isEditing = editingFeatIdx === idx;
-      const check = evaluateFeatRequirement(ft.req, currentChar);
+      const check = evaluateFeatRequirement(ft.req, currentChar, ft.name);
 
       let reqBadge = '';
       if (check.status === 'unmet') {
@@ -2016,14 +2576,14 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     if (!listEl) return;
     const items = [];
     ['spells', 'songs', 'enhancements'].forEach(k => {
-      const labelMap = { spells: '魔法', songs: '咒歌/鼓咆/闘理', enhancements: '練技/賦術/騎藝' };
+      const labelMap = { spells: '魔法', songs: '咒歌/鼓咆', enhancements: '練技/賦術/闘理/騎藝' };
       (currentChar.learnedAbilities?.[k] || []).forEach((item, idx) => {
         items.push({ kind: k, kindLabel: labelMap[k], idx, ...normalizeAbilityCardItem(item) });
       });
     });
 
     if (items.length === 0) {
-      listEl.innerHTML = `<div style="color:var(--cc-muted); font-size:0.84rem;">尚未加入任何魔法／咒歌／練技筆記（也可在「技能檢索」卡片按「角色卡」一鍵加入）。</div>`;
+      listEl.innerHTML = `<div style="color:var(--cc-muted); font-size:0.84rem;">尚未加入任何魔法／咒歌／練技／闘理筆記（也可在「技能檢索」卡片按「角色卡」一鍵加入）。</div>`;
       return;
     }
 
@@ -2128,6 +2688,8 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     document.getElementById('cc-meta-honorPoints').value = currentChar.meta.honorPoints ?? 0;
     document.getElementById('cc-meta-notes').value = currentChar.meta.notes || '';
 
+    renderRacialFeaturesSection();
+
     const wizBanner = document.getElementById('cc-wizard-banner');
     if (currentChar.computed.wizardLevel > 0) {
       wizBanner.style.display = 'block';
@@ -2140,12 +2702,14 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       const cost = getExpCost(sk.expTable, sk.level);
       const isMagic = MAGIC_SKILLS.has(sk.name);
       const isDancer = (sk.name === '舞鬥士' || sk.name === '舞踏家') && sk.level >= 1;
+      const isVitalSmith = (sk.name === '生命工匠' || sk.name === '闘學士') && sk.level >= 1;
       return `
         <tr>
           <td class="left">
             <strong>${escapeHtml(sk.name)}</strong>
             ${isMagic ? '<span class="sw25-cc-badge">魔法</span>' : ''}
             ${isDancer ? '<span class="sw25-cc-badge warn">特技+1</span>' : ''}
+            ${isVitalSmith ? '<span class="sw25-cc-badge">闘理・格闘</span>' : ''}
           </td>
           <td>
             <select data-cc-sk-idx="${idx}" data-cc-sk-field="expTable">
@@ -2257,6 +2821,11 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
   container.innerHTML = CONSOLE_TEMPLATE;
 
   // 事件綁定
+  document.getElementById('cc-btn-export-excel').addEventListener('click', () => {
+    exportCharacterToPrintableExcel(currentChar);
+    appendLog(`📊 已匯出「${escapeHtml(currentChar.meta.name || '角色')}」的列印用 Excel 角色卡（.xls）。`);
+  });
+
   const portraitFileInput = document.getElementById('cc-portrait-file-input');
   document.getElementById('cc-btn-upload-portrait').addEventListener('click', () => {
     portraitFileInput.value = '';
@@ -2315,6 +2884,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
   document.getElementById('cc-char-select').addEventListener('change', e => {
     localStorage.setItem(ACTIVE_ID_KEY, e.target.value);
     currentChar = getActiveCharacter();
+    resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
@@ -2325,6 +2895,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     if (!name) return;
     const created = createDefaultCharacter({ meta: { name: name.trim() } });
     currentChar = saveCharacter(created, { resetCurrentPools: true });
+    resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
@@ -2335,6 +2906,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     delete copy.id;
     copy.meta.name = `${currentChar.meta.name} (複製)`;
     currentChar = saveCharacter(createDefaultCharacter(copy), { resetCurrentPools: true });
+    resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
@@ -2347,6 +2919,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     saveAllCharacters(list);
     localStorage.setItem(ACTIVE_ID_KEY, list[0].id);
     currentChar = getActiveCharacter();
+    resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
@@ -2411,6 +2984,66 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     document.getElementById(`cc-meta-${f}`).addEventListener('change', e => {
       commit(c => { c.meta[f] = toSafeNumber(e.target.value, 0); }, {});
     });
+  });
+
+  // 種族特徵事件綁定
+  document.getElementById('cc-btn-add-racial').addEventListener('click', () => {
+    const name = document.getElementById('cc-racial-name').value.trim();
+    if (!name) return;
+    const timing = document.getElementById('cc-racial-timing').value.trim() || '常時';
+    const desc = document.getElementById('cc-racial-desc').value.trim();
+    commit(c => {
+      c.meta.racialFeatures = c.meta.racialFeatures || [];
+      c.meta.racialFeatures.push({ name, timing, desc });
+    }, {});
+    ['cc-racial-name', 'cc-racial-timing', 'cc-racial-desc'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+  });
+
+  document.getElementById('cc-btn-save-racial').addEventListener('click', () => {
+    if (editingRacialIdx === null) return;
+    const name = document.getElementById('cc-racial-name').value.trim();
+    if (!name) return;
+    const updated = {
+      name,
+      timing: document.getElementById('cc-racial-timing').value.trim() || '常時',
+      desc: document.getElementById('cc-racial-desc').value.trim()
+    };
+    const idxToSave = editingRacialIdx;
+    resetRacialForm();
+    commit(c => {
+      if (c.meta.racialFeatures?.[idxToSave]) {
+        c.meta.racialFeatures[idxToSave] = updated;
+      }
+    }, {});
+  });
+
+  document.getElementById('cc-btn-cancel-racial').addEventListener('click', resetRacialForm);
+
+  document.getElementById('cc-racial-list').addEventListener('click', e => {
+    const editIdx = e.target.dataset.ccEditRacial;
+    if (editIdx !== undefined) {
+      const idx = Number(editIdx);
+      const target = normalizeRacialFeatureItem(currentChar.meta.racialFeatures?.[idx]);
+      editingRacialIdx = idx;
+      document.getElementById('cc-racial-name').value = target.name || '';
+      document.getElementById('cc-racial-timing').value = target.timing || '';
+      document.getElementById('cc-racial-desc').value = target.desc || '';
+      document.getElementById('cc-btn-add-racial').style.display = 'none';
+      document.getElementById('cc-btn-save-racial').style.display = '';
+      document.getElementById('cc-btn-cancel-racial').style.display = '';
+      renderRacialFeaturesSection();
+      document.getElementById('cc-racial-name').focus();
+      return;
+    }
+
+    const delIdx = e.target.dataset.ccDelRacial;
+    if (delIdx !== undefined) {
+      const idx = Number(delIdx);
+      if (editingRacialIdx === idx) resetRacialForm();
+      commit(c => { c.meta.racialFeatures.splice(idx, 1); }, {});
+    }
   });
 
   container.querySelectorAll('[data-cc-tab]').forEach(btn => {
@@ -2867,6 +3500,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     saveAllCharacters(Array.from(map.values()));
     localStorage.setItem(ACTIVE_ID_KEY, lastId);
     currentChar = getActiveCharacter();
+    resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
@@ -2942,3 +3576,4 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
 window.renderCharSheetPage = () => renderCharSheetConsole('rules-container');
 window.renderCharSheetConsole = renderCharSheetConsole;
 window.addCardToActiveCharacter = addCardToActiveCharacter;
+window.exportCharacterToPrintableExcel = exportCharacterToPrintableExcel;
