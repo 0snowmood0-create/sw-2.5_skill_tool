@@ -769,7 +769,7 @@ export function renderItemCard(item) {
     const subType = getSkillSubType(item);
     const isMagitechWeapon = isMagitechWeaponItem(item);
     const isMagitechProsthesis = isMagitechProsthesisItem(item);
-    const isWeapon = isMagitechWeapon || ["劍", "槍", "斧", "打擊", "拋射", "格鬥", "扔擲", "魔動機槍", "魔導武器", "十字弓", "連枷", "釘頭槌", "槍械", "武器-劍", "武器-斧", "武器-槍", "武器-鈍器/錘", "武器-戰錘", "武器-長杖", "武器-弓", "武器-弩", "武器-魔導槍", "武器-魔導武器", "武器-連枷", "武器-格鬥/抓握", "武器-投擲"].includes(item.category);
+    const isWeapon = isMagitechWeapon || ["劍", "槍", "斧", "打擊", "拋射", "格鬥", "扔擲", "魔動機槍", "魔導武器","杖", "弓", "十字弓", "連枷", "釘頭槌", "槍械", "武器-劍", "武器-斧", "武器-槍", "武器-鈍器/錘", "武器-戰錘", "武器-長杖", "武器-弓", "武器-弩", "武器-魔導槍", "武器-魔導武器", "武器-連枷", "武器-格鬥/抓握", "武器-投擲"].includes(item.category);
     const isArmor = ["非金屬鎧", "金屬鎧", "盾", "防具-金屬鎧甲", "防具-非金屬鎧甲", "防具-盾牌"].includes(item.category);
     const isAccessory =
         item.category === "裝飾品" ||
