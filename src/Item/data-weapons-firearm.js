@@ -13,7 +13,9 @@ export const firearmWeaponsData = [
     "crit": 11,
     "addDamage": "-",
     "price": "360 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "火繩槍",
@@ -28,7 +30,9 @@ export const firearmWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "800 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "開伯爾步槍",
@@ -41,9 +45,11 @@ export const firearmWeaponsData = [
     "acc": "-",
     "range": "50m",
     "crit": 10,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "1200 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "掌心雷",
@@ -58,7 +64,9 @@ export const firearmWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "600 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "智能卡賓槍",
@@ -73,7 +81,9 @@ export const firearmWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "1200 G",
-    "effect": "騎乘時可用1H裝備"
+    "element": "魔法傷害",
+    "effect": "騎乘時可用1H裝備",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "風暴",
@@ -86,9 +96,11 @@ export const firearmWeaponsData = [
     "acc": "-",
     "range": "30m",
     "crit": 11,
-    "addDamage": 2,
+    "addDamage": "+2",
     "price": "2000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "長銃",
@@ -101,9 +113,11 @@ export const firearmWeaponsData = [
     "acc": "+1",
     "range": "50m",
     "crit": 10,
-    "addDamage": 4,
+    "addDamage": "+4",
     "price": "3500 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "彈雨",
@@ -113,12 +127,14 @@ export const firearmWeaponsData = [
     "usage": "1H",
     "req_str": 5,
     "maxAmmo": 4,
-    "acc": 1,
+    "acc": "+1",
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
     "price": "8000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "蘭卡斯特",
@@ -128,12 +144,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 10,
     "maxAmmo": 2,
-    "acc": 1,
+    "acc": "+1",
     "range": "60m",
     "crit": 10,
     "addDamage": "+2",
     "price": "14500 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
     "name": "血光之災",
@@ -148,10 +166,12 @@ export const firearmWeaponsData = [
     "crit": 11,
     "addDamage": "+4",
     "price": "17000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
-    "name": "マスカレード",
+    "name": "假面魔槍",
     "nameJp": "マスカレード",
     "category": "槍械",
     "rank": "SS",
@@ -163,51 +183,59 @@ export const firearmWeaponsData = [
     "crit": 10,
     "addDamage": "+2",
     "price": "50000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
-    "name": "コレアドーラ",
+    "name": "獵鷹重槍",
     "nameJp": "コレアドーラ",
     "category": "槍械",
     "rank": "SS",
     "usage": "2H",
-    "req_str": 10,
-    "maxAmmo": 3,
+    "req_str": 9,
+    "maxAmmo": 1,
     "acc": "+2",
     "range": "40m",
     "crit": 10,
     "addDamage": "+4",
     "price": "55000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
-    "name": "フルファイア",
+    "name": "全火神砲",
     "nameJp": "フルファイア",
     "category": "槍械",
     "rank": "SS",
     "usage": "2H",
-    "req_str": 15,
-    "maxAmmo": 8,
+    "req_str": 10,
+    "maxAmmo": 15,
     "acc": "+1",
     "range": "30m",
     "crit": 10,
     "addDamage": "+4",
     "price": "60000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   },
   {
-    "name": "デスペラード",
+    "name": "亡命雙管砲",
     "nameJp": "デスペラード",
     "category": "槍械",
     "rank": "SS",
     "usage": "2H",
     "req_str": 20,
-    "maxAmmo": 2,
+    "maxAmmo": "3×2",
     "acc": "+3",
     "range": "60m",
-    "crit": 11,
+    "crit": 10,
     "addDamage": "+6",
     "price": "80000 G",
-    "effect": ""
+    "element": "魔法傷害",
+    "effect": "",
+    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
   }
 ];

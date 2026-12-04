@@ -77,8 +77,8 @@ export const bowWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "7770 G",
-    "element": "魔法武器刃",
-    "effect": "用鏑矢命中+1"
+    "element": "魔法武器 刃",
+    "effect": "使用鳴鏑矢時命中+1（詳細見規則書 p.119）"
   },
   {
     "name": "輕弓",
@@ -141,8 +141,8 @@ export const bowWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "14000 G",
-    "element": "魔法武器刃",
-    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-1，/行為判定後-5 hp決定性傷害讓判定減值無校化"
+    "element": "魔法武器 刃",
+    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-1，行為判定後-5 HP確定傷害使判定減值無效化"
   },
   {
     "name": "狙擊者",
@@ -154,7 +154,7 @@ export const bowWeaponsData = [
     "acc": "-",
     "power": 25,
     "range": "40m",
-    "crit": 9,
+    "crit": 10,
     "addDamage": "-",
     "price": "5100 G",
     "element": "刃",
@@ -178,7 +178,7 @@ export const bowWeaponsData = [
   },
   {
     "name": "血絞弓",
-    "nameJp": "ブラッドスクイズ",
+    "nameJp": "ブラッドスクイーズ",
     "category": "弓",
     "rank": "S",
     "usage": "2H",
@@ -188,9 +188,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "2800 G",
-    "element": "魔法武器刃",
-    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-2，/行為判定後-5 hp決定性傷害讓判定減值無校化"
+    "price": "28000 G",
+    "element": "魔法武器 刃",
+    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-2，行為判定後-5 HP確定傷害使判定減值無效化"
   },
   {
     "name": "復仇之弓",
@@ -205,8 +205,8 @@ export const bowWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "32000 G",
-    "element": "刃",
-    "effect": "克制傷+2(人族蠻族)"
+    "element": "魔法武器 刃",
+    "effect": "克制傷+2（人族、魔族）"
   },
   {
     "name": "擊殺者",
@@ -216,45 +216,45 @@ export const bowWeaponsData = [
     "usage": "2H",
     "req_str": 12,
     "acc": "+3",
-    "power": 10,
+    "power": 37,
     "range": "40m",
-    "crit": 9,
-    "addDamage": "-",
+    "crit": 10,
+    "addDamage": "+3",
     "price": "50000 G",
-    "element": "魔法武器刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
     "name": "月華弓",
-    "nameJp": "ルニインダリア",
+    "nameJp": "ルインダリア",
     "category": "弓",
     "rank": "SS",
     "usage": "2H",
     "req_str": 18,
     "acc": "+1",
-    "power": 10,
+    "power": 43,
     "range": "40m",
     "crit": 10,
-    "addDamage": "-",
+    "addDamage": "+3",
     "price": "62000 G",
-    "element": "魔法武器刃",
-    "effect": "1回合消耗3MP可視為風屬性傷害+2"
+    "element": "魔法武器 刃",
+    "effect": "屬性武器（風）+2／消費 MP1"
   },
   {
     "name": "手震弓",
-    "nameJp": "ハンドズティッかー",
+    "nameJp": "ハンドスティッカー",
     "category": "弓",
     "rank": "SS",
     "usage": "2H",
     "req_str": 24,
     "acc": "+1",
-    "power": 10,
+    "power": 49,
     "range": "40m",
     "crit": 10,
-    "addDamage": "+1",
+    "addDamage": "+3",
     "price": "67000 G",
-    "element": "魔法武器刃",
-    "effect": "克制傷+2(人族蠻族)"
+    "element": "魔法武器 刃",
+    "effect": "克制傷+3（人族、蠻族）"
   },
   {
     "name": "八重弓",
@@ -264,12 +264,12 @@ export const bowWeaponsData = [
     "usage": "2H",
     "req_str": 30,
     "acc": "+1",
-    "power": 10,
+    "power": 60,
     "range": "60m",
     "crit": 10,
-    "addDamage": "-",
+    "addDamage": "+3",
     "price": "68000 G",
-    "element": "魔法武器刃",
+    "element": "魔法武器 刃",
     "effect": ""
   }
 ];

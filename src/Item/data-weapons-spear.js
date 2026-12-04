@@ -7,7 +7,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 5,
-    "acc": -1,
+    "acc": "-1",
     "power": 10,
     "crit": 10,
     "addDamage": "-",
@@ -22,7 +22,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 15,
     "crit": 10,
     "addDamage": "-",
@@ -37,7 +37,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 20,
     "crit": 10,
     "addDamage": "-",
@@ -67,7 +67,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
@@ -102,8 +102,8 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "9000 G",
-    "element": "刃 魔法武器",
-    "effect": "命中時1D給予裝備者效果\n見右表，解除裝備效果消滅",
+    "element": "魔法武器 刃",
+    "effect": "命中時回合結束強制擲1D給予裝備者對應魔法效果並消耗MP（不足轉HP確定傷害，無法自行解除；不可製成妖精武器）",
     "subTable": [
       {
         "roll": 1,
@@ -115,7 +115,7 @@ export const spearWeaponsData = [
         "roll": 2,
         "effectName": "火焰武器",
         "detail": "賦予武器炎屬性，傷害+2",
-        "mpCost": 2
+        "mpCost": 3
       },
       {
         "roll": 3,
@@ -126,20 +126,20 @@ export const spearWeaponsData = [
       {
         "roll": 4,
         "effectName": "寒冰武器",
-        "detail": "賦予武器水*冰屬性，傷害+3",
-        "mpCost": 2
+        "detail": "賦予武器水・冰屬性，傷害+3",
+        "mpCost": 3
       },
       {
-        "roll": 8,
+        "roll": 5,
         "effectName": "防護術 II",
-        "detail": "目標所承受的物理傷害、魔法傷害-3 點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
-        "mpCost": 3
+        "detail": "目標所承受的物理傷害、魔法傷害-3點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
+        "mpCost": 6
       },
       {
         "roll": 6,
         "effectName": "風怒武器",
         "detail": "賦予攻擊風屬性、C-1，傷害+2",
-        "mpCost": 2
+        "mpCost": 3
       }
     ]
   },
@@ -155,8 +155,8 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "9000 G",
-    "element": "刃 魔法武器",
-    "effect": "命中時1D給予裝備者效果\n見右表，解除裝備效果消滅",
+    "element": "魔法武器 刃",
+    "effect": "命中時回合結束強制擲1D給予裝備者對應魔法效果並消耗MP（不足轉HP確定傷害，無法自行解除；不可製成妖精武器）",
     "subTable": [
       {
         "roll": 1,
@@ -168,7 +168,7 @@ export const spearWeaponsData = [
         "roll": 2,
         "effectName": "火焰武器",
         "detail": "賦予武器炎屬性，傷害+2",
-        "mpCost": 2
+        "mpCost": 3
       },
       {
         "roll": 3,
@@ -179,20 +179,20 @@ export const spearWeaponsData = [
       {
         "roll": 4,
         "effectName": "寒冰武器",
-        "detail": "賦予武器水*冰屬性，傷害+3",
-        "mpCost": 2
+        "detail": "賦予武器水・冰屬性，傷害+3",
+        "mpCost": 3
       },
       {
-        "roll": 8,
+        "roll": 5,
         "effectName": "防護術 II",
-        "detail": "目標所承受的物理傷害、魔法傷害-3 點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
-        "mpCost": 3
+        "detail": "目標所承受的物理傷害、魔法傷害-3點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
+        "mpCost": 6
       },
       {
         "roll": 6,
         "effectName": "風怒武器",
         "detail": "賦予攻擊風屬性、C-1，傷害+2",
-        "mpCost": 2
+        "mpCost": 3
       }
     ]
   },
@@ -203,7 +203,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H",
     "req_str": 8,
-    "acc": -1,
+    "acc": "-1",
     "power": 13,
     "crit": 9,
     "addDamage": "-",
@@ -218,7 +218,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 12,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "crit": 10,
     "addDamage": "-",
@@ -233,7 +233,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
@@ -263,7 +263,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
@@ -278,7 +278,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H騎",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
@@ -288,18 +288,18 @@ export const spearWeaponsData = [
   },
   {
     "name": "傘槍",
-    "nameJp": "バラソルスピア",
+    "nameJp": "パラソルスピア",
     "category": "槍",
     "rank": "A",
     "usage": "2H",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 40,
     "crit": 10,
     "addDamage": "-",
     "price": "600 G",
     "element": "刃",
-    "effect": "主動作前用輔助動作決定是否開傘，開傘命中-1，迴避+1"
+    "effect": "主動作前可用補助動作開合傘面；張開時命中力判定-1、迴避力判定+1"
   },
   {
     "name": "長柄槍 (1H兩)",
@@ -308,7 +308,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
@@ -323,7 +323,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "2H",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
@@ -338,7 +338,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 7,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "crit": 10,
     "addDamage": "-",
@@ -353,7 +353,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H兩",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 33,
     "crit": 10,
     "addDamage": "-",
@@ -368,7 +368,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 43,
     "crit": 10,
     "addDamage": "-",
@@ -383,7 +383,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
@@ -398,7 +398,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H騎",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
@@ -413,7 +413,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H兩",
     "req_str": 30,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
@@ -428,7 +428,7 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 30,
-    "acc": -1,
+    "acc": "-1",
     "power": 55,
     "crit": 10,
     "addDamage": "-",
@@ -448,8 +448,8 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "61000 G",
-    "element": "魔法武器，刃",
-    "effect": "投擲時，賦予雷屬性魔法傷害，一天一次"
+    "element": "魔法武器 刃",
+    "effect": "每日首次用於投擲攻擊時（僅限1次），造成的傷害轉為雷屬性魔法傷害（不可製成妖精武器）"
   },
   {
     "name": "德瑞拉克斯槍 (1H兩)",
@@ -463,7 +463,7 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "54000 G",
-    "element": "魔法武器，刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -478,7 +478,7 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "54000 G",
-    "element": "魔法武器，刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -493,7 +493,7 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "67000 G",
-    "element": "魔法武器，刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -508,7 +508,7 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "67000 G",
-    "element": "魔法武器，刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -523,7 +523,7 @@ export const spearWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "68000 G",
-    "element": "魔法武器，刃",
+    "element": "魔法武器 刃",
     "effect": ""
   }
 ];

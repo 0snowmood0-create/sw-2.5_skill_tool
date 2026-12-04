@@ -6,26 +6,26 @@ export const shieldsData = [
     "category": "盾",
     "rank": "B",
     "req_str": 1,
-    "evasion": 1,
-    "defense": "-",
+    "evasion": "+1",
+    "defense": 0,
     "price": "60 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "玻璃製小圓盾",
+    "name": "玻璃小圓盾",
     "nameJp": "ガラスのバックラー",
     "category": "盾",
     "rank": "B",
     "req_str": 1,
     "evasion": "+1",
-    "defense": "-",
-    "price": "1060 G",
+    "defense": 0,
+    "price": "1,060 G",
     "element": "-",
-    "effect": "命中判定+1，但迴避失敗毀損"
+    "effect": "命中力判定 +1，但迴避力判定失敗時喪失機能並破壞"
   },
   {
-    "name": "圓盾",
+    "name": "圓形盾",
     "nameJp": "ラウンドシールド",
     "category": "盾",
     "rank": "B",
@@ -61,85 +61,73 @@ export const shieldsData = [
     "effect": ""
   },
   {
-    "name": "阿斯堤亞的守護",
+    "name": "阿斯特莉亞的守護",
     "nameJp": "アステリアの守り",
     "category": "盾",
     "rank": "B",
     "req_str": 6,
     "evasion": "-",
     "defense": 2,
-    "price": "40000 G",
+    "price": "40,000 G",
     "element": "魔法武具",
-    "effect": "土，水，冰，風，傷害-3"
+    "effect": "使屬性（土、水・冰、炎、風）傷害 -3"
   },
   {
-    "name": "爆炎之盾",
-    "nameJp": "炎嵐の盾",
+    "name": "炎之盾",
+    "nameJp": "炎の盾",
     "category": "盾",
     "rank": "B",
     "req_str": 13,
     "evasion": "+1",
     "defense": 1,
-    "price": "7900 G",
+    "price": "7,900 G",
     "element": "魔法武具",
-    "effect": "以輔助動作說出暗號時這個盾牌會被火焰所包覆。在這之後受到接近攻擊時迴避力判定獲得+1的加值。此外，減少2點由水．冰屬性所造成的傷害。但是，由火屬性無效的角色所進行的攻擊的場合不會有額外的迴避加值。\n盾牌被火焰包覆的期間，使用者在自己的回合時受到「1Ｄ」點的火屬性魔法傷害。"
+    "effect": "以輔助動作說出暗號時此盾牌會被火焰包覆。之後受到近戰攻擊時迴避力判定 +1，並減少 2 點水・冰屬性傷害（火屬性無效者進行的攻擊不會獲得額外迴避加值）。\n盾牌被火焰包覆期間，使用者在自己回合結束時受到「1D」點炎屬性魔法傷害。"
   },
   {
-    "name": "カルヴァリア",
+    "name": "卡爾瓦利亞",
     "nameJp": "カルヴァリア",
     "category": "盾",
     "rank": "B",
     "req_str": 14,
     "evasion": "-",
     "defense": 3,
-    "price": "67000 G",
+    "price": "67,000 G",
     "element": "魔法武具",
-    "effect": ""
+    "effect": "可用輔助動作在十字弓形態（SS級十字弓）與盾牌形態之間切換變形"
   },
   {
-    "name": "バルザの魔光盾",
-    "nameJp": "バルザの魔光盾",
+    "name": "巴爾札的魔光盾",
+    "nameJp": "バルザーの魔光盾",
     "category": "盾",
     "rank": "B",
     "req_str": 16,
     "evasion": "-",
     "defense": 2,
-    "price": "6000 G",
+    "price": "6,000 G",
     "element": "魔法武具",
-    "effect": "當魔封劍命中時存魔力，可解放對一體造成傷害",
+    "effect": "當〈魔封劍〉命中時蓄積魔力，可解放對 1 體造成傷害",
     "subTable": [
-      {
-        "storedMana": 1,
-        "value": 2
-      },
-      {
-        "storedMana": 2,
-        "value": 4
-      },
-      {
-        "storedMana": 3,
-        "value": 8
-      },
-      {
-        "storedMana": 4,
-        "value": 16
-      }
+      { "storedMana": 1, "value": 2 },
+      { "storedMana": 2, "value": 4 },
+      { "storedMana": 3, "value": 8 },
+      { "storedMana": 4, "value": 16 }
     ]
   },
   {
-    "name": "ブリットルマイティ",
+    "name": "脆性巨盾",
     "nameJp": "ブリットルマイティ",
     "category": "盾",
     "rank": "B",
     "req_str": 20,
     "evasion": -2,
     "defense": 4,
-    "price": "3000 G",
+    "price": "3,000 G",
     "element": "魔法武具",
-    "effect": "此盾受到達成值15的詛咒，首次裝備時需用精神抵抗進行抵抗判定，失敗的話無法解除裝備，每次裝備時都須判定。裝備者如果迴避判定自動失敗，所有防護無校化(任何裝備或防護技能都失效)，當此詛咒生效後此盾會損壞，可在次裝備其他盾，裝備此盾之人不需鑑定便會得知此盾效果"
+    "effect": "此盾附有達成值 15 的詛咒，首次及每次裝備時需進行精神抵抗力判定，失敗則無法解除裝備。裝備者若迴避力判定自動失敗，所有防護點無效化（任何裝備或防護技能皆失效）；詛咒生效後此盾損壞並解除裝備限制（無需鑑定即可得知此盾效果）。"
   },
   {
-    "name": "<鏡盾>",
+    "name": "鏡盾",
     "nameJp": "ミラーシールド",
     "category": "盾",
     "rank": "A",
@@ -148,7 +136,7 @@ export const shieldsData = [
     "defense": 0,
     "price": "870 G",
     "element": "-",
-    "effect": "可以當鏡子使用"
+    "effect": "可作為鏡子使用"
   },
   {
     "name": "標靶盾",
@@ -163,40 +151,40 @@ export const shieldsData = [
     "effect": ""
   },
   {
-    "name": "銅鈸盾",
+    "name": "鈸盾",
     "nameJp": "シンバルシールド",
     "category": "盾",
     "rank": "A",
     "req_str": 8,
     "evasion": "+1",
     "defense": 1,
-    "price": "1020 G",
+    "price": "1,020 G",
     "element": "-",
-    "effect": "特殊樂器"
+    "effect": "特殊樂器；作為盾使用時可生成「樂素：↑（高揚）or ↓（鎮靜）」"
   },
   {
-    "name": "<三角盾>",
+    "name": "熨斗盾",
     "nameJp": "ヒーターシールド",
     "category": "盾",
     "rank": "A",
     "req_str": 10,
     "evasion": "-",
     "defense": 2,
-    "price": "1000 G",
+    "price": "1,000 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "<狼牙盾>",
+    "name": "尖刺盾",
     "nameJp": "スパイクシールド",
     "category": "盾",
     "rank": "A",
     "req_str": 13,
     "evasion": "+1",
     "defense": "2/0",
-    "price": "1800 G",
+    "price": "1,800 G",
     "element": "-",
-    "effect": "可以當武器使用",
+    "effect": "可作為武器使用",
     "weaponStats": {
       "usage": "1H",
       "req_str": 13,
@@ -207,40 +195,40 @@ export const shieldsData = [
     }
   },
   {
-    "name": "ナイトシルード",
-    "nameJp": "ナイトシルード",
+    "name": "騎士盾",
+    "nameJp": "ナイトシールド",
     "category": "盾",
     "rank": "A",
     "req_str": 15,
     "evasion": "-",
     "defense": 2,
-    "price": "1250 G",
+    "price": "1,250 G",
     "element": "-",
     "effect": "騎獸防護"
   },
   {
-    "name": "<巨盾>",
+    "name": "巨壁盾",
     "nameJp": "グレートウォール",
     "category": "盾",
     "rank": "A",
     "req_str": 20,
     "evasion": -1,
     "defense": 3,
-    "price": "1800 G",
+    "price": "1,800 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "<阻擋者>",
+    "name": "大格擋盾",
     "nameJp": "グレートパリー",
     "category": "盾",
     "rank": "A",
     "req_str": 30,
     "evasion": "+1",
     "defense": "3/3",
-    "price": "3300 G",
+    "price": "3,300 G",
     "element": "-",
-    "effect": "用兩手來使用的高防護點盾牌，可當武器使用",
+    "effect": "以雙手使用的高防護點盾牌，可作為武器使用",
     "weaponStats": {
       "usage": "2H",
       "req_str": 30,
@@ -251,88 +239,88 @@ export const shieldsData = [
     }
   },
   {
-    "name": "テムスガルドのライトドック",
+    "name": "特姆斯加德的輕型接駁盾",
     "nameJp": "テムスガルドのライトドック",
     "category": "盾",
     "rank": "A",
     "req_str": 10,
     "evasion": "-",
     "defense": 2,
-    "price": "7000 G",
+    "price": "7,000 G",
     "element": "魔法武具",
-    "effect": "有特殊效果待翻譯"
+    "effect": "與〈特姆斯加德之鎖（テムスガルドのチェイン）〉連結後大幅提升使用便利性"
   },
   {
-    "name": "リフレクターシールド",
+    "name": "反射盾",
     "nameJp": "リフレクターシールド",
     "category": "盾",
     "rank": "A",
     "req_str": 16,
     "evasion": "+1",
     "defense": 2,
-    "price": "4200 G",
+    "price": "4,200 G",
     "element": "魔法武具",
-    "effect": "受到{形狀:貫通}攻擊時，攻擊方擲1D 1~3會受到傷害反彈，可抵抗"
+    "effect": "受到「形狀：貫通」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（可抵抗）"
   },
   {
-    "name": "テムスガルドのヘビードック",
+    "name": "特姆斯加德的重型接駁盾",
     "nameJp": "テムスガルドのヘビードック",
     "category": "盾",
     "rank": "A",
     "req_str": 20,
     "evasion": -1,
     "defense": 3,
-    "price": "8000 G",
+    "price": "8,000 G",
     "element": "魔法武具",
-    "effect": "有特殊效果待翻譯"
+    "effect": "與〈特姆斯加德之鎖（テムスガルドのチェイン）〉連結後大幅提升使用便利性"
   },
   {
-    "name": "<秘銀盾>",
+    "name": "秘銀盾",
     "nameJp": "ミスリルシールド",
     "category": "盾",
     "rank": "S",
     "req_str": 8,
     "evasion": "+1",
     "defense": 2,
-    "price": "4700 G",
+    "price": "4,700 G",
     "element": "-",
     "effect": "銀製"
   },
   {
-    "name": "<聖光盾牌>",
+    "name": "重裝步兵盾",
     "nameJp": "ホプライトシールド",
     "category": "盾",
     "rank": "S",
     "req_str": 15,
     "evasion": "-",
     "defense": 4,
-    "price": "2900 G",
+    "price": "2,900 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "グランドパートナー",
+    "name": "大地夥伴盾",
     "nameJp": "グランドパートナー",
     "category": "盾",
     "rank": "S",
     "req_str": 18,
     "evasion": "-",
     "defense": 3,
-    "price": "4800 G",
+    "price": "4,800 G",
     "element": "-",
     "effect": "騎獸防護"
   },
   {
-    "name": "<刀劍剋星>",
-    "nameJp": "ブレードスレイヤー",
+    "name": "斷刃盾",
+    "nameJp": "ブレードキラー",
     "category": "盾",
     "rank": "S",
     "req_str": 22,
     "evasion": "-",
     "defense": "4/2",
-    "price": "7300 G",
+    "price": "7,300 G",
     "element": "-",
-    "effect": "可當武器",
+    "effect": "可作為武器使用",
     "weaponStats": {
       "usage": "2H",
       "req_str": 22,
@@ -343,74 +331,74 @@ export const shieldsData = [
     }
   },
   {
-    "name": "タートルシェル",
+    "name": "龜甲盾",
     "nameJp": "タートルシェル",
     "category": "盾",
     "rank": "S",
     "req_str": 5,
     "evasion": "+2",
     "defense": 1,
-    "price": "19200 G",
+    "price": "19,200 G",
     "element": "魔法武具",
     "effect": ""
   },
   {
-    "name": "トータルリフレクター",
+    "name": "全反射盾",
     "nameJp": "トータルリフレクター",
     "category": "盾",
     "rank": "S",
     "req_str": 16,
     "evasion": "+1",
     "defense": 3,
-    "price": "28800 G",
+    "price": "28,800 G",
     "element": "魔法武具",
-    "effect": "受到{形狀:貫通}、{形狀:射擊}攻擊時，攻擊方擲1D 1~3會受到傷害反彈，可抵抗"
+    "effect": "受到「形狀：貫通」「形狀：射擊」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（可抵抗）"
   },
   {
-    "name": "ハーフムーン",
+    "name": "半月盾",
     "nameJp": "ハーフムーン",
     "category": "盾",
     "rank": "SS",
     "req_str": 6,
     "evasion": "+2",
     "defense": 2,
-    "price": "33000 G",
+    "price": "33,000 G",
     "element": "魔法武具",
     "effect": ""
   },
   {
-    "name": "グロリアスデイズ",
-    "nameJp": "グロリアスデイズ",
+    "name": "榮光之盾",
+    "nameJp": "グロリアス",
     "category": "盾",
     "rank": "SS",
     "req_str": 15,
     "evasion": "+1",
     "defense": 5,
-    "price": "47000 G",
+    "price": "47,000 G",
     "element": "魔法武具",
     "effect": ""
   },
   {
-    "name": "パラディンズプライド",
+    "name": "聖騎士的驕傲",
     "nameJp": "パラディンズプライド",
     "category": "盾",
     "rank": "SS",
     "req_str": 21,
     "evasion": "-",
     "defense": 6,
-    "price": "54000 G",
+    "price": "54,000 G",
     "element": "魔法武具",
     "effect": "騎獸防護"
   },
   {
-    "name": "エターナルロード",
+    "name": "永恆霸主",
     "nameJp": "エターナルロード",
     "category": "盾",
     "rank": "SS",
     "req_str": 24,
     "evasion": "-",
     "defense": 7,
-    "price": "65000 G",
+    "price": "65,000 G",
     "element": "魔法武具",
     "effect": ""
   }

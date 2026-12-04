@@ -7,12 +7,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "1H",
     "req_str": 7,
-    "acc": -1,
+    "acc": "-1",
     "power": 12,
     "crit": 10,
     "addDamage": "-",
     "price": "90 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -22,12 +22,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 15,
     "crit": 10,
     "addDamage": "-",
     "price": "240 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -37,12 +37,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "2H",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
     "price": "240 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -52,12 +52,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "1H",
     "req_str": 12,
-    "acc": -1,
+    "acc": "-1",
     "power": 17,
     "crit": 10,
     "addDamage": "-",
     "price": "280 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -67,12 +67,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 20,
     "crit": 10,
     "addDamage": "-",
     "price": "340 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -82,12 +82,12 @@ export const flailWeaponsData = [
     "rank": "B",
     "usage": "2H",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 30,
     "crit": 10,
     "addDamage": "-",
     "price": "340 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -102,8 +102,8 @@ export const flailWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "7780 G",
-    "element": "打擊 魔法武器",
-    "effect": "橫掃命中+1"
+    "element": "魔法武器 打",
+    "effect": "宣言《薙ぎ払い(橫掃)》進行攻擊時，命中力判定+1"
   },
   {
     "name": "泰晤士鏈球",
@@ -112,13 +112,13 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "2H投",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 40,
     "crit": 10,
     "addDamage": "-",
     "price": "2400 G",
-    "element": "打擊",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "element": "打",
+    "effect": "附有10m餘長鎖，可近戰或投擲（握鎖尾射程固定10m，放手可享《スローイングⅡ》但無法收回）；攻擊1次後需消耗主動作拉回重整方可再次攻擊（若與〈テムスガルドのドック〉連結則改為1H投，並可用補助動作花5MP重裝）"
   },
   {
     "name": "旭日 (1H兩)",
@@ -127,12 +127,12 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 14,
-    "acc": -1,
+    "acc": "-1",
     "power": 24,
     "crit": 10,
     "addDamage": "-",
     "price": "1200 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -142,12 +142,12 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "2H",
     "req_str": 14,
-    "acc": -1,
+    "acc": "-1",
     "power": 34,
     "crit": 10,
     "addDamage": "-",
     "price": "1200 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -157,12 +157,12 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 28,
     "crit": 10,
     "addDamage": "-",
     "price": "1540 G",
-    "element": "打擊",
+    "element": "打",
     "effect": "攻擊後再次使用須主動作裝備"
   },
   {
@@ -172,28 +172,28 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "2H",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 38,
     "crit": 10,
     "addDamage": "-",
     "price": "1540 G",
-    "element": "打擊",
+    "element": "打",
     "effect": "攻擊後再次使用須主動作裝備"
   },
   {
     "name": "泰晤士鏈錘",
-    "nameJp": "テムスガルドのチェインハンマ",
+    "nameJp": "テムスガルドのチェインハンマー",
     "category": "連枷",
     "rank": "A",
     "usage": "2H投",
     "req_str": 22,
-    "acc": -1,
+    "acc": "-1",
     "power": 52,
     "crit": 10,
     "addDamage": "-",
     "price": "4800 G",
-    "element": "打擊",
-    "effect": ""
+    "element": "打",
+    "effect": "同〈テムスガルドのチェインボール〉系列鎖鏈與重整特性"
   },
   {
     "name": "蠍尾連枷",
@@ -202,12 +202,12 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "2H",
     "req_str": 27,
-    "acc": -1,
+    "acc": "-1",
     "power": 47,
     "crit": 10,
     "addDamage": "-",
     "price": "2600 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -217,22 +217,22 @@ export const flailWeaponsData = [
     "rank": "A",
     "usage": "1H",
     "req_str": 9,
-    "acc": -1,
+    "acc": "-1",
     "power": 19,
     "crit": 10,
     "addDamage": "-",
     "price": "1380 G",
-    "element": "打擊",
-    "effect": "特殊樂器，兩之棍子連接的打擊樂器"
+    "element": "打",
+    "effect": "特殊樂器，作為武器使用時生成「樂素：高揚 or 鎮靜」"
   },
   {
-    "name": "<雙頭連枷>",
+    "name": "雙頭連枷",
     "nameJp": "ダブルイール",
     "category": "連枷",
     "rank": "S",
     "usage": "1H",
     "req_str": 12,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "crit": 9,
     "addDamage": "-",
@@ -247,22 +247,22 @@ export const flailWeaponsData = [
     "rank": "S",
     "usage": "2H投",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 50,
     "crit": 10,
     "addDamage": "-",
     "price": "13000 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "同〈テムスガルドのチェインボール〉系列鎖鏈與重整特性"
   },
   {
-    "name": "<鏈球>",
+    "name": "鏈球",
     "nameJp": "ジェイルインパクト",
     "category": "連枷",
     "rank": "S",
     "usage": "1H",
     "req_str": 19,
-    "acc": -1,
+    "acc": "-1",
     "power": 29,
     "crit": 9,
     "addDamage": "-",
@@ -277,13 +277,13 @@ export const flailWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 24,
-    "acc": -1,
+    "acc": "-1",
     "power": 34,
     "crit": 9,
     "addDamage": "-",
     "price": "12000 G",
-    "element": "打",
-    "effect": "命中{分類:魔神}時該目標需用生命抵抗與裝備者的命中力抵抗，失敗則魔神跌倒，此外3分鐘(18R)迴避力-1，此效果不可累積"
+    "element": "魔法武器 打",
+    "effect": "命中「分類：魔神」時，目標須立刻進行以該次命中達成值為目標值的生命抵抗力判定，失敗則陷入「倒地」，且3分鐘(18回合)內迴避力判定-1（可累積）"
   },
   {
     "name": "泰晤士鏈甲手套",
@@ -292,22 +292,22 @@ export const flailWeaponsData = [
     "rank": "S",
     "usage": "2H投",
     "req_str": 28,
-    "acc": -1,
+    "acc": "-1",
     "power": 63,
     "crit": 10,
     "addDamage": "-",
     "price": "19500 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "同〈テムスガルドのチェインボール〉系列鎖鏈與重整特性"
   },
   {
-    "name": "<泰坦連枷>",
+    "name": "泰坦連枷",
     "nameJp": "タイタンフレイル",
     "category": "連枷",
     "rank": "S",
     "usage": "2H",
     "req_str": 32,
-    "acc": -1,
+    "acc": "-1",
     "power": 52,
     "crit": 9,
     "addDamage": "-",
@@ -327,7 +327,7 @@ export const flailWeaponsData = [
     "crit": 9,
     "addDamage": "+1",
     "price": "59000 G",
-    "element": "打 魔法武器",
+    "element": "魔法武器 打",
     "effect": ""
   },
   {
@@ -342,7 +342,7 @@ export const flailWeaponsData = [
     "crit": 9,
     "addDamage": "+3",
     "price": "59000 G",
-    "element": "打 魔法武器",
+    "element": "魔法武器 打",
     "effect": ""
   },
   {
@@ -357,8 +357,8 @@ export const flailWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "69000 G",
-    "element": "打 魔法武器",
-    "effect": "1回合消耗3MP可視為火屬性傷害+3"
+    "element": "魔法武器 打",
+    "effect": "1回合消耗3MP可視為炎屬性傷害+3"
   },
   {
     "name": "暴君",
@@ -372,7 +372,7 @@ export const flailWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "78000 G",
-    "element": "打 魔法武器",
+    "element": "魔法武器 打",
     "effect": ""
   }
 ];

@@ -31,8 +31,8 @@ export const staffWeaponsData = [
     "effect": "防護點+1"
   },
   {
-    "name": "支配者的仗",
-    "nameJp": "支配者の仗",
+    "name": "支配者之杖",
+    "nameJp": "支配の杖",
     "category": "杖",
     "rank": "B",
     "usage": "2H",
@@ -42,11 +42,11 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "+1",
     "price": "14840 G",
-    "element": "打，魔法武器",
-    "effect": "防護點+1，裝備此仗製作人偶時可無限次數已主動作下令"
+    "element": "魔法武器 打",
+    "effect": "防護點+1；裝備此杖並以【創造魔像】製作出的魔像，日後只要裝備同把杖並觸碰該魔像，即可消耗主動作不限次數變更命令"
   },
   {
-    "name": "伊夫立特之杖",
+    "name": "伊夫利特之髯",
     "nameJp": "イフリートの髭",
     "category": "杖",
     "rank": "B",
@@ -56,9 +56,9 @@ export const staffWeaponsData = [
     "power": 14,
     "crit": 12,
     "addDamage": "-",
-    "price": "500*次數",
-    "element": "打，魔法武器",
-    "effect": "最多可以使用12次魔力6的火球術，宣言特技無效"
+    "price": "500*次數 G",
+    "element": "魔法武器 打",
+    "effect": "內含2D次魔力6的【火球術】，消耗主動作唱出暗號即可發射（不可疊加宣言特技）"
   },
   {
     "name": "戰鬥法杖",
@@ -72,8 +72,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "+1",
     "price": "7500 G",
-    "element": "打，魔法武器",
-    "effect": "防護點+1，裝備此仗宣言\"複數行動\"時對象的迴避力與精神抵抗-1"
+    "element": "魔法武器 打",
+    "effect": "防護點+1；宣言《多重行動》進行近接攻擊時，目標對該攻擊的迴避力判定-1；若同時行使的魔法目標相同，目標對該魔法的精神抵抗力判定亦-1"
   },
   {
     "name": "瑪娜長杖",
@@ -87,8 +87,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "6800 G",
-    "element": "打，魔法武器",
-    "effect": "魔力+1"
+    "element": "魔法武器 打",
+    "effect": "裝備期間所有魔力+1"
   },
   {
     "name": "強能長杖",
@@ -102,11 +102,11 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "7000 G",
-    "element": "打，魔法武器",
-    "effect": "魔法傷害+2"
+    "element": "魔法武器 打",
+    "effect": "直接造成傷害的魔法傷害+2（【賦予武器】或對子彈施放魔動機術除外）"
   },
   {
-    "name": "菲斯塔羅森魔杖",
+    "name": "菲斯塔羅薩姆",
     "nameJp": "フィスタロッサム",
     "category": "杖",
     "rank": "A",
@@ -115,10 +115,10 @@ export const staffWeaponsData = [
     "acc": "+2",
     "power": 10,
     "crit": 12,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "16100 G",
-    "element": "打，魔法武器",
-    "effect": "特殊樂器，綠色Y字杖"
+    "element": "魔法武器 打",
+    "effect": "特殊樂器（綠色Y字杖）；作為樂器演奏可使「精神效果屬性」或「精神效果屬性(弱)」咒歌對魔動機角色生效"
   },
   {
     "name": "士官長杖",
@@ -132,8 +132,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "+1",
     "price": "15000 G",
-    "element": "打，魔法武器",
-    "effect": "防護點+1，裝備此仗宣言\"複數行動\"時對象的迴避力與精神抵抗-1"
+    "element": "魔法武器 打",
+    "effect": "防護點+1；宣言《多重行動》進行近接攻擊時，目標對該攻擊的迴避力判定-1；若同時行使的魔法目標相同，目標對該魔法的精神抵抗力判定亦-1"
   },
   {
     "name": "魔術師之杖",
@@ -147,8 +147,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "22500 G",
-    "element": "打，魔法武器",
-    "effect": "行使判定+2"
+    "element": "魔法武器 打",
+    "effect": "魔法行使判定+2"
   },
   {
     "name": "黑魔杖",
@@ -162,8 +162,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "22500 G",
-    "element": "打，魔法武器",
-    "effect": "魔法行使時的MP消耗-1"
+    "element": "魔法武器 打",
+    "effect": "行使魔法時的消耗MP-1（最低為1；《魔法擴大／＊＊》等倍增消耗時先減1再乘倍）"
   },
   {
     "name": "愛歐恩",
@@ -177,8 +177,8 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "+3",
     "price": "78000 G",
-    "element": "打，魔法武器",
-    "effect": "魔力+2，回合結束時MP-2"
+    "element": "魔法武器 打",
+    "effect": "需現有MP2點以上方可裝備；裝備期間所有魔力+2，但回合結束時自身MP受2點確定傷害"
   },
   {
     "name": "烏羅波羅斯",
@@ -192,7 +192,7 @@ export const staffWeaponsData = [
     "crit": 12,
     "addDamage": "+3",
     "price": "136000 G",
-    "element": "打，魔法武器",
-    "effect": "一天一次，宣言行使判定可透過消耗10MP重擲，重擲結果如果為9(含)以下的話可再次消耗10MP直到結果為10(含)以上為止"
+    "element": "魔法武器 打",
+    "effect": "每把每日限用1次。魔法行使判定擲出9以下時，可宣告消耗10MP重擲，且一旦宣告就必須持續消耗10MP重擲直到出目達10以上（中途放棄則判定自動失敗且不退還MP）"
   }
 ];

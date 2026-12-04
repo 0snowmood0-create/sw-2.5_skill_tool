@@ -1,7 +1,6 @@
-// SW2.5 非金屬鎧資料集 (共 24 筆)
 export const nonmetalArmorData = [
   {
-    "name": "<布甲>",
+    "name": "布甲",
     "nameJp": "クロースアーマー",
     "category": "非金屬鎧",
     "rank": "B",
@@ -13,7 +12,7 @@ export const nonmetalArmorData = [
     "effect": "拳鬥士可裝備"
   },
   {
-    "name": "<要害護甲>",
+    "name": "重點護具",
     "nameJp": "ポイントガード",
     "category": "非金屬鎧",
     "rank": "B",
@@ -25,7 +24,7 @@ export const nonmetalArmorData = [
     "effect": "拳鬥士專用，舞鬥士可用"
   },
   {
-    "name": "<軟皮甲>",
+    "name": "軟皮甲",
     "nameJp": "ソフトレザー",
     "category": "非金屬鎧",
     "rank": "B",
@@ -37,7 +36,7 @@ export const nonmetalArmorData = [
     "effect": ""
   },
   {
-    "name": "<硬皮甲>",
+    "name": "硬皮甲",
     "nameJp": "ハードレザー",
     "category": "非金屬鎧",
     "rank": "B",
@@ -49,67 +48,67 @@ export const nonmetalArmorData = [
     "effect": ""
   },
   {
-    "name": "瑪娜外套",
+    "name": "魔力外衣",
     "nameJp": "マナコート",
     "category": "非金屬鎧",
     "rank": "B",
     "req_str": 1,
     "evasion": "-",
     "defense": 0,
-    "price": "28000 G",
+    "price": "28,000 G",
     "element": "魔法武具",
-    "effect": "根據裝備者的智力加值強化防護點，上限6"
+    "effect": "根據裝備者的智力獎勵值強化防護點，上限 6"
   },
   {
-    "name": "瑪娜外套+",
+    "name": "魔力外衣加強版",
     "nameJp": "マナコートプラス",
     "category": "非金屬鎧",
     "rank": "B",
     "req_str": 1,
     "evasion": "-",
     "defense": 0,
-    "price": "52000 G",
+    "price": "52,000 G",
     "element": "魔法武具",
-    "effect": "根據裝備者的智力加值強化防護點，上限8"
+    "effect": "根據裝備者的智力獎勵值強化防護點，上限 8"
   },
   {
-    "name": "ミモレの布鎧",
+    "name": "米莫雷布鎧",
     "nameJp": "ミモレの布鎧",
     "category": "非金屬鎧",
     "rank": "B",
     "req_str": 2,
     "evasion": "-",
     "defense": 2,
-    "price": "6000 G",
+    "price": "6,000 G",
     "element": "魔法武具",
-    "effect": "拳鬥士可裝備，如果雙手無拿任何物品迴避+2"
+    "effect": "拳鬥士可裝備，若雙手空手（未持任何物品）迴避力判定 +2"
   },
   {
-    "name": "荊袍",
+    "name": "荊棘長袍",
     "nameJp": "荊のローブ",
     "category": "非金屬鎧",
     "rank": "B",
     "req_str": 2,
     "evasion": "-",
     "defense": 2,
-    "price": "40000 G",
+    "price": "40,000 G",
     "element": "魔法武具",
-    "effect": "對裝備者進行攻擊的人會立刻受到「射程：接觸」的「2Ｄ」"
+    "effect": "對裝備者進行近戰攻擊或接觸魔法者，立即受到「射程：接觸」的「2D」魔法傷害"
   },
   {
-    "name": "戰鬥女僕/管家服",
-    "nameJp": "コンバットメイド/バトラースーツ",
+    "name": "戰鬥女僕／執事服",
+    "nameJp": "コンバットメイド／バトラースーツ",
     "category": "非金屬鎧",
     "rank": "B",
     "req_str": 10,
     "evasion": "+1",
     "defense": 0,
-    "price": "24000 G",
+    "price": "24,000 G",
     "element": "魔法武具",
-    "effect": "拳鬥士可裝備，魔法傷害-3"
+    "effect": "拳鬥士可裝備，魔法傷害 -3"
   },
   {
-    "name": "<方綸大衣>",
+    "name": "芳綸外套",
     "nameJp": "アラミドコート",
     "category": "非金屬鎧",
     "rank": "A",
@@ -121,171 +120,171 @@ export const nonmetalArmorData = [
     "effect": "拳鬥士可裝備，舞鬥士可用"
   },
   {
-    "name": "<護胸皮甲>",
+    "name": "胸甲",
     "nameJp": "ブレストアーマー",
     "category": "非金屬鎧",
     "rank": "A",
     "req_str": 10,
     "evasion": "-",
     "defense": 5,
-    "price": "1000 G",
+    "price": "1,000 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "<骨甲>",
+    "name": "骨骼背心",
     "nameJp": "ボーンベスト",
     "category": "非金屬鎧",
     "rank": "A",
     "req_str": 16,
     "evasion": "-",
     "defense": 6,
-    "price": "2100 G",
+    "price": "2,100 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "ミモレの上質布鎧",
+    "name": "米莫雷上等布鎧",
     "nameJp": "ミモレの上質布鎧",
     "category": "非金屬鎧",
     "rank": "A",
     "req_str": 6,
     "evasion": "+1",
     "defense": 2,
-    "price": "12000 G",
+    "price": "12,000 G",
     "element": "魔法武具",
-    "effect": "拳鬥士可裝備，如果雙手無拿任何物品迴避+2"
+    "effect": "拳鬥士可裝備，若雙手空手（未持任何物品）迴避力判定 +2"
   },
   {
-    "name": "〈防風披肩〉",
-    "nameJp": "風切リのサーコト",
+    "name": "切風罩袍",
+    "nameJp": "風切りのサーコート",
     "category": "非金屬鎧",
     "rank": "A",
     "req_str": 12,
     "evasion": "+1",
     "defense": 3,
-    "price": "10500 G",
+    "price": "10,500 G",
     "element": "魔法武具",
-    "effect": "1天1次，受到風屬性的攻擊或是效果對象時，能夠必定迴避。"
+    "effect": "1 日 1 次，受到風屬性的攻擊或效果對象時，能夠必定迴避。"
   },
   {
-    "name": "羽衣皮甲",
-    "nameJp": "ファインレザ-",
+    "name": "精製皮甲",
+    "nameJp": "ファインレザー",
     "category": "非金屬鎧",
     "rank": "S",
     "req_str": 6,
     "evasion": "+1",
     "defense": 4,
-    "price": "2440 G",
+    "price": "2,440 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "毛皮甲",
+    "name": "山貓背心",
     "nameJp": "リュンクスベスト",
     "category": "非金屬鎧",
     "rank": "S",
     "req_str": 8,
     "evasion": "+2",
     "defense": 3,
-    "price": "2750 G",
+    "price": "2,750 G",
     "element": "-",
     "effect": "拳鬥士專用"
   },
   {
-    "name": "虎皮披風",
-    "nameJp": "タイガ-バンド",
+    "name": "虎紋束甲",
+    "nameJp": "タイガーバンド",
     "category": "非金屬鎧",
     "rank": "S",
     "req_str": 10,
     "evasion": "+1",
     "defense": 5,
-    "price": "3600 G",
+    "price": "3,600 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "鱗甲",
+    "name": "龍鱗甲",
     "nameJp": "ドラゴンスケイル",
     "category": "非金屬鎧",
     "rank": "S",
     "req_str": 14,
     "evasion": "+1",
     "defense": 6,
-    "price": "4500 G",
+    "price": "4,500 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "ミモレの極上布鎧",
+    "name": "米莫雷極品布鎧",
     "nameJp": "ミモレの極上布鎧",
     "category": "非金屬鎧",
     "rank": "S",
     "req_str": 6,
     "evasion": "+2",
     "defense": 2,
-    "price": "24000 G",
+    "price": "24,000 G",
     "element": "魔法武具",
-    "effect": "拳鬥士可裝備，如果雙手無拿任何物品迴避+2"
+    "effect": "拳鬥士可裝備，若雙手空手（未持任何物品）迴避力判定 +2"
   },
   {
-    "name": "アストラルガード",
+    "name": "星界護甲",
     "nameJp": "アストラルガード",
     "category": "非金屬鎧",
     "rank": "SS",
     "req_str": 6,
     "evasion": "+1",
     "defense": 7,
-    "price": "34000 G",
+    "price": "34,000 G",
     "element": "魔法武具",
-    "effect": "魔法傷害-3"
+    "effect": "魔法傷害 -3"
   },
   {
-    "name": "サイレントクローク",
+    "name": "無聲斗篷",
     "nameJp": "サイレントクローク",
     "category": "非金屬鎧",
     "rank": "SS",
     "req_str": 11,
     "evasion": "+1",
     "defense": 8,
-    "price": "38000 G",
+    "price": "38,000 G",
     "element": "魔法武具",
-    "effect": "隱密判定+2"
+    "effect": "隱密判定 +2"
   },
   {
-    "name": "アラバスタシェル",
+    "name": "雪花石膏甲",
     "nameJp": "アラバスタシェル",
     "category": "非金屬鎧",
     "rank": "SS",
     "req_str": 14,
     "evasion": "+1",
     "defense": 9,
-    "price": "41000 G",
+    "price": "41,000 G",
     "element": "魔法武具",
     "effect": ""
   },
   {
-    "name": "フェニックスクローク",
+    "name": "鳳凰斗篷",
     "nameJp": "フェニックスクローク",
     "category": "非金屬鎧",
     "rank": "SS",
     "req_str": 17,
     "evasion": "+2",
     "defense": 8,
-    "price": "45000 G",
+    "price": "45,000 G",
     "element": "魔法武具",
     "effect": "拳鬥士專用"
   },
   {
-    "name": "ディバインスキン",
+    "name": "神聖外皮",
     "nameJp": "ディバインスキン",
     "category": "非金屬鎧",
     "rank": "SS",
     "req_str": 18,
     "evasion": "+1",
     "defense": 10,
-    "price": "52000 G",
+    "price": "52,000 G",
     "element": "魔法武具",
-    "effect": "精神抵抗+2"
+    "effect": "精神抵抗力判定 +2"
   }
 ];

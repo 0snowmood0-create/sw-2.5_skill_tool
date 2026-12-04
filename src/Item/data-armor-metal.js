@@ -1,7 +1,7 @@
 // SW2.5 金屬鎧資料集 (共 20 筆)
 export const metalArmorData = [
   {
-    "name": "板金鎧外衣",
+    "name": "板條甲",
     "nameJp": "スプリントアーマー",
     "category": "金屬鎧",
     "rank": "B",
@@ -32,33 +32,33 @@ export const metalArmorData = [
     "req_str": 21,
     "evasion": -2,
     "defense": 7,
-    "price": "1200 G",
+    "price": "1,200 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "野戰甲",
+    "name": "全身板甲",
     "nameJp": "スーツアーマー",
     "category": "金屬鎧",
     "rank": "B",
     "req_str": 24,
     "evasion": -3,
     "defense": 8,
-    "price": "2500 G",
+    "price": "2,500 G",
     "element": "-",
-    "effect": "不可全力移動、靈巧-6"
+    "effect": "不可全力移動、靈巧度 -6"
   },
   {
-    "name": "バルザの魔仕鎧",
-    "nameJp": "バルザの魔仕鎧",
+    "name": "巴爾札的魔仕鎧",
+    "nameJp": "バルザーの魔仕鎧",
     "category": "金屬鎧",
     "rank": "B",
     "req_str": 16,
     "evasion": "-",
     "defense": 6,
-    "price": "8000 G",
+    "price": "8,000 G",
     "element": "魔法武具",
-    "effect": "當魔封劍命中時存魔力，可解放回HP",
+    "effect": "當〈魔封劍〉命中時蓄積魔力，可解放回復 1 體 HP",
     "subTable": [
       {
         "storedMana": 1,
@@ -79,88 +79,88 @@ export const metalArmorData = [
     ]
   },
   {
-    "name": "ドントレシアの堅忍鎧",
+    "name": "頓特雷西亞的堅忍鎧",
     "nameJp": "ドントレシアの堅忍鎧",
     "category": "金屬鎧",
     "rank": "B",
     "req_str": 20,
     "evasion": "-",
     "defense": 6,
-    "price": "12700 G",
+    "price": "12,700 G",
     "element": "魔法武具",
-    "effect": "每當受到傷害防護點+2，當回到裝備者的回合時，或受到傷害0的物理攻擊後，追加防護點歸0"
+    "effect": "每當受到物理傷害時防護點 +2；回到裝備者回合時，或受到 0 點物理傷害後，追加防護點歸 0"
   },
   {
-    "name": "銅片甲",
+    "name": "鋼護甲",
     "nameJp": "スティールガード",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 12,
     "evasion": "-",
     "defense": 5,
-    "price": "1600 G",
+    "price": "1,600 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "環甲",
+    "name": "札甲",
     "nameJp": "ラメラーアーマー",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 15,
     "evasion": "-",
     "defense": 6,
-    "price": "2400 G",
+    "price": "2,400 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "板金鎖子甲",
+    "name": "布里甘丁甲",
     "nameJp": "ブリガンディ",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 18,
     "evasion": -1,
     "defense": 7,
-    "price": "3800 G",
+    "price": "3,800 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "劍刃外套",
+    "name": "板片外衣",
     "nameJp": "コート・オブ・プレート",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 24,
     "evasion": -2,
     "defense": 8,
-    "price": "6100 G",
+    "price": "6,100 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "輕裝野戰甲",
+    "name": "要塞重甲",
     "nameJp": "フォートレス",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 27,
     "evasion": -3,
     "defense": 9,
-    "price": "8200 G",
+    "price": "8,200 G",
     "element": "-",
     "effect": ""
   },
   {
-    "name": "ドントレシアの堅忍大鎧",
+    "name": "頓特雷西亞的堅忍大鎧",
     "nameJp": "ドントレシアの堅忍大鎧",
     "category": "金屬鎧",
     "rank": "A",
     "req_str": 21,
     "evasion": "-",
     "defense": 8,
-    "price": "26400 G",
+    "price": "26,400 G",
     "element": "魔法武具",
-    "effect": "每當受到傷害防護點+2，當回到裝備者的回合時，或受到傷害0的物理攻擊後，追加防護點歸0"
+    "effect": "每當受到物理傷害時防護點 +2；回到裝備者回合時，或受到 0 點物理傷害後，追加防護點歸 0"
   },
   {
     "name": "秘銀鎖子甲",
@@ -170,7 +170,7 @@ export const metalArmorData = [
     "req_str": 10,
     "evasion": "-",
     "defense": 7,
-    "price": "6000 G",
+    "price": "6,000 G",
     "element": "-",
     "effect": "銀製"
   },
@@ -182,80 +182,80 @@ export const metalArmorData = [
     "req_str": 17,
     "evasion": -1,
     "defense": 9,
-    "price": "11000 G",
+    "price": "11,000 G",
     "element": "-",
     "effect": ""
   },
   {
     "name": "秘銀板甲",
-    "nameJp": "ミスリルプルート",
+    "nameJp": "ミスリルプレート",
     "category": "金屬鎧",
     "rank": "S",
     "req_str": 24,
     "evasion": -2,
     "defense": 11,
-    "price": "23000 G",
+    "price": "23,000 G",
     "element": "-",
     "effect": "銀製"
   },
   {
-    "name": "バワードブレーシ",
-    "nameJp": "バワードブレーシ",
+    "name": "動力板甲",
+    "nameJp": "パワードプレーツ",
     "category": "金屬鎧",
     "rank": "S",
     "req_str": 27,
     "evasion": -3,
     "defense": 9,
-    "price": "8200 G",
+    "price": "8,200 G",
     "element": "魔法武具",
-    "effect": "執行迴避判定時。得知結果後透過-3MP，獲得迴避+1，一次迴避一次"
+    "effect": "執行迴避判定時，得知結果後消耗 3 MP，獲得迴避力判定 +1（每次迴避限 1 次）"
   },
   {
-    "name": "ドントレシアの堅忍甲鎧",
-    "nameJp": "ドントレシアの堅忍甲鎧",
+    "name": "頓特雷西亞的堅忍甲冑",
+    "nameJp": "ドントレシアの堅忍甲冑",
     "category": "金屬鎧",
     "rank": "S",
     "req_str": 21,
     "evasion": "-",
     "defense": 8,
-    "price": "26400 G",
+    "price": "26,400 G",
     "element": "魔法武具",
-    "effect": "每當受到傷害防護點+2，當回到裝備者的回合時，或受到傷害0的物理攻擊後，追加防護點歸0"
+    "effect": "每當受到物理傷害時防護點 +2；回到裝備者回合時，或受到 0 點物理傷害後，追加防護點歸 0"
   },
   {
-    "name": "マナタイトフレーム",
+    "name": "魔導晶框鎧",
     "nameJp": "マナタイトフレーム",
     "category": "金屬鎧",
     "rank": "SS",
     "req_str": 18,
     "evasion": "-",
     "defense": 11,
-    "price": "62000 G",
+    "price": "62,000 G",
     "element": "魔法武具",
     "effect": ""
   },
   {
-    "name": "アンチアークィバス",
+    "name": "抗火槍重鎧",
     "nameJp": "アンチアークィバス",
     "category": "金屬鎧",
     "rank": "SS",
     "req_str": 23,
     "evasion": "-",
     "defense": 12,
-    "price": "79000 G",
+    "price": "79,000 G",
     "element": "魔法武具",
-    "effect": "槍械所造成的傷害-5"
+    "effect": "槍械所造成的傷害 -5"
   },
   {
-    "name": "帝國之鎧",
+    "name": "帝皇重甲",
     "nameJp": "インペリアル",
     "category": "金屬鎧",
     "rank": "SS",
     "req_str": 30,
     "evasion": -1,
     "defense": 14,
-    "price": "100000 G",
+    "price": "100,000 G",
     "element": "魔法武具",
-    "effect": "毒、疾病、詛咒、精神效果屬性以外的魔法傷害減少３點。"
+    "effect": "毒、疾病、詛咒、精神效果屬性以外的魔法傷害減少 3 點。"
   }
 ];

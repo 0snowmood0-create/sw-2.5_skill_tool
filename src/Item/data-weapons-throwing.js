@@ -39,7 +39,7 @@ export const throwingWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 1,
-    "acc": 1,
+    "acc": "+1",
     "power": 6,
     "range": "10m",
     "crit": 12,
@@ -103,7 +103,7 @@ export const throwingWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 6,
-    "acc": 1,
+    "acc": "+1",
     "power": 11,
     "range": "10m",
     "crit": 12,
@@ -119,7 +119,7 @@ export const throwingWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 5,
-    "acc": -1,
+    "acc": "-1",
     "power": 10,
     "range": "10m",
     "crit": 10,
@@ -151,7 +151,7 @@ export const throwingWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 15,
     "range": "10m",
     "crit": 10,
@@ -173,7 +173,7 @@ export const throwingWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "200 G",
-    "element": "刃魔法武器",
+    "element": "魔法武器 刃",
     "effect": "暗處發微弱的光"
   },
   {
@@ -215,7 +215,7 @@ export const throwingWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 20,
     "range": "10m",
     "crit": 10,
@@ -279,7 +279,7 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 1,
-    "acc": 1,
+    "acc": "+1",
     "power": 6,
     "range": "20m",
     "crit": 10,
@@ -359,14 +359,14 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "2H投",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 40,
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
     "price": "2400 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "三叉戟",
@@ -375,7 +375,7 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 12,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "range": "10m",
     "crit": 10,
@@ -391,7 +391,7 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 17,
-    "acc": -1,
+    "acc": "-1",
     "power": 27,
     "range": "20m",
     "crit": 10,
@@ -407,14 +407,14 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "2H投",
     "req_str": 22,
-    "acc": -1,
+    "acc": "-1",
     "power": 52,
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
     "price": "4800 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "帶狀水氣球",
@@ -455,7 +455,7 @@ export const throwingWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 7,
-    "acc": -1,
+    "acc": "-1",
     "power": 17,
     "range": "20m",
     "crit": 10,
@@ -545,7 +545,7 @@ export const throwingWeaponsData = [
     "effect": ""
   },
   {
-    "name": "<穿刺短劍>",
+    "name": "穿刺短劍",
     "nameJp": "ピアシング",
     "category": "投擲",
     "rank": "S",
@@ -561,7 +561,7 @@ export const throwingWeaponsData = [
     "effect": ""
   },
   {
-    "name": "<秘銀飛鏢>",
+    "name": "秘銀飛鏢",
     "nameJp": "ミスリルダート",
     "category": "投擲",
     "rank": "S",
@@ -577,7 +577,7 @@ export const throwingWeaponsData = [
     "effect": "銀製"
   },
   {
-    "name": "<擲斧>",
+    "name": "擲斧",
     "nameJp": "ハチェット",
     "category": "投擲",
     "rank": "S",
@@ -593,13 +593,13 @@ export const throwingWeaponsData = [
     "effect": ""
   },
   {
-    "name": "<騎兵鏢槍>",
+    "name": "騎兵鏢槍",
     "nameJp": "アザガイ",
     "category": "投擲",
     "rank": "S",
     "usage": "1H投",
     "req_str": 13,
-    "acc": -1,
+    "acc": "-1",
     "power": 28,
     "range": "20m",
     "crit": 10,
@@ -615,17 +615,17 @@ export const throwingWeaponsData = [
     "rank": "S",
     "usage": "2H投",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 50,
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
     "price": "13000 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
   },
   {
-    "name": "<重型斧>",
+    "name": "重型斧",
     "nameJp": "フランチェスカ",
     "category": "投擲",
     "rank": "S",
@@ -647,14 +647,14 @@ export const throwingWeaponsData = [
     "rank": "S",
     "usage": "2H投",
     "req_str": 28,
-    "acc": -1,
+    "acc": "-1",
     "power": 63,
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
     "price": "19500 G",
     "element": "打",
-    "effect": "攻擊後再次使用須主動作裝備"
+    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "密銀袖刀",
@@ -663,7 +663,7 @@ export const throwingWeaponsData = [
     "rank": "S",
     "usage": "1H投",
     "req_str": 3,
-    "acc": 1,
+    "acc": "+1",
     "power": 18,
     "range": "20m",
     "crit": 12,
@@ -679,7 +679,7 @@ export const throwingWeaponsData = [
     "rank": "S",
     "usage": "1H投",
     "req_str": 8,
-    "acc": -1,
+    "acc": "-1",
     "power": 23,
     "range": "20m",
     "crit": 10,
@@ -743,7 +743,7 @@ export const throwingWeaponsData = [
     "rank": "S",
     "usage": "1H投",
     "req_str": 19,
-    "acc": -1,
+    "acc": "-1",
     "power": 34,
     "range": "20m",
     "crit": 10,
@@ -769,7 +769,7 @@ export const throwingWeaponsData = [
     "effect": ""
   },
   {
-    "name": "トランクディバイダー",
+    "name": "軀幹分割者",
     "nameJp": "トランクディバイダー",
     "category": "投擲",
     "rank": "S",
@@ -798,7 +798,7 @@ export const throwingWeaponsData = [
     "addDamage": "+1",
     "price": "61000 G",
     "element": "魔法武器 刃",
-    "effect": "1天一次投擲時賦予雷屬性(自動發動)"
+    "effect": "每日首次投擲攻擊時傷害轉為雷屬性魔法傷害（不可製成妖精武器）"
   },
   {
     "name": "利馬·霍克",
@@ -823,7 +823,7 @@ export const throwingWeaponsData = [
     "rank": "SS",
     "usage": "1H投",
     "req_str": 8,
-    "acc": -1,
+    "acc": "-1",
     "power": 33,
     "range": "20m",
     "crit": 9,
@@ -862,10 +862,10 @@ export const throwingWeaponsData = [
     "addDamage": "+1",
     "price": "75000 G",
     "element": "魔法武器 刃",
-    "effect": "會自動回歸 純能量武器+2/消費MP1"
+    "effect": "會自動回歸；純能量武器+2／消費MP1"
   },
   {
-    "name": "省判之斧",
+    "name": "審判之斧",
     "nameJp": "ジャッジメントアックス",
     "category": "投擲",
     "rank": "SS",

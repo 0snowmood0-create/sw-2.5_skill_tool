@@ -223,7 +223,7 @@ export const axeWeaponsData = [
     "addDamage": "-",
     "price": "2480 G",
     "element": "刃",
-    "effect": "纏住敵人的武器使其掉落，用此武器執行命中判定時，可宣言瞄準對方武器，此時命中判定-2，對象限於裝備武器者為限，且傷害-4"
+    "effect": "纏住敵人的武器使其掉落；命中判定時可宣言瞄準敵人武器（命中-2），命中時可將敵方手持武器纏落地面；若對象為魔物且使用非天生武器，則該攻擊方式打擊點-4"
   },
   {
     "name": "戰戟 (揮2H)",
@@ -328,7 +328,7 @@ export const axeWeaponsData = [
     "addDamage": "-",
     "price": "5900 G",
     "element": "刃",
-    "effect": "由2H改為1H兩用法時1回合迴避+1"
+    "effect": "由2H切換回1H兩時，直到下次自身回合開始前迴避力判定+1"
   },
   {
     "name": "伸縮斧 (2H)",
@@ -343,7 +343,7 @@ export const axeWeaponsData = [
     "addDamage": "-",
     "price": "5900 G",
     "element": "刃",
-    "effect": "由1H兩改為2H用法時1回合命中+1"
+    "effect": "由1H兩切換為2H的回合命中力判定+1"
   },
   {
     "name": "秘銀斧 (1H兩)",
@@ -427,13 +427,13 @@ export const axeWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 17,
-    "acc": 1,
+    "acc": "+1",
     "power": 42,
     "crit": 11,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "26000 G",
-    "element": "刃，魔法武器",
-    "effect": "以自己的生命力來交換威力提升，切換傷害時需用\"魔法文明語下指令\""
+    "element": "魔法武器 刃",
+    "effect": "消耗5點HP並以魔法文明語唱出暗號，可在10秒(1回合)內提升至威力52"
   },
   {
     "name": "死神鐮刀 (2H（-5HP))",
@@ -442,13 +442,13 @@ export const axeWeaponsData = [
     "rank": "S",
     "usage": "2H（-5HP)",
     "req_str": 17,
-    "acc": 1,
+    "acc": "+1",
     "power": 52,
     "crit": 11,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "26000 G",
-    "element": "刃，魔法武器",
-    "effect": "以自己的生命力來交換威力提升，切換傷害時需用\"魔法文明語下指令\""
+    "element": "魔法武器 刃",
+    "effect": "消耗5點HP並以魔法文明語唱出暗號，可在10秒(1回合)內提升至威力52"
   },
   {
     "name": "利馬·霍克",
@@ -462,7 +462,7 @@ export const axeWeaponsData = [
     "crit": 11,
     "addDamage": "+3",
     "price": "50000 G",
-    "element": "魔法武器　刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -472,13 +472,13 @@ export const axeWeaponsData = [
     "rank": "SS",
     "usage": "振2H",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 55,
     "crit": 11,
     "addDamage": "-",
     "price": "64000 G",
-    "element": "魔法武器，刃 銀製",
-    "effect": "習得左右開弓者可用此武器攻擊兩次"
+    "element": "魔法武器 刃 銀製",
+    "effect": "可作為2H武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把1H武器，分別以振與突各攻擊1次，且追加傷害皆+5"
   },
   {
     "name": "烏爾戈什 (突2H)",
@@ -487,13 +487,13 @@ export const axeWeaponsData = [
     "rank": "SS",
     "usage": "突2H",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 50,
     "crit": 10,
     "addDamage": "-",
     "price": "64000 G",
-    "element": "魔法武器，刃 銀製",
-    "effect": "習得左右開弓者可用此武器攻擊兩次"
+    "element": "魔法武器 刃 銀製",
+    "effect": "可作為2H武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把1H武器，分別以振與突各攻擊1次，且追加傷害皆+5"
   },
   {
     "name": "阿加哈斯特 (振2H)",
@@ -507,7 +507,7 @@ export const axeWeaponsData = [
     "crit": 11,
     "addDamage": "+3",
     "price": "65000 G",
-    "element": "魔法武器　刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -522,7 +522,7 @@ export const axeWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "65000 G",
-    "element": "魔法武器　刃",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -532,12 +532,12 @@ export const axeWeaponsData = [
     "rank": "SS",
     "usage": "2H",
     "req_str": 40,
-    "acc": -1,
+    "acc": "-1",
     "power": 90,
     "crit": 11,
     "addDamage": "+3",
     "price": "83000 G",
-    "element": "魔法武器　刃",
+    "element": "魔法武器 刃",
     "effect": ""
   }
 ];

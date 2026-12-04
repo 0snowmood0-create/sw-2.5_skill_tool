@@ -64,12 +64,12 @@ export const crossbowWeaponsData = [
     "crit": 10,
     "addDamage": "+2",
     "price": "7280 G",
-    "element": "魔法武器，刃",
-    "effect": "克制傷+2(動物幻獸)",
+    "element": "魔法武器 刃",
+    "effect": "克制傷+2（動物、幻獸）",
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {
-    "name": "<隨身十字弓>",
+    "name": "隨身十字弓",
     "nameJp": "ボウガン",
     "category": "十字弓",
     "rank": "A",
@@ -86,20 +86,20 @@ export const crossbowWeaponsData = [
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {
-    "name": "<連弩>",
-    "nameJp": "リビータクロスボウ",
+    "name": "連弩",
+    "nameJp": "リピータークロスボウ",
     "category": "十字弓",
     "rank": "A",
     "usage": "2H",
     "req_str": 5,
-    "acc": -1,
+    "acc": "-1",
     "power": 10,
     "range": "20m",
     "crit": 10,
     "addDamage": "±0",
     "price": "1600 G",
     "element": "刃",
-    "effect": "一次可最高連射4之箭以右表決定命中幾支箭，一次輔助動作可裝4之箭，不可用狙擊",
+    "effect": "一次可裝填最多4支太矢並同時連射（不可用《狙擊》）；命中判定僅擲1次，依超過目標迴避達成值的幅度決定命中支數（+1~+2中1支、+3~+5中2支、+6~+9中3支、+10以上中4支）",
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]",
     "subTable": [
       {
@@ -121,7 +121,7 @@ export const crossbowWeaponsData = [
     ]
   },
   {
-    "name": "<強弩>",
+    "name": "強弩",
     "nameJp": "アーバレスト",
     "category": "十字弓",
     "rank": "A",
@@ -151,12 +151,12 @@ export const crossbowWeaponsData = [
     "addDamage": "+2",
     "price": "1880 G",
     "element": "刃",
-    "effect": "特殊樂器",
+    "effect": "特殊樂器（作為武器使用時生成樂素：魅惑）",
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {
-    "name": "<組合十字弓>",
-    "nameJp": "ティム",
+    "name": "組合十字弓",
+    "nameJp": "ティムノ",
     "category": "十字弓",
     "rank": "A",
     "usage": "2H",
@@ -172,13 +172,13 @@ export const crossbowWeaponsData = [
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {
-    "name": "<機械十字弓>",
-    "nameJp": "クレインクィン",
+    "name": "機械十字弓",
+    "nameJp": "クレインウィン",
     "category": "十字弓",
     "rank": "A",
     "usage": "2H",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 50,
     "range": "40m",
     "crit": 11,
@@ -202,7 +202,7 @@ export const crossbowWeaponsData = [
     "addDamage": "±0",
     "price": "4800 G",
     "element": "刃",
-    "effect": "一次可最高連射4之箭，或是一次12之箭以右表決定命中幾支箭，一次輔助動作可裝12之箭，不可用狙擊，當使用12之箭時命中判定+2，但最多只會命中4支箭",
+    "effect": "最多可裝填12支太矢；可選擇發射「最多4支」或「12支全彈發射（命中+2，但最多仍只命中4支）」，不可用《狙擊》",
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]",
     "subTable": [
       {
@@ -225,7 +225,7 @@ export const crossbowWeaponsData = [
   },
   {
     "name": "戈爾斯弩",
-    "nameJp": "ゴーシフット",
+    "nameJp": "ゴーツフット",
     "category": "十字弓",
     "rank": "S",
     "usage": "2H",
@@ -234,7 +234,7 @@ export const crossbowWeaponsData = [
     "power": 32,
     "range": "50m",
     "crit": 10,
-    "addDamage": "±0",
+    "addDamage": "+1",
     "price": "3950 G",
     "element": "刃",
     "effect": "",
@@ -281,7 +281,7 @@ export const crossbowWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 50,
     "range": "50m",
     "crit": 10,
@@ -309,7 +309,7 @@ export const crossbowWeaponsData = [
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {
-    "name": "卡爾瓦里亞",
+    "name": "卡爾瓦利亞",
     "nameJp": "カルヴァリア",
     "category": "十字弓",
     "rank": "SS",
@@ -322,7 +322,7 @@ export const crossbowWeaponsData = [
     "addDamage": "+6",
     "price": "67000 G",
     "element": "魔法武器 刃",
-    "effect": "",
+    "effect": "可用補助動作在「十字弓形態（SS級武器）」與「盾牌形態（〈盾〉B級，防護點3）」之間變形",
     "categoryRule": "十字弓的追加傷害計算為[射手等級+武器固有的追加D]"
   },
   {

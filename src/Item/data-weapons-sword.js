@@ -297,12 +297,12 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "-",
     "price": "7660 G",
-    "element": "刃 魔法武器",
-    "effect": "識破命中魔物弱點(限命中個體)"
+    "element": "魔法武器 刃",
+    "effect": "攻擊命中魔物時，可識破該命中個體的弱點（限命中個體）"
   },
   {
-    "name": "狂戰士的劍",
-    "nameJp": "狂戰士の劍",
+    "name": "狂戰士之劍",
+    "nameJp": "バーサーカーソード",
     "category": "劍",
     "rank": "B",
     "usage": "2H",
@@ -311,9 +311,9 @@ export const swordWeaponsData = [
     "power": 27,
     "crit": 10,
     "addDamage": "-",
-    "price": "13000（非賣品)",
-    "element": "刃 魔法武器",
-    "effect": "<全力攻擊>的追加傷害+4，且如果宣言全力攻擊MP-5，否則MP-10，且此武器為詛咒武器，不可使用其他武器"
+    "price": "13000 G（非賣品）",
+    "element": "魔法武器 刃",
+    "effect": "詛咒武器（不可使用其他武器）；《全力攻擊》追加傷害+4；若宣言《全力攻擊》則MP-5，否則MP-10"
   },
   {
     "name": "飛針",
@@ -343,7 +343,7 @@ export const swordWeaponsData = [
     "addDamage": "-",
     "price": "620 G",
     "element": "刃",
-    "effect": "迴避+1，與盾的迴避加值不累積"
+    "effect": "迴避力判定+1（與盾牌的迴避加值不累積）"
   },
   {
     "name": "弗里沙細劍",
@@ -467,7 +467,7 @@ export const swordWeaponsData = [
   },
   {
     "name": "巴爾薩的魔封劍",
-    "nameJp": "バルザの魔封劍",
+    "nameJp": "バルザーの魔封剣",
     "category": "劍",
     "rank": "A",
     "usage": "1H",
@@ -477,11 +477,11 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "16000 G",
-    "element": "刃 魔法武器",
-    "effect": "有套裝效果"
+    "element": "魔法武器 刃",
+    "effect": "命中時蓄積魔力，可與〈バルザーの魔鎧／魔光盾〉搭配解放魔力效果"
   },
   {
-    "name": "破壊者",
+    "name": "破壞者",
     "nameJp": "デストロイヤー",
     "category": "劍",
     "rank": "A",
@@ -492,7 +492,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "15000 G",
-    "element": "刃 打擊 魔法武器",
+    "element": "魔法武器 刃 打",
     "effect": ""
   },
   {
@@ -610,10 +610,10 @@ export const swordWeaponsData = [
     "acc": "+1",
     "power": 30,
     "crit": 10,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "30000 G",
-    "element": "魔法武器，刃",
-    "effect": "爆擊時，傷害威力表+5，再爆擊持續累積到威力100"
+    "element": "魔法武器 刃",
+    "effect": "威力表發生暴擊（迴轉）時，參照威力表+5，再次暴擊持續+5（最高至威力100）"
   },
   {
     "name": "斬首刀 (2H)",
@@ -625,10 +625,10 @@ export const swordWeaponsData = [
     "acc": "+1",
     "power": 40,
     "crit": 10,
-    "addDamage": 1,
+    "addDamage": "+1",
     "price": "30000 G",
-    "element": "魔法武器，刃",
-    "effect": "爆擊時，傷害威力表+5，再爆擊持續累積到威力100"
+    "element": "魔法武器 刃",
+    "effect": "威力表發生暴擊（迴轉）時，參照威力表+5，再次暴擊持續+5（最高至威力100）"
   },
   {
     "name": "天使之羽",
@@ -642,7 +642,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "40000 G",
-    "element": "刃 魔法武器",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -657,7 +657,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "48000 G",
-    "element": "刃 魔法武器",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -672,7 +672,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+1",
     "price": "57000 G",
-    "element": "刃 魔法武器",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -687,7 +687,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "57000 G",
-    "element": "刃 魔法武器",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -702,7 +702,7 @@ export const swordWeaponsData = [
     "crit": 10,
     "addDamage": "+3",
     "price": "83000 G",
-    "element": "刃 魔法武器",
-    "effect": "使用後使用者- 5HP"
+    "element": "魔法武器 刃",
+    "effect": "使用後使用者HP-5"
   }
 ];

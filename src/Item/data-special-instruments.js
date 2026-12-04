@@ -1,152 +1,250 @@
-// SW2.5 特殊樂器資料集 (共 7 筆)
+// SW2.5 特殊樂器資料集 (統一格式版，共 13 筆)
 export const specialInstrumentsData = [
   {
-    "name": "鈸盾",
-    "nameJp": "シンバルシールド",
-    "category": "特殊樂器",
-    "usage": "1H",
-    "price": "1020 G",
-    "weaponOrArmorType": "盾A",
-    "attribute": "-",
-    "effect": "當成盾使用時可生成↺(迴避成功)或↷(迴避失敗)1個，演奏判定-4"
+    name: "鈸盾",
+    nameJp: "シンバルシールド",
+    isMagic: false,
+    category: "特殊樂器",
+    subCategory: "武具兼樂器",
+    rank: "A",
+    usage: "1H",
+    price: "1,020 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "當成盾使用時生成 ⤴ 或 ⤵ 樂素 1 個（演奏判定 -4）",
+    effect: "當成盾使用時可生成 ⤴（迴避成功）或 ⤵（迴避失敗）1 個，演奏判定 -4。",
+    specs: {
+      weaponOrArmorType: "盾A",
+      attribute: "-"
+    }
   },
   {
-    "name": "巴拉沙鈴",
-    "nameJp": "バラスマラカ",
-    "category": "特殊樂器",
-    "usage": "1H",
-    "price": "1360 G",
-    "weaponOrArmorType": "釘頭鎚A",
-    "attribute": "-",
-    "effect": "當成武器使用時可生成↺(命中成功)或↷(命中失敗)1個，演奏判定-4"
+    name: "巴拉沙鈴",
+    nameJp: "バラスマラカ",
+    isMagic: false,
+    category: "特殊樂器",
+    subCategory: "武具兼樂器",
+    rank: "A",
+    usage: "1H",
+    price: "1,360 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "當成武器使用時生成 ⤴ 或 ⤵ 樂素 1 個（演奏判定 -4）",
+    effect: "當成武器使用時可生成 ⤴（命中成功）或 ⤵（命中失敗）1 個，演奏判定 -4。",
+    specs: {
+      weaponOrArmorType: "釘頭鎚A",
+      attribute: "-"
+    }
   },
   {
-    "name": "打擊鏈球",
-    "nameJp": "パーカッションフレイル",
-    "category": "特殊樂器",
-    "usage": "1H",
-    "price": "1380 G",
-    "weaponOrArmorType": "連枷A",
-    "attribute": "-",
-    "effect": "當成武器使用時可生成↺(命中成功)或↷(命中失敗)1個，演奏判定-4"
+    name: "打擊鏈球",
+    nameJp: "パーカッションフレイル",
+    isMagic: false,
+    category: "特殊樂器",
+    subCategory: "武具兼樂器",
+    rank: "A",
+    usage: "1H",
+    price: "1,380 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "當成武器使用時生成 ⤴ 或 ⤵ 樂素 1 個（演奏判定 -4）",
+    effect: "當成武器使用時可生成 ⤴（命中成功）或 ⤵（命中失敗）1 個，演奏判定 -4。",
+    specs: {
+      weaponOrArmorType: "連枷A",
+      attribute: "-"
+    }
   },
   {
-    "name": "弦弓",
-    "nameJp": "ストリングボウ",
-    "category": "特殊樂器",
-    "usage": "2H",
-    "price": "1880 G",
-    "weaponOrArmorType": "十字弓A",
-    "attribute": "-",
-    "effect": "當成武器使用時可生成🤍1個"
+    name: "弦弓",
+    nameJp: "ストリングボウ",
+    isMagic: false,
+    category: "特殊樂器",
+    subCategory: "武具兼樂器",
+    rank: "A",
+    usage: "2H",
+    price: "1,880 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "當成武器使用時可生成 ♡ 樂素 1 個",
+    effect: "當成武器使用時可生成 ♡ 1 個。",
+    specs: {
+      weaponOrArmorType: "十字弓A",
+      attribute: "-"
+    }
   },
   {
-    "name": "樂素之魯特琴",
-    "nameJp": "樂素のリュート",
-    "category": "特殊樂器",
-    "usage": "2H",
-    "price": "9200 G",
-    "weaponOrArmorType": "-",
-    "attribute": "魔法武具",
-    "effect": "減少1個咒歌的條件或終律必要的樂素，有三種分別對應三種樂素"
+    name: "閃耀魯特琴",
+    nameJp: "煌めくリュート",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "魔法樂器",
+    rank: "-",
+    usage: "2H",
+    price: "3,600 G",
+    reputation: 12,
+    era: "現在",
+    shape: "琴身鑲嵌精緻金屬裝飾與寶石的魯特琴",
+    summary: "消耗 HP 或 MP 可額外生成或轉換樂素（《Age of Relic》擴充）",
+    effect: "以輔助動作宣告，在演奏咒歌生成樂素時可額外生成 1 個任意樂素，或將生成的其中 1 個樂素轉換為其他任意樂素（每次演奏限用 1 次）。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔法樂器"
+    }
   },
   {
-    "name": "音擊之華",
-    "nameJp": "フィスタロッサム",
-    "category": "特殊樂器",
-    "usage": "1H",
-    "price": "16100 G",
-    "weaponOrArmorType": "杖A",
-    "attribute": "魔法武具",
-    "effect": "當作樂器演奏可使『精神效果屬性』或『精神效果屬性(弱)』的咒歌對魔動機角色產生效果"
+    name: "樂素之魯特琴",
+    nameJp: "楽素のリュート",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "魔法樂器",
+    rank: "-",
+    usage: "2H",
+    price: "9,200 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "減免 1 個咒歌條件或終律必要的樂素",
+    effect: "減少 1 個咒歌的條件或終律必要的樂素，有三種分別對應三種樂素。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔法武具"
+    }
   },
   {
-    "name": "音樂貝殼",
-    "nameJp": "ミュージックシェル",
-    "category": "特殊樂器",
-    "usage": "2H",
-    "price": "16900 G",
-    "weaponOrArmorType": "-",
-    "attribute": "魔法武具",
-    "effect": "可追加1個生成的樂素"
+    name: "音擊之華",
+    nameJp: "フィスタロッサム",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "魔法樂器",
+    rank: "A",
+    usage: "1H",
+    price: "16,100 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "使精神效果屬性咒歌對魔動機角色產生效果",
+    effect: "當作樂器演奏可使『精神效果屬性』或『精神效果屬性(弱)』的咒歌對魔動機角色產生效果。",
+    specs: {
+      weaponOrArmorType: "杖A",
+      attribute: "魔法武具"
+    }
   },
   {
-    name: '◈〈魔鳴樂器〉',
-    nameJp: '◈〈魔鳴楽器〉',
-    category: '樂器/吟遊詩人',
-    subCategory: '特殊樂器（魔鳴樂器）',
+    name: "音樂貝殼",
+    nameJp: "ミュージックシェル",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "魔法樂器",
+    rank: "-",
+    usage: "2H",
+    price: "16,900 G",
+    reputation: null,
+    era: "-",
+    shape: "-",
+    summary: "可追加 1 個生成的樂素",
+    effect: "可追加 1 個生成的樂素。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔法武具"
+    }
+  },
+  {
+    name: "魔鳴樂器",
+    nameJp: "魔鳴楽器",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "特殊樂器（魔鳴樂器）",
+    rank: "-",
+    usage: "-",
+    price: "200 G～",
     reputation: 0,
-    shape: '各式各樣',
-    era: '魔動機文明',
-    price: '200 G ～',
-    summary: '演奏需要消耗 MP',
-    effect:
-      '【知名度】0｜【分類】特殊樂器（魔鳴樂器）｜【時代】魔動機文明｜【形狀】各式各樣\n' +
-      '這類樂器每 10 秒（1 輪）（若在戰鬥中則於行動順序開始時）必須消耗「1」點 MP 才能進行演奏。'
+    era: "魔動機文明",
+    shape: "各式各樣",
+    summary: "演奏每輪需要消耗 1 點 MP",
+    effect: "這類樂器每 10 秒（1 輪）（若在戰鬥中則於行動順序開始時）必須消耗「1」點 MP 才能進行演奏。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔鳴樂器"
+    }
   },
   {
-    name: '◈〈吶喊弦琴〉',
-    nameJp: '◈〈叫びのストリング〉',
-    category: '樂器/吟遊詩人',
-    subCategory: '特殊樂器（魔鳴樂器）',
+    name: "吶喊弦琴",
+    nameJp: "叫びのストリング",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "特殊樂器（魔鳴樂器）",
+    rank: "-",
+    usage: "2H",
+    price: "3,000 G",
     reputation: 10,
-    shape: '附有共鳴箱與琴頸、張有琴弦的撥弦樂器',
-    era: '魔動機文明',
-    price: '3,000 G',
-    summary: '對應樂素 [⤴]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10',
-    effect:
-      '【知名度】10｜【對應樂素】⤴｜【時代】魔動機文明｜【形狀】附有共鳴箱與琴頸、張有琴弦的撥弦樂器\n' +
-      '每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n' +
-      '・演奏基礎樂素或追加樂素包含「⤴」的咒歌，以及消耗「⤴」的終律時，演奏判定獲得 +1 獎勵修正。\n' +
-      '・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。'
+    era: "魔動機文明",
+    shape: "附有共鳴箱與琴頸、張有琴弦的撥弦樂器",
+    summary: "對應樂素 [⤴]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10",
+    effect: "每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n・演奏基礎樂素或追加樂素包含「⤴」的咒歌，以及消耗「⤴」的終律時，演奏判定獲得 +1 獎勵修正。\n・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔鳴樂器（⤴）"
+    }
   },
   {
-    name: '◈〈安寧鍵琴〉',
-    nameJp: '◈〈安らぎのクラヴィア〉',
-    category: '樂器/吟遊詩人',
-    subCategory: '特殊樂器（魔鳴樂器）',
+    name: "安寧鍵琴",
+    nameJp: "安らぎのクラヴィア",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "特殊樂器（魔鳴樂器）",
+    rank: "-",
+    usage: "2H",
+    price: "3,000 G",
     reputation: 10,
-    shape: '可隨身攜帶尺寸的鍵盤樂器',
-    era: '魔動機文明',
-    price: '3,000 G',
-    summary: '對應樂素 [⤵]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10',
-    effect:
-      '【知名度】10｜【對應樂素】⤵｜【時代】魔動機文明｜【形狀】可隨身攜帶尺寸的鍵盤樂器\n' +
-      '每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n' +
-      '・演奏基礎樂素或追加樂素包含「⤵」的咒歌，以及消耗「⤵」的終律時，演奏判定獲得 +1 獎勵修正。\n' +
-      '・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。'
+    era: "魔動機文明",
+    shape: "可隨身攜帶尺寸的鍵盤樂器",
+    summary: "對應樂素 [⤵]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10",
+    effect: "每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n・演奏基礎樂素或追加樂素包含「⤵」的咒歌，以及消耗「⤵」的終律時，演奏判定獲得 +1 獎勵修正。\n・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔鳴樂器（⤵）"
+    }
   },
   {
-    name: '◈〈靈感音棒〉',
-    nameJp: '◈〈霊(くし)びのロッド〉',
-    category: '樂器/吟遊詩人',
-    subCategory: '特殊樂器（魔鳴樂器）',
+    name: "靈感音棒",
+    nameJp: "霊びのロッド",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "特殊樂器（魔鳴樂器）",
+    rank: "-",
+    usage: "2H",
+    price: "3,000 G",
     reputation: 10,
-    shape: '伸出水平與垂直兩根天線的魔動機，能呼應揮動雙手的動作發出樂音',
-    era: '魔動機文明',
-    price: '3,000 G',
-    summary: '對應樂素 [♡]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10',
-    effect:
-      '【知名度】10｜【對應樂素】♡｜【時代】魔動機文明｜【形狀】伸出水平與垂直兩根天線的魔動機，能呼應揮動雙手的動作發出樂音\n' +
-      '每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n' +
-      '・演奏基礎樂素或追加樂素包含「♡」的咒歌，以及消耗「♡」的終律時，演奏判定獲得 +1 獎勵修正。\n' +
-      '・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。'
+    era: "魔動機文明",
+    shape: "伸出水平與垂直兩根天線的魔動機，能呼應揮動雙手的動作發出樂音",
+    summary: "對應樂素 [♡]：咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10",
+    effect: "每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「1」點 MP 才能演奏。\n・演奏基礎樂素或追加樂素包含「♡」的咒歌，以及消耗「♡」的終律時，演奏判定獲得 +1 獎勵修正。\n・演奏上述終律時，額外追加消耗「6」點 MP，可使威力 +10。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔鳴樂器（♡）"
+    }
   },
   {
-    name: '◈〈重疊管笛〉',
-    nameJp: '◈〈重なりのパイプ〉',
-    category: '樂器/吟遊詩人',
-    subCategory: '特殊樂器（魔鳴樂器）',
+    name: "重疊管笛",
+    nameJp: "重なりのパイプ",
+    isMagic: true,
+    category: "特殊樂器",
+    subCategory: "特殊樂器（魔鳴樂器）",
+    rank: "-",
+    usage: "2H",
+    price: "5,000 G",
     reputation: 11,
-    shape: '將多根細管束在一起的樂器',
-    era: '魔動機文明',
-    price: '5,000 G',
-    summary: '所有咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10，不可使用歌唱效果',
-    effect:
-      '【知名度】11｜【分類】特殊樂器（魔鳴樂器）｜【時代】魔動機文明｜【形狀】將多根細管束在一起的樂器\n' +
-      '每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「2」點 MP 才能演奏。\n' +
-      '・演奏所有咒歌以及終律時，演奏判定皆獲得 +1 獎勵修正。\n' +
-      '・演奏終律時，額外追加消耗「6」點 MP，可使威力 +10。\n' +
-      '※ 需用嘴向管內吹氣演奏，因此在演奏咒歌時無法使用「歌唱效果」。'
-  },
+    era: "魔動機文明",
+    shape: "將多根細管束在一起的樂器",
+    summary: "所有咒歌・終律達成值 +1，追加消耗 MP 終律威力 +10，不可使用歌唱效果",
+    effect: "每 10 秒（1 輪）（戰鬥中為行動順序開始時）必須消耗「2」點 MP 才能演奏。\n・演奏所有咒歌以及終律時，演奏判定皆獲得 +1 獎勵修正。\n・演奏終律時，額外追加消耗「6」點 MP，可使威力 +10。\n※ 需用嘴向管內吹氣演奏，因此在演奏咒歌時無法使用「歌唱效果」。",
+    specs: {
+      weaponOrArmorType: "-",
+      attribute: "魔鳴樂器（全樂素）"
+    }
+  }
 ];
