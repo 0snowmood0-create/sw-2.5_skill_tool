@@ -1448,11 +1448,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initCharSheetQuickAddObserver();
 });
 
-// ==================== 全域規則即時檢索系統 ====================
+// ==================== 全域即時檢索系統（規則 + 技能 + 道具） ====================
 function getSearchableDatabase() {
     const db = [];
     const standaloneRuleIds = ['advanced_combat_rules', 'power_table_rules', 'sec-advanced_combat_rules', 'sec-power_table_rules'];
 
+    // 1. 規則章節
     if (Array.isArray(ruleSections)) {
         ruleSections.forEach(sec => {
             let extractedTitle = sec.title;
@@ -1474,6 +1475,7 @@ function getSearchableDatabase() {
         });
     }
 
+    // 2. 系統模組（種族、強化、名譽等）
     const extraModules = [
         { id: 'races', title: '種族圖鑑與種族特徵', icon: 'fa-solid fa-users', content: typeof racesContent !== 'undefined' ? racesContent : '' },
         { id: 'other_rules', title: '其他規則與判定總覽', icon: 'fa-solid fa-book-bookmark', content: typeof otherRulesContent !== 'undefined' ? otherRulesContent : '' },
@@ -1493,6 +1495,36 @@ function getSearchableDatabase() {
             });
         }
     });
+
+    // 3. 技能、魔法、戰鬥特技（來自 allSkillsData，排除已獨立於道具檢索的裝備）
+    const itemIdSet = new Set(
+        (typeof getNormalizedItemsDataset === 'function' ? getNormalizedItemsDataset() : [])
+            .map(i => `${i.category || ''}::${i.name || ''}`)
+    );
+
+    if (typeof allSkillsData !== 'undefined' && Array.isArray(allSkillsData)) {
+        allSkillsData.forEach(s => {
+            if (!s || !s.name) return;
+            const key = `${s.category || ''}::${s.name || ''}`;
+            const isItem = itemIdSet.has(key);
+            const subType = getSkillSubType(s);
+            const extraText = (s.extra && typeof s.extra === 'object') ? Object.values(s.extra).join(' ') : '';
+
+            db.push({
+                id: s.name,
+                type: isItem ? 'item_entry' : 'skill_entry',
+                badge: s.category || (isItem ? '道具裝備' : '技能'),
+                title: s.nameJp ? `${s.name} (${s.nameJp})` : s.name,
+                rawName: s.name,
+                icon: isItem ? 'fa-solid fa-box-open' : 'fa-solid fa-wand-magic-sparkles',
+                plainText: [s.summary, s.effect, s.description, subType, s.prerequisite, extraText]
+                    .filter(Boolean)
+                    .join(' ')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+            });
+        });
+    }
 
     return db;
 }
@@ -1526,7 +1558,7 @@ window.handleGlobalRuleSearch = function(query) {
                 const end = Math.min(item.plainText.length, textIndex + keyword.length + 45);
                 snippet = (start > 0 ? '...' : '') + item.plainText.slice(start, end) + (end < item.plainText.length ? '...' : '');
             } else {
-                snippet = item.plainText.slice(0, 75) + '...';
+                snippet = item.plainText.slice(0, 75) + (item.plainText.length > 75 ? '...' : '');
             }
 
             const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1544,41 +1576,71 @@ window.handleGlobalRuleSearch = function(query) {
     });
 
     matches.sort((a, b) => b.score - a.score);
+    const displayMatches = matches.slice(0, 30); // 避免關鍵字太短時一次渲染過多 DOM
     resultsContainer.classList.remove('hidden');
 
-    if (matches.length === 0) {
+    if (displayMatches.length === 0) {
         resultsContainer.innerHTML = `
             <div class="p-4 text-center text-xs text-zinc-400">
-                <i class="fa-regular fa-face-frown mr-1.5"></i>找不到包含「<span class="text-amber-400 font-bold">${keyword}</span>」的規則條目
+                <i class="fa-regular fa-face-frown mr-1.5"></i>找不到包含「<span class="text-amber-400 font-bold">${keyword}</span>」的規則、技能或道具
             </div>
         `;
         return;
     }
 
-    resultsContainer.innerHTML = matches.map(m => `
-        <button 
-            onclick="navigateToSearchResult('${m.type}', '${m.id}', '${keyword.replace(/'/g, "\\'")}')"
-            class="w-full text-left p-3.5 hover:bg-zinc-800/90 transition-colors flex flex-col gap-1 focus:outline-none"
-        >
-            <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-zinc-200 flex items-center gap-2">
-                    <i class="${m.icon} text-amber-400 text-xs"></i>
-                    <span>${m.highlightedTitle}</span>
-                </span>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800">
-                    ${m.badge}
-                </span>
-            </div>
-            <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed pl-5">
-                ${m.highlightedSnippet}
-            </p>
-        </button>
-    `).join('');
+    resultsContainer.innerHTML = displayMatches.map(m => {
+        const navTarget = (m.type === 'skill_entry' || m.type === 'item_entry') ? m.rawName : m.id;
+        return `
+            <button 
+                onclick="navigateToSearchResult('${m.type}', '${navTarget.replace(/'/g, "\\'")}', '${keyword.replace(/'/g, "\\'")}')"
+                class="w-full text-left p-3.5 hover:bg-zinc-800/90 transition-colors flex flex-col gap-1 focus:outline-none"
+            >
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-zinc-200 flex items-center gap-2">
+                        <i class="${m.icon} text-amber-400 text-xs"></i>
+                        <span>${m.highlightedTitle}</span>
+                    </span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800 shrink-0">
+                        ${m.badge}
+                    </span>
+                </div>
+                <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed pl-5">
+                    ${m.highlightedSnippet}
+                </p>
+            </button>
+        `;
+    }).join('');
 };
 
 window.navigateToSearchResult = function(type, targetId, keyword) {
     const resultsContainer = document.getElementById('global-search-results');
     if (resultsContainer) resultsContainer.classList.add('hidden');
+
+    if (type === 'skill_entry') {
+        if (typeof window.switchMainTab === 'function') window.switchMainTab('bards');
+        const skillSearch = document.getElementById('bard-search');
+        const catFilter = document.getElementById('bard-category-filter');
+        const lvFilter = document.getElementById('bard-level-filter');
+        if (catFilter) catFilter.value = '';
+        if (lvFilter) lvFilter.value = '';
+        if (skillSearch) {
+            skillSearch.value = targetId;
+            executeSkillFilter();
+        }
+        return;
+    }
+
+    if (type === 'item_entry') {
+        if (typeof window.switchMainTab === 'function') window.switchMainTab('items');
+        const itemSearch = document.getElementById('item-search');
+        const itemCatFilter = document.getElementById('item-category-filter');
+        if (itemCatFilter) itemCatFilter.value = '';
+        if (itemSearch) {
+            itemSearch.value = targetId;
+            executeItemFilter();
+        }
+        return;
+    }
 
     if (type === 'rule_subtab') {
         if (typeof window.switchMainTab === 'function') window.switchMainTab('rules');
