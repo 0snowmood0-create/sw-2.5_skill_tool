@@ -241,7 +241,7 @@ export const ruleSections = [
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-red-400">暗獵者 (Dark Hunter)</td>
-                                <td class="py-2.5 px-2 text-center text-amber-300 font-bold">A</td>
+                                <td class="py-2.5 px-2 text-center text-amber-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">操氣（消耗 HP/MP）</td>
                                 <td class="py-2.5 px-4">專精討伐特定強敵的賞金獵人，消耗 HP 或 MP 發動「操氣」強化爆發傷害，並支援武器/射擊雙修。</td>
                             </tr>
