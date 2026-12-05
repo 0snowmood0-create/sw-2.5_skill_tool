@@ -788,37 +788,78 @@ export function renderItemCard(item) {
 
     let attrTableHTML = '';
 
-    if (isWeapon) {
-        const weaponSubRow = (isMagitechWeapon || item.rank || item.req || (subType && subType !== item.category))
-            ? `
-            <div class="grid grid-cols-6 border-t border-zinc-800/60 py-1.5 px-3 bg-zinc-950/80 text-xs">
-                <span class="text-zinc-500 font-medium">分類</span>
-                <span class="col-span-2 text-center text-cyan-300 font-medium">${subType || item.rank || item.category}</span>
-                <span class="text-zinc-500 font-medium text-center">需求／備註</span>
-                <span class="col-span-2 text-right text-amber-300 font-medium">${item.req || (isMagitechWeapon ? '魔動機術／魔導武器' : '－')}</span>
-            </div>
-            `
-            : '';
+    
+if (isWeapon) {
+    // 相容新舊 Schema
+    const reqStr = item.reqStr ?? item.req_str ?? '－';
+    const hitMod = item.hitMod ?? item.acc ?? '+0';
+    const critValue = item.critValue ?? item.crit ?? '－';
+    const weaponRank = item.rank ?? '－';
+    const weaponCategory = subType || item.category || '－';
 
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">用法</span>
-                <span class="text-center text-cyan-300 font-bold">${item.usage || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">必力</span>
-                <span class="text-center text-amber-300 font-bold">${item.req_str || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">命中</span>
-                <span class="text-right text-emerald-300 font-bold">${item.acc || '+0'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">威力</span>
-                <span class="text-center text-pink-400 font-bold">${item.power || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">C值</span>
-                <span class="text-center text-purple-300 font-bold">${item.crit || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-            ${weaponSubRow}
-        `;
+    const weaponSubRow = (
+        isMagitechWeapon ||
+        item.rank ||
+        item.req ||
+        (subType && subType !== item.category)
+    ) ? `
+        <div class="grid grid-cols-8 border-t border-zinc-800/60 py-1.5 px-3 bg-zinc-950/80 text-xs">
+
+            <span class="text-zinc-500 font-medium">分類</span>
+            <span class="col-span-2 text-center text-cyan-300 font-medium">
+                ${weaponCategory}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">Rank</span>
+            <span class="text-center text-purple-300 font-bold">
+                ${weaponRank}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">需求</span>
+            <span class="col-span-2 text-right text-amber-300 font-medium">
+                ${item.req || (isMagitechWeapon ? '魔動機術／魔導武器' : '－')}
+            </span>
+
+        </div>
+    ` : '';
+
+    attrTableHTML = `
+        <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
+            <span class="text-zinc-500 font-medium">用法</span>
+            <span class="text-center text-cyan-300 font-bold">
+                ${item.usage || '－'}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">必力</span>
+            <span class="text-center text-amber-300 font-bold">
+                ${reqStr}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">命中</span>
+            <span class="text-right text-emerald-300 font-bold">
+                ${hitMod}
+            </span>
+        </div>
+
+        <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
+            <span class="text-zinc-500 font-medium">威力</span>
+            <span class="text-center text-pink-400 font-bold">
+                ${item.power ?? '－'}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">C值</span>
+            <span class="text-center text-purple-300 font-bold">
+                ${critValue}
+            </span>
+
+            <span class="text-zinc-500 font-medium text-center">價格</span>
+            <span class="text-right text-amber-400 font-bold">
+                ${item.price ?? '－'}
+            </span>
+        </div>
+
+        ${weaponSubRow}
+    `;
     } else if (isMagitechProsthesis) {
         const partSlot = getExtraField(item, 'part', '') || getExtraField(item, 'slot', '') || subType || '指定肢體部位';
         const reqInfo = item.req || getExtraField(item, 'prerequisite', '－');
@@ -834,23 +875,45 @@ export function renderItemCard(item) {
                 <span class="col-span-5 text-right text-emerald-300 font-medium">${reqInfo}</span>
             </div>
         `;
+
     } else if (isArmor) {
+        // 相容鎧甲資料欄位
+        const armorRank = item.rank ?? '－';
+        const reqStr = item.req_str ?? item.reqStr ?? '－';
+        const evasion = item.evasion ?? '－';
+        const defense = item.defense ?? '0';
+    
         attrTableHTML = `
             <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">用法</span>
-                <span class="text-center text-cyan-300 font-bold">${item.usage || '－'}</span>
+                <span class="text-zinc-500 font-medium">Rank</span>
+                <span class="text-center text-purple-300 font-bold">
+                    ${armorRank}
+                </span>
+    
                 <span class="text-zinc-500 font-medium text-center">必力</span>
-                <span class="text-center text-amber-300 font-bold">${item.req_str || '－'}</span>
+                <span class="text-center text-amber-300 font-bold">
+                    ${reqStr}
+                </span>
+    
                 <span class="text-zinc-500 font-medium text-center">迴避</span>
-                <span class="text-right text-emerald-300 font-bold">${item.evasion || '0'}</span>
+                <span class="text-right text-emerald-300 font-bold">
+                    ${evasion}
+                </span>
             </div>
+    
             <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
                 <span class="text-zinc-500 font-medium">防護點</span>
-                <span class="text-center text-emerald-400 font-bold">${item.defense || '0'}</span>
+                <span class="text-center text-emerald-400 font-bold">
+                    ${defense}
+                </span>
+    
                 <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="col-span-3 text-right text-amber-400 font-bold">${item.price || '－'}</span>
+                <span class="col-span-3 text-right text-amber-400 font-bold">
+                    ${item.price ?? '－'}
+                </span>
             </div>
         `;
+    
     } else if (isGrimoire) {
         attrTableHTML = `
             <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
@@ -911,17 +974,39 @@ export function renderItemCard(item) {
         const normalMat = getExtraField(item, 'normalMaterial', '');
         const superiorMat = getExtraField(item, 'superiorMaterial', '');
 
-        const extraPairs = [
-            subType && subType !== item.category ? ['類型', subType] : null,
-            item.rank ? ['階級', item.rank] : null,
-            item.usage ? ['用法', item.usage] : null,
-            item.req ? ['需求', item.req] : null,
-            reqLv !== undefined && reqLv > 0 ? ['必要等級', `Lv ${reqLv}`] : null,
-            item.mpCost !== undefined ? ['消耗 MP', item.mpCost] : null,
-            item.cost && item.cost !== '－' ? ['消耗／價格', item.cost] : null,
-            normalMat ? ['一般素材', normalMat] : null,
-            superiorMat ? ['上位素材', superiorMat] : null,
-        ].filter(Boolean);
+        
+const extraPairs = [
+    // 分類與階級
+    subType && subType !== item.category ? ['類型', subType] : null,
+
+    // 相容新舊資料格式：rank / grade
+    (item.rank || item.grade) ? ['Rank', item.rank || item.grade] : null,
+
+    item.usage ? ['用法', item.usage] : null,
+    item.req ? ['需求', item.req] : null,
+
+    // 等級與部位
+    reqLv !== undefined && reqLv > 0
+        ? ['必要等級', `Lv ${reqLv}`] : null,
+
+    item.slotsUsed !== undefined
+        ? ['部位使用數', item.slotsUsed] : null,
+
+    // MP
+    item.mpCost !== undefined
+        ? ['消耗 MP', item.mpCost] : null,
+
+    item.maxMp !== undefined
+        ? ['最大 MP', item.maxMp] : null,
+
+    // 價格與素材
+    item.cost && item.cost !== '－'
+        ? ['消耗／價格', item.cost] : null,
+
+    normalMat ? ['一般素材', normalMat] : null,
+    superiorMat ? ['上位素材', superiorMat] : null,
+].filter(Boolean);
+
 
         const extraRowsHTML = extraPairs.length > 0
             ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-zinc-800/60 py-1.5 px-3 text-xs">
