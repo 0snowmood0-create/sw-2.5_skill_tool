@@ -72,7 +72,7 @@ const allGolemItems = [
   ...asArray(golemsData?.enhancements),
 ];
 
-// 2. 魔導武器（補齊卡片欄位別名 + 僅第二形態顯示第二形態解說）
+// 2. 魔導武器（補齊卡片欄位別名 + 完整顯示機構特徵、第二形態共通能力與個體備註）
 const magitechRuleByZhCategory = Object.values(magitechWeaponCategoryRules || {}).reduce((acc, rule) => {
   acc[rule.category] = rule;
   return acc;
@@ -81,33 +81,44 @@ const magitechRuleByZhCategory = Object.values(magitechWeaponCategoryRules || {}
 const formattedMagitechWeapons = asArray(magitechWeaponData).map((item) => {
   const rule = magitechRuleByZhCategory[item.category];
   const traitsList = rule?.secondFormCommonTraits || rule?.secondFormTraits || [];
-  const secondFormText = (item.isSecondForm && traitsList.length > 0)
+  const secondFormText = traitsList.length > 0
     ? traitsList.map((t) => `【${t.name}】${t.description}`).join('\n')
     : '';
 
   const fullDescription = [
     rule?.description ? `◆ 機構特徵：${rule.description}` : '',
     secondFormText ? `◆ 第二形態解說：\n${secondFormText}` : '',
+    item.remarks ? `◆ 個別備註：${item.remarks}` : '',
   ].filter(Boolean).join('\n\n');
 
   const hitValue = item.hitMod ?? 0;
+  const formattedAcc = hitValue >= 0 ? `+${hitValue}` : `${hitValue}`;
+  const formattedPower = item.extraDamageMod
+    ? `${item.power}${item.extraDamageMod > 0 ? `+${item.extraDamageMod}` : item.extraDamageMod}`
+    : item.power;
 
   return {
     ...item,
+    isMagitechWeapon: true,
     subCategory: item.category,
     category: '武器-魔導武器',
+    // 對齊主程式 renderItemCard 讀取的欄位名稱
+    req_str: item.reqStr,
+    acc: formattedAcc,
+    power: formattedPower,
+    crit: item.critValue,
+    req: [item.remarks, item.isSecondForm ? '第二形態' : ''].filter(Boolean).join(' / ') || '魔動機術／魔導武器',
+    // 保留原有別名相容性
     strReq: item.reqStr,
     requiredStrength: item.reqStr,
     accuracy: hitValue,
     hit: hitValue,
     critical: item.critValue,
-    crit: item.critValue,
     cValue: item.critValue,
     extraDamage: item.extraDamageMod ?? 0,
     description: item.description || fullDescription,
     effect: item.effect || fullDescription,
     secondFormDescription: secondFormText,
-    remarks: [item.remarks, item.isSecondForm ? '第二形態' : ''].filter(Boolean).join(' / ') || '魔動機術／魔導武器',
   };
 });
 
