@@ -70,7 +70,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4">可使用所有近戰、投擲與拳鬥士武器（必筋無減半），但防具限拳鬥士可裝備且不可用盾；Lv1 額外獲得 1 格指定宣言特技欄，Lv7 自動習得《舞い流し》、Lv13 自動習得《バトルマスター》。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
-                                <td class="py-2.5 px-4 font-bold text-amber-400">生命工匠 (Vitalsmith)</td>
+                                <td class="py-2.5 px-4 font-bold text-amber-400">闘學士 (Vitalsmith)</td>
                                 <td class="py-2.5 px-2 text-center text-amber-300 font-bold">A</td>
                                 <td class="py-2.5 px-3 text-zinc-400">命中 / 迴避 / 魔物知識(限定)</td>
                                 <td class="py-2.5 px-4">以運動生理學鑽研格鬥技的「闘學士」，限用〈格鬥〉武器與拳鬥士防具（禁盾且無《追加攻擊》）；可對生物類魔物進行知識判定，並隨等級自動習得專屬招式「闘理」進行弱點與關節打擊。</td>
