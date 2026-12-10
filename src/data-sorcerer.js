@@ -8,7 +8,7 @@ export const sorcererData = [
     "nameJp": "エンチャント・ウェポン",
     "cost": "MP 2",
     "target": "1名",
-    "range": "2(30m)/射擊",
+    "range": "2(30m)/起點指定",
     "duration": "3分(18回)",
     "resistance": "任意",
     "element": "－",
@@ -43,7 +43,7 @@ export const sorcererData = [
     "cost": "MP 2",
     "target": "1區域(半徑3m/5)",
     "range": "2(30m)/起點指定",
-    "duration": "10秒/1回合",
+    "duration": "一瞬/10秒(1回合)",
     "resistance": "消滅",
     "element": "－",
     "summary": "迴避力-2",
@@ -81,7 +81,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "－",
     "summary": "威力0回復(全總類有效)",
-    "effect": "恢復HP 的魔法。恢復量為「威力0 ＋魔力」點。也能恢復分類為「不死生物」「魔法生物」「魔動機」的角色。\n此魔法不會產生暴擊。",
+    "effect": "恢復HP 的魔法。恢復量為「威力0 ＋魔力」點。也能恢復分類為「不死族」「魔法生物」「魔動機」的角色。\n此魔法不會產生暴擊。",
     "extra": {}
   },
   {
@@ -92,7 +92,7 @@ export const sorcererData = [
     "name": "魔法反制",
     "nameJp": "カウンター・マジック",
     "cost": "MP 1",
-    "target": "1名",
+    "target": "1體全",
     "range": "2(30m)/起點指定",
     "duration": "3分/18回合",
     "resistance": "任意",
@@ -115,7 +115,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "操縱人偶",
-    "effect": "給予人偶或玩偶命令，使其行動。受此魔法操控的目標會擁有與「使魔·貓」相同的資料（沒有特殊能力）。尺寸只限於小動物程度，運動能力相當於人類孩童。同一時間只能給予一道命令。",
+    "effect": "給予人偶或玩偶命令，使其執行。僅限小型動物尺寸以下的人偶，運動能力視同人類孩童由GM裁定；已受此類魔法或特殊魔法人偶無效。命令需單純且不隨條件變化，同一時間只能給予一道命令，命令達成、經過1日或無法繼續執行時效果消滅。",
     "extra": {}
   },
   {
@@ -132,7 +132,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "精神效果",
     "summary": "命中+2 迴避-2",
-    "effect": "目標在效果時間中，命令力判定獲得＋2的加值修正。迴避力判定受到－2 的減值修正。",
+    "effect": "目標在效果時間中，命中力判定獲得＋2的加值修正，迴避力判定受到－2 的減值修正。",
     "extra": {}
   },
   {
@@ -147,7 +147,7 @@ export const sorcererData = [
     "range": "2(30m)/起點指定",
     "duration": "3分/18回合",
     "resistance": "任意",
-    "element": "炎",
+    "element": "－",
     "summary": "賦予武器炎屬性，傷害+2",
     "effect": "目標進行近接攻擊、射擊攻擊時，該攻擊所使用的武器會被視為炎屬性的魔法武器，物理傷害＋2點。",
     "extra": {}
@@ -166,7 +166,7 @@ export const sorcererData = [
     "resistance": "必中",
     "element": "－",
     "summary": "回合結束時恢復HP 3點",
-    "effect": "效果範圍內的角色，在自身的回合結束時恢復HP「3」點。分類為「不死生物」「魔法生物」「魔動機」的角色也能成為恢復的目標。",
+    "effect": "效果範圍內的角色，在自身的回合結束時恢復HP「3」點。分類為「不死族」「魔法生物」「魔動機」的角色也能成為恢復的目標。",
     "extra": {}
   },
   {
@@ -180,10 +180,10 @@ export const sorcererData = [
     "target": "接觸點",
     "range": "接觸",
     "duration": "1日",
-    "resistance": "－",
+    "resistance": "無",
     "element": "－",
     "summary": "製作不死族，遵從意志行動",
-    "effect": "製作不死生物。目標能遵從一道簡單的命令，並且會實行該命令直到被破壞為止。此魔法行使需要1小時。",
+    "effect": "製作不死族並下達命令使其行動（詳參魔像與不死族規則）。此魔法行使需要1小時。",
     "extra": {}
   },
   {
@@ -197,10 +197,10 @@ export const sorcererData = [
     "target": "接觸點",
     "range": "接觸",
     "duration": "1日",
-    "resistance": "－",
+    "resistance": "無",
     "element": "－",
     "summary": "製作魔像，遵從意志行動",
-    "effect": "製作魔像。目標能遵從一道簡單的命令，並且會實行該命令直到被破壞為止。此魔法行使需要1小時。",
+    "effect": "製作魔像並下達命令使其行動（詳參魔像與不死族規則）。此魔法行使需要1小時。",
     "extra": {}
   },
   {
@@ -209,15 +209,15 @@ export const sorcererData = [
     "subCategory": "",
     "reqLevel": 4,
     "name": "偽裝術",
-    "nameJp": "ディスガイア",
+    "nameJp": "ディスガイズ",
     "cost": "MP 3",
-    "target": "1名全",
+    "target": "1體全",
     "range": "接觸/-",
     "duration": "1小時",
     "resistance": "任意",
     "element": "－",
     "summary": "改變對象外觀",
-    "effect": "將目標的外表改變成術者所熟知的人族。產生變化的只有外觀，其大小、重量、聲音、氣味等都不會有所變化。",
+    "effect": "將目標的外表改變成術者個人十分熟悉或現場作為範本的特定人族或蠻族。產生的變化只有外觀，大小、重量、聲音、氣味等都不會變化；懷疑真實身分時進行真偽判定。",
     "extra": {}
   },
   {
@@ -234,7 +234,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "與人偶視野連結並視物",
-    "effect": "與人偶或玩偶的視野相通來看見東西。可在目標視野與自己視野間自由切換。",
+    "effect": "獲得具有相當於眼睛部位的人偶或玩偶之視界（準據術者視界能力）。可在補助動作中自由切換自身與人偶視界，但無法同時獲得兩種視界。",
     "extra": {}
   },
   {
@@ -251,7 +251,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "詛咒",
     "summary": "禁止1系統3等以下魔法使用",
-    "effect": "指定一種魔法師系技能，該技能3級以下的魔法將無法使用。用於複數對象時只能指定同一系統。",
+    "effect": "指定1個魔法系統，封鎖該系統3級以下魔法的行使。透過《魔法擴大／數》指定複數目標時，只能指定同一系統，無法個別指定。",
     "extra": {}
   },
   {
@@ -264,11 +264,11 @@ export const sorcererData = [
     "cost": "MP 6",
     "target": "1區域(半徑3m)/5",
     "range": "2(30m)/起點指定",
-    "duration": "1分(6回合)",
+    "duration": "一瞬/1分(6回合)",
     "resistance": "消滅",
     "element": "毒",
     "summary": "每回合造成3點毒屬性傷害",
-    "effect": "抵抗失敗的目標在1分鐘（6輪）內，於回合結束時會受到3點的毒屬性魔法傷害。",
+    "effect": "產生毒雲使對象中毒。抵抗失敗的目標在1分鐘（6輪）內，於自身回合結束時受到3點的毒屬性魔法傷害，可透過【解除魔法】或【治療毒素】解除。",
     "extra": {}
   },
   {
@@ -280,7 +280,7 @@ export const sorcererData = [
     "nameJp": "アース・シールド",
     "cost": "MP 4",
     "target": "1名",
-    "range": "2(30m)/起點指定",
+    "range": "2(50m)/起點指定",
     "duration": "3分(18回合)",
     "resistance": "任意",
     "element": "－",
@@ -296,13 +296,13 @@ export const sorcererData = [
     "name": "強化控制",
     "nameJp": "インテンス・コントロール",
     "cost": "MP 5",
-    "target": "1名",
+    "target": "1體X",
     "range": "2(30m)/起點指定",
     "duration": "3分(18回合)",
     "resistance": "任意",
     "element": "－",
-    "summary": "強化術者製作的魔偶/不死族",
-    "effect": "目標如果為術者所製作的魔法生物、不死生物或使魔，命中力與迴避力判定＋2，造成物理傷害＋2，承受物理與魔法傷害－2。",
+    "summary": "強化術者製作的魔像/不死族等",
+    "effect": "僅限術者自身製作或下達命令的人偶、魔像、不死族、使魔等有效。命中力與迴避力判定＋2，造成物理傷害＋2，受到物理與魔法傷害－2。",
     "extra": {}
   },
   {
@@ -319,7 +319,7 @@ export const sorcererData = [
     "resistance": "任意",
     "element": "－",
     "summary": "全魔力+1",
-    "effect": "讓對象的所有魔法能力強化。全魔力+1。",
+    "effect": "讓對象的所有魔法能力強化。對象所有的魔力+1。",
     "extra": {}
   },
   {
@@ -336,7 +336,7 @@ export const sorcererData = [
     "resistance": "任意",
     "element": "－",
     "summary": "可探知被使用的魔法",
-    "effect": "當有魔法以術者為目標行使時，術者將得知該魔法名稱、效果與行使者位置。承受魔法一次後效果消失。",
+    "effect": "當有魔法以術者為目標行使時，術者將得知該魔法分類、名稱、效果與行使者位置。感知到魔法一次後效果消失。",
     "extra": {}
   },
   {
@@ -347,13 +347,13 @@ export const sorcererData = [
     "name": "麻痺雲",
     "nameJp": "スタン・クラウド",
     "cost": "MP 6",
-    "target": "1區域(半徑5m)/15",
+    "target": "1區域(半徑3m)/5",
     "range": "2(30m)/起點指定",
     "duration": "一瞬/30秒(3回合)",
     "resistance": "消滅",
     "element": "毒",
     "summary": "封住宣言特技與輔助動作",
-    "effect": "抵抗失敗時於30秒（3輪）內，所有需要宣言的戰鬥特技與輔助動作將無法使用。",
+    "effect": "抵抗失敗時於30秒（3輪）內，無法進行宣言特技的宣言，也完全無法執行任何輔助動作。",
     "extra": {}
   },
   {
@@ -364,13 +364,13 @@ export const sorcererData = [
     "name": "瑪那吸收",
     "nameJp": "マナ・アブソーブ",
     "cost": "MP 6",
-    "target": "1區域(半徑5m)/15",
+    "target": "1區域(半徑3m)/5",
     "range": "2(30m)/起點指定",
     "duration": "一瞬/30秒(3回合)",
     "resistance": "消滅",
     "element": "－",
     "summary": "消費MP 2倍，消耗時回復HP 3點",
-    "effect": "範圍內消耗MP的魔法/練技消耗變為2倍。消耗2倍MP的角色，HP會立刻恢復3點。",
+    "effect": "對象在行使時的效果範圍內進行消耗MP的行動時，MP消耗變為2倍；消耗2倍MP的角色立刻回復3點HP。移出效果範圍則不適用。",
     "extra": {}
   },
   {
@@ -387,7 +387,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "讓人偶作為分身行動",
-    "effect": "將視覺與聽覺交給目標人偶並操作其行動。操作期間術者本體無法採取任何行動。",
+    "effect": "從對象獲得視覺與聽覺並自在地操縱其行動（具備人類孩童程度運動能力與會話，但無法使用術者技能或戰鬥特技）。操縱期間術者本體無法行動，自身視聽亦無法運作。",
     "extra": {}
   },
   {
@@ -395,7 +395,7 @@ export const sorcererData = [
     "category": "操靈魔法",
     "subCategory": "",
     "reqLevel": 7,
-    "name": "Δ»雙重指令",
+    "name": "▶▶△雙重指令指令",
     "nameJp": "ダブル・インディケイト",
     "cost": "MP 6",
     "target": "術者",
@@ -403,8 +403,8 @@ export const sorcererData = [
     "duration": "10秒(1回合)",
     "resistance": "任意",
     "element": "－",
-    "summary": "同時控制2個魔偶或不死族",
-    "effect": "術者可同時控制自己製作的2個魔偶或不死族，但兩者只能執行同一個命令。",
+    "summary": "同時控制2個魔像或不死族",
+    "effect": "可同時對術者自身製作且正承受「依序聽從指示」命令的2體魔像或不死族下達指示（種別可不同），兩者會執行同一項指示。",
     "extra": {}
   },
   {
@@ -421,7 +421,7 @@ export const sorcererData = [
     "resistance": "半減",
     "element": "詛咒",
     "summary": "吸收威力10的HP",
-    "effect": "對目標造成「威力10＋魔力」點魔法傷害，同時術者恢復與適用傷害相同的HP。",
+    "effect": "對目標造成「威力10＋魔力」點魔法傷害，同時術者恢復與適用傷害相同的HP。即使對象抵抗成功，HP回復效果依然發生。",
     "extra": {}
   },
   {
@@ -435,10 +435,10 @@ export const sorcererData = [
     "target": "1名屍體",
     "range": "接觸/-",
     "duration": "一瞬",
-    "resistance": "任意",
+    "resistance": "無",
     "element": "－",
     "summary": "復活死者(目標值=死亡天數)",
-    "effect": "對屍體行使，成功可使死者復活。目標值與死後天數相同，行使需花費1小時。",
+    "effect": "對屍體行使，成功可使死者復活。目標值與死後天數相同；屍體需保留主要器官，人族或蠻族需頭部與脊椎幾乎完整。行使需花費1小時。",
     "extra": {}
   },
   {
@@ -453,9 +453,9 @@ export const sorcererData = [
     "range": "2(30m)/起點指定",
     "duration": "3分/18回合",
     "resistance": "任意",
-    "element": "水·冰",
-    "summary": "賦予武器冰屬性，傷害+3",
-    "effect": "目標攻擊時武器視為冰屬性魔法武器，物理傷害＋3點。",
+    "element": "－",
+    "summary": "賦予武器水·冰屬性，傷害+3",
+    "effect": "目標進行近戰攻擊、遠程攻擊時，使用的武器視為水·冰屬性的魔法武器，物理傷害＋3點。",
     "extra": {}
   },
   {
@@ -489,7 +489,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "製作立體幻覺",
-    "effect": "製作外觀無法區別的幻覺（限定半徑3m空間內）。無聲音、氣味，無法碰觸。",
+    "effect": "製作外觀與實物無法區別的幻覺（限定半徑3m空間內）。無聲音、氣味，無法觸碰（會穿透）；術者集中可自由移動，或對角色／物品行使改變外觀。",
     "extra": {}
   },
   {
@@ -501,12 +501,12 @@ export const sorcererData = [
     "nameJp": "クリメイション",
     "cost": "MP 8",
     "target": "1名",
-    "range": "1(10m)/起點指定",
+    "range": "1(10m)/射擊",
     "duration": "一瞬",
     "resistance": "半減",
     "element": "炎",
     "summary": "威力20傷害(對不死/魔法/魔動+5)",
-    "effect": "造成目標「威力20＋魔力」點魔法傷害。若目標為不死生物、魔法生物或魔動機，傷害＋5點。",
+    "effect": "造成目標「威力20＋魔力」點魔法傷害。若目標為不死族、魔法生物或魔動機，傷害＋5點（即使抵抗成功也會發生）。",
     "extra": {}
   },
   {
@@ -523,7 +523,7 @@ export const sorcererData = [
     "resistance": "半減",
     "element": "詛咒",
     "summary": "以人偶為媒介造成威力30傷害",
-    "effect": "對人偶進行突刺，造成目標「威力30＋魔力」點魔法傷害。發動體人偶會毀壞。",
+    "effect": "以〈魔法發動體〉刺穿人偶為媒介，造成目標「威力30＋魔力」點魔法傷害。所用人偶會損毀無法再使用。",
     "extra": {}
   },
   {
@@ -534,13 +534,13 @@ export const sorcererData = [
     "name": "束縛術",
     "nameJp": "バインド・オペレーション",
     "cost": "MP 8",
-    "target": "1名",
+    "target": "1體X",
     "range": "2(30m)/起點指定",
     "duration": "3分(18回合)",
     "resistance": "短縮",
     "element": "－",
     "summary": "移動限制為限制移動，判定-2",
-    "effect": "移動只能選擇「限制移動」，所有行為判定－2。符民或魔法生物抵抗力－2。",
+    "effect": "移動只能選擇「限制移動」，所有行為判定－2。萊卡翁或魔法生物、魔動機精神抵抗力判定－2。",
     "extra": {}
   },
   {
@@ -550,7 +550,7 @@ export const sorcererData = [
     "reqLevel": 9,
     "name": "防護術 II",
     "nameJp": "プロテクションⅡ",
-    "cost": "MP 8",
+    "cost": "MP 3",
     "target": "1名",
     "range": "2(30m)/起點指定",
     "duration": "3分(18回合)",
@@ -574,7 +574,7 @@ export const sorcererData = [
     "resistance": "任意",
     "element": "－",
     "summary": "讓死者的靈魂附身",
-    "effect": "將死者靈魂移至術者肉體內，死者可憑自己意志對話或行動。",
+    "effect": "將死者靈魂暫時移至術者肉體內，死者可憑自己意志對話或行動（無法使用技能或戰鬥特技）。限人族或蠻族（可指定信物對象或半徑100m內最近死亡者）。",
     "extra": {}
   },
   {
@@ -590,8 +590,8 @@ export const sorcererData = [
     "duration": "1分(6回合)",
     "resistance": "消滅",
     "element": "－",
-    "summary": "奪取魔偶/不死族的控制權",
-    "effect": "奪取目標支配權並進行指示。限魔法生物及低智能不死生物。",
+    "summary": "奪取魔像/不死族的控制權",
+    "effect": "奪取目標支配權並進行指示（限魔法生物及知能無／動物程度／低之不死族）。有原支配者需達成值比拼，自主行動者精神抵抗＋4。",
     "extra": {}
   },
   {
@@ -608,7 +608,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "以人偶代為承受傷害一次",
-    "effect": "當術者受到傷害時可由人偶代為承受，適用傷害變為0，之後人偶破壞。",
+    "effect": "當術者受到物理、魔法或確定傷害時，可依意願由人偶代為承受使適用傷害變為0，發動後人偶破壞且效果消失。持續期間無法對其他對象行使。",
     "extra": {}
   },
   {
@@ -625,7 +625,7 @@ export const sorcererData = [
     "resistance": "任意",
     "element": "－",
     "summary": "人工修復肉體殘缺",
-    "effect": "修補肉體缺損部位。7天習慣期內行為判定-2，之後完全恢復。",
+    "effect": "修補肉體缺損器官（每體限1個，多部位則每部位各1個）。7天適應期內該器官行為判定－2；會對【偵測魔法】反應並可被【解除魔法】解除。",
     "extra": {}
   },
   {
@@ -635,14 +635,14 @@ export const sorcererData = [
     "reqLevel": 10,
     "name": "石化術",
     "nameJp": "ペトロ・クラウド",
-    "cost": "MP 12",
+    "cost": "MP 9",
     "target": "1區域(半徑5m)/15",
     "range": "2(30m)/起點指定",
     "duration": "一瞬/1分(6回合)",
     "resistance": "消滅",
     "element": "詛咒",
     "summary": "目標1分鐘後永遠石化",
-    "effect": "目標1分鐘後永遠石化。時間內可使用【移除詛咒】或擊倒術者解除。",
+    "effect": "目標1分鐘後永遠石化。時間內可使用【轉移詛咒】等魔法或使術者HP歸0解除；石化後亦可透過【解除石化】等解除。",
     "extra": {}
   },
   {
@@ -659,7 +659,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "－",
     "summary": "威力30回復(全總類有效)",
-    "effect": "恢復HP「威力30＋魔力」點。對不死生物、魔法生物、魔動機同樣有效。",
+    "effect": "恢復HP「威力30＋魔力」點。對不死族、魔法生物、魔動機同樣有效。",
     "extra": {}
   },
   {
@@ -669,14 +669,14 @@ export const sorcererData = [
     "reqLevel": 11,
     "name": "匿蹤術",
     "nameJp": "スニーク",
-    "cost": "MP 18",
-    "target": "1名X",
+    "cost": "MP 7",
+    "target": "1體X",
     "range": "接觸/-",
     "duration": "3分(18回合)",
     "resistance": "任意",
     "element": "－",
     "summary": "隱藏於魔法與機械知覺",
-    "effect": "對於知覺為「魔法」或「機械」的角色無法知覺到目標。進行攻擊或魔法時解除。",
+    "effect": "對於知覺為「魔法」或「機械」的角色及魔法陷阱無法知覺到目標；「五感」知覺正常察覺。進行全力移動、攻擊、魔法或其他干涉行動時解除。",
     "extra": {}
   },
   {
@@ -687,13 +687,13 @@ export const sorcererData = [
     "name": "敏捷術",
     "nameJp": "ヘイスト",
     "cost": "MP 18",
-    "target": "1名X",
+    "target": "1體X",
     "range": "2(30m)/起點指定",
     "duration": "1分(6回合)",
     "resistance": "任意",
     "element": "－",
-    "summary": "移動+12m，回合結束1d>=5再行動",
-    "effect": "移動距離增加。回合結束擲1d，若為5以上可再進行1次主動作。",
+    "summary": "通常移動+12m、全力+36m，回合結束1d>=5再行動",
+    "effect": "通常移動＋12m、全力移動＋36m（基本戰鬥前線無敵對角色時可由後方通常移動至其他後方）。回合結束擲1d，若為5～6可再進行1次主動作（每回合限1次）。",
     "extra": {}
   },
   {
@@ -701,7 +701,7 @@ export const sorcererData = [
     "category": "操靈魔法",
     "subCategory": "",
     "reqLevel": 12,
-    "name": "Δ»移形換影",
+    "name": "▶▶△移形換影",
     "nameJp": "チェンジ・ポジション",
     "cost": "MP 12",
     "target": "1個人偶",
@@ -710,7 +710,7 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "與人偶交換位置",
-    "effect": "瞬間與目標人偶交換位置，可自動從亂戰區域脫離。每輪限1次。",
+    "effect": "瞬間與目標人偶交換位置（可穿過遮蔽物，需有容納術者空間），可自動從亂戰區域脫離。每10秒（1輪）限行使1次。",
     "extra": {}
   },
   {
@@ -723,11 +723,11 @@ export const sorcererData = [
     "cost": "MP 8",
     "target": "1名",
     "range": "2(30m)/起點指定",
-    "duration": "1分(6回合)",
+    "duration": "3分(18回合)",
     "resistance": "任意",
-    "element": "風",
-    "summary": "賦予武器風屬性，C-1，傷害+2",
-    "effect": "武器視為風屬性魔法武器，暴擊值－1（最低8），物理傷害＋2點。",
+    "element": "－",
+    "summary": "賦予武器風屬性，C-1，傷害+2(騎獸/魔物+4)",
+    "effect": "武器視為風屬性魔法武器，暴擊值－1（最低8），物理傷害＋2點；若對象為騎獸資料或魔物資料角色，物理傷害改為＋4點。",
     "extra": {}
   },
   {
@@ -744,7 +744,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "－",
     "summary": "目標單回合MP消耗上限為10",
-    "effect": "目標1回合內自己消耗的MP上限為10點（消耗使魔或魔晶石不在此限）。",
+    "effect": "目標1回合內無法消耗11點以上自身MP（含複數魔法／練技合計上限10點；消耗使魔或〈魔晶石〉不在此限）。",
     "extra": {}
   },
   {
@@ -761,7 +761,7 @@ export const sorcererData = [
     "resistance": "必中",
     "element": "－",
     "summary": "回合結束時恢復HP 10點",
-    "effect": "範圍內角色在自己回合結束時恢復HP「10」點。全種類對象有效。",
+    "effect": "範圍內角色在自己回合結束時恢復HP「10」點。對不死族、魔法生物、魔動機同樣有效。",
     "extra": {}
   },
   {
@@ -777,8 +777,8 @@ export const sorcererData = [
     "duration": "1日",
     "resistance": "任意",
     "element": "－",
-    "summary": "精神脫離肉體化為縛靈行動",
-    "effect": "精神變成縛靈行動，保持HP/MP/技能。肉體處於昏迷無防備狀態。",
+    "summary": "精神脫離肉體化為死靈行動",
+    "effect": "精神化為不死族魔物死靈行動，保留HP/MP/等級/抵抗力/技能/特技，獲得「○通常武器無效」「○妖霧之軀」。肉體處於昏厥無防備狀態；若肉體死亡或遺失將永遠維持死靈形態。",
     "extra": {}
   },
   {
@@ -795,24 +795,24 @@ export const sorcererData = [
     "resistance": "無",
     "element": "－",
     "summary": "人偶變為分身操作，完全相同",
-    "effect": "將人偶變為與自己完全相同的分身並操作。分身HP歸0時魔法解除。",
+    "effect": "將人偶變為與自己大小及外貌完全相同的分身並操作。行使期間術者肉體處於昏厥無防備狀態（本體死亡則術者死亡）；分身HP歸0時魔法解除且人偶崩毀。",
     "extra": {}
   },
   {
     "id": "sorcerer_048",
     "category": "操靈魔法",
     "subCategory": "",
-    "reqLevel": 15,
+    "reqLevel": 14,
     "name": "記憶抽取",
     "nameJp": "スティール・メモリー",
     "cost": "MP 19",
-    "target": "人體全",
+    "target": "1體全",
     "range": "接觸/-",
     "duration": "永久",
     "resistance": "消滅",
     "element": "－",
     "summary": "奪取目標特定期間的記憶",
-    "effect": "奪取目標特定期間的記憶變成自己的。解咒後目標取回記憶。",
+    "effect": "奪取目標特定期間的記憶變成自己的，行使時間與奪取記憶時間相同（以10秒／1輪為單位）。解除後目標取回記憶，術者保留已得記憶。",
     "extra": {}
   },
   {
@@ -824,12 +824,12 @@ export const sorcererData = [
     "nameJp": "クイック・リザレクション",
     "cost": "MP 30",
     "target": "屍體*1",
-    "range": "1(10m)/起點指定",
+    "range": "2(30m)/起點指定",
     "duration": "一瞬",
-    "resistance": "任意",
+    "resistance": "無",
     "element": "－",
-    "summary": "立使死者復活，汙穢表+10",
-    "effect": "立使死者復活，汙穢表參照+10。",
+    "summary": "立刻使死者復活，穢れ表+10",
+    "effect": "立刻使屍體復活，目標值為死後經過天數，參照「穢れ表」時點數＋10。復活後HP為1，若穢れ達5則化為復仇屍敵對；不死族、魔法生物、魔動機、妖精、魔神無法復活。",
     "extra": {}
   },
   {
@@ -840,13 +840,13 @@ export const sorcererData = [
     "name": "死滅雲",
     "nameJp": "デス・クラウド",
     "cost": "MP 26",
-    "target": "1區域(半徑6m)/空間",
+    "target": "1區域(半徑6m)/20",
     "range": "2(30m)/起點指定",
     "duration": "一瞬",
     "resistance": "半減",
     "element": "詛咒",
     "summary": "威力60傷害，生死判定-20",
-    "effect": "造成「威力60＋魔力」點魔法傷害。若抵抗失敗且HP歸0，生死判定受-20懲罰。",
+    "effect": "造成「威力60＋魔力」點魔法傷害。若抵抗失敗且因此效果導致HP降至0以下，緊接著的生死判定受到－20減值修正。",
     "extra": {}
   },
   {
@@ -863,7 +863,7 @@ export const sorcererData = [
     "resistance": "消滅",
     "element": "詛咒",
     "summary": "目標死亡時化為遵從命令的返魂屍",
-    "effect": "效果期間目標死亡時獲得5點汙穢並變為返魂屍遵從命令。時間過後完全化為返魂屍無法復活。",
+    "effect": "效果期間目標死亡時暫時賦予5點穢れ並變為返魂屍遵從命令。化為返魂屍後若超過效果時間則完全化為返魂屍無法復活；此前以【轉移詛咒】等解除則失去暫時穢れ變回普通屍體。",
     "extra": {}
   }
 ];

@@ -6,6 +6,237 @@ const STYLE_TAG_ID = 'sw25-char-console-style';
 export const EXP_TABLE_A = [0, 1000, 2000, 3500, 5000, 7000, 9500, 12500, 16500, 21500, 28000, 36000, 46000, 58500, 73500, 93500];
 export const EXP_TABLE_B = [0, 500, 1500, 2500, 4000, 5500, 7500, 10000, 13000, 17000, 22000, 28500, 36500, 46500, 59000, 74000];
 
+const RACE_PRESET_LIST = [
+  {
+    name: '人類',
+    enName: 'Human',
+    features: [
+      {
+        name: '［劍之加護／命運轉變］',
+        timing: '1次/日（Lv.6/11強化）',
+        desc: '可將行為判定、傷害計算、戰利品決定的 2d 擲骰數字上下反轉（1↔6、2↔5、3↔4）；不可只翻單顆或刻意避開變低。Lv.6 反轉後 +1，Lv.11 反轉後 +2（66 轉 11 仍為自動失敗）。'
+      }
+    ]
+  },
+  {
+    name: '精靈',
+    enName: 'Elf',
+    features: [
+      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［劍之加護／柔和之水］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '水中無限制行動、1 小時內免換氣（逾時需換氣 1 分鐘）、水中可發聲；毒／疾病屬性的生命與精神抵抗 +2。Lv.6 可單手碰觸 1 名對象獲得相同效果；Lv.11 水中休息 1 小時等同睡眠 6 小時回復。'
+      }
+    ]
+  },
+  {
+    name: '矮人',
+    enName: 'Dwarf',
+    features: [
+      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［劍之加護／炎身］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '完全免疫火屬性魔法與物理傷害，可自由決定攜帶物品是否受火屬性影響。Lv.6 可單手碰觸 1 人獲得相同效果；Lv.11 純能量攻擊減半、［抵抗：減半］改為［抵抗：消滅］。'
+      }
+    ]
+  },
+  {
+    name: '塔彼特',
+    enName: 'Tabbit',
+    features: [
+      {
+        name: '［第六感］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '危險感知判定改以「冒險者等級 + 智力加值」進行（無法習得神聖魔法）。Lv.6 陷阱迴避亦改用此基準；Lv.11 危險感知與陷阱迴避額外 +4。'
+      }
+    ]
+  },
+  {
+    name: '符民',
+    enName: 'Runefolk',
+    features: [
+      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［HP轉換］',
+        timing: '1次/日（Lv.6/11強化）',
+        desc: '主動作消耗任意 HP 回復等量 MP（1 輪／10 秒，每日 1 次；不可選妖精使、神官、德魯伊）。Lv.6 改為輔助動作；Lv.11 每日可用 2 次。'
+      }
+    ]
+  },
+  {
+    name: '夢魘',
+    enName: 'Nightmare',
+    features: [
+      { name: '［弱點］', timing: '常時', desc: '受銀製武器與出身種族弱點屬性攻擊時，算出傷害 +2（人類：土／精靈：水・冰／矮人：火／龍人：風）。' },
+      {
+        name: '［異貌］',
+        timing: '每日數次（Lv.6/11強化）',
+        desc: '輔助動作變為夢魘姿態：穿鎧甲施法無懲罰、免發聲與動作（仍需發動體）；解除需 1 輪（10 秒）。Lv.6 異貌期間物理或魔法攻擊傷害 +1；Lv.11 命中力與魔法行使 +1。'
+      }
+    ]
+  },
+  {
+    name: '獸化人（里坎特）',
+    enName: 'Lycanth',
+    features: [
+      { name: '［暗視（獸化）］', timing: '獸化時', desc: '僅在「獸化」狀態時於黑暗中視物如白天。' },
+      {
+        name: '［獸化］',
+        timing: '主動作（Lv.6/11強化）',
+        desc: '主動作變化／回復：筋力加值 +2，但僅能說獸化人語，且無法使用真語、操靈、妖精魔法與魔動機術（神聖魔法可用）。Lv.6 每日 1 次可用輔助動作獸化；Lv.11 獸化時敏捷加值 +1。'
+      }
+    ]
+  },
+  {
+    name: '龍人',
+    enName: 'Lildraken',
+    features: [
+      { name: '［鱗的皮膚］', timing: '常時', desc: '防護點 +1。' },
+      { name: '［尾巴武器］', timing: '常時', desc: '可將尾巴作為武器使用。' },
+      {
+        name: '［劍之加護／風之翼］',
+        timing: '1分/日（Lv.6/11強化）',
+        desc: '輔助動作宣言，每日合計飛行 1 分鐘（6 輪，負重含貨物限 200kg 內），飛行期間近接命中與迴避 +1。Lv.6 可使用「全力移動」；Lv.11 每日飛行上限 2 分鐘。'
+      }
+    ]
+  },
+  {
+    name: '草原妖精',
+    enName: 'Grassrunner',
+    features: [
+      {
+        name: '［瑪那絕緣］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '無 MP 額度（可用魔晶石）；精神抵抗成功時一律變為「消滅」。Lv.6 每日 1 次主動作嘗試破除魔法；Lv.11 對「知覺：魔法」角色戰鬥時命中、迴避與隱密 +1。'
+      },
+      { name: '［與蟲或植物溝通］', timing: '常時', desc: '無法對話，但可感受昆蟲／植物的不安或危險警示。' }
+    ]
+  },
+  {
+    name: '樹精靈',
+    enName: 'Dryad-kin',
+    features: [
+      {
+        name: '［旺盛的生命力］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '免睡眠可持續活動；每日 6 點自動回復 20% HP（無條件捨去）並回滿 MP。Lv.6 自然環境且有陽光下生命抵抗、生死判定 +4；Lv.11 每日 18 點亦自動回復 20% HP 並回滿 MP。'
+      }
+    ]
+  },
+  {
+    name: '半魔人',
+    enName: 'Demon-hybrid',
+    features: [
+      {
+        name: '［心靈相通］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '10m 內可見且相互瞭解的 1 名對象互通思考（輔助動作可切換對象）；對動物／幻獸騎獸使用可鼓舞使其 1 分（6 輪）內命中、迴避 +1（每 6 小時 1 次）。Lv.6 射程 30m；Lv.11 騎獸鼓舞再 +1。'
+      }
+    ]
+  },
+  {
+    name: '矮精靈',
+    enName: 'Leprechaun',
+    features: [
+      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［無形之手］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '裝飾品「其他」欄位視為有 2 個。Lv.6 再 +1（共 3 個）；Lv.11 每回合 1 次可用輔助動作交換裝飾品。'
+      },
+      {
+        name: '［隱形高手］',
+        timing: 'MP 5 / 主動作',
+        desc: '消耗 5 MP 以主動作施展同【自我隱匿術】（1 小時）；進行「限制移動」以外移動或伴隨判定之主動作時解除。'
+      }
+    ]
+  },
+  {
+    name: '血族',
+    enName: 'Arv',
+    features: [
+      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［魔力攝取］',
+        timing: '主動作（Lv.6/11強化）',
+        desc: '主動作／射程接觸／必中：減少目標 MP〔精神力加值 + 污穢點〕並回復自身 MP（每日最多精神力加值次；限有 MP 之〔人族〕〔蠻族〕；每週須吸取 1 次）。Lv.6 射程 1(10m) 起點指定；Lv.11 吸取量 +2。'
+      }
+    ]
+  },
+  {
+    name: '守護者',
+    enName: 'Spriggan',
+    features: [
+      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
+      {
+        name: '［巨人化］',
+        timing: '主動作 / 2次/日（Lv.6/11強化）',
+        desc: '主動作巨人化（每日 2 次，持續 10 分／60 輪後自動解除並扣 12 HP）：敏捷 -6，筋力與生命力 +12，鎧甲切換為巨人型態用鎧甲。Lv.6 每日 3 次且可主動作主動解除；Lv.11 改為輔助動作。'
+      }
+    ]
+  },
+  {
+    name: '深淵之子',
+    enName: 'Abyss-born',
+    features: [
+      {
+        name: '［深淵之臂］（三選一範例）',
+        timing: '建角三選一（Lv.6/11強化）',
+        desc: '單側深紫臂近接武器追加傷害 +2（Lv.6 +1 / Lv.11 +1）；另可選［深淵之身］（防護點 +1）或［深淵之眼］（命中 +1，1分/日），並擲深淵詛咒 3 次選 1 項。'
+      }
+    ]
+  },
+  {
+    name: '慧人',
+    enName: 'Highman',
+    features: [
+      { name: '［魔法的天賜之子］', timing: '常時', desc: '所有魔力 +1；魔法行使判定 6 同數自動成功時，該次 MP 消耗為 0（魔晶石／使魔亦不消耗）。' },
+      { name: '［即視感］', timing: '1次/日', desc: '魔法行使判定以外以智力加值為基準的判定可事前宣言 +2。' }
+    ]
+  },
+  {
+    name: '螢石人',
+    enName: 'Fluorite',
+    features: [
+      { name: '［靈魂光輝］', timing: '輔助動作', desc: '輔助動作開關，以自身為中心照亮半徑 10m。' },
+      { name: '［礦石生命］', timing: '常時', desc: '免飲食、呼吸，免疫毒／疾病屬性；口服藥品與食物無效（無法選練體士）。' },
+      {
+        name: '［晶石的身體］',
+        timing: '常時（Lv.6/11強化）',
+        desc: '無法在水中浮起；防護點 +2、最大 MP +15。Lv.6 防護點 +3、最大 MP +30；Lv.11 防護點 +4、最大 MP +45。'
+      }
+    ]
+  },
+  {
+    name: '霜晶人',
+    enName: 'Sasquatch',
+    features: [
+      { name: '［知識的偏差］', timing: '常時', desc: '對「分類：蠻族」知識／觀察 +2；對「分類：魔動機」知識／觀察 -2。' },
+      { name: '［劍之加護／月神］', timing: '常時', desc: '蘇生後穢れ若為 2～4 點則蘇生無效（生存時穢れ ≥2 不死）；若習得牧師僅能信仰「月神辛」。' },
+      {
+        name: '［劍之加護／白之武裝］',
+        timing: '3 HP / 3分（Lv.6/11強化）',
+        desc: '輔助動作或戰鬥準備消耗 3 HP，3 分鐘（18 輪）內防護點 +1、水／冰屬性物理與魔法傷害 -3（每 10 秒 1 次，不可疊加）。Lv.6 再耗 3 HP 筋力加值 +2；Lv.11 可疊加至 2 層。'
+      }
+    ]
+  },
+  {
+    name: '月雪民',
+    enName: 'Lune',
+    features: [
+      { name: '［月光之肌］', timing: '常時', desc: '全身常時纏繞靈性淡光，隱密判定 -4（遮蓋亦不消失，且無法當照明）。' },
+      { name: '［劍之加護／月神］', timing: '常時', desc: '蘇生後穢れ若為 2～4 點則蘇生無效（生存時穢れ ≥2 不死）；若習得牧師僅能信仰「月神辛」。' },
+      {
+        name: '［劍之加護／燃燒之雪］',
+        timing: '2 HP / 1輪（Lv.6/11強化）',
+        desc: '輔助動作耗 2 HP，1 輪（10 秒）內魔法行使判定 +1、水／冰屬性傷害 -3（每日累計 1 分／6 輪）。Lv.6 再耗 3 HP 效果 2 倍；Lv.11 每日上限 2 分鐘。'
+      }
+    ]
+  }
+];
+
 const MAGIC_SKILLS = new Set([
   '真語魔法', '操靈魔法', '神聖魔法', '魔動機術', '妖精魔法',
   '深智魔法', '奈落魔法', '祕奧魔法', '咒詛魔法', '召異魔法', '森羅魔法',
@@ -1104,7 +1335,8 @@ export function recalculateCharacter(rawChar, options = {}) {
   const moveNormal = Math.max(0, abilityTotals.agi + getBuffSum(buffs, 'moveNormal'));
   const moveLimit = 10;
   const moveFull = moveNormal * 3;
-  const initiative = 0 + getBuffSum(buffs, 'initiative');
+  const scoutLv = skills.find(s => s.name === '斥候')?.level || 0;
+  const initiative = (scoutLv > 0 ? abilityMods.agi + scoutLv : 0) + getBuffSum(buffs, 'initiative');
   const lifeResist = adventurerLv + abilityMods.vit + getBuffSum(buffs, 'lifeResist');
   const mindResist = adventurerLv + abilityMods.mnd + getBuffSum(buffs, 'mindResist');
 
@@ -1612,7 +1844,6 @@ function classifyCardPayload(payload) {
   const cat = String(data.category || '').trim();
   const subCat = String(data.subCategory || data.type || '').trim();
 
-  // 0. 種族特徵 -> 獨立種族特徵欄位（不占用戰鬥特技格數）
   if (
     itemType === 'racial' ||
     ['種族特徵', '種族能力'].some(k => cat.includes(k) || subCat.includes(k))
@@ -1620,7 +1851,6 @@ function classifyCardPayload(payload) {
     return { bucket: 'racial', label: name };
   }
 
-  // 1. 戰鬥特技 / 秘傳 -> 戰鬥特技欄位
   if (
     itemType === 'feat' ||
     ['戰鬥特技', '秘傳', '流派秘傳'].some(k => cat.includes(k) || subCat.includes(k))
@@ -1628,13 +1858,11 @@ function classifyCardPayload(payload) {
     return { bucket: 'feats', label: name };
   }
 
-  // 2. 武器類 -> 武器欄位
   const isWeapon = cat.includes('武器') || ['劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍', '魔導武器', '十字弓', '連枷', '釘頭槌', '槍械'].includes(cat);
   if (isWeapon) {
     return { bucket: 'weapon', label: name };
   }
 
-  // 3. 防具、裝飾品與一般道具 -> 裝備與物品欄位
   if (
     itemType === 'item' ||
     cat.includes('道具') ||
@@ -1648,22 +1876,18 @@ function classifyCardPayload(payload) {
     return { bucket: 'item', label: name };
   }
 
-  // 4. 只有明確標示為「職業等級 (class / 技能)」且沒有魔法或特技類別時，才進入「技能等級與魔力（計算 EXP）」
   if (itemType === 'class' || cat === '技能') {
     return { bucket: 'skill', label: name };
   }
 
-  // 5. 咒歌 / 終律 / 鼓咆 / 陣率 -> 戰鬥特技與魔法筆記 (songs)
   if (['咒歌', '終律', '鼓咆', '陣率', '軍師'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'songs', label: name };
   }
 
-  // 6. 賦術 / 練技 / 闘理(生命工匠) / 操氣 / 騎藝 / 相域 -> 戰鬥特技與魔法筆記 (enhancements)
   if (['賦術', '練技', '練體士', '闘理', '生命工匠', '闘學士', '操氣', '暗獵者', '騎藝', '騎手', '相域', '天地使'].some(k => cat.includes(k) || subCat.includes(k))) {
     return { bucket: 'enhancements', label: name };
   }
 
-  // 7. 其餘所有魔法（真語、操靈、神聖、魔動機術、妖精、深智、奈落、祕奧、咒詛、召異、森羅等）-> 戰鬥特技與魔法筆記 (spells)
   return { bucket: 'spells', label: name };
 }
 
@@ -2023,7 +2247,7 @@ const CONSOLE_TEMPLATE = `
           <div>
             <div class="sw25-cc-meta-grid">
               <div class="sw25-cc-field"><label>角色名稱</label><input type="text" id="cc-meta-name" /></div>
-              <div class="sw25-cc-field"><label>種族</label><input type="text" id="cc-meta-race" /></div>
+              <div class="sw25-cc-field"><label>種族</label><select id="cc-meta-race"></select></div>
               <div class="sw25-cc-field"><label>性別</label><input type="text" id="cc-meta-gender" /></div>
               <div class="sw25-cc-field"><label>年齡</label><input type="text" id="cc-meta-age" /></div>
               <div class="sw25-cc-field"><label>總經驗值 (EXP)</label><input type="number" id="cc-meta-expTotal" step="500" /></div>
@@ -2678,8 +2902,20 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
 
     renderPortraitPreview();
 
+    const raceSelect = document.getElementById('cc-meta-race');
+    const currentRaceVal = currentChar.meta.race || '';
+    const hasPreset = RACE_PRESET_LIST.some(r => r.name === currentRaceVal);
+    raceSelect.innerHTML = [
+      ...(!currentRaceVal ? ['<option value="">-- 請選擇種族 --</option>'] : []),
+      ...(!hasPreset && currentRaceVal
+        ? [`<option value="${escapeHtml(currentRaceVal)}" selected>${escapeHtml(currentRaceVal)}（自訂）</option>`]
+        : []),
+      ...RACE_PRESET_LIST.map(r =>
+        `<option value="${escapeHtml(r.name)}" ${r.name === currentRaceVal ? 'selected' : ''}>${escapeHtml(r.name)} (${escapeHtml(r.enName)})</option>`
+      )
+    ].join('');
+
     document.getElementById('cc-meta-name').value = currentChar.meta.name || '';
-    document.getElementById('cc-meta-race').value = currentChar.meta.race || '';
     document.getElementById('cc-meta-gender').value = currentChar.meta.gender || '';
     document.getElementById('cc-meta-age').value = currentChar.meta.age || '';
     document.getElementById('cc-meta-expTotal').value = currentChar.meta.expTotal ?? 0;
@@ -2975,7 +3211,34 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     }, { syncMaxDelta: true });
   });
 
-  ['name', 'race', 'gender', 'age', 'notes'].forEach(f => {
+  document.getElementById('cc-meta-race').addEventListener('change', e => {
+    const nextRace = e.target.value;
+    const preset = RACE_PRESET_LIST.find(r => r.name === nextRace);
+    const existingFeatures = currentChar.meta.racialFeatures || [];
+
+    let shouldAutofill = Boolean(preset);
+    if (preset && existingFeatures.length > 0) {
+      shouldAutofill = confirm(
+        `已切換種族為「${nextRace}」。\n是否要將「${nextRace}」的預設種族特徵自動帶入「種族特徵」欄位（會覆蓋目前列表）？`
+      );
+    }
+
+    commit(c => {
+      c.meta.race = nextRace;
+      if (preset && shouldAutofill) {
+        c.meta.racialFeatures = preset.features.map(f => ({ ...f }));
+        if (editingRacialIdx !== null) {
+          editingRacialIdx = null;
+        }
+      }
+    }, {});
+
+    if (preset && shouldAutofill) {
+      appendLog(`🧬 已切換種族為「${escapeHtml(nextRace)}」並自動帶入 ${preset.features.length} 項種族特徵。`);
+    }
+  });
+
+  ['name', 'gender', 'age', 'notes'].forEach(f => {
     document.getElementById(`cc-meta-${f}`).addEventListener('change', e => {
       commit(c => { c.meta[f] = e.target.value; }, {});
     });
