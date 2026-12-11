@@ -195,7 +195,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4 font-bold text-emerald-300">遊俠 (Ranger)</td>
                                 <td class="py-2.5 px-2 text-center text-cyan-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">野外求生 / 藥草加值</td>
-                                <td class="py-2.5 px-4">自然環境專家，大幅提升救命草與魔香草的回復量（可加智力加值），並擅長追蹤與野外生存。</td>
+                                <td class="py-2.5 px-4">自然環境專家，大幅提升救命草與魔香草的回復量（藥草可加靈巧加值，藥水可加智力加值），並擅長追蹤與野外生存。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-emerald-300">賢者 (Sage)</td>

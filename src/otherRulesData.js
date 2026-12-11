@@ -8,7 +8,7 @@ export const otherRulesContent = `
             </div>
             <div>
                 <h2 class="text-xl font-bold text-amber-400 tracking-wider">SW2.5 其他規則彙整</h2>
-                <p class="text-xs text-zinc-400">包含主/輔助動作細節、回復/生死/甦生、污穢度、PC 成長、行為判定與魔法基本規則。</p>
+                <p class="text-xs text-zinc-400">包含主/輔助動作細節、回復/生死/甦生、污穢度、PC 成長、行為判定、魔法基本規則與名譽點/冒險者階級。</p>
             </div>
         </div>
     </div>
@@ -1036,6 +1036,187 @@ export const otherRulesContent = `
                         <li><strong>上級戰鬥：</strong>牆壁建於 1 個座標點上且<strong>必須垂直於戰場直線</strong>（不可與既有牆壁或角色重疊，亦不可在有牆座標結束移動）。越牆移動需額外計算 <strong>＋10m 繞行距離</strong>；若牆壁位於亂戰區內，亂戰區域將於該處中斷。</li>
                         <li><strong>熟練戰鬥：</strong>術者依數據將牆壁以<strong>無厚度線段</strong>繪製於地圖上（角度任意），依實際圖示判斷視線、射線與繞行路徑。若牆壁完全切斷亂戰區域，無中心點的一側不再視為亂戰區域（新生成的亂戰區亦不跨越牆壁；GM 可依人數與面積整合度酌情擴大亂戰圓半徑 ⇒『ET』71頁）。</li>
                     </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 8. 名譽點、名譽道具與冒險者階級 ==================== -->
+    <div class="space-y-6 bg-zinc-900/90 border border-zinc-800 rounded-xl p-6 shadow-lg">
+        <!-- 章節主標題 -->
+        <div class="border-b border-zinc-800 pb-4 flex items-center gap-3">
+            <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400">
+                <i class="fa-solid fa-crown text-2xl"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-bold text-amber-400 tracking-wider">名譽點、名譽道具與冒險者階級</h2>
+                <p class="text-xs text-zinc-400">包含〈劍之碎片〉上繳與變賣、個人專用裝備、特殊道具、冒險者階級表、免費額度退還、厚遇、稱號、預支報酬與降級處分。</p>
+            </div>
+        </div>
+
+        <!-- 8-1. 〈劍之碎片〉與名譽點獲得 -->
+        <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3 text-xs leading-relaxed">
+            <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-gem text-amber-500"></i> 1. 〈劍之碎片〉的處理與名譽點獲得
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-zinc-300">
+                <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1.5">
+                    <div class="font-bold text-amber-300 text-sm">【變賣換金 vs. 上繳換名譽】</div>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>不可用於強化 PC：</strong>冒險入手的〈劍之碎片〉無法用來強化自身，僅能於劇本結束後選擇換錢或上繳公會。</li>
+                        <li><strong>變賣換金：</strong>行情固定為每 1 個 <strong>200 G</strong>（除非 GM 特別設定高價買家；PC 幾乎無法在市場買到碎片）。</li>
+                        <li><strong>上繳換名譽：</strong>每上繳 1 個碎片由 1 名代表擲 <strong>1d</strong>，所有參與該次冒險的 PC <strong>各自獲得該擲骰點數</strong>的名譽點（非平分）。</li>
+                    </ul>
+                </div>
+
+                <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1.5">
+                    <div class="font-bold text-cyan-300 text-sm">【分配順序與戰役保留】</div>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>分配不可反悔：</strong>可將碎片部分換錢、部分上繳，但必須在<strong>擲名譽點骰子前</strong>決定；一旦擲骰便不可因結果不滿改回換錢。</li>
+                        <li><strong>結算時機：</strong>原則上於獲得該碎片的劇本內處理完畢；若在戰役中能 100% 保證不會更換 PC，可暫時以碎片形式保留至後續劇本再決定。</li>
+                        <li><strong>名譽點登錄：</strong>獲得時累加寫入角色卡；取得名譽道具或升階消費時則扣除改寫。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8-2. 名譽道具（個人專用裝備與特殊道具） -->
+        <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3 text-xs leading-relaxed">
+            <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-hammer text-amber-500"></i> 2. 名譽道具：個人專用裝備與特殊道具
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-zinc-300">
+                <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1.5">
+                    <div class="font-bold text-emerald-400 text-sm">【個人專用裝備（50～100 名譽點）】</div>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>打造方式：</strong>可全新製作（須另付市價加梅爾）或將既有裝備加工改造（魔法武器亦可），僅限該名 PC 使用才享有特典（借給他人無效）。</li>
+                        <li><strong>特典限制：</strong>對應能力值 <strong>＋2</strong>（為<strong>能力值本身</strong>而非加值），且僅對該裝備指定用途或判定有效（如專用樂器精神力＋2 僅影響奏力，不影響 MP 與精神抵抗）。</li>
+                    </ul>
+                </div>
+
+                <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1.5">
+                    <div class="font-bold text-purple-400 text-sm">【特殊道具（價格標註「＋○○名譽點」）】</div>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>取得條件：</strong>無法量產的稀有逸品，購買時除支付標示金錢（加梅爾）外，還須同時消耗指定的名譽點。</li>
+                        <li><strong>共享差異：</strong>性能優於一般市售品，且與個人專用裝備不同，<strong>其他 PC 借用也能正常發揮效果</strong>。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 個人專用裝備範例表 -->
+            <div class="space-y-1.5">
+                <div class="font-bold text-amber-300">【個人專用裝備範例對照表】</div>
+                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
+                    <table class="w-full text-left text-xs text-zinc-300">
+                        <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
+                            <tr>
+                                <th class="p-2 border-r border-zinc-800">個人專用裝備</th>
+                                <th class="p-2 border-r border-zinc-800">效果 ※1</th>
+                                <th class="p-2 text-center w-24">名譽點</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800/60 text-[11px]">
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用武器</td><td class="p-2 border-r border-zinc-800">器用度＋2（命中力判定）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">50</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用盾</td><td class="p-2 border-r border-zinc-800">敏捷度＋2（迴避力判定）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">50</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用鎧</td><td class="p-2 border-r border-zinc-800">移動力＋2</td><td class="p-2 text-center font-mono text-amber-300 font-bold">50</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用斥候用工具</td><td class="p-2 border-r border-zinc-800">器用度＋2（解除判定、陷阱設置判定）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">50</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用裝飾品 ※2</td><td class="p-2 border-r border-zinc-800">最大 HP＋2，或最大 MP＋2</td><td class="p-2 text-center font-mono text-amber-300 font-bold">50</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用發動體</td><td class="p-2 border-r border-zinc-800">知力＋2（真語魔法、操靈魔法的魔力）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">100</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用聖印</td><td class="p-2 border-r border-zinc-800">知力＋2（神聖魔法的魔力）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">100</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用魔導晶球</td><td class="p-2 border-r border-zinc-800">知力＋2（魔動機術的魔力）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">100</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用寶石盒、寶石飾品</td><td class="p-2 border-r border-zinc-800">知力＋2（妖精魔法的魔力）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">100</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">專用樂器</td><td class="p-2 border-r border-zinc-800">精神力＋2（奏力）</td><td class="p-2 text-center font-mono text-amber-300 font-bold">100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-[11px] text-zinc-400 space-y-0.5">
+                    <div>※1：（）內若有標註行為判定名稱，則僅對該行為判定產生影響；若有指定魔力或奏力，則對其產生影響。</div>
+                    <div>※2：可從任意裝飾品中選擇。相同效果不會重複（例：不可裝備 2 個專用裝飾品使 HP 或 MP 變＋4；但可同時持有 HP＋2 與 MP＋2 各 1 件）。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8-3. 冒險者階級表與升階規則 -->
+        <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3 text-xs leading-relaxed">
+            <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-medal text-amber-500"></i> 3. 冒險者階級表與升階審查
+            </h3>
+            <p class="text-zinc-300">
+                消耗名譽點向公會申請審查即可取得階級（<strong>不需花費金錢</strong>，名譽點足夠亦可一次連升多階）。括號內為從無階級起的累積名譽點；達〈起始之劍〉級後每升一階追加一顆「★」（亦常慣稱盧米埃爾／卡爾迪亞／創世等）。
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
+                <table class="w-full text-left text-xs text-zinc-300">
+                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
+                        <tr>
+                            <th class="p-2 border-r border-zinc-800">階級</th>
+                            <th class="p-2 border-r border-zinc-800 text-center">名譽點（累積）</th>
+                            <th class="p-2 border-r border-zinc-800 text-center">免費額度</th>
+                            <th class="p-2 border-r border-zinc-800">評價程度</th>
+                            <th class="p-2 text-center">發行單位</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-800/60 text-[11px]">
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold">無</td><td class="p-2 border-r border-zinc-800 text-center font-mono">0（0）</td><td class="p-2 border-r border-zinc-800 text-center">－</td><td class="p-2 border-r border-zinc-800">「無名小卒（馬之骨）」／不在評價對象內</td><td class="p-2 text-center">－</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">匕首（ダガー）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">20（20）</td><td class="p-2 border-r border-zinc-800 text-center">－</td><td class="p-2 border-r border-zinc-800">「初出茅廬」／最低限度的資歷</td><td class="p-2 text-center">單一支部單獨</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-zinc-200">細劍（レイピア）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">30（50）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">5</td><td class="p-2 border-r border-zinc-800">「成長途中」／仍在修行中</td><td class="p-2 text-center">單一支部單獨</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-cyan-300">闊劍（ブロードソード）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">50（100）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">10</td><td class="p-2 border-r border-zinc-800">「獨當一面」／具備足夠資歷，能放心託付</td><td class="p-2 text-center">複數支部聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-cyan-300">巨劍（グレートソード）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">100（200）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">20</td><td class="p-2 border-r border-zinc-800">「備受矚目」／不只是能把工作做好，更有過人之處</td><td class="p-2 text-center">都市內聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-emerald-300">焰形劍（フランベルジュ）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">100（300）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">30</td><td class="p-2 border-r border-zinc-800">「實力派」／幾乎不會出錯，能做出超越期待的表現</td><td class="p-2 text-center">都市內聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-amber-300">哨兵（センチネル）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">200（500）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">50</td><td class="p-2 border-r border-zinc-800">「一流」／無可挑剔、令人刮目相看的能力</td><td class="p-2 text-center">國內聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-amber-300">亥伯龍（ハイペリオン）</td><td class="p-2 border-r border-zinc-800 text-center font-mono">200（700）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">70</td><td class="p-2 border-r border-zinc-800">「勇者」／唯有令人尊敬</td><td class="p-2 text-center">國內聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-purple-300">〈起始之劍〉</td><td class="p-2 border-r border-zinc-800 text-center font-mono">300（1,000）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">100</td><td class="p-2 border-r border-zinc-800">「英雄」／世界的救世主</td><td class="p-2 text-center">地方聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-purple-300">〈起始之劍〉★</td><td class="p-2 border-r border-zinc-800 text-center font-mono">500（1,500）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">150</td><td class="p-2 border-r border-zinc-800">同上</td><td class="p-2 text-center">地方聯合</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-pink-400">〈起始之劍〉★2</td><td class="p-2 border-r border-zinc-800 text-center font-mono">500（2,000）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">200</td><td class="p-2 border-r border-zinc-800">「超英雄」／活著的傳說</td><td class="p-2 text-center">總部</td></tr>
+                        <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-pink-400">〈起始之劍〉★3</td><td class="p-2 border-r border-zinc-800 text-center font-mono">500（2,500）</td><td class="p-2 border-r border-zinc-800 text-center font-mono text-emerald-400">250</td><td class="p-2 border-r border-zinc-800">同上</td><td class="p-2 text-center">總部</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-[11px] text-zinc-400">※ 〈起始之劍〉★3 之後，每增加 500 點追加 1 顆「★」，免費額度隨之 ＋50。</div>
+        </div>
+
+        <!-- 8-4. 階級特典（免費額度、退還、厚遇）與稱號／預支／降級 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs leading-relaxed">
+            <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3">
+                <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-gift text-amber-500"></i> 4. 免費額度（Free）與名譽點退還
+                </h3>
+                <div class="bg-zinc-900 p-3 rounded border border-zinc-800 space-y-1.5 text-zinc-300">
+                    <div>・<strong>免費取得名譽道具：</strong>所需名譽點在階級「免費額度」以下的名譽道具，<strong>無須消耗名譽點</strong>即可無限量製作／取得（金錢仍須照付）。</div>
+                    <div>・<strong>升階退還規則：</strong>升階後若先前已持有的名譽道具落入新階級的免費額度內，當初花費的名譽點將<strong>全數退還</strong>（例：持有 4 件 50 點專用裝備者升上哨兵級後退還 200 點）。</div>
+                    <div class="text-red-300">・<strong>順序不可抵銷：</strong>必須先實際支付名譽點完成升階，之後才獲得退還點數；不可預扣退還點數來直接免費升階。</div>
+                </div>
+
+                <div class="bg-zinc-900 p-3 rounded border border-zinc-800 space-y-1.5 text-zinc-300">
+                    <div class="font-bold text-cyan-300">【稱號（二つ名）與預支報酬】</div>
+                    <div>・<strong>公開稱號：</strong>取得階級後可公開自稱「稱號」（不可與已知強者撞名），通用範圍與厚遇範圍相同；僅能在升至更高階級時更改稱號。</div>
+                    <div>・<strong>無息預支報酬：</strong>無名 300 G ／ 匕首 500 G ／ 細劍 1,000 G ／ 焰形劍 5,000 G ／ 亥伯龍 10,000 G（之後每升 1 階上限約 ＋5,000 G），由日後報酬直接扣還。</div>
+                    <div>・<strong>剝奪・降級・歸還：</strong>重大犯罪或違反冒險者不成文規定會遭降級或剝奪；亦可自願歸還階級。欲恢復失去的階級須重新支付等額名譽點。</div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3">
+                <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-champagne-glasses text-amber-500"></i> 5. 冒險者階級厚遇表（風味演出）
+                </h3>
+                <p class="text-zinc-300">
+                    在發行階級之支部對應範圍內（超出範圍出示階級證亦同）可獲得下列社會禮遇；<strong>僅供扮演風味使用，不可用於商品打折或免費獲取數值道具</strong>。
+                </p>
+                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
+                    <table class="w-full text-left text-xs text-zinc-300">
+                        <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
+                            <tr>
+                                <th class="p-2 border-r border-zinc-800 w-28">階級</th>
+                                <th class="p-2 border-r border-zinc-800 text-center w-16">範圍</th>
+                                <th class="p-2">厚遇內容</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800/60 text-[11px]">
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-cyan-300">巨劍～</td><td class="p-2 border-r border-zinc-800 text-center">都市</td><td class="p-2 leading-relaxed">在酒館會被店主或鄰桌客人以「作為認識的見面禮」請喝一杯</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-amber-300">哨兵～</td><td class="p-2 border-r border-zinc-800 text-center">國家</td><td class="p-2 leading-relaxed">動輒就會吸引圍觀人群；在人數眾多的酒宴上會被婉拒收費（免單）</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-purple-300">〈起始之劍〉～</td><td class="p-2 border-r border-zinc-800 text-center">地方</td><td class="p-2 leading-relaxed">使用設施或商店時，只要強烈要求就能獲得座位或順序上的禮遇，憑簽名也能賒帳</td></tr>
+                            <tr class="hover:bg-zinc-900/40"><td class="p-2 border-r border-zinc-800 font-bold text-pink-400">〈起始之劍〉★2～</td><td class="p-2 border-r border-zinc-800 text-center">全大陸</td><td class="p-2 leading-relaxed">到哪裡做什麼都能刷臉通行；只要不主動推辭，座位與順序都會自動獲得禮遇</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
