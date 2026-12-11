@@ -1,4 +1,4 @@
-// SW2.5 斧類武器資料集 (共 36 筆)
+// SW2.5 斧類武器資料集 (共 36 筆 - 已校對格式與規則細節)
 export const axeWeaponsData = [
   {
     "name": "短鐮",
@@ -181,11 +181,11 @@ export const axeWeaponsData = [
     "effect": ""
   },
   {
-    "name": "長柄戰斧 (揮2H)",
+    "name": "長柄戰斧 (振2H)",
     "nameJp": "ロングアックス",
     "category": "斧",
     "rank": "A",
-    "usage": "揮2H",
+    "usage": "振2H",
     "req_str": 16,
     "acc": "-",
     "power": 36,
@@ -196,11 +196,11 @@ export const axeWeaponsData = [
     "effect": ""
   },
   {
-    "name": "長柄戰斧 (刺2H)",
+    "name": "長柄戰斧 (突2H)",
     "nameJp": "ロングアックス",
     "category": "斧",
     "rank": "A",
-    "usage": "刺2H",
+    "usage": "突2H",
     "req_str": 16,
     "acc": "-",
     "power": 31,
@@ -221,37 +221,37 @@ export const axeWeaponsData = [
     "power": 37,
     "crit": 11,
     "addDamage": "-",
-    "price": "2480 G",
+    "price": "2,480 G",
     "element": "刃",
-    "effect": "纏住敵人的武器使其掉落；命中判定時可宣言瞄準敵人武器（命中-2），命中時可將敵方手持武器纏落地面；若對象為魔物且使用非天生武器，則該攻擊方式打擊點-4"
+    "effect": "纏住敵人的武器使其掉落；命中判定時可宣言瞄準敵人武器（命中 -2），命中時可將敵方手持武器纏落地面；若對象為魔物且使用非天生武器，則該攻擊方式打擊點 -4"
   },
   {
-    "name": "戰戟 (揮2H)",
+    "name": "戰戟 (振2H)",
     "nameJp": "ハルバード",
     "category": "斧",
     "rank": "A",
-    "usage": "揮2H",
+    "usage": "振2H",
     "req_str": 20,
     "acc": "-",
     "power": 40,
     "crit": 11,
     "addDamage": "-",
-    "price": "1080 G",
+    "price": "1,080 G",
     "element": "刃",
     "effect": ""
   },
   {
-    "name": "戰戟 (刺2H)",
+    "name": "戰戟 (突2H)",
     "nameJp": "ハルバード",
     "category": "斧",
     "rank": "A",
-    "usage": "刺2H",
+    "usage": "突2H",
     "req_str": 20,
     "acc": "-",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
-    "price": "1080 G",
+    "price": "1,080 G",
     "element": "刃",
     "effect": ""
   },
@@ -266,37 +266,37 @@ export const axeWeaponsData = [
     "power": 49,
     "crit": 12,
     "addDamage": "-",
-    "price": "1200 G",
+    "price": "1,200 G",
     "element": "刃",
     "effect": ""
   },
   {
-    "name": "畫戟 (揮2H)",
+    "name": "畫戟 (振2H)",
     "nameJp": "グレイヴ",
     "category": "斧",
     "rank": "A",
-    "usage": "揮2H",
+    "usage": "振2H",
     "req_str": 28,
     "acc": "-",
     "power": 48,
     "crit": 11,
     "addDamage": "-",
-    "price": "1350 G",
+    "price": "1,350 G",
     "element": "刃",
     "effect": ""
   },
   {
-    "name": "畫戟 (刺2H)",
+    "name": "畫戟 (突2H)",
     "nameJp": "グレイヴ",
     "category": "斧",
     "rank": "A",
-    "usage": "刺2H",
+    "usage": "突2H",
     "req_str": 28,
     "acc": "-",
     "power": 43,
     "crit": 10,
     "addDamage": "-",
-    "price": "1350 G",
+    "price": "1,350 G",
     "element": "刃",
     "effect": ""
   },
@@ -311,7 +311,7 @@ export const axeWeaponsData = [
     "power": 24,
     "crit": 11,
     "addDamage": "-",
-    "price": "2300 G",
+    "price": "2,300 G",
     "element": "刃",
     "effect": ""
   },
@@ -326,9 +326,9 @@ export const axeWeaponsData = [
     "power": 29,
     "crit": 11,
     "addDamage": "-",
-    "price": "5900 G",
+    "price": "5,900 G",
     "element": "刃",
-    "effect": "由2H切換回1H兩時，直到下次自身回合開始前迴避力判定+1"
+    "effect": "由 2H 切換回 1H兩時，直到下次自身回合開始前迴避力判定 +1"
   },
   {
     "name": "伸縮斧 (2H)",
@@ -341,9 +341,9 @@ export const axeWeaponsData = [
     "power": 39,
     "crit": 11,
     "addDamage": "-",
-    "price": "5900 G",
+    "price": "5,900 G",
     "element": "刃",
-    "effect": "由1H兩切換為2H的回合命中力判定+1"
+    "effect": "由 1H兩切換為 2H 的回合命中力判定 +1"
   },
   {
     "name": "秘銀斧 (1H兩)",
@@ -356,7 +356,7 @@ export const axeWeaponsData = [
     "power": 33,
     "crit": 11,
     "addDamage": "-",
-    "price": "8000 G",
+    "price": "8,000 G",
     "element": "刃 銀製",
     "effect": ""
   },
@@ -371,7 +371,7 @@ export const axeWeaponsData = [
     "power": 43,
     "crit": 11,
     "addDamage": "-",
-    "price": "8000 G",
+    "price": "8,000 G",
     "element": "刃 銀製",
     "effect": ""
   },
@@ -386,7 +386,7 @@ export const axeWeaponsData = [
     "power": 51,
     "crit": 11,
     "addDamage": "-",
-    "price": "10500 G",
+    "price": "10,500 G",
     "element": "刃",
     "effect": ""
   },
@@ -401,7 +401,7 @@ export const axeWeaponsData = [
     "power": 46,
     "crit": 10,
     "addDamage": "-",
-    "price": "10500 G",
+    "price": "10,500 G",
     "element": "刃",
     "effect": ""
   },
@@ -416,7 +416,7 @@ export const axeWeaponsData = [
     "power": 59,
     "crit": 11,
     "addDamage": "-",
-    "price": "13400 G",
+    "price": "13,400 G",
     "element": "刃",
     "effect": ""
   },
@@ -431,24 +431,24 @@ export const axeWeaponsData = [
     "power": 42,
     "crit": 11,
     "addDamage": "+1",
-    "price": "26000 G",
+    "price": "26,000 G",
     "element": "魔法武器 刃",
-    "effect": "消耗5點HP並以魔法文明語唱出暗號，可在10秒(1回合)內提升至威力52"
+    "effect": "消耗 5 點 HP 並以魔法文明語唱出暗號，可在 10 秒（1 輪）內提升至威力 52"
   },
   {
     "name": "死神鐮刀 (2H（-5HP))",
     "nameJp": "デスサイズ",
     "category": "斧",
     "rank": "S",
-    "usage": "2H（-5HP)",
+    "usage": "2H",
     "req_str": 17,
     "acc": "+1",
     "power": 52,
     "crit": 11,
     "addDamage": "+1",
-    "price": "26000 G",
+    "price": "26,000 G",
     "element": "魔法武器 刃",
-    "effect": "消耗5點HP並以魔法文明語唱出暗號，可在10秒(1回合)內提升至威力52"
+    "effect": "消耗 5 點 HP 並以魔法文明語唱出暗號，可在 10 秒（1 輪）內提升至威力 52"
   },
   {
     "name": "利馬·霍克",
@@ -461,7 +461,7 @@ export const axeWeaponsData = [
     "power": 28,
     "crit": 11,
     "addDamage": "+3",
-    "price": "50000 G",
+    "price": "50,000 G",
     "element": "魔法武器 刃",
     "effect": ""
   },
@@ -476,9 +476,9 @@ export const axeWeaponsData = [
     "power": 55,
     "crit": 11,
     "addDamage": "-",
-    "price": "64000 G",
+    "price": "64,000 G",
     "element": "魔法武器 刃 銀製",
-    "effect": "可作為2H武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把1H武器，分別以振與突各攻擊1次，且追加傷害皆+5"
+    "effect": "可作為 2H 武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把 1H 武器，分別以振與突各攻擊 1 次，且追加傷害皆 +5"
   },
   {
     "name": "烏爾戈什 (突2H)",
@@ -491,9 +491,9 @@ export const axeWeaponsData = [
     "power": 50,
     "crit": 10,
     "addDamage": "-",
-    "price": "64000 G",
+    "price": "64,000 G",
     "element": "魔法武器 刃 銀製",
-    "effect": "可作為2H武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把1H武器，分別以振與突各攻擊1次，且追加傷害皆+5"
+    "effect": "可作為 2H 武器擇一使用振或突；若習得《兩手利き》則視為同時裝備兩把 1H 武器，分別以振與突各攻擊 1 次，且追加傷害皆 +5"
   },
   {
     "name": "阿加哈斯特 (振2H)",
@@ -506,7 +506,7 @@ export const axeWeaponsData = [
     "power": 62,
     "crit": 11,
     "addDamage": "+3",
-    "price": "65000 G",
+    "price": "65,000 G",
     "element": "魔法武器 刃",
     "effect": ""
   },
@@ -521,7 +521,7 @@ export const axeWeaponsData = [
     "power": 57,
     "crit": 10,
     "addDamage": "+3",
-    "price": "65000 G",
+    "price": "65,000 G",
     "element": "魔法武器 刃",
     "effect": ""
   },
@@ -536,7 +536,7 @@ export const axeWeaponsData = [
     "power": 90,
     "crit": 11,
     "addDamage": "+3",
-    "price": "83000 G",
+    "price": "83,000 G",
     "element": "魔法武器 刃",
     "effect": ""
   }

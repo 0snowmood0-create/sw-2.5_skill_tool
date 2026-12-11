@@ -1,4 +1,4 @@
-// SW2.5 槍械類武器資料集 (共 14 筆)
+// SW2.5 槍械類（魔導槍）武器資料集 (共 14 筆 - 已校對矯正資料數值與格式)
 export const firearmWeaponsData = [
   {
     "name": "蛇杆槍",
@@ -8,14 +8,14 @@ export const firearmWeaponsData = [
     "usage": "1H",
     "req_str": 1,
     "maxAmmo": 3,
-    "acc": "-",
+    "acc": "0",
     "range": "10m",
     "crit": 11,
-    "addDamage": "-",
+    "addDamage": "0",
     "price": "360 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 1（10m）；最大裝填數 3；附槍套（補助動作可收納）",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "火繩槍",
@@ -25,14 +25,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 5,
     "maxAmmo": 3,
-    "acc": "-",
+    "acc": "0",
     "range": "30m",
-    "crit": 10,
-    "addDamage": "-",
+    "crit": 11,
+    "addDamage": "0",
     "price": "800 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（30m）；最大裝填數 3",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "開伯爾步槍",
@@ -42,14 +42,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 10,
     "maxAmmo": 3,
-    "acc": "-",
+    "acc": "0",
     "range": "50m",
-    "crit": 10,
-    "addDamage": "+1",
-    "price": "1200 G",
+    "crit": 11,
+    "addDamage": "0",
+    "price": "1,200 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（50m）；最大裝填數 3",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "掌心雷",
@@ -62,11 +62,11 @@ export const firearmWeaponsData = [
     "acc": "+1",
     "range": "10m",
     "crit": 10,
-    "addDamage": "-",
+    "addDamage": "0",
     "price": "600 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 1（10m）；最大裝填數 2；附槍套（補助動作可收納）",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "智能卡賓槍",
@@ -76,14 +76,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 5,
     "maxAmmo": 4,
-    "acc": "+1",
+    "acc": "-1",
     "range": "30m",
-    "crit": 10,
-    "addDamage": "-",
-    "price": "1200 G",
+    "crit": 11,
+    "addDamage": "+2",
+    "price": "1,200 G",
     "element": "魔法傷害",
-    "effect": "騎乘時可用1H裝備",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（30m）；最大裝填數 4；騎乘中可視為「用法:1H」裝備與使用（不可配合《両手利き》同時使用多把，騎乘中仍可選擇以「用法:2H」使用）",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "風暴",
@@ -93,14 +93,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 10,
     "maxAmmo": 6,
-    "acc": "-",
+    "acc": "0",
     "range": "30m",
     "crit": 11,
     "addDamage": "+2",
-    "price": "2000 G",
+    "price": "2,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（30m）；最大裝填數 6",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "長銃",
@@ -114,10 +114,10 @@ export const firearmWeaponsData = [
     "range": "50m",
     "crit": 10,
     "addDamage": "+4",
-    "price": "3500 G",
+    "price": "3,500 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（50m）；最大裝填數 1",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "彈雨",
@@ -129,12 +129,12 @@ export const firearmWeaponsData = [
     "maxAmmo": 4,
     "acc": "+1",
     "range": "10m",
-    "crit": 10,
-    "addDamage": "-",
-    "price": "8000 G",
+    "crit": 11,
+    "addDamage": "0",
+    "price": "8,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 1（10m）；最大裝填數 4；附槍套（補助動作可收納）",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "蘭卡斯特",
@@ -148,10 +148,10 @@ export const firearmWeaponsData = [
     "range": "60m",
     "crit": 10,
     "addDamage": "+2",
-    "price": "14500 G",
+    "price": "14,500 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（60m）；最大裝填數 2",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "血光之災",
@@ -161,14 +161,14 @@ export const firearmWeaponsData = [
     "usage": "2H",
     "req_str": 15,
     "maxAmmo": 4,
-    "acc": "-",
+    "acc": "0",
     "range": "40m",
-    "crit": 11,
+    "crit": 10,
     "addDamage": "+4",
-    "price": "17000 G",
+    "price": "17,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（40m）；最大裝填數 4",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "假面魔槍",
@@ -182,10 +182,10 @@ export const firearmWeaponsData = [
     "range": "10m",
     "crit": 10,
     "addDamage": "+2",
-    "price": "50000 G",
+    "price": "50,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 1（10m）；最大裝填數 4；附槍套（補助動作可收納）",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "獵鷹重槍",
@@ -193,16 +193,16 @@ export const firearmWeaponsData = [
     "category": "槍械",
     "rank": "SS",
     "usage": "2H",
-    "req_str": 9,
-    "maxAmmo": 1,
+    "req_str": 10,
+    "maxAmmo": 3,
     "acc": "+2",
     "range": "40m",
     "crit": 10,
     "addDamage": "+4",
-    "price": "55000 G",
+    "price": "55,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（40m）；最大裝填數 3",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "全火神砲",
@@ -210,16 +210,16 @@ export const firearmWeaponsData = [
     "category": "槍械",
     "rank": "SS",
     "usage": "2H",
-    "req_str": 10,
-    "maxAmmo": 15,
+    "req_str": 15,
+    "maxAmmo": 8,
     "acc": "+1",
     "range": "30m",
-    "crit": 10,
+    "crit": 11,
     "addDamage": "+4",
-    "price": "60000 G",
+    "price": "60,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（30m）；最大裝填數 8",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   },
   {
     "name": "亡命雙管砲",
@@ -228,14 +228,14 @@ export const firearmWeaponsData = [
     "rank": "SS",
     "usage": "2H",
     "req_str": 20,
-    "maxAmmo": "3×2",
+    "maxAmmo": 2,
     "acc": "+3",
     "range": "60m",
     "crit": 10,
     "addDamage": "+6",
-    "price": "80000 G",
+    "price": "80,000 G",
     "element": "魔法傷害",
-    "effect": "",
-    "categoryRule": "裝填〈彈丸〉射擊，傷害為魔法傷害；需射手技能，射出〈彈丸〉時需魔動機師技能"
+    "effect": "射程 2（60m）；最大裝填數 2",
+    "categoryRule": "裝填〈弾丸〉並以魔力擊發的射擊武器，造成的傷害為魔法傷害；僅限射手技能使用，射出〈弾丸〉時須具備魔動機師技能；裝填數為 0 時無法射擊，可用主動作從收納具裝填至上限"
   }
 ];

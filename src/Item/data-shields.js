@@ -1,4 +1,4 @@
-// SW2.5 盾牌資料集 (共 31 筆)
+// SW2.5 盾牌資料集 (共 31 筆 - 已校對型別與規則細節)
 export const shieldsData = [
   {
     "name": "小圓盾",
@@ -22,7 +22,7 @@ export const shieldsData = [
     "defense": 0,
     "price": "1,060 G",
     "element": "-",
-    "effect": "命中力判定 +1，但迴避力判定失敗時喪失機能並破壞"
+    "effect": "近戰攻擊的命中力判定 +1，但迴避力判定失敗時喪失機能並破壞"
   },
   {
     "name": "圓形盾",
@@ -82,7 +82,7 @@ export const shieldsData = [
     "defense": 1,
     "price": "7,900 G",
     "element": "魔法武具",
-    "effect": "以輔助動作說出暗號時此盾牌會被火焰包覆。之後受到近戰攻擊時迴避力判定 +1，並減少 2 點水・冰屬性傷害（火屬性無效者進行的攻擊不會獲得額外迴避加值）。\n盾牌被火焰包覆期間，使用者在自己回合結束時受到「1D」點炎屬性魔法傷害。"
+    "effect": "以輔助動作說出暗號時此盾牌會被火焰包覆。之後受到近戰攻擊時迴避力判定 +1，並減少 2 點水・冰屬性傷害（炎屬性無效者進行的攻擊不會獲得額外迴避加值）。\n盾牌被火焰包覆期間，使用者在自己回合結束時受到「1D」點炎屬性魔法傷害。"
   },
   {
     "name": "卡爾瓦利亞",
@@ -94,7 +94,7 @@ export const shieldsData = [
     "defense": 3,
     "price": "67,000 G",
     "element": "魔法武具",
-    "effect": "可用輔助動作在十字弓形態（SS級十字弓）與盾牌形態之間切換變形"
+    "effect": "可用輔助動作在十字弓形態（SS級十字弓：2H／必筋14／命中+1／威力34／C值⑩／射程30m）與盾牌形態之間切換變形"
   },
   {
     "name": "巴爾札的魔光盾",
@@ -120,7 +120,7 @@ export const shieldsData = [
     "category": "盾",
     "rank": "B",
     "req_str": 20,
-    "evasion": -2,
+    "evasion": "-2",
     "defense": 4,
     "price": "3,000 G",
     "element": "魔法武具",
@@ -184,7 +184,7 @@ export const shieldsData = [
     "defense": "2/0",
     "price": "1,800 G",
     "element": "-",
-    "effect": "可作為武器使用",
+    "effect": "可作為武器使用（當作武器攻擊的該輪防護點變為 0）",
     "weaponStats": {
       "usage": "1H",
       "req_str": 13,
@@ -204,7 +204,7 @@ export const shieldsData = [
     "defense": 2,
     "price": "1,250 G",
     "element": "-",
-    "effect": "騎獸防護"
+    "effect": "騎獸防護（騎乘時騎獸全部位防護點 +1）"
   },
   {
     "name": "巨壁盾",
@@ -212,7 +212,7 @@ export const shieldsData = [
     "category": "盾",
     "rank": "A",
     "req_str": 20,
-    "evasion": -1,
+    "evasion": "-1",
     "defense": 3,
     "price": "1,800 G",
     "element": "-",
@@ -260,7 +260,7 @@ export const shieldsData = [
     "defense": 2,
     "price": "4,200 G",
     "element": "魔法武具",
-    "effect": "受到「形狀：貫通」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（可抵抗）"
+    "effect": "受到「形狀：貫通」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（精神抵抗／半減）"
   },
   {
     "name": "特姆斯加德的重型接駁盾",
@@ -268,7 +268,7 @@ export const shieldsData = [
     "category": "盾",
     "rank": "A",
     "req_str": 20,
-    "evasion": -1,
+    "evasion": "-1",
     "defense": 3,
     "price": "8,000 G",
     "element": "魔法武具",
@@ -308,7 +308,7 @@ export const shieldsData = [
     "defense": 3,
     "price": "4,800 G",
     "element": "-",
-    "effect": "騎獸防護"
+    "effect": "騎獸防護（騎乘時騎獸全部位防護點 +2）"
   },
   {
     "name": "斷刃盾",
@@ -320,7 +320,7 @@ export const shieldsData = [
     "defense": "4/2",
     "price": "7,300 G",
     "element": "-",
-    "effect": "可作為武器使用",
+    "effect": "可作為武器使用（當作武器攻擊的該輪防護點變為 2）",
     "weaponStats": {
       "usage": "2H",
       "req_str": 22,
@@ -352,7 +352,7 @@ export const shieldsData = [
     "defense": 3,
     "price": "28,800 G",
     "element": "魔法武具",
-    "effect": "受到「形狀：貫通」「形狀：射擊」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（可抵抗）"
+    "effect": "受到「形狀：貫通」「形狀：射擊」攻擊時，攻擊方擲 1D，出目 1～3 會受到傷害反彈（精神抵抗／半減）"
   },
   {
     "name": "半月盾",
@@ -388,7 +388,7 @@ export const shieldsData = [
     "defense": 6,
     "price": "54,000 G",
     "element": "魔法武具",
-    "effect": "騎獸防護"
+    "effect": "騎獸防護（騎乘時騎獸全部位防護點 +3）"
   },
   {
     "name": "永恆霸主",

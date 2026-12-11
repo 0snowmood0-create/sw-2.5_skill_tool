@@ -1,4 +1,4 @@
-// SW2.5 投擲類武器資料集 (共 55 筆)
+// SW2.5 投擲類武器資料集 (共 63 筆 - 完全依原始截圖校對)
 export const throwingWeaponsData = [
   {
     "name": "石頭",
@@ -14,7 +14,7 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "0 G",
     "element": "打",
-    "effect": "可用投石索投擲"
+    "effect": "可用〈投石索〉投擲"
   },
   {
     "name": "銀塊",
@@ -29,8 +29,8 @@ export const throwingWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "1 G",
-    "element": "打",
-    "effect": "銀製，可用投石索投擲"
+    "element": "打 銀製",
+    "effect": "銀製，可用〈投石索〉投擲"
   },
   {
     "name": "小錘",
@@ -174,11 +174,11 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "200 G",
     "element": "魔法武器 刃",
-    "effect": "暗處發微弱的光"
+    "effect": "暗處發微弱星光"
   },
   {
     "name": "水氣球",
-    "nameJp": "ウォターバルーン",
+    "nameJp": "ウォーターバルーン",
     "category": "投擲",
     "rank": "B",
     "usage": "1H投",
@@ -190,7 +190,7 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "400 G",
     "element": "魔法武器",
-    "effect": "冰水屬性傷害，一次性"
+    "effect": "命中時造成水・冰屬性魔法傷害；無論命中與否皆為一次性消耗品"
   },
   {
     "name": "法卡",
@@ -302,7 +302,7 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "220 G",
     "element": "打",
-    "effect": "輔助部分道具投擲"
+    "effect": "投擲輔助具（不投擲本體、維持裝備狀態）；可將標註「可用〈スリング〉投擲」的投擲武器以本武器威力、C值、射程投擲，投擲武器可於主動作前以補助動作準備"
   },
   {
     "name": "投擲短劍",
@@ -350,7 +350,7 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "500 G",
     "element": "打",
-    "effect": "會自動回歸"
+    "effect": "自動歸還（僅限未命中時）"
   },
   {
     "name": "泰晤士鏈球",
@@ -364,9 +364,9 @@ export const throwingWeaponsData = [
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
-    "price": "2400 G",
+    "price": "2,400 G",
     "element": "打",
-    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
+    "effect": "鎖長逾 10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "三叉戟",
@@ -396,7 +396,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "1070 G",
+    "price": "1,070 G",
     "element": "刃",
     "effect": ""
   },
@@ -412,9 +412,9 @@ export const throwingWeaponsData = [
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
-    "price": "4800 G",
+    "price": "4,800 G",
     "element": "打",
-    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
+    "effect": "鎖長逾 10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "帶狀水氣球",
@@ -430,7 +430,7 @@ export const throwingWeaponsData = [
     "addDamage": "-",
     "price": "600 G",
     "element": "魔法武器",
-    "effect": "冰水屬性傷害，一次性，沒命中時自動回歸"
+    "effect": "命中時造成水・冰屬性魔法傷害；命中時消失、未命中不消失且視為自動歸還（僅限未命中時）；射程固定為 1（10m）不受射程延長效果影響"
   },
   {
     "name": "爆裂珠",
@@ -508,7 +508,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 12,
     "addDamage": "-",
-    "price": "1300 G",
+    "price": "1,300 G",
     "element": "打",
     "effect": ""
   },
@@ -524,7 +524,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "-",
-    "price": "1350 G",
+    "price": "1,350 G",
     "element": "刃",
     "effect": ""
   },
@@ -540,7 +540,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "-",
-    "price": "1800 G",
+    "price": "1,800 G",
     "element": "刃",
     "effect": ""
   },
@@ -556,7 +556,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 9,
     "addDamage": "-",
-    "price": "2150 G",
+    "price": "2,150 G",
     "element": "刃",
     "effect": ""
   },
@@ -572,8 +572,8 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "5000 G",
-    "element": "刃",
+    "price": "5,000 G",
+    "element": "刃 銀製",
     "effect": "銀製"
   },
   {
@@ -588,7 +588,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "-",
-    "price": "2300 G",
+    "price": "2,300 G",
     "element": "刃",
     "effect": ""
   },
@@ -604,7 +604,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "3800 G",
+    "price": "3,800 G",
     "element": "刃",
     "effect": ""
   },
@@ -620,9 +620,9 @@ export const throwingWeaponsData = [
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
-    "price": "13000 G",
+    "price": "13,000 G",
     "element": "打",
-    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
+    "effect": "鎖長逾 10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "重型斧",
@@ -636,7 +636,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "-",
-    "price": "5500 G",
+    "price": "5,500 G",
     "element": "刃",
     "effect": ""
   },
@@ -652,9 +652,9 @@ export const throwingWeaponsData = [
     "range": "10m",
     "crit": 10,
     "addDamage": "-",
-    "price": "19500 G",
+    "price": "19,500 G",
     "element": "打",
-    "effect": "鎖長逾10m；攻擊後再次使用須主動作拉回重整"
+    "effect": "鎖長逾 10m；攻擊後再次使用須主動作拉回重整"
   },
   {
     "name": "密銀袖刀",
@@ -668,8 +668,8 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 12,
     "addDamage": "-",
-    "price": "3600 G",
-    "element": "打",
+    "price": "3,600 G",
+    "element": "打 銀製",
     "effect": "銀製"
   },
   {
@@ -684,8 +684,8 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "7000 G",
-    "element": "刃",
+    "price": "7,000 G",
+    "element": "刃 銀製",
     "effect": "銀製"
   },
   {
@@ -700,7 +700,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 12,
     "addDamage": "-",
-    "price": "2900 G",
+    "price": "2,900 G",
     "element": "打",
     "effect": ""
   },
@@ -716,7 +716,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "3330 G",
+    "price": "3,330 G",
     "element": "刃",
     "effect": ""
   },
@@ -732,7 +732,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 12,
     "addDamage": "-",
-    "price": "4200 G",
+    "price": "4,200 G",
     "element": "打",
     "effect": ""
   },
@@ -748,7 +748,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "4350 G",
+    "price": "4,350 G",
     "element": "刃",
     "effect": ""
   },
@@ -764,7 +764,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "-",
-    "price": "4950 G",
+    "price": "4,950 G",
     "element": "刃",
     "effect": ""
   },
@@ -780,7 +780,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "-",
-    "price": "13000 G",
+    "price": "13,000 G",
     "element": "刃",
     "effect": ""
   },
@@ -796,7 +796,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "61000 G",
+    "price": "61,000 G",
     "element": "魔法武器 刃",
     "effect": "每日首次投擲攻擊時傷害轉為雷屬性魔法傷害（不可製成妖精武器）"
   },
@@ -812,9 +812,9 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "+1",
-    "price": "50000 G",
+    "price": "50,000 G",
     "element": "魔法武器 刃",
-    "effect": "會自動回歸"
+    "effect": "自動歸還"
   },
   {
     "name": "艾弗西奧",
@@ -828,7 +828,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 9,
     "addDamage": "+1",
-    "price": "57000 G",
+    "price": "57,000 G",
     "element": "魔法武器 刃 打",
     "effect": ""
   },
@@ -844,9 +844,9 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "62000 G",
+    "price": "62,000 G",
     "element": "魔法武器 刃",
-    "effect": "會自動回歸"
+    "effect": "自動歸還"
   },
   {
     "name": "閃耀環刃",
@@ -860,9 +860,9 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "75000 G",
+    "price": "75,000 G",
     "element": "魔法武器 刃",
-    "effect": "會自動回歸；純能量武器+2／消費MP1"
+    "effect": "自動歸還；純能量武器+2／消費MP1"
   },
   {
     "name": "審判之斧",
@@ -876,7 +876,7 @@ export const throwingWeaponsData = [
     "range": "20m",
     "crit": 11,
     "addDamage": "+3",
-    "price": "80000 G",
+    "price": "80,000 G",
     "element": "魔法武器 刃",
     "effect": ""
   }

@@ -1,4 +1,4 @@
-// SW2.5 戰槌類武器資料集 (共 20 筆)
+// SW2.5 戰槌類武器資料集 (共 26 筆 - 完全依原始截圖校對)
 export const warhammerWeaponsData = [
   {
     "name": "鎬",
@@ -28,7 +28,7 @@ export const warhammerWeaponsData = [
     "addDamage": "-",
     "price": "380 G",
     "element": "刃 打",
-    "effect": "攻擊命中且威力表暴擊重擲達2次以上時，傷害結算完畢後武器會卡死損壞"
+    "effect": "攻擊命中且威力表暴擊重擲達 2 次以上（暴擊後使用威力表並再度暴擊）時，傷害適用後武器會損壞（達臨界值以上便持續使用威力表至最後）"
   },
   {
     "name": "戰錘",
@@ -71,7 +71,7 @@ export const warhammerWeaponsData = [
     "power": 40,
     "crit": 10,
     "addDamage": "+1",
-    "price": "11880 G",
+    "price": "11,880 G",
     "element": "魔法武器 刃 打",
     "effect": "破壞構造物時，可將構造物防護點視為一半（無條件進位）計算傷害"
   },
@@ -101,9 +101,9 @@ export const warhammerWeaponsData = [
     "power": 18,
     "crit": 9,
     "addDamage": "-",
-    "price": "1450 G",
+    "price": "1,450 G",
     "element": "刃 打",
-    "effect": "發生暴擊時不擲骰，直接再次參照與第1次相同的威力表欄位，且暴擊到此為止（不會再繼續重擲）"
+    "effect": "發生暴擊時不擲骰，直接再次參照與第 1 次相同的威力表欄位，且第 2 次參照後威力表使用即結束（不再繼續重擲）"
   },
   {
     "name": "鴉喙戰錘 (揮2H)",
@@ -116,7 +116,7 @@ export const warhammerWeaponsData = [
     "power": 40,
     "crit": 10,
     "addDamage": "-",
-    "price": "1800 G",
+    "price": "1,800 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -131,7 +131,7 @@ export const warhammerWeaponsData = [
     "power": 45,
     "crit": 10,
     "addDamage": "-",
-    "price": "1800 G",
+    "price": "1,800 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -146,7 +146,7 @@ export const warhammerWeaponsData = [
     "power": 50,
     "crit": 10,
     "addDamage": "-",
-    "price": "1680 G",
+    "price": "1,680 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -161,9 +161,39 @@ export const warhammerWeaponsData = [
     "power": 22,
     "crit": "-",
     "addDamage": "+1",
-    "price": "15700 G",
+    "price": "15,700 G",
     "element": "魔法武器 刃 打",
-    "effect": "命中時造成「雷且衝擊屬性」物理傷害（製成妖精武器時可將「雷」替換為其他屬性）"
+    "effect": "命中時造成「雷且衝擊屬性」物理傷害（製成妖精武器時可將「雷」替換為其他屬性強化）"
+  },
+  {
+    "name": "雷鳴重擊 (1H兩)",
+    "nameJp": "サンダーバッシュ",
+    "category": "戰槌",
+    "rank": "A",
+    "usage": "1H兩",
+    "req_str": 16,
+    "acc": "-",
+    "power": 26,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "12,000 G",
+    "element": "魔法武器 刃 打",
+    "effect": "屬性武器（雷）+1／消費 MP 1"
+  },
+  {
+    "name": "雷鳴重擊 (2H)",
+    "nameJp": "サンダーバッシュ",
+    "category": "戰槌",
+    "rank": "A",
+    "usage": "2H",
+    "req_str": 16,
+    "acc": "-1",
+    "power": 41,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "12,000 G",
+    "element": "魔法武器 刃 打",
+    "effect": "屬性武器（雷）+1／消費 MP 1"
   },
   {
     "name": "傑甘戰錘",
@@ -176,7 +206,7 @@ export const warhammerWeaponsData = [
     "power": 24,
     "crit": 10,
     "addDamage": "-",
-    "price": "2600 G",
+    "price": "2,600 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -191,7 +221,7 @@ export const warhammerWeaponsData = [
     "power": 37,
     "crit": 10,
     "addDamage": "-",
-    "price": "10300 G",
+    "price": "10,300 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -206,7 +236,7 @@ export const warhammerWeaponsData = [
     "power": 52,
     "crit": 10,
     "addDamage": "-",
-    "price": "10300 G",
+    "price": "10,300 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -221,7 +251,7 @@ export const warhammerWeaponsData = [
     "power": 61,
     "crit": 10,
     "addDamage": "-",
-    "price": "12000 G",
+    "price": "12,000 G",
     "element": "刃 打",
     "effect": ""
   },
@@ -236,9 +266,69 @@ export const warhammerWeaponsData = [
     "power": 31,
     "crit": 10,
     "addDamage": "+1",
-    "price": "52600 G",
+    "price": "52,600 G",
     "element": "魔法武器 刃 打",
-    "effect": "屠戮者+2（人族、蠻族、動物、幻獸）"
+    "effect": "屠戮者 +2（人族、蠻族、動物、幻獸）"
+  },
+  {
+    "name": "雷鳴粉碎 (1H兩)",
+    "nameJp": "サンダースマッシュ",
+    "category": "戰槌",
+    "rank": "S",
+    "usage": "1H兩",
+    "req_str": 19,
+    "acc": "-",
+    "power": 34,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "30,000 G",
+    "element": "魔法武器 刃 打",
+    "effect": "屬性武器（雷）+2／消費 MP 2"
+  },
+  {
+    "name": "雷鳴粉碎 (2H)",
+    "nameJp": "サンダースマッシュ",
+    "category": "戰槌",
+    "rank": "S",
+    "usage": "2H",
+    "req_str": 19,
+    "acc": "-1",
+    "power": 49,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "30,000 G",
+    "element": "魔法武器 刃 打",
+    "effect": "屬性武器（雷）+2／消費 MP 2"
+  },
+  {
+    "name": "背靠背 (1H兩)",
+    "nameJp": "バックトゥバック",
+    "category": "戰槌",
+    "rank": "S",
+    "usage": "1H兩",
+    "req_str": 19,
+    "acc": "+1",
+    "power": 34,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "230,000 G（非賣品）",
+    "element": "魔法武器 刃 打",
+    "effect": "詳細見規則書 P.85"
+  },
+  {
+    "name": "背靠背 (2H)",
+    "nameJp": "バックトゥバック",
+    "category": "戰槌",
+    "rank": "S",
+    "usage": "2H",
+    "req_str": 19,
+    "acc": "-",
+    "power": 49,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "230,000 G（非賣品）",
+    "element": "魔法武器 刃 打",
+    "effect": "詳細見規則書 P.85"
   },
   {
     "name": "艾弗西奧",
@@ -251,7 +341,7 @@ export const warhammerWeaponsData = [
     "power": 33,
     "crit": 9,
     "addDamage": "+1",
-    "price": "57000 G",
+    "price": "57,000 G",
     "element": "魔法武器 刃 打",
     "effect": ""
   },
@@ -266,7 +356,7 @@ export const warhammerWeaponsData = [
     "power": 29,
     "crit": 8,
     "addDamage": "+1",
-    "price": "70000 G",
+    "price": "70,000 G",
     "element": "魔法武器 刃 打",
     "effect": ""
   },
@@ -281,7 +371,7 @@ export const warhammerWeaponsData = [
     "power": 39,
     "crit": 8,
     "addDamage": "+3",
-    "price": "70000 G",
+    "price": "70,000 G",
     "element": "魔法武器 刃 打",
     "effect": ""
   },
@@ -296,7 +386,7 @@ export const warhammerWeaponsData = [
     "power": 85,
     "crit": 10,
     "addDamage": "+3",
-    "price": "88000 G",
+    "price": "88,000 G",
     "element": "魔法武器 刃 打",
     "effect": ""
   }

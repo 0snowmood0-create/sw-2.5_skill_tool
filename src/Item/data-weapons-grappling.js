@@ -1,4 +1,4 @@
-// SW2.5 格鬥類武器資料集 (共 30 筆)
+// SW2.5 格鬥類武器資料集 (共 38 筆 - 完全依原始截圖校對)
 export const grapplingWeaponsData = [
   {
     "name": "拳擊",
@@ -13,7 +13,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "-",
     "element": "打",
-    "effect": ""
+    "effect": "鬥士專用"
   },
   {
     "name": "踢腿",
@@ -28,7 +28,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "-",
     "element": "打",
-    "effect": ""
+    "effect": "鬥士專用"
   },
   {
     "name": "投摔攻擊",
@@ -43,7 +43,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "-",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用；強化〈投げ〉（須空手或僅裝備 1H拳 武器）"
   },
   {
     "name": "拳套",
@@ -58,7 +58,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "40 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化拳擊"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "狼牙靴",
@@ -73,7 +73,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "160 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化踢擊"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "尾巴",
@@ -88,7 +88,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "-",
     "element": "打",
-    "effect": "需要有尾巴"
+    "effect": "須具備尻尾部位"
   },
   {
     "name": "牙",
@@ -103,7 +103,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "-",
     "element": "打",
-    "effect": "需要有牙"
+    "effect": "須具備牙部位"
   },
   {
     "name": "鐵指關節",
@@ -113,12 +113,12 @@ export const grapplingWeaponsData = [
     "usage": "1H拳",
     "req_str": 5,
     "acc": "+1",
-    "power": 15,
+    "power": 5,
     "crit": 11,
     "addDamage": "-",
     "price": "100 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化拳擊"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "金屬鞋跟",
@@ -133,7 +133,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "240 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化踢擊"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "鋼鐵拳套",
@@ -148,7 +148,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "400 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化拳擊"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "護腿",
@@ -163,7 +163,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "390 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化踢擊"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "硬護腿",
@@ -176,9 +176,69 @@ export const grapplingWeaponsData = [
     "power": 25,
     "crit": 11,
     "addDamage": "-",
-    "price": "390 G",
+    "price": "580 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化踢擊"
+    "effect": "鬥士專用、強化〈キック〉"
+  },
+  {
+    "name": "掌打",
+    "nameJp": "掌打",
+    "category": "格鬥",
+    "rank": "B",
+    "usage": "1H拳",
+    "req_str": 0,
+    "acc": "+1",
+    "power": 5,
+    "crit": 12,
+    "addDamage": "-",
+    "price": "-",
+    "element": "打",
+    "effect": "活脈工匠（ヴァイタルスミス）專用"
+  },
+  {
+    "name": "堅實踏靴",
+    "nameJp": "ソリッドステップ",
+    "category": "格鬥",
+    "rank": "B",
+    "usage": "1H#",
+    "req_str": 10,
+    "acc": "-",
+    "power": 15,
+    "crit": 11,
+    "addDamage": "-",
+    "price": "440 G",
+    "element": "打",
+    "effect": "鬥士專用、強化〈キック〉"
+  },
+  {
+    "name": "噬肉獸顎",
+    "nameJp": "肉喰む顎",
+    "category": "格鬥",
+    "rank": "B",
+    "usage": "1H拳",
+    "req_str": 3,
+    "acc": "+1",
+    "power": 3,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "6,300 G",
+    "element": "魔法武器 打",
+    "effect": "鬥士專用、強化〈パンチ〉；命中並在傷害決定發生暴擊時追加傷害 +2（同一傷害決定內每次暴擊皆可累積，如 2 次暴擊則 +4）"
+  },
+  {
+    "name": "指套",
+    "nameJp": "イージーグリップ",
+    "category": "格鬥",
+    "rank": "A",
+    "usage": "2H",
+    "req_str": 1,
+    "acc": "+1",
+    "power": 10,
+    "crit": 12,
+    "addDamage": "-",
+    "price": "360 G",
+    "element": "打",
+    "effect": "鬥士專用、強化〈投げ〉"
   },
   {
     "name": "硬指環",
@@ -193,11 +253,11 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "440 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "強力手鐲",
-    "nameJp": "パワールスト",
+    "nameJp": "パワーリスト",
     "category": "格鬥",
     "rank": "A",
     "usage": "1H拳",
@@ -208,7 +268,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "460 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "硬底靴",
@@ -223,7 +283,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "520 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "鏈條",
@@ -238,7 +298,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "630 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "強力腳鐲",
@@ -253,7 +313,7 @@ export const grapplingWeaponsData = [
     "addDamage": "-",
     "price": "900 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "硬踢",
@@ -266,24 +326,54 @@ export const grapplingWeaponsData = [
     "power": 30,
     "crit": 11,
     "addDamage": "-",
-    "price": "1290 G",
+    "price": "1,290 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
-    "name": "指套",
-    "nameJp": "イージーグリップ",
+    "name": "支撐拳套",
+    "nameJp": "サポートノッカー",
     "category": "格鬥",
     "rank": "A",
     "usage": "1H拳",
-    "req_str": 1,
+    "req_str": 5,
     "acc": "+1",
     "power": 10,
-    "crit": 12,
+    "crit": 11,
     "addDamage": "-",
-    "price": "360 G",
+    "price": "500 G",
     "element": "打",
-    "effect": "拳鬥士專用，強化投摔攻擊的命中力"
+    "effect": "鬥士專用、強化〈パンチ〉；以裝備此武器之手使出〈掌打〉時追加傷害 +1；若此武器為〈魔法の武器+1〉，〈掌打〉亦視為魔法武器且命中與追加傷害 +1"
+  },
+  {
+    "name": "硬派踏靴",
+    "nameJp": "ハードステップ",
+    "category": "格鬥",
+    "rank": "A",
+    "usage": "1H#",
+    "req_str": 10,
+    "acc": "-",
+    "power": 20,
+    "crit": 11,
+    "addDamage": "-",
+    "price": "990 G",
+    "element": "打",
+    "effect": "鬥士專用、強化〈キック〉"
+  },
+  {
+    "name": "赫炎鐵拳",
+    "nameJp": "赫炎の鉄拳",
+    "category": "格鬥",
+    "rank": "A",
+    "usage": "1H拳",
+    "req_str": 2,
+    "acc": "+2",
+    "power": 7,
+    "crit": 11,
+    "addDamage": "+1",
+    "price": "16,000 G",
+    "element": "魔法武器 打",
+    "effect": "鬥士專用、強化〈パンチ〉；裝備時手背烙印聖印使最大 HP 永久 -2（達成值 22 呪い屬性、不累積）；受此效果時可用補助動作念想噴炎，10 秒（1R）內此武器追加傷害 +2 且轉為炎屬性物理傷害，每次發動自身受「1d-2」點炎屬性魔法傷害（出目 5・6 時改為呪い屬性且多一道烙印，不再額外扣最大 HP）"
   },
   {
     "name": "拐棍",
@@ -296,9 +386,9 @@ export const grapplingWeaponsData = [
     "power": 20,
     "crit": 12,
     "addDamage": "-",
-    "price": "2600 G",
+    "price": "2,600 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "秘銀指環",
@@ -311,9 +401,9 @@ export const grapplingWeaponsData = [
     "power": 15,
     "crit": 11,
     "addDamage": "-",
-    "price": "3120 G",
-    "element": "打",
-    "effect": "拳鬥士專用，銀製"
+    "price": "3,120 G",
+    "element": "打 銀製",
+    "effect": "鬥士專用、強化〈パンチ〉、銀製"
   },
   {
     "name": "長護靴",
@@ -324,11 +414,11 @@ export const grapplingWeaponsData = [
     "req_str": 5,
     "acc": "-",
     "power": 20,
-    "crit": 10,
+    "crit": 11,
     "addDamage": "-",
-    "price": "3980 G",
+    "price": "3,980 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "刃臂",
@@ -341,9 +431,9 @@ export const grapplingWeaponsData = [
     "power": 20,
     "crit": 11,
     "addDamage": "-",
-    "price": "4440 G",
+    "price": "4,440 G",
     "element": "刃",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈パンチ〉"
   },
   {
     "name": "秘銀鞋",
@@ -356,9 +446,9 @@ export const grapplingWeaponsData = [
     "power": 30,
     "crit": 11,
     "addDamage": "-",
-    "price": "7000 G",
-    "element": "打",
-    "effect": "拳鬥士專用，銀製"
+    "price": "7,000 G",
+    "element": "打 銀製",
+    "effect": "鬥士專用、強化〈キック〉、銀製"
   },
   {
     "name": "鍍金薩巴頓",
@@ -371,9 +461,39 @@ export const grapplingWeaponsData = [
     "power": 35,
     "crit": 11,
     "addDamage": "-",
-    "price": "10600 G",
+    "price": "10,600 G",
     "element": "打",
-    "effect": "拳鬥士專用"
+    "effect": "鬥士專用、強化〈キック〉"
+  },
+  {
+    "name": "金屬手套",
+    "nameJp": "メタルグラヴ",
+    "category": "格鬥",
+    "rank": "S",
+    "usage": "1H拳",
+    "req_str": 5,
+    "acc": "+1",
+    "power": 15,
+    "crit": 11,
+    "addDamage": "-",
+    "price": "3,000 G",
+    "element": "打",
+    "effect": "鬥士專用、強化〈パンチ〉；以裝備此武器之手使出〈掌打〉時追加傷害 +2；若此武器為〈魔法の武器+1〉，〈掌打〉亦視為魔法武器且命中與追加傷害 +1"
+  },
+  {
+    "name": "加速踏靴",
+    "nameJp": "アクセルステップ",
+    "category": "格鬥",
+    "rank": "S",
+    "usage": "1H#",
+    "req_str": 10,
+    "acc": "-",
+    "power": 25,
+    "crit": 11,
+    "addDamage": "-",
+    "price": "5,500 G",
+    "element": "打",
+    "effect": "鬥士專用、強化〈キック〉"
   },
   {
     "name": "旋風捕手",
@@ -386,9 +506,9 @@ export const grapplingWeaponsData = [
     "power": 20,
     "crit": 11,
     "addDamage": "+3",
-    "price": "40000 G",
+    "price": "40,000 G",
     "element": "魔法武器 打",
-    "effect": "拳鬥士專用，強化投摔"
+    "effect": "鬥士專用、強化〈投げ〉"
   },
   {
     "name": "精工手甲",
@@ -401,9 +521,9 @@ export const grapplingWeaponsData = [
     "power": 30,
     "crit": 11,
     "addDamage": "+1",
-    "price": "45000 G",
+    "price": "45,000 G",
     "element": "魔法武器 打",
-    "effect": "拳鬥士專用，強化拳擊，防護點+1"
+    "effect": "鬥士專用、強化〈パンチ〉、防護點 +1"
   },
   {
     "name": "精工戰靴",
@@ -416,9 +536,9 @@ export const grapplingWeaponsData = [
     "power": 40,
     "crit": 12,
     "addDamage": "+1",
-    "price": "55000 G",
+    "price": "55,000 G",
     "element": "魔法武器 打",
-    "effect": "拳鬥士專用，強化踢擊，防護點+1"
+    "effect": "鬥士專用、強化〈キック〉、防護點 +1（例外可與其他提升防護點武器效果累積）"
   },
   {
     "name": "狼戰拳套",
@@ -431,9 +551,9 @@ export const grapplingWeaponsData = [
     "power": 25,
     "crit": 11,
     "addDamage": "+1",
-    "price": "50000 G",
+    "price": "50,000 G",
     "element": "魔法武器 打",
-    "effect": "拳鬥士專用，強化拳擊；與〈グランアリオール〉同時裝備時迴避力判定+1"
+    "effect": "鬥士專用、強化〈パンチ〉；與〈グランアリオール〉同時裝備時，迴避力判定 +1"
   },
   {
     "name": "狼戰靴",
@@ -446,8 +566,8 @@ export const grapplingWeaponsData = [
     "power": 35,
     "crit": 11,
     "addDamage": "+1",
-    "price": "60000 G",
+    "price": "60,000 G",
     "element": "魔法武器 打",
-    "effect": "拳鬥士專用，強化踢擊"
+    "effect": "鬥士專用、強化〈キック〉（可與〈グラウル〉連動提升迴避 +1）"
   }
 ];

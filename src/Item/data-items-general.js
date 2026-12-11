@@ -1,520 +1,642 @@
-// SW2.5 一般道具資料集 (共 92 筆，含魔動機文明與 Arcane Relic 擴充)
+// SW2.5 一般道具資料集（共 78 筆，含魔動機文明與 Arcane Relic 擴充，依筆記本矯正資料校對）
 export const generalItemsData = [
   {
-    "name": "冒險者組合",
+    "name": "冒險者套組",
     "nameJp": "冒険者セット",
     "category": "一般道具",
+    "subCategory": "冒險者套組",
     "usage": "-",
     "price": "100 G",
-    "effect": "袋、水袋、毛毯、火把*6、火絨箱、繩索10m、小型刀"
+    "era": "現在",
+    "effect": "內含〈背包〉、〈水袋〉、〈毛毯〉、〈火把〉6 根、〈打火匣〉、〈繩索〉10m、〈小刀〉。"
   },
   {
-    "name": "袋子",
+    "name": "布袋",
     "nameJp": "袋",
     "category": "一般道具",
+    "subCategory": "袋類",
     "usage": "-",
     "price": "8 G",
-    "effect": "布製"
+    "era": "現在",
+    "effect": "布製。"
   },
   {
     "name": "腰包",
     "nameJp": "ベルトポーチ",
     "category": "一般道具",
+    "subCategory": "袋類",
     "usage": "-",
     "price": "15 G",
-    "effect": "皮革製"
+    "era": "現在",
+    "effect": "皮革製。"
   },
   {
     "name": "水袋",
     "nameJp": "水袋",
     "category": "一般道具",
+    "subCategory": "袋類",
     "usage": "-",
     "price": "20 G",
-    "effect": "皮革製"
+    "era": "現在",
+    "effect": "皮革製。"
   },
   {
-    "name": "背袋",
+    "name": "背包",
     "nameJp": "背負い袋",
     "category": "一般道具",
+    "subCategory": "袋類",
     "usage": "-",
     "price": "50 G",
-    "effect": "皮革製"
+    "era": "現在",
+    "effect": "皮革製。"
   },
   {
-    "name": "餐具組",
+    "name": "餐具套組",
     "nameJp": "食器セット",
     "category": "一般道具",
+    "subCategory": "露營用品",
     "usage": "-",
     "price": "12 G",
-    "effect": "杯子、盤子、碗"
+    "era": "現在",
+    "effect": "內含〈杯子〉、〈盤子〉、〈碗〉。"
   },
   {
     "name": "毛毯",
     "nameJp": "毛布",
     "category": "一般道具",
+    "subCategory": "露營用品",
     "usage": "-",
     "price": "40 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "調理道具組合",
+    "name": "料理用具套組",
     "nameJp": "調理道具セット",
     "category": "一般道具",
+    "subCategory": "露營用品",
     "usage": "2H",
     "price": "50 G",
-    "effect": "平底鍋、鍋子、烹飪勺"
+    "era": "現在",
+    "effect": "內含〈平底鍋〉、〈鍋子〉、〈湯勺〉。"
   },
   {
-    "name": "容易使用的調理道具組合",
+    "name": "順手的料理用具套組",
     "nameJp": "使いやすい調理道具セット",
     "category": "一般道具",
+    "subCategory": "露營用品",
     "usage": "2H",
-    "price": "50+5名譽點",
-    "effect": "調理判定+1"
+    "price": "50 G + 5名譽點",
+    "era": "現在",
+    "effect": "進行烹飪行為判定時，達成值獲得 +1 獎勵修正。"
   },
   {
     "name": "帳篷",
     "nameJp": "テント",
     "category": "一般道具",
+    "subCategory": "露營用品",
     "usage": "-",
-    "price": "250~",
-    "effect": "4人用250~、5人用300~、6人用350~"
+    "price": "250 G～",
+    "era": "現在",
+    "effect": "4 人用 250G～、5 人用 300G～、6 人用 350G～"
   },
   {
     "name": "火把",
     "nameJp": "たいまつ",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "1H",
     "price": "5 G",
-    "effect": "6個一組，1支可以燃燒2小時，掉到地上不會熄滅(半徑10m)"
+    "era": "現在",
+    "effect": "6 根一組。照亮半徑 10m（2～3 區域），每根可燃燒 2 小時，掉落地面也不會熄滅。"
   },
   {
-    "name": "火絨箱",
+    "name": "打火匣",
     "nameJp": "火口箱",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "2H",
     "price": "20 G",
-    "effect": "放置打火石及火絨的箱子，10分鐘點燃"
+    "era": "現在",
+    "effect": "裝有打火石與火絨的小箱，點火需 10 分鐘。"
   },
   {
-    "name": "易燃的火絨箱",
+    "name": "易燃打火匣",
     "nameJp": "燃えやすい火口箱",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "2H",
-    "price": "20+5名譽點",
-    "effect": "5分鐘點燃的火絨箱"
+    "price": "20 G + 5名譽點",
+    "era": "現在",
+    "effect": "只需 5 分鐘即可點火的打火匣。"
   },
   {
-    "name": "油",
+    "name": "燈油",
     "nameJp": "油",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "-",
     "price": "20 G",
-    "effect": "油燈用，一個能持續12小時"
+    "era": "現在",
+    "effect": "提燈用燃料，1 瓶可燃燒 12 小時。"
   },
   {
     "name": "火繩壺",
     "nameJp": "火縄壺",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "1H",
     "price": "100 G",
-    "effect": "放入火種和機械式打火石的小壺，1分鐘點燃"
+    "era": "現在",
+    "effect": "裝有火繩與機械式打火石的小壺，點火需 1 分鐘。"
   },
   {
-    "name": "迅速點燃的火繩壺",
+    "name": "迅速的火繩壺",
     "nameJp": "迅速の火縄壺",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "1H",
-    "price": "100+20名譽點",
-    "effect": "30秒就點燃的火繩壺"
+    "price": "100 G + 20名譽點",
+    "era": "現在",
+    "effect": "只需 30 秒即可點火的火繩壺。"
   },
   {
-    "name": "油燈",
+    "name": "提燈",
     "nameJp": "ランタン",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "1H",
     "price": "40 G",
-    "effect": "附有快門光閘，可限制光線範圍，掉到地上會損壞(半徑10m)"
+    "era": "現在",
+    "effect": "照亮半徑 10m（2～3 區域），附調節窗可收束光線；掉落地面會損壞。"
   },
   {
-    "name": "堅固的油燈",
+    "name": "堅固的提燈",
     "nameJp": "頑丈なランタン",
     "category": "一般道具",
+    "subCategory": "照明器具",
     "usage": "1H",
-    "price": "40+10名譽點",
-    "effect": "從3m高掉到石頭地上也不會損壞的堅固油燈"
+    "price": "40 G + 10名譽點",
+    "era": "現在",
+    "effect": "即使從 3m 高處掉落石板地面也不會損壞的堅固提燈。"
   },
   {
     "name": "繩索",
     "nameJp": "ロープ",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "-",
     "price": "10 G",
-    "effect": "10m。每追加1m/1G"
+    "era": "現在",
+    "effect": "10m 分。每追加 1m 需 +1G。"
   },
   {
-    "name": "小槌子",
+    "name": "小型鐵鎚",
     "nameJp": "小型ハンマー",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
     "price": "10 G",
-    "effect": "無法當作武器來使用"
+    "era": "現在",
+    "effect": "無法作為武器使用。"
   },
   {
-    "name": "好使的小槌子",
+    "name": "平衡良好的小型鐵鎚",
     "nameJp": "バランスのよい小型ハンマー",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
-    "price": "10+5名譽點",
-    "effect": "緊急情況時可以當作武器<小錘>使用。(<釘頭錘B階>)"
+    "price": "10 G + 5名譽點",
+    "era": "現在",
+    "effect": "緊急時可作為武器（等同〈槌子／投擲〉B 級武器〈木槌（マレット）〉）使用的小型鐵鎚。"
   },
   {
-    "name": "掛鉤",
+    "name": "鉤爪",
     "nameJp": "フック",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "-",
     "price": "10 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "楔子",
     "nameJp": "くさび",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "-",
     "price": "20 G",
-    "effect": "10個一組，追加1個2G"
+    "era": "現在",
+    "effect": "10 根一組。每追加 1 根需 +2G。"
   },
   {
-    "name": "小型刀",
+    "name": "小型小刀",
     "nameJp": "小型ナイフ",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
     "price": "20 G",
-    "effect": "無法當作武器來使用"
+    "era": "現在",
+    "effect": "無法作為武器使用。"
   },
   {
-    "name": "鋒利的刀",
+    "name": "鋒利的小刀",
     "nameJp": "よく切れるナイフ",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
-    "price": "20+5名譽點",
-    "effect": "緊急情況時可以當作武器<小刀>使用。(<刀劍B階>/<投擲B階>)"
+    "price": "20 G + 5名譽點",
+    "era": "現在",
+    "effect": "緊急時可作為武器（等同〈劍／投擲〉B 級武器〈小刀（ナイフ）〉）使用的小型小刀。"
   },
   {
     "name": "手鏡",
     "nameJp": "手鏡",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
-    "price": "50~",
-    "effect": "S尺寸50~、M尺寸100~、L尺寸150~"
+    "price": "50 G～",
+    "era": "現在",
+    "effect": "S 尺寸 50G～、M 尺寸 100G～、L 尺寸 150G～"
   },
   {
-    "name": "平滑的手鏡",
+    "name": "全平手鏡",
     "nameJp": "真っ平らの手鏡",
     "category": "一般道具",
+    "subCategory": "冒險用道具",
     "usage": "1H",
-    "price": "50+20名譽點",
-    "effect": "自己的變裝判定的達成值+1"
+    "price": "50 G + 20名譽點",
+    "era": "現在",
+    "effect": "自身進行變裝判定時，達成值獲得 +1 獎勵修正。"
   },
   {
-    "name": "換洗衣物組合",
+    "name": "換洗衣物套組",
     "nameJp": "着替えセット",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "10~",
-    "effect": "1週份的換洗衣物"
+    "price": "10 G～",
+    "era": "現在",
+    "effect": "約一週份的換洗衣物。"
   },
   {
-    "name": "內衣褲",
+    "name": "內衣",
     "nameJp": "下着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "3~",
-    "effect": ""
+    "price": "3 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "日常服裝",
+    "name": "便服",
     "nameJp": "普段着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "20~",
-    "effect": "上下一組20~（單買上衣6~、裙子7~、褲子8~）"
+    "price": "6 G～",
+    "era": "現在",
+    "effect": "襯衫 6G～、裙子 7G～、長褲 8G～"
   },
   {
     "name": "泳裝",
     "nameJp": "水着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "20~",
-    "effect": "被水潑濕也不會透過而製成的衣物"
+    "price": "20 G～",
+    "era": "現在",
+    "effect": "以沾濕也不易透膚的布料製成的泳衣。"
   },
   {
     "name": "競技泳裝",
     "nameJp": "競泳水着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "20+10名譽點",
-    "effect": "游泳判定的達成值+1"
+    "price": "20 G + 10名譽點",
+    "era": "現在",
+    "effect": "進行游泳行為判定時，達成值獲得 +1 獎勵修正。"
   },
   {
-    "name": "防寒衣",
+    "name": "防寒服",
     "nameJp": "防寒着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "80~",
-    "effect": "上下一組的價格"
+    "price": "80 G～",
+    "era": "現在",
+    "effect": "上下成套價格。"
   },
   {
-    "name": "蓬鬆的防寒衣",
+    "name": "蓬鬆保暖防寒服",
     "nameJp": "ふかふかの防寒着",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "80+15名譽點",
-    "effect": "水・冰屬性的傷害-1（必筋6）"
+    "price": "80 G + 15名譽點",
+    "era": "現在",
+    "effect": "承受水・冰屬性傷害時減免 1 點。"
   },
   {
     "name": "騎馬服",
     "nameJp": "乗馬服",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "100~",
-    "effect": "上下一組的價格"
+    "price": "100 G～",
+    "era": "現在",
+    "effect": "上下成套價格。"
   },
   {
-    "name": "時尚的騎馬服",
+    "name": "瀟灑騎馬服",
     "nameJp": "粋な乗馬服",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "100+10名譽點",
-    "effect": "騎乘判定的達成值+1"
+    "price": "100 G + 10名譽點",
+    "era": "現在",
+    "effect": "進行騎乘判定時，達成值獲得 +1 獎勵修正。"
   },
   {
-    "name": "禮服/洋裝",
-    "nameJp": "礼服/ドレス",
+    "name": "禮服／洋裝",
+    "nameJp": "礼服／ドレス",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "100~",
-    "effect": ""
+    "price": "100 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "千變萬化之衣",
     "nameJp": "千変万化の衣",
     "category": "一般道具",
+    "subCategory": "衣類",
     "usage": "-",
-    "price": "18000 G",
-    "effect": "輔助動作念想即可變換為穿過的其他衣服（亦可變為鎧甲外觀，但無防護點與迴避效果）"
+    "price": "18,000 G",
+    "reputation": 10,
+    "era": "古代魔法文明",
+    "shape": "衣服（原本樣貌不明）",
+    "effect": "【知名度】10｜【分類】衣類｜【時代】古代魔法文明｜【形狀】衣服（原本樣貌不明）\n讀取穿戴者思念實際變形為各種衣物（非幻影），輔助動作默念即可變化。僅能變為穿戴者曾親身穿著過的服裝，無法重現特殊效果；雖可變為鎧甲外觀但無任何迴避力或防護點修正（即使習得《防具習熟／＊＊》亦不加防護點）。"
   },
   {
     "name": "驢子",
     "nameJp": "ロバ",
     "category": "一般道具",
+    "subCategory": "荷役用動物",
     "usage": "-",
     "price": "800 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "騾子",
     "nameJp": "ラバ",
     "category": "一般道具",
+    "subCategory": "荷役用動物",
     "usage": "-",
-    "price": "1000 G",
-    "effect": ""
+    "price": "1,000 G",
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "馬",
+    "name": "載貨馬",
     "nameJp": "荷馬",
     "category": "一般道具",
+    "subCategory": "荷役用動物",
     "usage": "-",
-    "price": "1500 G",
-    "effect": ""
+    "price": "1,500 G",
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "駱駝",
     "nameJp": "ラクダ",
     "category": "一般道具",
+    "subCategory": "荷役用動物",
     "usage": "-",
-    "price": "2000 G",
-    "effect": ""
+    "price": "2,000 G",
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "羽毛筆",
     "nameJp": "羽根ペン",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
     "price": "2 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "輕盈的羽毛筆",
+    "name": "輕巧的羽毛筆",
     "nameJp": "軽い羽根ペン",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
-    "price": "2+10名譽點",
-    "effect": "使執筆速度+10%的羽毛筆"
+    "price": "50 G + 10名譽點",
+    "era": "現在",
+    "effect": "執筆速度提升 +10% 的羽毛筆。"
   },
   {
     "name": "墨水",
     "nameJp": "インク",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
     "price": "3 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "畫筆",
     "nameJp": "絵筆",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
-    "price": "5~",
-    "effect": ""
+    "price": "5 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "輕快的畫筆",
     "nameJp": "軽快な絵筆",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
-    "price": "5+10名譽點",
-    "effect": "進行繪畫等行為判定時達成值+1"
+    "price": "50 G + 10名譽點",
+    "era": "現在",
+    "effect": "進行繪畫行為判定時，達成值獲得 +1 獎勵修正。"
   },
   {
-    "name": "油畫道具",
+    "name": "油畫顏料",
     "nameJp": "油絵の具",
     "category": "一般道具",
-    "usage": "-",
-    "price": "10~",
-    "effect": "7色一組"
+    "subCategory": "其他",
+    "usage": "1H",
+    "price": "10 G～",
+    "era": "現在",
+    "effect": "7 色套組 10G～"
   },
   {
     "name": "刷子",
     "nameJp": "はけ",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
-    "price": "5~",
-    "effect": ""
+    "price": "5 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "顏料",
+    "name": "油漆",
     "nameJp": "ペンキ",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
-    "price": "20~",
-    "effect": "1罐1L"
+    "price": "20 G～",
+    "era": "現在",
+    "effect": "1 公升。"
   },
   {
-    "name": "布",
+    "name": "布匹",
     "nameJp": "布",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
-    "price": "4~",
-    "effect": "手帕尺寸4~、浴巾尺寸10~"
+    "price": "4 G～",
+    "era": "現在",
+    "effect": "手帕尺寸 4G～、包袱布尺寸 10G～"
   },
   {
     "name": "羊皮紙",
     "nameJp": "羊皮紙",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
     "price": "5 G",
-    "effect": "5張一綑"
+    "era": "現在",
+    "effect": "5 張一組。"
   },
   {
-    "name": "白紙書",
+    "name": "空白書本",
     "nameJp": "白紙の本",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
     "price": "30 G",
-    "effect": "20頁"
+    "era": "現在",
+    "effect": "20 頁份。"
   },
   {
-    "name": "素描本",
+    "name": "寫生簿",
     "nameJp": "スケッチブック",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
     "price": "50 G",
-    "effect": "10頁"
+    "era": "現在",
+    "effect": "10 張份。"
   },
   {
-    "name": "充填布偶",
+    "name": "玩偶",
     "nameJp": "ぬいぐるみ",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
-    "price": "30~",
-    "effect": "S尺寸30~、M尺寸50~、L尺寸75~"
+    "price": "30 G～",
+    "era": "現在",
+    "effect": "S 尺寸 30G～、M 尺寸 50G～、L 尺寸 75G～"
   },
   {
     "name": "掃帚",
     "nameJp": "ほうき",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "2H",
-    "price": "30~",
-    "effect": ""
+    "price": "30 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "放大鏡",
     "nameJp": "虫眼鏡",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
     "price": "100 G",
-    "effect": ""
+    "era": "現在",
+    "effect": "-"
   },
   {
     "name": "沙漏",
     "nameJp": "砂時計",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "-",
-    "price": "120~",
-    "effect": "可以計時3分鐘"
+    "price": "120 G～",
+    "era": "現在",
+    "effect": "可計時 3 分鐘。"
   },
   {
     "name": "茶具組",
     "nameJp": "ティーセット",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "2H",
-    "price": "60~",
-    "effect": "茶壺、濾茶器、杯子4個"
+    "price": "60 G～",
+    "era": "現在",
+    "effect": "內含茶壺、濾茶器、茶杯 4 個。"
   },
   {
-    "name": "化妝品組合",
+    "name": "化妝品套組",
     "nameJp": "化粧品セット",
     "category": "一般道具",
+    "subCategory": "其他",
     "usage": "1H",
-    "price": "100~",
-    "effect": ""
+    "price": "100 G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "◈〈自動清洗艙〉",
+    "name": "◈〈自動清洗機〉",
     "nameJp": "◈〈オートウォッシャー〉",
     "category": "一般道具",
     "subCategory": "露營用品",
     "reputation": 12,
-    "shape": "可容納一名人類躺下的膠囊艙",
+    "shape": "可讓一名人類平躺進入尺寸的膠囊艙",
     "era": "魔動機文明",
     "price": "5,000 G",
     "summary": "自動清洗身體",
-    "effect": "【知名度】12｜【分類】露營用品｜【時代】魔動機文明｜【形狀】可容納一名人類躺下的膠囊艙\n進入艙內並從內側鎖上艙門後，會透過高壓水流、超音波與熱風，在大約 30 秒（3 輪）的時間內將全身的污垢徹底清洗乾淨。"
+    "effect": "【知名度】12｜【分類】露營用品｜【時代】魔動機文明｜【形狀】可讓一名人類平躺進入尺寸的膠囊艙\n進入內部並從內側鎖上艙門後，透過高壓水流、超音波與熱風，約 30 秒（3 輪）即可將全身污垢徹底清洗乾淨。"
   },
   {
-    "name": "◈〈安心毛絨絨背心〉",
+    "name": "◈〈安心毛茸茸背心〉",
     "nameJp": "◈〈安心のもこもこベスト〉",
     "category": "一般道具",
-    "subCategory": "衣物",
+    "subCategory": "衣類",
     "reputation": 11,
     "shape": "厚實的背心",
     "era": "魔動機文明",
     "price": "1,000 G",
-    "summary": "念出暗語使防護點 +6，但無法進行主動作",
-    "effect": "【知名度】11｜【分類】衣物｜【時代】魔動機文明｜【形狀】厚實的背心\n以輔助動作念出魔動機文明語的暗語展開（暗語極短，無需魔動機文明語會話能力，但 [獸變貌] 狀態下的狼人無法念出）。\n念出暗語後背心彈開並以蓬鬆棉絮包覆使用者：在 1 分鐘（6 輪）內，防護點 +6，且不會受到武器造成的暴擊（含魔物「◯痛恨擊」等類似效果）。\n※ 效果發動期間，使用者無法發聲，亦無法進行任何主動作。持續時間結束後此道具即消失。"
+    "summary": "念出暗號使防護點 +6，但無法發聲與進行主動作",
+    "effect": "【知名度】11｜【分類】衣類｜【時代】魔動機文明｜【形狀】厚實的背心\n輔助動作念出魔動機文明語暗號即可展開（暗號簡短無需會話能力，但［獸變貌］狀態狼人不可念出）。展開後背心爆開以蓬鬆棉花包覆使用者，1 分鐘（6 輪）內防護點 +6 且不會承受武器攻擊暴擊（含「○痛恨擊」等類似效果）；期間無法發聲且不可執行任何主動作，效果結束後道具失毀。"
   },
   {
-    "name": "〈超魔動金戰鬥組裝人偶〉",
+    "name": "〈超魔動金・戰鬥重組〉",
     "nameJp": "〈超魔動金バトルリビルド〉",
     "category": "一般道具",
     "subCategory": "其他／操靈媒介",
     "reputation": 13,
-    "shape": "金屬製的關節可動人偶",
+    "shape": "金屬製關節可動人偶",
     "era": "魔動機文明",
     "price": "100 G",
-    "summary": "金屬製的人偶，可用於【人偶】系魔法",
-    "effect": "【知名度】13｜【分類】其他｜【時代】魔動機文明｜【形狀】金屬製的關節可動人偶\n魔動機文明時代受孩童喜愛的玩具，關節可活動自如。行使【人偶（ドール）】系操靈魔法時可代替布偶使用（不可用於【詛咒人偶】）。\n面臨破壞危險時，具備「素材／防護點／HP：鐵板／4／10」之構造物的耐久力。"
+    "summary": "金屬製關節可動人偶，可用於【ドール】系操靈魔法",
+    "effect": "【知名度】13｜【分類】其他｜【時代】魔動機文明｜【形狀】金屬製關節可動人偶\n魔動機文明時代深受孩童喜愛的關節可動金屬玩具人偶。行使【ドール】系操靈魔法時可替代〈玩偶〉使用（不可用於【カースドール】）。面臨破壞危機時視為「素材／防護點／HP：鐵板／4／10」構造物計算耐久力。"
   },
   {
     "name": "◈〈色彩組件〉",
@@ -574,7 +696,7 @@ export const generalItemsData = [
     "era": "魔動機文明",
     "price": "2,000 G",
     "summary": "消耗 3 點 MP 使魔物知識判定 +2，失敗時受 3 點 MP 傷害",
-    "effect": "【知名度】10｜【分類】冒險道具類｜【時代】魔動機文明｜【形狀】表面刻有紋樣的赤銅色立方體\n單手握持並於戰鬥準備或輔助動作念出暗語啟動（無需會話能力，但 [獸變貌] 狼人不可）。啟動後消耗 3 點 MP 閱覽知識（需習得魔動機文明語會話或讀文），使 1 次「魔物知識判定」獲得 +2 獎勵修正。\n※ 若判定失敗，使用者受 3 點 MP 確定傷害（MP 不足部分轉為 HP 確定傷害）。"
+    "effect": "【知名度】10｜【分類】冒險道具類｜【時代】魔動機文明｜【形狀】表面刻有紋樣的赤銅色立方體\n單手握持並於戰鬥準備或輔助動作念出暗語啟動（無需會話能力，但［獸變貌］狼人不可）。啟動後消耗 3 點 MP 閱覽知識（需習得魔動機文明語會話或讀文），使 1 次「魔物知識判定」獲得 +2 獎勵修正。\n※ 若判定失敗，使用者受 3 點 MP 確定傷害（MP 不足部分轉為 HP 確定傷害）。"
   },
   {
     "name": "◈〈不全的百科事典〉",
@@ -586,7 +708,7 @@ export const generalItemsData = [
     "era": "魔動機文明",
     "price": "4,000 G",
     "summary": "消耗 3 點 MP 使所有知識判定 +2，失敗時受 3 點 MP 傷害",
-    "effect": "【知名度】10｜【分類】冒險道具類｜【時代】魔動機文明｜【形狀】表面刻有紋樣的黃金色立方體\n單手握持並於戰鬥準備或輔助動作念出暗語啟動（無需會話能力，但 [獸變貌] 狼人不可）。啟動後消耗 3 點 MP 閱覽知識（需習得魔動機文明語會話或讀文），使 1 次「所有知識判定包」獲得 +2 獎勵修正。\n※ 若判定失敗，使用者受 3 點 MP 確定傷害（MP 不足部分轉為 HP 確定傷害）。"
+    "effect": "【知名度】10｜【分類】冒險道具類｜【時代】魔動機文明｜【形狀】表面刻有紋樣的黃金色立方體\n單手握持並於戰鬥準備或輔助動作念出暗語啟動（無需會話能力，但［獸變貌］狼人不可）。啟動後消耗 3 點 MP 閱覽知識（需習得魔動機文明語會話或讀文），使 1 次「所有知識判定包」獲得 +2 獎勵修正。\n※ 若判定失敗，使用者受 3 點 MP 確定傷害（MP 不足部分轉為 HP 確定傷害）。"
   },
   {
     "name": "◈〈味覺複製湯匙〉",
@@ -631,7 +753,7 @@ export const generalItemsData = [
     "nameJp": "〈ミスティカル・リーフ〉",
     "category": "彈藥/消耗品",
     "subCategory": "冒險道具類（消耗品）",
-    "price": "100 G~",
+    "price": "100 G～",
     "effect": "【Arcane Relic】消耗品，價格公式為「消費MP × 消費MP × 100」G；據傳須與〈神名記帳〉同時持有才能發揮完整力量。"
   },
   {

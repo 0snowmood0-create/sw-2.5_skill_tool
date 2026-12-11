@@ -1,418 +1,764 @@
-// SW2.5 藥草與藥水資料集 (共 30 筆 + 6 筆煉金卡片)
+// SW2.5 藥草與藥水資料集（共 37 筆，依「SW2.5 道具圖檔整理表 - 藥品」矯正）
 export const herbsPotionsData = [
   // ==================== 藥草 ====================
   {
     "name": "救命草",
-    "nameJp": "救命草",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈救命草〉",
+    "isMagic": false,
+    "category": "藥草",
     "usage": "-",
     "power": 10,
     "addValue": "-",
     "price": "30 G",
-    "effect": "HP回復威力10（準備需10分鐘，回復量為威力表＋遊俠等級＋靈巧度加值，毒屬性）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 HP「威力 10」。（毒屬性；準備需 10 分鐘，回復量加「遊俠技能等級 + 器用度獎勵」）"
   },
   {
     "name": "救難草",
-    "nameJp": "救難草",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈救難草〉",
+    "isMagic": false,
+    "category": "藥草",
     "usage": "-",
     "power": 50,
     "addValue": "-",
     "price": "100 G",
-    "effect": "HP回復威力50（準備需10分鐘，回復量為威力表＋遊俠等級＋靈巧度加值，毒屬性）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 HP「威力 50」。（毒屬性；準備需 10 分鐘，回復量加「遊俠技能等級 + 器用度獎勵」）"
   },
   {
     "name": "魔香草",
-    "nameJp": "魔香草",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈魔香草〉",
+    "isMagic": false,
+    "category": "藥草",
     "usage": "-",
     "power": 0,
     "addValue": "-",
     "price": "100 G",
-    "effect": "MP回復威力0（準備需10分鐘，回復量為威力表＋遊俠等級＋靈巧度加值，毒屬性）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 MP「威力 0」。（毒屬性；準備需 10 分鐘，回復量加「遊俠技能等級 + 器用度獎勵」）"
   },
   {
     "name": "魔海草",
-    "nameJp": "魔海草",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈魔海草〉",
+    "isMagic": false,
+    "category": "藥草",
     "usage": "-",
     "power": 10,
     "addValue": "-",
     "price": "250 G",
-    "effect": "MP回復威力10（準備需10分鐘，回復量為威力表＋遊俠等級＋靈巧度加值，毒屬性）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 MP「威力 10」。（毒屬性；準備需 10 分鐘，回復量加「遊俠技能等級 + 器用度獎勵」）"
   },
 
   // ==================== 藥水 ====================
   {
     "name": "治療藥水",
-    "nameJp": "ヒーリングポーション",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈ヒーリングポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": 20,
     "addValue": "-",
     "price": "100 G",
-    "effect": "HP恢復「威力20」（＋遊俠等級＋智力加值），※可噴灑使用"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 HP「威力 20」。（毒屬性；主動作飲用即刻生效，回復 HP 加「遊俠技能等級 + 智力獎勵」）"
   },
   {
     "name": "治療藥水+1",
-    "nameJp": "ヒーリングポーション+1",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈ヒーリングポーション+1〉",
+    "isMagic": true,
+    "category": "藥水",
     "usage": "-",
     "power": 20,
     "addValue": "+1",
     "price": "200 G",
-    "effect": "HP恢復「威力20+1」（＋遊俠等級＋智力加值），※可噴灑使用"
+    "reputation": 8,
+    "era": "魔動機文明",
+    "effect": "回復 HP「威力 20 + 遊俠技能等級 + 智力獎勵 + 1」。（裝有飲み藥的深藍色小瓶；毒屬性）"
   },
   {
-    "name": "痊癒藥水",
-    "nameJp": "トリートポーション",
-    "category": "藥水/煉金卡片",
+    "name": "三倍藥水",
+    "nameJp": "〈トリードポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": 30,
     "addValue": "-",
     "price": "500 G",
-    "effect": "HP恢復「威力30」（＋遊俠等級＋智力加值），※可噴灑使用"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復 HP「威力 30」。（毒屬性；主動作飲用即刻生效，回復 HP 加「遊俠技能等級 + 智力獎勵」）"
   },
   {
     "name": "魔香水",
-    "nameJp": "魔香水",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈香水〉",
+    "isMagic": true,
+    "category": "藥水",
     "usage": "-",
     "power": 0,
     "addValue": "-",
     "price": "600 G",
-    "effect": "MP恢復「威力0」（＋遊俠等級＋智力加值），※可噴灑使用"
+    "reputation": 8,
+    "era": "魔動機文明",
+    "effect": "回復 MP「0」（實際回復「使用者的遊俠技能等級 + 智力獎勵」點 MP；※可潑灑使用，適用藥水規則；裝有香水的小瓶；毒屬性）。"
   },
   {
     "name": "喚醒藥水",
-    "nameJp": "アウェイクポーション",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈アウェイクポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "100 G",
-    "effect": "同神聖魔法【甦醒術】的效果，※可噴灑使用"
+    "reputation": null,
+    "era": "現在",
+    "effect": "獲得與神聖魔法【喚醒（アウェイクン）】相同效果。※可潑灑使用。（毒屬性）"
   },
   {
     "name": "解毒藥水",
-    "nameJp": "アンチドーテポーション",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈アンチドーテポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "500 G",
-    "effect": "解除所有達成值在15以下的毒屬性效果"
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅所有達成值 15 以下的毒屬性效果。（毒屬性）"
   },
   {
-    "name": "解毒藥水II",
-    "nameJp": "アンチドーテポーションII",
-    "category": "藥水/煉金卡片",
+    "name": "解毒藥水 II",
+    "nameJp": "〈アンチドーテポーションII〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "2000 G",
-    "effect": "解除所有達成值在20以下的毒屬性效果"
+    "price": "2,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅所有達成值 20 以下的毒屬性效果。（毒屬性）"
   },
   {
-    "name": "解毒藥水III",
-    "nameJp": "アンチドーテポーションIII",
-    "category": "藥水/煉金卡片",
+    "name": "解毒藥水 III",
+    "nameJp": "〈アンチドーテポーションIII〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "10000 G",
-    "effect": "解除所有達成值在25以下的毒屬性效果"
+    "price": "10,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅所有達成值 25 以下的毒屬性效果。（毒屬性）"
   },
   {
-    "name": "猩紅藥水",
-    "nameJp": "スカーレットポーション",
-    "category": "藥水/煉金卡片",
+    "name": "緋紅藥水",
+    "nameJp": "〈スカーレットポーション〉",
+    "isMagic": true,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "1400 G",
-    "effect": "1分鐘（6回合）內最大HP暫時+10，同時現在HP回復10點（可吃遊俠等級＋智力加值）"
+    "price": "1,400 G",
+    "reputation": 8,
+    "era": "魔動機文明",
+    "effect": "飲用後 1 分鐘（6 輪）內最大 HP +10，同時現在 HP 回復 10 點（適用遊俠技能加成）。效果時間內再次飲用僅獲得現在 HP 回復效果。（紅色的飲み藥；毒屬性）"
   },
   {
-    "name": "解除石化藥水",
-    "nameJp": "キュアストーンポーション",
-    "category": "藥水/煉金卡片",
+    "name": "破石藥水",
+    "nameJp": "〈キュアストーンポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "500 G",
-    "effect": "解除所有達成值在15以下的石化、石化進行的效果，※可噴灑使用"
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅達成值 15 以下的石化、石化進行效果。※可潑灑使用。（毒屬性）"
   },
   {
-    "name": "解除石化藥水ＩＩ",
-    "nameJp": "キュアストーンポーションＩＩ",
-    "category": "藥水/煉金卡片",
+    "name": "破石藥水 II",
+    "nameJp": "〈キュアストーンポーションII〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "2000 G",
-    "effect": "解除所有達成值在20以下的石化、石化進行的效果，※可噴灑使用"
+    "price": "2,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅達成值 20 以下的石化、石化進行效果。※可潑灑使用。（毒屬性）"
   },
   {
-    "name": "解除石化藥水ＩＩＩ",
-    "nameJp": "キュアストーンポーションＩＩＩ",
-    "category": "藥水/煉金卡片",
+    "name": "破石藥水 III",
+    "nameJp": "〈キュアストーンポーションIII〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "10000 G",
-    "effect": "解除所有達成值在25以下的石化、石化進行的效果，※可噴灑使用"
+    "price": "10,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "消滅達成值 25 以下的石化、石化進行效果。※可潑灑使用。（毒屬性）"
   },
   {
-    "name": "靈活藥水",
-    "nameJp": "デクスタリティポーション",
-    "category": "藥水/煉金卡片",
+    "name": "靈巧藥水",
+    "nameJp": "〈デクスタリティポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "2000 G",
-    "effect": "3輪內，命中力判定+2"
+    "price": "2,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "3 輪內命中力判定獲得 +2 獎勵修正。（毒屬性）"
   },
   {
-    "name": "速度藥水",
-    "nameJp": "スピードポーション",
-    "category": "藥水/煉金卡片",
+    "name": "迅捷藥水",
+    "nameJp": "〈スピードポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "2000 G",
-    "effect": "6輪內，移動力+5"
+    "price": "2,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "6 輪內移動力 +5。（毒屬性）"
   },
   {
-    "name": "反魔法藥水",
-    "nameJp": "アンチマジックポーション",
-    "category": "藥水/煉金卡片",
+    "name": "抗魔藥水",
+    "nameJp": "〈アンチマジックポーション〉",
+    "isMagic": false,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "3000 G",
-    "effect": "6輪內，受到的所有魔法傷害-3"
+    "price": "3,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "6 輪內受到的所有魔法傷害減少「-3」點。（毒屬性）"
   },
   {
-    "name": "狂熱之酒",
-    "nameJp": "熱狂の酒",
-    "category": "藥水/煉金卡片",
+    "name": "熱狂之酒",
+    "nameJp": "〈熱狂の酒〉",
+    "isMagic": true,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "980 G",
-    "effect": "飲用後1天內，HP受到的傷害可以用MP代替承受（僅限一次；重複飲用會昏迷至隔天早上，習得《不屈》者除外）"
+    "reputation": 8,
+    "era": "現在",
+    "effect": "飲用後 1 天（至隔日早上 6 點）內受到 HP 傷害時，可選擇將一部分或全部傷害改為減少 MP（MP 不可低於 0）。藥效期間僅能發動 1 次。（黑色的酒；毒屬性）"
   },
   {
-    "name": "<夢幻之藥>",
-    "nameJp": "夢幻の薬",
-    "category": "藥水/煉金卡片",
+    "name": "夢幻之藥",
+    "nameJp": "〈夢幻の薬〉",
+    "isMagic": true,
+    "category": "藥水",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "3000 G",
-    "effect": "一段時間無力化，之後可以恢復MP。\n服用藥物的角色進行目標值16的生命抵抗力判定（可選自動失敗）。失敗的話感受到被幸福給包圍，一段時間內無法進行任何行動。無法進行任何自發行動，在進行任何判定的時候都會自動失敗。\n但是如果HP或MP受到傷害的話，就會清醒過來。\n角色無法行動的持續時間，需要擲骰1D來決定。如果24小時內服用第2次就會+1、第3次+2...。\n經過上述的時間後，角色的MP會完全恢復。但如果生命抵抗力判定成功，並不會感到無力感，或是使用了神聖魔法【治療中毒】解除無力化的時候，MP都不會恢復。",
+    "price": "3,000 G",
+    "reputation": 18,
+    "era": "古代魔法文明",
+    "effect": "進行目標值 16 生命抵抗力判定，失敗時陷入多幸感並於一定時間完全無法行動（可透過達成值 16 的毒屬性或精神效果屬性（弱）解除效果解除）。無力化時間以 1d 決定：1 以下「自然無法回復」、2「1 天」、3「3 小時」、4「10 分鐘」、5「30 秒（3 輪）」、6「10 秒（1 輪）」（24 小時內服用第 2、3、4 次出目依序 -1、-2、-3）。時間經過後完全回復 MP（抵抗成功或解除則不回復）；擲骰前可選擇自動失敗。效果時間內再次服用將立即昏倒至隔日早晨（擁有《不屈》者不受此懲罰）。（粉藥；毒屬性）",
     "subTable": [
-      {
-        "roll": "1以下",
-        "duration": "不回復"
-      },
-      {
-        "roll": 2,
-        "duration": "1日"
-      },
-      {
-        "roll": 3,
-        "duration": "3小時"
-      },
-      {
-        "roll": 4,
-        "duration": "10分"
-      },
-      {
-        "roll": 5,
-        "duration": "30秒(3輪)"
-      },
-      {
-        "roll": 6,
-        "duration": "10秒(1輪)"
-      }
+      { "roll": "1以下", "duration": "自然無法回復" },
+      { "roll": 2, "duration": "1天" },
+      { "roll": 3, "duration": "3小時" },
+      { "roll": 4, "duration": "10分鐘" },
+      { "roll": 5, "duration": "30秒（3輪）" },
+      { "roll": 6, "duration": "10秒（1輪）" }
     ]
   },
 
   // ==================== 藥品 ====================
   {
-    "name": "保健藥",
-    "nameJp": "気付け薬",
-    "category": "藥水/煉金卡片",
+    "name": "提神藥",
+    "nameJp": "〈気付け薬〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "1H",
     "power": "-",
     "addValue": "-",
     "price": "20 G",
-    "effect": "進行急救時時間為一瞬間，判定+2"
+    "reputation": 6,
+    "era": "現在",
+    "effect": "進行急救判定時對目標使用，使該急救判定以「時間：一瞬」進行且達成值 +2（戰鬥中為「射程：接觸」主動作）。失敗後不可對同一對象再次使用（需待對象恢復意識前無效）。（裝有水藥的小瓶；毒屬性）"
   },
   {
-    "name": "氯酶",
-    "nameJp": "クロロ酵素",
-    "category": "藥水/煉金卡片",
+    "name": "葉綠素酵素",
+    "nameJp": "〈クロロ酵素〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "50 G",
-    "effect": "與藥草併用，藥草威力表視為C值⑩（可發生暴擊）"
+    "reputation": 6,
+    "era": "現在",
+    "effect": "僅限使用藥草（不含藥水）嘗試回復 HP 或 MP 時同時使用並消耗；決定回復量使用威力表時，視為暴擊值「⑩」進行暴擊追加處理。（裝有粉末的小瓶；毒屬性）"
   },
   {
-    "name": "嗜睡的香",
-    "nameJp": "眠慈の香",
-    "category": "藥水/煉金卡片",
+    "name": "眠慈之香",
+    "nameJp": "〈眠慈の香〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "220 G",
-    "effect": "燃香入睡3小時，增加睡眠回復的HP（使用者的遊俠技巧判定作為基準值）",
-    "_tempRolls": [
-      "達成值",
-      "HP回復量"
-    ],
+    "reputation": 8,
+    "era": "現在",
+    "effect": "點燃就眠時，睡眠 3 小時份 HP 回復比例依使用者「遊俠技巧判定」達成值（自動成功比照 +5 規則）提升：～9 為 10%（無效果）、10～19 為 25%、20～ 為 50%，對半徑 10m 內所有角色生效。（偏紫色的練香；毒屬性）",
+    "_tempRolls": ["達成值", "HP回復量"],
     "subTable": [
-      {
-        "checkValue": "~9",
-        "hpRecoveryRate": 0.1
-      },
-      {
-        "checkValue": "10~19",
-        "hpRecoveryRate": 0.25
-      },
-      {
-        "checkValue": "20~",
-        "hpRecoveryRate": 0.5
-      }
+      { "checkValue": "~9", "hpRecoveryRate": 0.1 },
+      { "checkValue": "10~19", "hpRecoveryRate": 0.25 },
+      { "checkValue": "20~", "hpRecoveryRate": 0.5 }
     ]
   },
   {
     "name": "七色蜂蜜",
-    "nameJp": "七色ハチミツ",
-    "category": "藥水/煉金卡片",
+    "nameJp": "〈七色ハチミツ〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
     "price": "240 G",
-    "effect": "3小時內，演奏咒歌（不含終律）的時候達成值+1"
+    "reputation": 6,
+    "era": "現在",
+    "effect": "飲用後 3 小時內，使用咒歌（僅限咒歌，終律不適用）時的演奏判定達成值 +1。（裝有蜂蜜的小瓶；毒屬性）"
   },
   {
-    "name": "強力塔比特蘿蔔",
-    "nameJp": "強力タビットにんじん",
-    "category": "藥水/煉金卡片",
+    "name": "銀魚",
+    "nameJp": "〈銀魚〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "1600 G",
-    "effect": "兔人（タビット）專用，不用魔法發動體就可以以1D+3行使魔法，效果3小時，一根可分12口"
+    "price": "150 G",
+    "reputation": 6,
+    "era": "現在",
+    "effect": "生食後 6 小時內智力 +1，並獲得寒冷適應力（不需防寒衣即可維持同等體溫，但不減輕水・冰屬性傷害）。購買後未立刻食用不僅無效還會拉肚子。（像細長鯽魚般的銀色魚；毒屬性）"
   },
   {
-    "name": "黃金蜜之滴",
-    "nameJp": "黄金蜜の雫",
-    "category": "藥水/煉金卡片",
+    "name": "除毛油",
+    "nameJp": "〈脱毛の油〉",
+    "isMagic": true,
+    "category": "藥品",
+    "usage": "1H",
+    "power": "-",
+    "addValue": "-",
+    "price": "500 G",
+    "reputation": 10,
+    "era": "現在",
+    "effect": "1 瓶最多可使用於 30 個身體部位，使頭髮、鬍鬚與體毛立刻脫落，約 1 週後重新長出（薩斯卡奇全身使用可進行變裝判定，亦可解除〈伸毛塗劑〉）。主動作整瓶對「對象：1 體」「抵抗：必中」潑灑於具厚毛皮動物或幻獸等，經 GM 認定有效者於 3 分鐘（18 輪）內防護點「-2」（最低 0，不累積）。（帶有刺激氣味的透明油；毒屬性）"
+  },
+  {
+    "name": "伸毛塗劑",
+    "nameJp": "〈伸毛の塗布剤〉",
+    "isMagic": true,
+    "category": "藥品",
+    "usage": "2H",
+    "power": "-",
+    "addValue": "-",
+    "price": "600 G",
+    "reputation": 10,
+    "era": "現在",
+    "effect": "主動作塗抹於薩斯卡奇體毛（開封後需立即使用否則氧化失效），每 1 分鐘伸長 1m、最長 10m，切斷即停止並成為同等長度堅韌繩索（可使用數年）；未切斷則 1 天後自然脫落融解消失並長回原本毛髮。（加工植物萃取液而成的軟膏；毒屬性）"
+  },
+  {
+    "name": "雪鯊魚鰭",
+    "nameJp": "〈雪サメのヒレ〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "40000 G",
-    "effect": "【Arcane Relic / 知名度16 / 毒屬性】可對剛進行完生死判定的角色使用，重骰生死判定並若成功則視為自動成功（原本成功者若重骰失敗仍存活；同次生死危機不可重複使用），※可噴灑使用"
+    "price": "600～1,200 G",
+    "reputation": 12,
+    "era": "現在",
+    "effect": "調理 600G 相當份量或食用 1,200G 罐頭後，1 小時內可將積雪視為水中行動（適用水中規則）；在擬似或實際「水中」期間不受水・冰屬性不利效果與傷害，但不獲得水中呼吸能力（精靈族適用［劍的加護／溫柔之水］）。多部位角色須依部位數吃下對應份量。（半透明白色的厚大型魚鰭；毒屬性）"
   },
   {
-    "name": "生命黃金果",
-    "nameJp": "生命の黄金果",
-    "category": "藥水/煉金卡片",
+    "name": "忘卻之蜜",
+    "nameJp": "〈忘るる蜜〉",
+    "isMagic": true,
+    "category": "藥品",
     "usage": "-",
     "power": "-",
     "addValue": "-",
-    "price": "200000 G",
-    "effect": "【Arcane Relic】獲得高額加值重骰生死判定。"
+    "price": "1,000 G",
+    "reputation": 13,
+    "era": "現在",
+    "effect": "須飲用者本人同意失去記憶才會生效（脅迫視為同意，對昏迷者無效），失去的記憶無法以一般手段恢復。每 1 滴可失去緊接的前 1 小時記憶；1 小瓶（1,000G）約合計 10 天（240 小時）份量。（淺紫色的蜜；毒屬性）"
+  },
+  {
+    "name": "魔香芬芳水",
+    "nameJp": "〈魔香アロマ水〉",
+    "isMagic": true,
+    "category": "藥品",
+    "usage": "-",
+    "power": "-",
+    "addValue": "-",
+    "price": "1,200 G",
+    "reputation": 9,
+    "era": "現在",
+    "effect": "由習得遊俠技能者於桑拿澆石（ロウリュ）時使用，可使承受蒸氣的角色回復「遊俠技能等級 + 智力獎勵」點 MP（同時回復上限 3 體）。（散發香氣的水；毒屬性）"
+  },
+  {
+    "name": "強力塔比特胡蘿蔔",
+    "nameJp": "〈強力タビットにんじん〉",
+    "isMagic": true,
+    "category": "藥品",
+    "usage": "-",
+    "power": "-",
+    "addValue": "-",
+    "price": "1,600 G",
+    "reputation": 10,
+    "era": "現在",
+    "effect": "塔比特專用（非塔比特無效；塔比特寶物鑑定必定成功）。主動作咬一口後 3 小時內可不使用施法媒介行使魔法，且每次魔法行使判定皆可選擇改以 1d+3 取代 2d。1 根有 120 分鐘份量。（形似胡蘿蔔的紅色根菜；毒屬性）"
+  },
+  {
+    "name": "艾卡利普塔斯驅蟲劑",
+    "nameJp": "〈エウカリプタスの虫除け〉",
+    "isMagic": true,
+    "category": "藥品",
+    "usage": "-",
+    "power": "-",
+    "addValue": "-",
+    "price": "500 G",
+    "reputation": 14,
+    "era": "現在",
+    "effect": "塗抹於身上後 3 小時內，蟲類或類似魔物（「分類：動物」且經 GM 判斷為蟲者）會自然遠離（近距離對峙遭襲擊時無效）。取得一桶份量艾卡利普塔斯葉片與大鍋，成功通過目標值 14 藥品學判定並熬煮 1 小時可製作 1 瓶。（裝在玻璃小瓶中的綠色液體；毒屬性）"
   },
 
   // ==================== 修理具 ====================
   {
-    "name": "修理膠帶Ⅰ",
-    "nameJp": "リペアテープⅠ",
-    "category": "藥水/煉金卡片",
+    "name": "修復膠帶 I",
+    "nameJp": "〈リペアテープI〉",
+    "isMagic": false,
+    "category": "修理具",
     "usage": "-",
     "power": 10,
     "addValue": "-",
     "price": "200 G",
-    "effect": "主動作使用，回復「魔法生物」「魔動機」1體的HP「威力10」（＋騎手技能等級＋靈巧度加值）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復魔法生物、魔動機 HP「威力 10」。（主動作使用，立即回復「分類：魔法生物」「分類：魔動機」角色（部位）1 體的 HP，加上「騎手技能等級 + 器用度獎勵」）"
   },
   {
-    "name": "修理膠帶Ⅱ",
-    "nameJp": "リペアテープⅡ",
-    "category": "藥水/煉金卡片",
+    "name": "修復膠帶 II",
+    "nameJp": "〈リペアテープII〉",
+    "isMagic": false,
+    "category": "修理具",
     "usage": "-",
     "power": 40,
     "addValue": "-",
     "price": "750 G",
-    "effect": "主動作使用，回復「魔法生物」「魔動機」1體的HP「威力40」（＋騎手技能等級＋靈巧度加值）"
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復魔法生物、魔動機 HP「威力 40」。（主動作使用，立即回復「分類：魔法生物」「分類：魔動機」角色（部位）1 體的 HP，加上「騎手技能等級 + 器用度獎勵」）"
   },
   {
-    "name": "修理膠帶Ⅲ",
-    "nameJp": "リペアテープⅢ",
-    "category": "藥水/煉金卡片",
+    "name": "修復膠帶 III",
+    "nameJp": "〈リペアテープIII〉",
+    "isMagic": false,
+    "category": "修理具",
     "usage": "-",
     "power": 70,
     "addValue": "-",
-    "price": "3000 G",
-    "effect": "主動作使用，回復「魔法生物」「魔動機」1體的HP「威力70」（＋騎手技能等級＋靈巧度加值）"
+    "price": "3,000 G",
+    "reputation": null,
+    "era": "現在",
+    "effect": "回復魔法生物、魔動機 HP「威力 70」。（主動作使用，立即回復「分類：魔法生物」「分類：魔動機」角色（部位）1 體的 HP，加上「騎手技能等級 + 器用度獎勵」）"
   }
 ];
-
 export const alchemyMaterialCardsData = [
-  // ==================== 正規原質卡（商店購買） ====================
+  // ==================== B 級原質卡（20 G） ====================
   {
-    id: 'mat_card_b',
+    id: 'mat_card_b_red',
     category: "藥水/煉金卡片",
     subCategory: '原質卡',
     rank: 'B',
-    name: '〈原質卡（B級）〉',
-    nameJp: '〈マテリアルカード（Bランク）〉',
+    color: '紅',
+    colorCategory: '動物',
+    name: '〈原質卡（紅／B級）〉',
+    nameJp: '〈マテリアルカード（赤／Bランク）〉',
     price: 20,
-    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
-    effect: '煉金術師施展賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：10～99 G。',
-    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+    effect: '煉金術師施展賦予術時消耗的紅色（動物系）媒介卡片。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '對應戰利品：毛髮、牙、爪、血液等動物素材'
   },
   {
-    id: 'mat_card_a',
+    id: 'mat_card_b_green',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'B',
+    color: '綠',
+    colorCategory: '植物',
+    name: '〈原質卡（綠／B級）〉',
+    nameJp: '〈マテリアルカード（緑／Bランク）〉',
+    price: 20,
+    effect: '煉金術師施展賦予術時消耗的綠色（植物系）媒介卡片。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '對應戰利品：花、葉、枝、蔓等植物素材'
+  },
+  {
+    id: 'mat_card_b_black',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'B',
+    color: '黑',
+    colorCategory: '礦物',
+    name: '〈原質卡（黑／B級）〉',
+    nameJp: '〈マテリアルカード（黒／Bランク）〉',
+    price: 20,
+    effect: '煉金術師施展賦予術時消耗的黑色（礦物系）媒介卡片。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '對應戰利品：鐵、金屬、魔動機零件等礦物素材'
+  },
+  {
+    id: 'mat_card_b_white',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'B',
+    color: '白',
+    colorCategory: '精神',
+    name: '〈原質卡（白／B級）〉',
+    nameJp: '〈マテリアルカード（白／Bランク）〉',
+    price: 20,
+    effect: '煉金術師施展賦予術時消耗的白色（精神系）媒介卡片。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '對應戰利品：武器、道具、防具等人工或精神意念素材'
+  },
+  {
+    id: 'mat_card_b_gold',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'B',
+    color: '金',
+    colorCategory: '能量',
+    name: '〈原質卡（金／B級）〉',
+    nameJp: '〈マテリアルカード（金／Bランク）〉',
+    price: 20,
+    effect: '煉金術師施展賦予術時消耗的金色（能量系）媒介卡片。粗製卡對應戰利品賣出價：10～99 G。',
+    remarks: '對應戰利品：寶石、貴金屬等高魔力／能量素材'
+  },
+
+  // ==================== A 級原質卡（200 G） ====================
+  {
+    id: 'mat_card_a_red',
     category: "藥水/煉金卡片",
     subCategory: '原質卡',
     rank: 'A',
-    name: '〈原質卡（A級）〉',
-    nameJp: '〈マテリアルカード（Aランク）〉',
+    color: '紅',
+    colorCategory: '動物',
+    name: '〈原質卡（紅／A級）〉',
+    nameJp: '〈マテリアルカード（赤／Aランク）〉',
     price: 200,
-    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
-    effect: '煉金術師施展高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：100～999 G。',
-    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+    effect: '煉金術師施展賦予術時消耗的紅色（動物系）媒介卡片。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '對應戰利品：毛髮、牙、爪、血液等動物素材'
   },
   {
-    id: 'mat_card_s',
+    id: 'mat_card_a_green',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'A',
+    color: '綠',
+    colorCategory: '植物',
+    name: '〈原質卡（綠／A級）〉',
+    nameJp: '〈マテリアルカード（緑／Aランク）〉',
+    price: 200,
+    effect: '煉金術師施展賦予術時消耗的綠色（植物系）媒介卡片。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '對應戰利品：花、葉、枝、蔓等植物素材'
+  },
+  {
+    id: 'mat_card_a_black',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'A',
+    color: '黑',
+    colorCategory: '礦物',
+    name: '〈原質卡（黑／A級）〉',
+    nameJp: '〈マテリアルカード（黒／Aランク）〉',
+    price: 200,
+    effect: '煉金術師施展賦予術時消耗的黑色（礦物系）媒介卡片。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '對應戰利品：鐵、金屬、魔動機零件等礦物素材'
+  },
+  {
+    id: 'mat_card_a_white',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'A',
+    color: '白',
+    colorCategory: '精神',
+    name: '〈原質卡（白／A級）〉',
+    nameJp: '〈マテリアルカード（白／Aランク）〉',
+    price: 200,
+    effect: '煉金術師施展賦予術時消耗的白色（精神系）媒介卡片。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '對應戰利品：武器、道具、防具等人工或精神意念素材'
+  },
+  {
+    id: 'mat_card_a_gold',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'A',
+    color: '金',
+    colorCategory: '能量',
+    name: '〈原質卡（金／A級）〉',
+    nameJp: '〈マテリアルカード（金／Aランク）〉',
+    price: 200,
+    effect: '煉金術師施展賦予術時消耗的金色（能量系）媒介卡片。粗製卡對應戰利品賣出價：100～999 G。',
+    remarks: '對應戰利品：寶石、貴金屬等高魔力／能量素材'
+  },
+
+  // ==================== S 級原質卡（2,000 G） ====================
+  {
+    id: 'mat_card_s_red',
     category: "藥水/煉金卡片",
     subCategory: '原質卡',
     rank: 'S',
-    name: '〈原質卡（S級）〉',
-    nameJp: '〈マテリアルカード（Sランク）〉',
+    color: '紅',
+    colorCategory: '動物',
+    name: '〈原質卡（紅／S級）〉',
+    nameJp: '〈マテリアルカード（赤／Sランク）〉',
     price: 2000,
-    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
-    effect: '煉金術師施展高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：1,000～9,999 G。',
-    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+    effect: '煉金術師施展高階賦予術時消耗的紅色（動物系）媒介卡片。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '對應戰利品：毛髮、牙、爪、血液等動物素材'
   },
   {
-    id: 'mat_card_ss',
+    id: 'mat_card_s_green',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'S',
+    color: '綠',
+    colorCategory: '植物',
+    name: '〈原質卡（綠／S級）〉',
+    nameJp: '〈マテリアルカード（緑／Sランク）〉',
+    price: 2000,
+    effect: '煉金術師施展高階賦予術時消耗的綠色（植物系）媒介卡片。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '對應戰利品：花、葉、枝、蔓等植物素材'
+  },
+  {
+    id: 'mat_card_s_black',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'S',
+    color: '黑',
+    colorCategory: '礦物',
+    name: '〈原質卡（黑／S級）〉',
+    nameJp: '〈マテリアルカード（黒／Sランク）〉',
+    price: 2000,
+    effect: '煉金術師施展高階賦予術時消耗的黑色（礦物系）媒介卡片。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '對應戰利品：鐵、金屬、魔動機零件等礦物素材'
+  },
+  {
+    id: 'mat_card_s_white',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'S',
+    color: '白',
+    colorCategory: '精神',
+    name: '〈原質卡（白／S級）〉',
+    nameJp: '〈マテリアルカード（白／Sランク）〉',
+    price: 2000,
+    effect: '煉金術師施展高階賦予術時消耗的白色（精神系）媒介卡片。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '對應戰利品：武器、道具、防具等人工或精神意念素材'
+  },
+  {
+    id: 'mat_card_s_gold',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'S',
+    color: '金',
+    colorCategory: '能量',
+    name: '〈原質卡（金／S級）〉',
+    nameJp: '〈マテリアルカード（金／Sランク）〉',
+    price: 2000,
+    effect: '煉金術師施展高階賦予術時消耗的金色（能量系）媒介卡片。粗製卡對應戰利品賣出價：1,000～9,999 G。',
+    remarks: '對應戰利品：寶石、貴金屬等高魔力／能量素材'
+  },
+
+  // ==================== SS 級原質卡（20,000 G） ====================
+  {
+    id: 'mat_card_ss_red',
     category: "藥水/煉金卡片",
     subCategory: '原質卡',
     rank: 'SS',
-    name: '〈原質卡（SS級）〉',
-    nameJp: '〈マテリアルカード（SSランク）〉',
+    color: '紅',
+    colorCategory: '動物',
+    name: '〈原質卡（紅／SS級）〉',
+    nameJp: '〈マテリアルカード（赤／SSランク）〉',
     price: 20000,
-    colors: ['紅（動物）', '綠（植物）', '黑（礦物）', '白（精神）', '金（能量）'],
-    effect: '煉金術師施展最高階賦予術時消耗的媒介卡片（不分顏色價格皆同）。粗製卡對應戰利品賣出價：10,000 G 以上。',
-    remarks: '紅：毛髮/牙/爪/血液｜綠：花/葉/枝/蔓｜黑：鐵/金屬/魔動機零件｜白：武器/道具/防具｜金：寶石/貴金屬'
+    effect: '煉金術師施展最高階賦予術時消耗的紅色（動物系）媒介卡片。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '對應戰利品：毛髮、牙、爪、血液等動物素材'
   },
+  {
+    id: 'mat_card_ss_green',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'SS',
+    color: '綠',
+    colorCategory: '植物',
+    name: '〈原質卡（綠／SS級）〉',
+    nameJp: '〈マテリアルカード（緑／SSランク）〉',
+    price: 20000,
+    effect: '煉金術師施展最高階賦予術時消耗的綠色（植物系）媒介卡片。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '對應戰利品：花、葉、枝、蔓等植物素材'
+  },
+  {
+    id: 'mat_card_ss_black',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'SS',
+    color: '黑',
+    colorCategory: '礦物',
+    name: '〈原質卡（黑／SS級）〉',
+    nameJp: '〈マテリアルカード（黒／SSランク）〉',
+    price: 20000,
+    effect: '煉金術師施展最高階賦予術時消耗的黑色（礦物系）媒介卡片。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '對應戰利品：鐵、金屬、魔動機零件等礦物素材'
+  },
+  {
+    id: 'mat_card_ss_white',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'SS',
+    color: '白',
+    colorCategory: '精神',
+    name: '〈原質卡（白／SS級）〉',
+    nameJp: '〈マテリアルカード（白／SSランク）〉',
+    price: 20000,
+    effect: '煉金術師施展最高階賦予術時消耗的白色（精神系）媒介卡片。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '對應戰利品：武器、道具、防具等人工或精神意念素材'
+  },
+  {
+    id: 'mat_card_ss_gold',
+    category: "藥水/煉金卡片",
+    subCategory: '原質卡',
+    rank: 'SS',
+    color: '金',
+    colorCategory: '能量',
+    name: '〈原質卡（金／SS級）〉',
+    nameJp: '〈マテリアルカード（金／SSランク）〉',
+    price: 20000,
+    effect: '煉金術師施展最高階賦予術時消耗的金色（能量系）媒介卡片。粗製卡對應戰利品賣出價：10,000 G 以上。',
+    remarks: '對應戰利品：寶石、貴金屬等高魔力／能量素材'
+  },
+
   // ==================== 煉金輔助道具 ====================
   {
     id: 'alch_tool_01',

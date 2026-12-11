@@ -1,4 +1,4 @@
-// SW2.5 弓類武器資料集 (共 17 筆)
+// SW2.5 弓類武器資料集 (共 17 筆 - 已校對價格格式與矯正資料細節)
 export const bowWeaponsData = [
   {
     "name": "短弓",
@@ -14,7 +14,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "60 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（20m）"
   },
   {
     "name": "標準弓",
@@ -30,7 +30,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "120 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（20m）"
   },
   {
     "name": "長弓",
@@ -46,7 +46,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "170 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（20m）"
   },
   {
     "name": "重弓",
@@ -62,7 +62,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "220 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（20m）"
   },
   {
     "name": "猛襲弓",
@@ -76,9 +76,9 @@ export const bowWeaponsData = [
     "range": "20m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "7770 G",
+    "price": "7,770 G",
     "element": "魔法武器 刃",
-    "effect": "使用鳴鏑矢時命中+1（詳細見規則書 p.119）"
+    "effect": "射程 2（20m）；使用鳴鏑矢（〈鏑矢〉）作為矢彈時，命中力判定 +1"
   },
   {
     "name": "輕弓",
@@ -94,7 +94,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "610 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（30m）"
   },
   {
     "name": "強化弓",
@@ -110,7 +110,7 @@ export const bowWeaponsData = [
     "addDamage": "-",
     "price": "780 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（30m）"
   },
   {
     "name": "速射弓",
@@ -124,9 +124,9 @@ export const bowWeaponsData = [
     "range": "30m",
     "crit": 10,
     "addDamage": "-",
-    "price": "1200 G",
+    "price": "1,200 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（30m）"
   },
   {
     "name": "血怒弓",
@@ -140,9 +140,9 @@ export const bowWeaponsData = [
     "range": "30m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "14000 G",
+    "price": "14,000 G",
     "element": "魔法武器 刃",
-    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-1，行為判定後-5 HP確定傷害使判定減值無效化"
+    "effect": "射程 2（30m）；僅在使用〈銀の矢〉射擊命中時轉為呪い屬性物理傷害，並強制目標以該次命中達成值進行精神抵抗力判定，失敗則 3 分（18R）內所有行為判定 -1（不累積；每次行為判定擲骰後可主動承受 5 點呪い屬性確定傷害以抵消該次懲罰）"
   },
   {
     "name": "狙擊者",
@@ -156,9 +156,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "-",
-    "price": "5100 G",
+    "price": "5,100 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（40m）"
   },
   {
     "name": "複合弓",
@@ -172,9 +172,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "-",
-    "price": "9800 G",
+    "price": "9,800 G",
     "element": "刃",
-    "effect": ""
+    "effect": "射程 2（40m）"
   },
   {
     "name": "血絞弓",
@@ -188,9 +188,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "+1",
-    "price": "28000 G",
+    "price": "28,000 G",
     "element": "魔法武器 刃",
-    "effect": "銀箭矢命中時發生詛咒。精神抵抗對抗命中值，失敗時中詛咒3分鐘(18回)所有行為判定-2，行為判定後-5 HP確定傷害使判定減值無效化"
+    "effect": "射程 2（40m）；使用〈銀の矢〉射擊命中轉為呪い屬性傷害並迫使精神抵抗，失敗則 3 分（18R）內行為判定 -2（可主動承受 5 點呪い屬性確定傷害抵消；與〈ブラッドランサム〉同時適用時僅取此弓效果）"
   },
   {
     "name": "復仇之弓",
@@ -204,9 +204,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "-",
-    "price": "32000 G",
+    "price": "32,000 G",
     "element": "魔法武器 刃",
-    "effect": "克制傷+2（人族、魔族）"
+    "effect": "射程 2（40m）；屠殺者 +2（人族、蠻族）"
   },
   {
     "name": "擊殺者",
@@ -220,9 +220,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "+3",
-    "price": "50000 G",
+    "price": "50,000 G",
     "element": "魔法武器 刃",
-    "effect": ""
+    "effect": "射程 2（40m）"
   },
   {
     "name": "月華弓",
@@ -236,9 +236,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "+3",
-    "price": "62000 G",
+    "price": "62,000 G",
     "element": "魔法武器 刃",
-    "effect": "屬性武器（風）+2／消費 MP1"
+    "effect": "射程 2（40m）；屬性武器（風）+2／消費 MP 1"
   },
   {
     "name": "手震弓",
@@ -252,9 +252,9 @@ export const bowWeaponsData = [
     "range": "40m",
     "crit": 10,
     "addDamage": "+3",
-    "price": "67000 G",
+    "price": "67,000 G",
     "element": "魔法武器 刃",
-    "effect": "克制傷+3（人族、蠻族）"
+    "effect": "射程 2（40m）；屠殺者 +3（人族、魔族）"
   },
   {
     "name": "八重弓",
@@ -268,8 +268,8 @@ export const bowWeaponsData = [
     "range": "60m",
     "crit": 10,
     "addDamage": "+3",
-    "price": "68000 G",
+    "price": "68,000 G",
     "element": "魔法武器 刃",
-    "effect": ""
+    "effect": "射程 2（60m）"
   }
 ];

@@ -1,4 +1,4 @@
-// SW2.5 特殊樂器資料集 (統一格式版，共 13 筆)
+// SW2.5 特殊樂器資料集 (統一格式版，共 13 筆 - 已校對符號與格式)
 export const specialInstrumentsData = [
   {
     name: "鈸盾",

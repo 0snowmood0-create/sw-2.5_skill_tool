@@ -1,23 +1,31 @@
-// SW2.5 裝飾品資料集 (共 137 筆，含職業專用與 Arcane Relic 擴充)
+// SW2.5 裝飾品資料集（依「SW2.5 道具圖檔整理表 - 裝飾品」矯正）
 export const accessoriesData = [
   // ==================== 品牌系列總則 ====================
   {
-    "name": "詩瑪蒂埃的裝飾品",
+    "name": "斯馬爾提耶的裝飾品",
     "nameJp": "スマルティエの装飾品",
     "category": "裝飾品",
     "slot": "共通/系列",
     "price": "250~",
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
     "seriesRule": true,
-    "effect": "魔動機文明時代的舶來品，每裝備3個可提升生命力，提升生命力為裝備數-2，價格為一般裝飾品+250(無效果的一般裝飾品上限8個)，為魔法道具"
+    "effect": "形狀：各式各樣（以具運動感、俐落的印象為特徵）。魔動機文明時代的著名品牌，皆為魔法物品。同時裝備裝備部位不同的〈斯馬爾提耶的裝飾品〉達 3 種以上時，裝備者的生命力上升「（已裝備種類數 − 2）」點（最多裝備 8 種部位時生命力 +6）。左右手皆裝備「部位：手」飾品，或於「部位：任意／其他」重複裝備同部位飾品，皆不計入不同部位種類（但若在「部位：其他」裝備與現有部位不重複的專屬部位飾品，則可計入）。具備固有特殊效果的高價系列品亦同時視為〈斯馬爾提耶的裝飾品〉計入套裝數。"
   },
   {
     "name": "拉爾＝維涅的寶飾品",
-    "nameJp": "ラル＝ヴェイネの宝飾品",
+    "nameJp": "ラル=ヴェイネの宝飾品",
     "category": "裝飾品",
     "slot": "共通/系列",
     "price": "500~",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 10,
+    "isMagicItem": true,
     "seriesRule": true,
-    "effect": "古代魔法文明時代的舶來品，每裝備3個可提升精神力，提升精神力為裝備數-2，價格為一般裝飾品+500(無效果的一般裝飾品上限8個)，為魔法道具"
+    "effect": "形狀：各式各樣（必定鑲嵌寶石）。古代魔法文明時期侍奉魔法王拉爾的寶飾師一族「維涅」所打造的頂級珠寶品牌。雖必然鑲嵌寶石，但因內部魔力干涉，不可作為〈妖精使的寶石〉使用。同時裝備裝備部位不同的〈拉爾＝維涅的寶飾品〉達 3 種以上時，裝備者的精神力上升「（已裝備種類數 − 2）」點（最多裝備 8 種部位時精神力 +6）。計數規則與〈斯馬爾提耶的裝飾品〉相同，具備固有特殊效果的高價系列品亦計入套裝數。"
   },
 
   // ==================== 部位：頭 ====================
@@ -27,7 +35,11 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "3~",
-    "effect": "串珠3~、天然石6~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾3G～、天然石6G～、寶石／銀製100G～"
   },
   {
     "name": "帽子",
@@ -35,31 +47,47 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "7~",
-    "effect": "布製、針織7~、皮革製15~、禮帽100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "布／針織7G～、皮製15G～、大禮帽100G～"
   },
   {
-    "name": "包頭布",
+    "name": "頭巾",
     "nameJp": "ターバン",
     "category": "裝飾品",
     "slot": "頭",
     "price": "10 G",
-    "effect": "在炎熱地區包裹頭部的頭布"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "炎熱地區常見纏頭帶狀布料"
   },
   {
-    "name": "頭環",
+    "name": "額冠",
     "nameJp": "サークレット",
     "category": "裝飾品",
     "slot": "頭",
     "price": "20~",
-    "effect": "圓形的頭冠，特別的頭部裝飾"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "裝飾頭部的圓形冠飾"
   },
   {
-    "name": "皮帽",
+    "name": "頭盔",
     "nameJp": "ヘルメット",
     "category": "裝飾品",
     "slot": "頭",
     "price": "20 G",
-    "effect": "硬帽子"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "硬質帽盔"
   },
   {
     "name": "面紗",
@@ -67,15 +95,23 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "40 G",
-    "effect": "精美蕾絲花邊"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "精細蕾絲製成"
   },
   {
-    "name": "集中頭巾",
+    "name": "專注的頭巾",
     "nameJp": "集中の鉢巻き",
     "category": "裝飾品",
     "slot": "頭",
-    "price": "200+10名譽點",
-    "effect": "學者類技能的再挑戰只要花一半的時間。需要學者3等"
+    "price": "200 G",
+    "honorPoints": 10,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：細長的白色布頭巾。裝備者進行「賢者知識判定組合」的再挑戰時，所需時間減半（需賢者技能 3 級；首次判定時間不變，例如首次 10 分鐘，再挑戰為 30 分鐘、再再挑戰為 3 小時）。"
   },
   {
     "name": "假髮",
@@ -83,15 +119,23 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "300 G",
-    "effect": "變裝用，或是為了掩蓋禿頭"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "可用於變裝或遮掩禿髮"
   },
   {
-    "name": "◈<銀色頭巾>",
+    "name": "銀色頭巾",
     "nameJp": "シルバーラップ",
     "category": "裝飾品",
     "slot": "頭",
     "price": "1000 G",
-    "effect": "【知名度13 / 魔動機文明】纏在頭上的銀色包巾。對「精神效果屬性」效果的精神抵抗力判定+2；因外觀略顯奇異，所有打聽判定-1。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：纏在頭上的銀色布巾。精神效果屬性之精神抵抗力判定 +2；因外觀奇異，所有打聽判定 −1。"
   },
   {
     "name": "迅雷的髮飾",
@@ -99,7 +143,11 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "1500 G",
-    "effect": "投出後化為雷電箭矢，威力「20+5」"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 7,
+    "isMagicItem": true,
+    "effect": "形狀：模仿閃電的髮飾。從頭部取下並投擲作為 1 次主動作，視為「射程／形狀：1（10m）／射擊」「對象：1 體」之魔法攻擊，造成雷屬性「威力 20+5」點魔法傷害（目標精神抵抗力判定目標值 12 成功則減半）。即使未習得《精準射擊》也不會誤射且必中（無《鷹眼》仍無法越過遮蔽）。使用 1 次即損毀。"
   },
   {
     "name": "火蜥蜴的髮飾",
@@ -107,7 +155,11 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "1500 G",
-    "effect": "投出後化為火焰箭矢，威力「20+5」"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 7,
+    "isMagicItem": true,
+    "effect": "形狀：模仿火蜥蜴的髮飾。從頭部取下並投擲作為 1 次主動作，視為「射程／形狀：1（10m）／射擊」「對象：1 體」之魔法攻擊，造成炎屬性「威力 20+5」點魔法傷害（目標精神抵抗力判定目標值 12 成功則減半）。即使未習得《精準射擊》也不會誤射且必中（無《鷹眼》仍無法越過遮蔽）。使用 1 次即損毀。"
   },
   {
     "name": "雪結晶的髮飾",
@@ -115,87 +167,143 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "1500 G",
-    "effect": "投出後化為冰箭矢，威力「20+5」"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 7,
+    "isMagicItem": true,
+    "effect": "形狀：模仿雪結晶的髮飾。從頭部取下並投擲作為 1 次主動作，視為「射程／形狀：1（10m）／射擊」「對象：1 體」之魔法攻擊，造成水・冰屬性「威力 20+5」點魔法傷害（目標精神抵抗力判定目標值 12 成功則減半）。即使未習得《精準射擊》也不會誤射且必中（無《鷹眼》仍無法越過遮蔽）。使用 1 次即損毀。"
   },
   {
-    "name": "<決死的頭巾>",
+    "name": "水幕的披肩帽",
+    "nameJp": "水幕のケープ",
+    "category": "裝飾品",
+    "slot": "頭",
+    "price": "1600 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：水藍色波浪蕾絲披肩帽。製作者：\"流麗なる\"フルクトー。每日限 1 次，承受水・冰屬性或炎屬性之物理／魔法傷害時可任意選擇傷害 −6。"
+  },
+  {
+    "name": "捨身頭巾",
     "nameJp": "決死の鉢巻き",
     "category": "裝飾品",
     "slot": "頭",
     "price": "2000 G",
-    "effect": "能夠使用《捨身反擊》敵人必定命中你，你也必定命中對方，且2D的威力直接以12計算不可爆擊"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：纏在頭上的白色布帶。裝備者可使用《捨身反擊》（於成為近戰攻擊對象時宣告；不進行命中判定，雙方攻擊皆自動命中，且雙方傷害擲骰的 2D 均視為「12」）。每輪限試 1 次，且不可與《反擊》同輪並用；任何戰士系技能皆可使用。使用 1 次後即損毀。"
   },
   {
-    "name": "安全帽",
-    "nameJp": "セーラティメット",
+    "name": "安全頭盔",
+    "nameJp": "セーフティメット",
     "category": "裝飾品",
     "slot": "頭",
     "price": "2000 G",
-    "effect": "當受到強大打擊的時候，會破壞外殼吸收衝擊，防止裝備者受到傷害的頭盔。\n裝備者受到來自於武器或類似的物理傷害時，在下列幾個造成傷害上升的情況中，使其無效。\n威力表的爆擊：\n最初的2D擲骰確認後，使C值成為無。(不會爆擊)\n計算傷害和打擊點使用的[劍之加護/命運轉變]：\n骰數變更無效化，變回原本的骰數。(仍然是為使用過該能力)\n魔物的能力「O痛恨擊」：\n痛恨擊的追加傷害視為0。\n防禦大失敗造成傷害上升：\n在擲骰防禦大失敗表之前宣言使用，視為正常失敗，不會獲得50經驗值。\n其餘由GM自行判斷，或是骰數太大導致傷害過高時也可以思考是否允許使用，都以GM為主。\n使用效果之後，<安全帽>會被破壞。"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：以脆硬外殼包覆厚實內襯的頭盔。受到武器或同類物理攻擊時，可令外殼碎裂以抵消一次因「威力表暴擊（首次 2D 後改為無暴擊）」「魔物能力〈痛恨擊〉追加傷害歸零」或「《劍之加護／運命變轉》改骰（使其失效並消耗次數）」所造成之額外大傷害。使用後即破壞。"
   },
   {
-    "name": "<小王頭輪>",
+    "name": "小王的頭輪",
     "nameJp": "小王の頭輪",
     "category": "裝飾品",
     "slot": "頭",
     "price": "2000 G",
-    "effect": "【Arcane Relic】精神效果屬性魔法行使判定的達成值+2（僅限對魔物知識判定已成功的對象生效；若敵我雙方同時佩戴則互不生效）。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：戴在頭上無裝飾的銀環。裝備者行使「精神效果屬性」魔法時，達成值 +2 獎勵修正。"
   },
   {
-    "name": "惡寒假髮",
+    "name": "惡寒的假髮",
     "nameJp": "悪寒のウイッグ",
     "category": "裝飾品",
     "slot": "頭",
     "price": "2500 G",
-    "effect": "危險感知判定+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：黑髮假髮。所有危險感知判定達成值 +1；判定成功時，假髮頭髮會在 10 秒（1 輪）內全部倒豎。"
   },
   {
-    "name": "尖頭帽",
+    "name": "尖帽",
     "nameJp": "とんがり帽子",
     "category": "裝飾品",
     "slot": "頭",
     "price": "3000 G",
-    "effect": "魔物知識判定+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：圓錐形帽子。帽緣繡有「通曉魔物者」字樣，魔物知識判定獲得 +1 獎勵修正（與〈叡智的尖帽〉同時裝備不累積，僅取較高者）。"
   },
   {
-    "name": "神聖頭環",
-    "nameJp": "ホーリーバロット",
+    "name": "神聖鸚鵡帽",
+    "nameJp": "ホーリーパロット",
     "category": "裝飾品",
     "slot": "頭",
     "price": "4106 G",
-    "effect": "以魔力0重複術者的神聖魔法，無法潛行，聆聽判定-4"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：頂端附有大型玩具鸚鵡的帽子。回合結束時可將本輪已行使的 1 個神聖魔法（可另選目標）以魔力 0 再次行使（不可套用任何宣言特技，MP 仍須正常消耗，可用〈魔晶石〉替代）。裝備期間隱密判定自動失敗，聆聽判定受 -4 懲罰修正。"
   },
   {
-    "name": "詩瑪蒂埃的頭帶",
+    "name": "斯馬爾提耶的頭帶",
     "nameJp": "スマルティエのヘッドバンド",
     "category": "裝飾品",
     "slot": "頭",
     "price": "6000 G",
-    "effect": "受到HP回復效果時MP+1，屬於詩瑪蒂埃的裝飾品之一，一天內可發動{冒險者等級}次"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：彩繪厚實頭帶。裝備者受到 HP 回復效果時，自身 MP 回復 1 點（視為〈斯馬爾提耶的裝飾品〉）。每人每日透過此效果回復的 MP 上限為「冒險者等級」點（更換頭帶亦不重置上限）。"
   },
   {
-    "name": "王冠/皇冠",
-    "nameJp": "クラウン/ティアラ",
+    "name": "皇冠／頭飾",
+    "nameJp": "クラウン／ティアラ",
     "category": "裝飾品",
     "slot": "頭",
     "price": "10000~",
-    "effect": "有各式各樣寶石的王冠。可自行設定"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "鑲嵌大量寶石之冠飾，僅限特注品"
   },
   {
-    "name": "<聖王之冠>",
+    "name": "聖王之冠",
     "nameJp": "聖王の冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "10000 G",
-    "effect": "使用恢復魔法時，骰出「雙1」的時候可以恢復「魔力」點"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：充滿威嚴的寶冠。行使 HP 回復魔法使用威力表擲出雙 1 時，仍能回復等同「魔力（含其他追加修正）」點的 HP（但無法獲得自動失敗的 50 點經驗值）。"
   },
   {
-    "name": "睿智的尖頭帽",
+    "name": "叡智的尖帽",
     "nameJp": "叡智のとんがり帽子",
     "category": "裝飾品",
     "slot": "頭",
     "price": "12000 G",
-    "effect": "魔物知識判定+2"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：圓錐形帽子。帽緣繡有「通曉魔物者」字樣，魔物知識判定獲得 +2 獎勵修正（與〈尖帽〉同時裝備不累積，僅取較高者）。"
   },
   {
     "name": "拾荒者之帽",
@@ -203,15 +311,35 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "18000 G",
-    "effect": "對於擁有稀有戰利品(表有13~)之魔物戰鬥時各項行為判定在結果出來後宣言+2，需要發動效果必須先魔物知識判定成功，此效果同一魔物只能發動一次"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：具高級感的鴨舌帽（鳥打帽）。與最上位戰利品需要「13（含以上）～」出目的魔物戰鬥（且我方已通過魔物知識判定得知數據）時，可在確認骰眼後將對抗該魔物的任一行為判定出目 +2（每隻魔物限 1 次）。若未使用此效果即擊倒該魔物（無需已知數據），則可將戰利品獲得擲骰出目 +2。"
   },
   {
-    "name": "加德莉亞的花冠",
+    "name": "龍眼之冠",
+    "nameJp": "竜眼の冠",
+    "category": "裝飾品",
+    "slot": "頭",
+    "price": "18500 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：中央鑲嵌活生生龍眼球的王冠。製作者：\"殺竜鬼\"ヴァンダル。對龍・亞龍（分類：幻獸且名稱或解說相關者）魔物知識判定成功時自動以 2 倍適用弱點（無賢者技能亦生效；僅限本人享有，不與他人弱點適用或《弱點看破》累積）。"
+  },
+  {
+    "name": "卡特蕾亞的花冠",
     "nameJp": "カトレアの花冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "20000 G",
-    "effect": "能夠使妖精魔法的射程+10m"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：附有卡特蕾亞蘭裝飾的額冠。裝飾花朵中附有只有妖精才能聽見其清脆響聲的小鈴鐺。裝備者行使「射程：○（△m）」的妖精魔法時，射程全部視為「射程：2（△+10m）」。"
   },
   {
     "name": "女神的面紗",
@@ -219,291 +347,495 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "頭",
     "price": "20000 G",
-    "effect": "能使恢復魔法發揮出高效果。女性專用(使恢復魔法可爆擊C值⑩)"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：綴有緞帶的純白面紗。僅限女性裝備者生效。行使使用威力表的神聖魔法回復 HP 時，暴擊值（C值）視為 ⑩ 進行加骰。"
   },
   {
-    "name": "分配的寶冠",
+    "name": "差配的寶冠",
     "nameJp": "差配の宝冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "25000 G",
-    "effect": "複數恢復的時候，先決定恢復量再分配。男性專用"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：附有寶石鑲嵌十字架裝飾的王冠。僅限男性裝備者生效。以《魔法擴大／數》同時對複數目標行使【治療傷口】等威力表回復魔法時（須一括進行行使判定），可先擲出所有份量的回復數值後，再自由分配給各目標（對不死生物造成傷害時亦可先看抵抗結果再分配）。"
   },
   {
     "name": "拉爾＝維涅的羽冠",
-    "nameJp": "ラル＝ヴェイネの羽冠",
+    "nameJp": "ラル=ヴェイネの羽冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "60000 G",
-    "effect": "有機會追加主動作。當裝備者回合結束時可消費9MP，擲1D 5~6可追加一次，此效果一輪只能一次，屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：兩側附有鳥翼造型裝飾的黃金后冠。回合結束時可消耗 9 點 MP 並擲 1D，若出目為 5～6，即可追加執行 1 次主動作（每輪限 1 次；處於【加速術（ヘイスト）】狀態下不可使用；視為〈拉爾＝維涅的寶飾品〉）。"
   },
   {
-    "name": "<強壓寶冠>",
+    "name": "強壓的寶冠",
     "nameJp": "強圧の宝冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "70000 G (非賣品)",
-    "effect": "【Arcane Relic】強迫他人服從命令（精神效果屬性），若抵抗成功或失敗時會遭到目標激烈反撲。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：白金製王冠，未鑲嵌寶石類裝飾。可消耗「10×對象部位數」點 MP 以輔助動作（每輪對同一目標限 1 次），對「射程／形狀：2（30m）／起點指定」「對象：1 體 X」進行「冒險者等級 + 精神力獎勵」與目標精神抵抗力比對；勝出則 10 秒（1 輪）內完全自由操控對象的移動與動作；若對象勝出或平手，則 10 秒（1 輪）內對象對裝備者的所有行為判定獲得 +4 獎勵修正（均為精神效果屬性）。"
   },
   {
-    "name": "<霸者王冠>",
+    "name": "霸者的王冠",
     "nameJp": "覇者の王冠",
     "category": "裝飾品",
     "slot": "頭",
     "price": "取引不能",
-    "effect": "【Arcane Relic】佩戴者可在7年間獲得絕對的領袖魅力與統御力，期滿後產生劇烈反動。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "7年間獲得絕對的魅力（詳見原書83頁）。"
   },
 
-  // ==================== 部位：臉 ====================
+  // ==================== 部位：顏 ====================
   {
     "name": "口罩",
     "nameJp": "マスク",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "2 G",
-    "effect": "覆蓋在嘴巴周邊"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "僅遮蔽口部周圍"
   },
   {
-    "name": "鬍飾",
-    "nameJp": "髭飾り",
+    "name": "飾品",
+    "nameJp": "飾り",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "3~",
-    "effect": "串珠3~、天然石6~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾3G～、天然石6G～、寶石／銀製100G～"
   },
   {
     "name": "面具",
     "nameJp": "仮面",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "10~",
-    "effect": "木製10~、派對用60~、金屬製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "木製10G～、派對用60G～、金屬製100G～"
   },
   {
     "name": "假鬍子",
     "nameJp": "つけヒゲ",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "20 G",
-    "effect": "戴上後看起來具有尊嚴"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "戴上後顯得威嚴或令人發笑"
   },
   {
     "name": "眼鏡",
     "nameJp": "眼鏡",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "150 G",
-    "effect": "矯正視力"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "視力矯正效果並不高"
   },
   {
-    "name": "單邊眼鏡",
+    "name": "單片眼鏡",
     "nameJp": "モノクル",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "200 G",
-    "effect": "單邊眼鏡，訂製的所以比一般眼鏡貴"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "單眼眼鏡，因屬特注尺寸而較眼鏡昂貴"
   },
   {
     "name": "太陽眼鏡",
     "nameJp": "サングラス",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "1000 G",
-    "effect": "古代特殊材料製成的，有遮光性"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "古代特殊材質製成之眼鏡，具遮光性"
   },
   {
-    "name": "◈<俏皮變聲面罩>",
+    "name": "透明變聲面罩",
     "nameJp": "お茶目に変声マスク",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "1800 G",
-    "effect": "【知名度13 / 魔動機文明】以主動作念出暗語並消耗1點MP啟動，在10分鐘（60輪）內可發出與使用者實際聽過聲音的任意人物一模一樣的聲音（以輔助動作解除）。一旦進入需要進行「真偽判定」的狀況，無需擲骰便會直接穿幫暴露聲音來自幻覺。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：遮蓋嘴部周圍的透明口罩。主動作念暗號並消耗 1 點 MP，10 分鐘（60 輪）內可發出曾親耳聽過之任意人物的聲音（輔助動作可解除）；原為魔動機文明兒童玩具，遇真偽判定無需擲骰直接露餡。"
   },
   {
-    "name": "鋼鐵面罩",
+    "name": "刺眼面具",
     "nameJp": "アイソアーマスク",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "2000 G",
-    "effect": "防護點+1，吸引遠距離攻擊 敵人1D 1~3攻擊此角色"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：令見者感到煩躁表情的面具。防護點 +1。戰鬥中敵方對裝備者所處同一亂戰區域內的其他我方角色發動「對象：1 體」的遠程攻擊或「形狀：射擊」魔法／效果時，須擲 1D，出目 1～3 則強制將目標改為此面具裝備者（每輪限 1 次，7 級以上角色免疫此誘引；同區域多人裝備時僅合計防護點最低者生效）。"
   },
   {
-    "name": "赤色眼鏡",
+    "name": "赤之眼鏡",
     "nameJp": "赤の眼鏡",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "2000 G",
-    "effect": "破壞裝備，對睡眠效果的生命、精神抵抗力判定失敗改變為成功"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：紅色鏡片的眼鏡。對帶來睡眠效果的生命或精神抵抗力判定失敗時，可破壞此眼鏡將判定直接改為自動成功。"
   },
   {
-    "name": "味覺鼻環",
+    "name": "味覺的舌環",
     "nameJp": "味覚のピアス",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "2000 G",
-    "effect": "對味覺更敏銳，藥品學判定+2"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：圓形小巧的舌環。裝備者的味覺變得格外敏銳，除了能更深刻享受美味的飲食滋味之外，舔拭或入口品嚐進行藥品學判定時亦獲得 +2 獎勵修正。"
   },
   {
-    "name": "<過去視水晶眼>",
+    "name": "過去視的水晶眼",
     "nameJp": "過去視の水晶眼",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "2000 G",
-    "effect": "【Arcane Relic】行使真語魔法【デジャヴ（既視感）】時達成值+1。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 16,
+    "isMagicItem": true,
+    "effect": "形狀：研磨水晶作為鏡片的單片眼鏡。裝備此單片眼鏡的ハイマン（高人類）使用種族特徵［既視感／デジャヴ］時，達成值 +1 獎勵修正。"
+  },
+  {
+    "name": "防光防音眼鏡",
+    "nameJp": "防光防音の眼鏡",
+    "category": "裝飾品",
+    "slot": "顏",
+    "price": "2000 G",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：覆蓋至頭部側面的黑色保護眼鏡。多工廠與熔爐職人的「コクーン《鬼灯（ほおずき）》」特產品。對強烈光線或噪音造成視覺・聽覺負面影響（含閃光致盲、須聽見聲音的呪歌等）的抵抗判定 +2。輔助動作切換開關可完全啟動隔音，進入「聽覺喪失」狀態。"
   },
   {
     "name": "夜視鏡",
     "nameJp": "ナイトゴーグル",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "3000 G",
-    "effect": "消耗1MP可獲得1回合的夜視能力，本道具本身可存10MP，使用者可自行決定是否使用，可用自身MP/魔晶石補充，此道具內的MP只能用在發動此效果用"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有黃色鏡片的護目鏡。輔助動作消耗 1 點 MP，10 秒（1 輪）內獲得［暗視］。可選擇消耗自身 MP 或眼鏡內建的 10 點 MP（可裝配〈魔力匣〉擴充；魔動機師可用主動作搭配〈魔導機球（小）〉為其補充 MP）。"
+  },
+  {
+    "name": "肥皂泡面罩",
+    "nameJp": "しゃぼんのマスク",
+    "category": "裝飾品",
+    "slot": "顏",
+    "price": "3000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：遮掩眼周的藍色面罩。製作者：\"流麗なる\"フルクトー。輔助動作消耗 6 點 MP 並默念，頭部被大肥皂泡包覆，1 小時內可在水中呼吸且移動與行動不受水中限制；1 小時結束後道具隨即損毀消失。"
   },
   {
     "name": "靈感眼鏡",
     "nameJp": "ひらめき眼鏡",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "4000 G",
-    "effect": "見識判定、探索判定+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：金框眼鏡。見識判定與探索判定獲得 +1 獎勵修正，並可閱讀以〈神秘墨水（ミスティックインク）〉書寫的文字。"
   },
   {
-    "name": "不敵的面具",
+    "name": "博格的面具",
+    "nameJp": "ボルグの面",
+    "category": "裝飾品",
+    "slot": "顏",
+    "price": "4000 G",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：模仿博格（ボルグ）臉龐並附有白毛的假面。鄰近蠻族領的「コクーン《上散華（かみさんげ）》」製作的密偵用品，僅沙斯夸奇可正確使用。配戴期間會被「分類：蠻族」視為博格族（等級 ≤「裝備者冒險者等級 + 1」的蠻族基本不會懷疑；更高等級若有可疑舉動則依等級與智力或精神抵抗力比對看破）。無法隱藏體型與能力差異。"
+  },
+  {
+    "name": "不敵的假面",
     "nameJp": "不敵の仮面",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "4520 G",
-    "effect": "HP從0以下恢復到1以上的時候，HP追加恢復10點"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：金色鬃毛顯眼的獸面假面。當裝備者 HP 從 0 以下回復至 1 以上（包含【喚醒術（アウェイクン）】等魔法）時，額外再回復 10 點 HP。"
   },
   {
-    "name": "飲水鳥假面",
+    "name": "水飲鳥面具",
     "nameJp": "水飲み鳥のマスク",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "6000 G",
-    "effect": "對毒、疾病相關判定+2(包含抵抗和知識類判定)"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：長喙鳥類造型的假面。對毒屬性、疾病屬性效果的生命・精神抵抗力判定，以及針對毒與疾病的藥品學判定、見識判定等所有行為判定皆獲得 +2 獎勵修正。"
   },
   {
-    "name": "<鬼之面>",
+    "name": "鬼之面",
     "nameJp": "鬼の面",
     "category": "裝飾品",
-    "slot": "臉",
-    "price": "6000 G",
-    "effect": "【Arcane Relic】獲得強大的人外戰鬥之力，但每次使用皆有逐漸淪為蠻族的風險。"
+    "slot": "顏",
+    "price": "6000 G (非賣品)",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 19,
+    "isMagicItem": true,
+    "effect": "形狀：模仿食人魔（オーガ）臉孔的假面。僅「穢れ ≤ 2」者可裝備；依穢度（0／1／2）獲得總計（+6／+12／+18）點能力值並自由分配至筋力與智力（重戴可重新分配）；每當因自身行動使任一角色 HP 降至 0 以下時，必須擲 1D（不可被任何效果竄改），出目為「1」則穢度立即 +1；當穢度因此達 3 時，裝備者徹底轉化為食人魔（オーガ）並由 GM 接管。"
   },
   {
-    "name": "別想逃眼鏡",
-    "nameJp": "逃がさずの眼鏡",
+    "name": "不漏之眼鏡",
+    "nameJp": "逃さずの眼鏡",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "7200 G",
-    "effect": "貫通・突破確實可追加傷害一體"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：雙重鏡片的眼鏡。行使「形狀：貫通」或「形狀：突破」的魔法或效果時，可在一般隨機捲入判定之外，額外指定範圍內 1 個符合目標條件的角色（部位），使其無需擲 1D 自動捲入效果。"
   },
   {
-    "name": "獵人眼",
+    "name": "獵人之眼",
     "nameJp": "狩人の目",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "9600 G",
-    "effect": "魔物知識判定失敗也可以知道對方等級，成功時命中+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：附有耳掛鉤的單片眼鏡。裝備此附耳鉤單片眼鏡進行魔物知識判定時，即使失敗也能得知對象的魔物／冒險者等級；若判定成功，裝備者對該魔物的命中力判定獲得 +1 獎勵修正。"
   },
   {
-    "name": "詩瑪蒂埃的護目鏡",
+    "name": "斯馬爾提耶的護目鏡",
     "nameJp": "スマルティエのアイガード",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "12000 G",
-    "effect": "純能量屬性的魔法傷害-4，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：會隨亮度改變鏡片顏色的眼鏡。裝備者受到純能量屬性魔法傷害時，傷害減免 4 點（視為〈斯馬爾提耶的裝飾品〉）。"
+  },
+  {
+    "name": "造作魔眼・抑制",
+    "nameJp": "拵えの魔眼・抑制",
+    "category": "裝飾品",
+    "slot": "顏",
+    "price": "16500 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 19,
+    "isMagicItem": true,
+    "effect": "形狀：研磨魔物魔眼製成的單片眼鏡。製作者：\"眼\"カルセイ・ライトファーグ。主動作消耗 MP 凝視「射程／形狀：2（50m）／起點指定」「對象：1 體」，以「冒險者等級 + 智力」與目標精神抵抗力比對（均為詛咒屬性）：①遲鈍視線（消耗 MP 5）：1 分鐘（6 輪）內迴避力判定 −2，且單部位目標（或主要移動部位）移動力減半（無條件進位，不累積）；②石化視線（消耗 MP 8）：目標受到永久性石化進行（器用度或敏捷度 −6）。"
   },
   {
     "name": "拉爾＝維涅的觀察鏡",
-    "nameJp": "ラル＝ヴェイネの観察鏡",
+    "nameJp": "ラル=ヴェイネの観察鏡",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "20000 G",
-    "effect": "將魔物的弱點值-4，屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鑲飾寶石鏡框的單片眼鏡。裝備者進行魔物知識判定時，所有對象魔物的弱點值均視為降低 4 點（不低於知名度）；若與〈弱點隱蔽判定〉進行達成值比對，隱蔽方達成值受 -4 懲罰修正（視為〈拉爾＝維涅的寶飾品〉）。"
   },
   {
-    "name": "<次級血索面具>",
+    "name": "血債假面（次級）",
     "nameJp": "ブラッドクレイムの仮面（マイナー）",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "40000 G",
-    "effect": "【Arcane Relic】使武器攻擊附帶《吸精》效果並獲得HP奪取能力。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 18,
+    "isMagicItem": true,
+    "effect": "形狀：遮蓋上半張臉的紅色假面。僅アルヴ（吸血魔導妖精）裝備有效；使用［吸精］時可同時吸收與 MP 等量的 HP（造成確定傷害並等量回復自身 HP）；近戰攻擊命中時可直接對目標發動［吸精］（與一般用法共用每日次數上限）。"
   },
   {
-    "name": "<血索面具>",
+    "name": "血債假面",
     "nameJp": "ブラッドクレイムの仮面",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "490000 G (非賣品)",
-    "effect": "【Arcane Relic】可透過武器無限發動《吸精》並吸收HP。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "可透過武器無限次發動［吸精］並同時吸收HP（詳見原書97頁）。"
   },
   {
-    "name": "<鬼王之面>",
+    "name": "造作魔眼・天頂支配",
+    "nameJp": "拵えの魔眼・天頂支配",
+    "category": "裝飾品",
+    "slot": "顏",
+    "price": "取引不能",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 22,
+    "isMagicItem": true,
+    "effect": "形狀：研磨魔物魔眼製成的義眼。製作者：\"眼\"カルセイ・ライトファーグ（文獻記載由“萬眼卿”本人使用之頂點，實物尚未發現）。主動作消耗 MP 凝視「射程／形狀：2（50m）／起點指定」「對象：1 體（1 體全）」，以「冒險者等級 + 智力」與目標精神抵抗力比對（均為詛咒屬性）：①支配視線（消耗 MP 20）：「對象：1 體全」智力 −12（最低 0），歸零（魔物數據角色則為承受 3 次）則永久完全支配目標精神；②石化視線（消耗 MP 12）：「對象：1 體」受到永久石化進行（器用度或敏捷度 −12）；③甦生視線（消耗 MP 40）：「對象：1 體全」強制甦生（不可拒絕，精神抵抗失敗即甦生並獲得穢表結果）。"
+  },
+  {
+    "name": "鬼王之面",
     "nameJp": "鬼王の面",
     "category": "裝飾品",
-    "slot": "臉",
+    "slot": "顏",
     "price": "取引不能",
-    "effect": "【Arcane Relic】獲得蠻族魔法王之威能，但存在被意志奪舍佔據的重大風險。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "獲得蠻族魔法王之力，但有遭奪舍的風險（詳見原書104頁）。"
   },
 
   // ==================== 部位：耳 ====================
   {
-    "name": "<耳飾(1個)>",
-    "nameJp": "耳飾り(1つ)",
+    "name": "耳飾（1個）",
+    "nameJp": "耳飾り（1つ）",
     "category": "裝飾品",
     "slot": "耳",
     "price": "2~",
-    "effect": "串珠2~、天然石5~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾2G～、天然石5G～、寶石／銀製100G～"
   },
   {
-    "name": "<耳環>",
+    "name": "圈形耳環",
     "nameJp": "リングピアス",
     "category": "裝飾品",
     "slot": "耳",
     "price": "8~",
-    "effect": "金屬製、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "金屬製，銀製100G～"
   },
   {
-    "name": "<耳罩>",
+    "name": "耳罩",
     "nameJp": "イヤーラックス",
     "category": "裝飾品",
     "slot": "耳",
     "price": "10~",
-    "effect": "耳朵的防寒具"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "耳部防寒具"
   },
   {
-    "name": "<耳塞>",
+    "name": "耳塞",
     "nameJp": "耳栓",
     "category": "裝飾品",
     "slot": "耳",
     "price": "20 G",
-    "effect": "使雙耳聽不見"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "雙耳聽不見聲音"
   },
   {
-    "name": "戀人的收音器",
+    "name": "戀人的受音器",
     "nameJp": "恋人の受音器",
     "category": "裝飾品",
     "slot": "耳",
     "price": "100 G",
-    "effect": "可聽到特定的<呼喚戀人之笛>的聲音"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：銀製耳飾（垂墜黑色球體）。可接收設定為相同「音調」的〈戀人的呼笛〉所發出的聲音。"
   },
   {
-    "name": "<瞬脈的念珠>",
+    "name": "瞬脈的念珠",
     "nameJp": "瞬脈の念珠",
     "category": "裝飾品",
     "slot": "耳",
     "price": "500 / 2000 G",
-    "effect": "展開<ジオグラフ>後，每回合限1次以補助動作宣告破壞此道具，立即使天、地或人之命脈點任一項上升1點(500G)或2點(2000G)。"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：乳白色的正八面體耳飾（象徵命脈流動的寶珠）。展開〈ジオグラフ（地貌儀）〉後，以輔助動作宣告「破壞」，可立即使「天之命脈點」「地之命脈點」「人之命脈點」其中之一上升 1 點（500G 版）或 2 點（2,000G 版）（每輪限 1 次）。"
   },
   {
-    "name": "◈<能力增強耳環>",
+    "name": "能力增強的耳環",
     "nameJp": "能力増強のイヤリング",
     "category": "裝飾品",
     "slot": "耳",
     "price": "750 G",
-    "effect": "【知名度11 / 魔動機文明】與<能力增強的戒指>相同，使靈巧度、敏捷度、筋力、智力其中一項能力值+1，破壞時+13（不與增加同系統能力值的道具累積）。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：鑲嵌寶石的銀耳環。與〈能力增強的戒指〉相同，使器用度・敏捷度・筋力・智力其中之一恒常 +1；判定擲骰後宣告「破壞」則能力值一時變為原值 +13（不可修復，不與同系統能力強化飾品累積）。"
   },
   {
     "name": "錄音耳環",
@@ -511,453 +843,833 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "耳",
     "price": "1600 G",
-    "effect": "紀錄1小時的聲音"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 16,
+    "isMagicItem": true,
+    "effect": "形狀：圓環形耳環（フープ型のピアス）。隨時覆蓋舊紀錄並保存最近 1 小時音訊；配戴者死亡時錄音立即停止，播放紀錄可得知臨終時的聲音狀況。"
   },
   {
-    "name": "<黃金耳塞>",
+    "name": "黃金耳塞",
     "nameJp": "ゴールデン耳栓",
     "category": "裝飾品",
     "slot": "耳",
     "price": "2000 G",
-    "effect": "對咒歌的抵抗力判定+2"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：金色耳塞。對呪歌與終律的精神抵抗力判定獲得 +2 獎勵修正，同時仍能正常聽見周圍聲音。"
   },
   {
-    "name": "詩瑪蒂埃的聽音器",
+    "name": "斯馬爾提耶的聽音器",
     "nameJp": "スマルティエの聴音器",
     "category": "裝飾品",
     "slot": "耳",
     "price": "2200 G",
-    "effect": "可聽到通過牆壁或門往前10m的聲音(聆聽判定)，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：銀色半月型耳飾。欲隔著門或牆壁進行聆聽判定時，裝備者可從距離門牆 10m 處直接進行判定（視為〈斯馬爾提耶的裝飾品〉）。"
   },
   {
-    "name": "<狙擊者之友>",
+    "name": "觀測人偶耳飾",
     "nameJp": "スポッタードール",
     "category": "裝飾品",
     "slot": "耳",
     "price": "2800 G",
-    "effect": "使用《狙擊》的時候命中+2"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜大型人偶的耳飾。裝備者進行受戰鬥特技《狙擊》加成的射擊命中力判定時，獲得 +2 獎勵修正。"
   },
   {
-    "name": "<蝙蝠耳飾>",
+    "name": "通話耳環收納扣",
+    "nameJp": "通話のピアスホルダー",
+    "category": "裝飾品",
+    "slot": "耳",
+    "price": "3000~",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：可如裝飾般嵌入多副耳環的夾式耳飾。可在單一耳部欄位裝入複數〈通話的耳環〉（仍僅限一對一通話）；直接配戴可「收聽」所有裝入的耳環，但「說話」時須取下該副耳環，否則會同時啟動所有耳環（2 副 3,000G、3 副 6,000G，每增加 1 副增加「總數 × 1,000G」）。"
+  },
+  {
+    "name": "蝙蝠的耳飾",
     "nameJp": "蝙蝠の耳飾り",
     "category": "裝飾品",
     "slot": "耳",
     "price": "3500 G",
-    "effect": "在看不見的狀態下也能行動"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：蝙蝠造型的耳飾。透過發射超音波並接收回聲辨識周遭，使裝備者在失明狀態或面對透明敵人時，將攻擊等行為判定的懲罰修正減輕為 -2。"
   },
   {
-    "name": "<翻譯耳飾>",
+    "name": "通譯的耳飾",
     "nameJp": "通辞の耳飾り",
     "category": "裝飾品",
     "slot": "耳",
     "price": "5000~",
-    "effect": "耳朵能聽懂特定語言"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：圓環型白色耳環。能聽懂設定於耳飾內的最多 5 種語言（無法因此學會說或讀寫；未設定的欄位可日後追加設定，設定後不可更改；5 種語言皆已設定為 5,000G，每有 1 個未設定欄位價格 +5,000G）。"
   },
   {
-    "name": "<石人耳飾>",
+    "name": "石人的耳飾",
     "nameJp": "石人の耳飾り",
     "category": "裝飾品",
     "slot": "耳",
     "price": "6640 G",
-    "effect": "使身體石硬化，用身體換取防護點，因此靈巧度或敏捷度(耳飾對每個人會造成不同影響)會減少6點。取而代之，防護點可以+1。此外，螢石人無法獲得此道具的效果。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜圓形石頭的耳飾。器用度或敏捷度（依耳飾個體固定）降低 6 點，作為交換防護點 +1。"
   },
   {
-    "name": "拉爾＝維涅金鍊",
-    "nameJp": "ラル＝ヴェイネの金鎖",
+    "name": "拉爾＝維涅的金鎖",
+    "nameJp": "ラル=ヴェイネの金鎖",
     "category": "裝飾品",
     "slot": "耳",
     "price": "7500 G",
-    "effect": "獲得額外的{裝備部位:其他}，屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：金鍊上垂墜鑽石的耳飾。裝備者獲得 1 個「裝備部位：其他」欄位（取下此耳飾時，該欄位裝備的飾品會隨之脫落掉地；視為〈拉爾＝維涅的寶飾品〉）。"
   },
   {
-    "name": "<死人耳飾>",
+    "name": "獸魂喚醒之尾骨",
+    "nameJp": "獣魂呼び覚ます尾骨",
+    "category": "裝飾品",
+    "slot": "耳",
+    "price": "9000 G (非賣品)",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 18,
+    "isMagicItem": true,
+    "effect": "形狀：動物骨頭製成的耳飾。製作者：\"骨継ぎの\"ムンドゥー。輔助動作默念可使筋力 +6、同時智力 −6（最低 0），持續 1 日且可累積；解除（次日清晨 6 點或主動以輔助動作解除，主動解除後當日不可再用）時筋力復原，但智力僅回復 6 點；裝備期間智力歸零將失去人性化為異形怪物。"
+  },
+  {
+    "name": "死人的耳飾",
     "nameJp": "死人の耳飾り",
     "category": "裝飾品",
     "slot": "耳",
     "price": "10640 G",
-    "effect": "會被不死生物誤認成不死生物"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜骨片的耳飾。「分類：不死生物」且「知能：無／動物並／低級」的魔物會將裝備者誤認為不死生物，不會主動將其列為直接攻擊目標（持有《魔法制御》的範圍攻擊魔法亦會排除裝備者）。若不死生物受他人直接指揮，或裝備者主動對不死生物造成傷害，則該不死生物及目擊的周遭不死生物將不再受此效果影響（偽裝失效）。"
   },
   {
-    "name": "互相跟隨耳環",
+    "name": "相互追隨的耳飾",
     "nameJp": "相互フォローの耳飾り",
     "category": "裝飾品",
     "slot": "耳",
     "price": "12000 G",
-    "effect": "擲出雙1時，戴同一組的夥伴獲得一次擲骰結果為10的權利。一組的價格"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：勾玉造型的耳飾，黑、白各 1 個成對。黑白勾玉一對套組，須由兩名不同角色各裝備 1 個（每人限裝備 1 個）。當其中一方在行為判定或威力表擲出雙 1 導致自動失敗或「0」時，另一方在接下來 10 秒（1 輪）內進行同類別判定／威力表擲骰時，可宣告不擲骰直接視為「出目 10」（限用 1 次，不累積）。若為雙 1 以外原因造成的自動失敗，或擲出雙 1 但透過改變出目、魔法或道具效果免除了自動失敗或「0」的情況，皆不會觸發。若在「出目 10」權利生效期間，發動方又在另一種類別（行為判定／威力表）擲出雙 1，可選擇切換為新類別或維持原狀（仍限用 1 次，不累積）。若持有「出目 10」權利者在未使用前自己擲出雙 1 導致自動失敗等情況，則換成對方獲得「出目 10」權利，自身權利隨即喪失。"
   },
   {
-    "name": "<通話耳環>",
+    "name": "通話的耳環",
     "nameJp": "通話のピアス",
     "category": "裝飾品",
     "slot": "耳",
     "price": "20000 G",
-    "effect": "能夠遠距離的交談，一天一次，10分鐘，一組的價格。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：水滴型黑色耳環。對著其中一隻耳環說話，聲音可傳達至成對的另一隻耳環（無論距離多遠），每日限用 1 次、最長 10 分鐘（僅限同對之間一對一通話；即便另有同款套組，也無法 4 個同時通話；一對套組價）。"
   },
 
-  // ==================== 部位：脖子 ====================
+  // ==================== 部位：首 ====================
   {
-    "name": "首飾",
+    "name": "項鍊",
     "nameJp": "首飾り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "5~",
-    "effect": "串珠5~、天然石8~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾5G～、天然石8G～、寶石／銀製100G～"
   },
   {
-    "name": "項圈",
+    "name": "頸圈",
     "nameJp": "チョーカー",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "10~",
-    "effect": "在某些地方有「奴隸」的意思"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "某地區有「我是忠實僕人」之意"
   },
   {
     "name": "領帶",
     "nameJp": "ネクタイ",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "10~",
-    "effect": "魔動機文明時代後期流行的綁在脖子上的布"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "魔動機文明後期流行之頸部繫飾"
   },
   {
-    "name": "頸環",
+    "name": "垂鍊",
     "nameJp": "ラリエット",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "10~",
-    "effect": "沒有扣環的首飾，某些地方有「束縛」的意思"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "無扣環項鍊，某地區有「束縛」之意"
   },
   {
     "name": "圍巾",
     "nameJp": "マフラー",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "15~",
-    "effect": "圍住脖子的防寒具"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "圍於頸部之防寒具"
   },
   {
-    "name": "相剋的念珠",
+    "name": "相克的念珠",
     "nameJp": "相克の念珠",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "500 G",
-    "effect": "無作為決定「相域」發動對象後，宣告破壞此道具可將目標重新隨機決定一次。"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：將圓石串連起來的項鍊（串起象徵天地人的 3 顆寶珠）。使用者隨機決定相域發動對象後，可宣告「破壞」，廢棄原結果並依相同條件重新隨機決定對象（若複數對象則全部重抽；若對象已被其他效果變更過則不可使用）。"
   },
   {
-    "name": "撒嬌鳴音頸鏈",
+    "name": "雙肩的項鍊",
+    "nameJp": "双肩の首飾り",
+    "category": "裝飾品",
+    "slot": "首",
+    "price": "1200 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：綁束左右肩毛的裝飾品。僅沙斯夸奇專用，將左右肩毛在頸前打結如項鍊般配戴。危險感知、異常感知、陷阱迴避判定獲得 +2 獎勵修正；若裝備期間使用種族特徵［劍之誓約／白き武装］，項鍊即刻損毀（蘊含旅途安全祈願的咒術）。"
+  },
+  {
+    "name": "撒嬌鳴叫項圈",
     "nameJp": "甘え鳴きのチョーカー",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "1500 G",
-    "effect": "可發出動物的叫聲的項圈"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：附有動物造型點綴的頸圈。按壓項圈上的動物裝飾並發聲，可發出該動物的叫聲（叫聲固定，無法傳達具體語意）。"
   },
   {
-    "name": "魅力變身緞帶",
+    "name": "華麗變身緞帶",
     "nameJp": "素敵に変身リボン",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "1700 G",
-    "effect": "透過主動作MP1讓身上像是穿任意服裝的幻覺"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：緞帶狀領帶。主動作念暗號、擺出姿勢並消耗 1 點 MP，在 1 小時內以幻覺呈現任意服裝外觀（無任何數值與觸感變化，輔助動作可解除）。原為魔動機文明兒童玩具，遇真偽判定直接露餡。"
   },
   {
-    "name": "幸運護身符",
+    "name": "幸運的護身符",
     "nameJp": "幸運のお守り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "2000 G",
-    "effect": "戰利品決定的骰數+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：繪有青鳥圖案的墜飾。決定魔物戰利品的 2D 出目 +1（須在遭遇該魔物時及擊倒該魔物時皆處於裝備狀態方能生效）。"
   },
   {
-    "name": "水晶首飾",
+    "name": "代為啼囀之喉",
+    "nameJp": "代わりで囀る喉",
+    "category": "裝飾品",
+    "slot": "首",
+    "price": "2900 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：鶴頭蓋骨墜飾。製作者：\"骨継ぎの\"ムンドゥー。魔法行使判定擲出雙 1 時可改為出目「7」（無法獲得 50 點自動失敗經驗值），使用 1 次後道具即刻破壞消失。"
+  },
+  {
+    "name": "水晶的首飾",
     "nameJp": "水晶の首飾り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "3000 G",
-    "effect": "對毒、疾病屬性的生命、精神抵抗力+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜水晶的項鍊。對毒與疾病的生命・精神抵抗力判定獲得 +1 獎勵修正（受光照射會折射彩虹色）。"
   },
   {
-    "name": "光之護身符",
+    "name": "光之護符",
     "nameJp": "光のアミュレット",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "3000 G",
-    "effect": "對不死生物的迴避力與生命、精神抵抗力+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜白色石頭的項鍊。受「分類：不死生物」魔物攻擊時，迴避力、生命抵抗力與精神抵抗力判定均獲得 +1 獎勵修正。"
   },
   {
-    "name": "◈<命運齒輪項鍊>",
+    "name": "命運齒輪項鍊",
     "nameJp": "フォーチュンギアの首飾り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "3500 G",
-    "effect": "【知名度14 / 魔動機文明】在戰鬥準備（限1次）或輔助動作（不限次，新結果會覆蓋舊效果）消耗3點MP，在10秒（1輪）內擲1d獲得對應效果：\n1：無效果（並解除此前已獲得的效果）\n2：靈巧度+6\n3：敏捷度+6\n4：靈巧度&筋力+6\n5：敏捷度+12\n6：任意選擇1項能力值+6"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：由 6 個齒輪組合裝飾的項鍊。戰鬥準備（限 1 次）或輔助動作（可多次使用並覆蓋舊效果）消耗 3 點 MP，10 秒（1 輪）內擲 1D 獲得效果：1=無效果（解除既有效果）、2=器用度 +6、3=敏捷度 +6、4=器用度與筋力各 +6、5=敏捷度 +12、6=自選 1 項能力值 +6。"
   },
   {
-    "name": "<祖靈項鍊>",
+    "name": "祖靈的首飾",
     "nameJp": "祖霊の首飾り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "4000 G",
-    "effect": "【Arcane Relic】提升《獣変貌》強化幅度，但解除變貌後至隔天早晨前無法再次使用《獣変貌》。"
+    "honorPoints": null,
+    "era": "神紀文明",
+    "reputation": 17,
+    "isMagicItem": true,
+    "effect": "形狀：將動物意匠化的小型雕刻製成的項鍊。僅リカント（獸人）且［獸變貌］後型態與首飾雕刻動物相同時生效；啟動［獸變貌］時可選擇發動：一般種筋力獎勵額外 +3（11 級時敏捷度獎勵 +2）、大型草食獸種「頭撞」傷害變為 4（11 級時 6）、小型草食獸種敏捷度獎勵 +2（11 級時 +3）（與〈祖靈的加護柱〉不累積）；啟動後解除［獸變貌］直到次日清晨 6 點前無法再次使用［獸變貌］。"
   },
   {
-    "name": "次級詛咒反逆",
+    "name": "初級反咒項鍊",
     "nameJp": "マイナーカースレベリオン",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "4500 G",
-    "effect": "對魔神傷害+1，受到來自魔神的傷害-1"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "對魔神傷害+1、受魔神傷害-1（詳見143頁）"
   },
   {
-    "name": "熊爪",
+    "name": "熊爪項鍊",
     "nameJp": "熊の爪",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "6000 G",
-    "effect": "【巨熊筋骨】的力量追加值+1"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜繪有紋樣熊爪的項鍊。使用練技【マッスルベアー】時，筋力獎勵額外 +1（合計上升 3 點）。"
   },
   {
-    "name": "詩瑪蒂埃銀鈴",
+    "name": "回視之瞳",
+    "nameJp": "見返しの瞳",
+    "category": "裝飾品",
+    "slot": "首",
+    "price": "6000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 17,
+    "isMagicItem": true,
+    "effect": "形狀：模仿在黑暗中發光的眼睛製成的項鍊。製作者：\"万眼卿\"カルセイ・ライトファーグ。成為「抵抗：消滅」之「精神效果屬性」（含「詛咒 + 精神效果屬性」）效果對象且抵抗成功時，將原效果以達成值 +2 反彈回施放者並進行抵抗比對。"
+  },
+  {
+    "name": "斯馬爾提耶的銀鈴",
     "nameJp": "スマルティエの銀鈴",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "7500 G",
-    "effect": "獲得額外的{裝備部位:其他}，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：銀色鈴鐺項鍊。裝備者獲得 1 個「裝備部位：其他」欄位（取下銀鈴時該欄位飾品隨之脫落；視為〈斯馬爾提耶的裝飾品〉）。"
+  },
+  {
+    "name": "蒸發的護符",
+    "nameJp": "蒸発の護符",
+    "category": "裝飾品",
+    "slot": "首",
+    "price": "8000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：刻有武帝聖印的墜飾狀護符。製作者：\"紅蓮の印\"グレンドル・ファイアブランド。受水・冰屬性效果或傷害時生命・精神抵抗力判定自動成功（「抵抗：任意」亦自動抵抗消滅；「抵抗：必中」時擲 1D 出目 4 以上亦可迴避）；每次觸發判定或迴避後（不論成敗，含複合屬性僅水・冰符合時），強制受「1D − 2」點炎屬性魔法傷害（抵抗：必中；1D 出目為 5 或 6 時轉為詛咒屬性）。"
   },
   {
     "name": "奇蹟的首飾",
     "nameJp": "奇跡の首飾り",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "10000 G",
-    "effect": "進行「生死判定」的結果可以重骰，發動就損壞"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：垂墜蘊含魔力石頭的項鍊。進行生死判定後可重骰 1 次（必須採用重骰結果），使用後項鍊即刻損毀。"
   },
   {
-    "name": "拉爾＝維涅魔寶帶",
-    "nameJp": "ラル＝ヴェイネの魔宝帯",
+    "name": "綠色頸圈",
+    "nameJp": "グリーンチョーカー",
     "category": "裝飾品",
-    "slot": "脖子",
-    "price": "25000 G",
-    "effect": "當裝備者執行消耗MP10以上的主動作時回復HP 10點，屬於拉爾＝維涅的寶飾品之一"
+    "slot": "首",
+    "price": "18000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：綠色的頸圈。製作者：\"万緑\"のハヤマ。受傷後現在 HP 低於 10 點時，立即自動消耗等量 MP 將 HP 回復至 10 點（降至 0 以下仍須先進行生死判定且未死亡才會發動；MP 不足支付全額回復量則不發動，且若因此昏迷時現在 MP 直接歸零）。"
   },
   {
-    "name": "詛咒反逆",
+    "name": "拉爾＝維涅的魔寶帶",
+    "nameJp": "ラル=ヴェイネの魔宝帯",
+    "category": "裝飾品",
+    "slot": "首",
+    "price": "25000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鑲嵌一排寶石的寬版項鍊。執行實際消耗自身 MP 達 10 點以上（經《MP 減輕》或〈魔晶石〉折抵後，自身實扣 MP 仍須 ≥ 10）的主動作時，立即回復自身 10 點 HP（視為〈拉爾＝維涅的寶飾品〉）。"
+  },
+  {
+    "name": "反咒項鍊",
     "nameJp": "カースレベリオン",
     "category": "裝飾品",
-    "slot": "脖子",
+    "slot": "首",
     "price": "40000 G",
-    "effect": "對魔神傷害+3，受到來自魔神的傷害-3"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "對魔神傷害+3、受魔神傷害-3（詳見143頁）"
   },
 
-  // ==================== 部位：背 ====================
+  // ==================== 部位：背中 ====================
   {
-    "name": "<半身斗篷>",
+    "name": "半身斗篷",
     "nameJp": "ハーフマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "30~",
-    "effect": "及腰的斗篷，含兜帽的40~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "及腰外套，附兜帽40G～"
   },
   {
-    "name": "<長斗篷>",
+    "name": "長斗篷",
     "nameJp": "ロングマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "40~",
-    "effect": "長達膝蓋的斗篷，含兜帽的50~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "及膝外套，附兜帽50G～"
   },
   {
-    "name": "<無袖斗篷>",
+    "name": "斗篷披風",
     "nameJp": "ポンチョ",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "50~",
-    "effect": "將頭從四角方布中的洞穿過後覆蓋穿著，含兜帽的55~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "方布中央開孔穿過頭部著用，附兜帽55G～"
   },
   {
-    "name": "生存外套",
+    "name": "求生大衣",
     "nameJp": "サバイバルコート",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "180 G",
-    "effect": "可以防熱、防寒的兩用外套"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 0,
+    "isMagicItem": false,
+    "effect": "形狀：表面呈耀眼白色的長版大衣。高斷熱材質大衣，在酷暑沙漠與極寒冰原皆能保持體溫舒適（但無減免炎或水・冰屬性傷害之能力）。"
   },
   {
-    "name": "<武器背架>",
+    "name": "武器掛架",
     "nameJp": "ウェポンホルダー",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "1000 G",
-    "effect": "能放上武器和盾牌在背部，隨時處於可以用的狀態"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 6,
+    "isMagicItem": true,
+    "effect": "形狀：附有鉤狀突起的背負架。不問用法（2H 武器亦算 1 件），可在戰鬥準備或戰鬥中主動作前的輔助動作將武器、盾牌或「用法：1H／2H」道具收納至背部或取出（可收納 1 件，多個掛架可疊加收納槽位）。"
   },
   {
-    "name": "<遊俠的**斗篷>",
+    "name": "野伏之＊＊斗篷",
     "nameJp": "野伏の＊＊マント",
     "category": "裝飾品",
-    "slot": "背",
-    "price": "1000+20名譽點",
-    "effect": "追加「部位：背部」的裝備，需要遊俠3等"
+    "slot": "背中",
+    "price": "1000+ G",
+    "honorPoints": 20,
+    "era": "さまざま",
+    "reputation": 0,
+    "isMagicItem": true,
+    "effect": "形狀：斗篷（各式各樣）。將名稱以「マント」結尾的斗篷客製化（需遊俠技能 3 級），保留原效果並允許再額外裝備 1 件「部位：背中」的裝飾品（但不可再疊加名稱以「マント」結尾的物品）。若原斗篷本身為名譽道具，所需名譽點亦須一併合計（價格：原斗篷價格 + 1,000G + 20名譽點）。"
   },
   {
-    "name": "綺羅星的背心",
+    "name": "清氣之襷",
+    "nameJp": "清気の襷",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "3000 G",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：白底繡有細緻紋樣的長布帶（襷）。透過適度壓迫調整呼吸與精神，所有精神抵抗力判定獲得 +1 獎勵修正（需生機鍛造師〈ヴァイタルスミス〉技能 3 級）。"
+  },
+  {
+    "name": "綺羅星的披風大衣",
     "nameJp": "綺羅星のインバネス",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "3000 G",
-    "effect": "能夠做出<投擲之星>"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：點綴星辰圖樣、如夜空般深邃的英弗尼斯大衣（インバネスコート）。主動作前以輔助動作（視為裝備武器）可無限次造出〈投擲〉B 級武器〈スローイングスター〉，造出的飛鏢會在 10 秒（1 輪）後消滅。"
   },
   {
-    "name": "<小型羽翼>",
+    "name": "小翅膀",
     "nameJp": "リトルウィング",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "3000 G",
-    "effect": "減輕落下傷害20點"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：白色小翅膀裝飾。從高處墜落時緩風包覆全身，落下傷害減少 20 點。"
   },
   {
-    "name": "<隔熱斗篷>",
+    "name": "調節斗篷",
     "nameJp": "サーマルマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "3500 G",
-    "effect": "炎、水・冰屬性傷害-1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：堅韌魔法布料製成的斗篷。在酷暑與極寒皆能保持舒適，且受到炎屬性、水・冰屬性傷害時減免 1 點。"
   },
   {
-    "name": "<武器背架・改>",
+    "name": "養氣之襷",
+    "nameJp": "養気の襷",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "4800 G",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：繡有複雜人體圖與經絡紋樣的布帶（襷）。裝備者宣告闘理【賦活】時，回復量額外增加裝備者的「智力獎勵」點。"
+  },
+  {
+    "name": "武器掛架改",
     "nameJp": "ウェポンホルダー改",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "5000 G",
-    "effect": "能放2個武器或盾牌在背部，隨時處於可以用的狀態"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 6,
+    "isMagicItem": true,
+    "effect": "形狀：附有鉤狀突起的背負架。不問用法（2H 武器亦算 1 件），可在戰鬥準備或戰鬥中主動作前的輔助動作將武器、盾牌或「用法：1H／2H」道具收納至背部或取出（可收納 2 件，多個掛架可疊加收納槽位）。"
   },
   {
-    "name": "企鵝披風",
+    "name": "企鵝斗篷",
     "nameJp": "ペンギンマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "6000 G",
-    "effect": "不會受到水・冰屬性的不利效果影響，且游泳判定+4"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：企鵝花紋的斗篷。完全無效化非自願的水・冰屬性特殊效果（不減免 HP／MP 傷害；若魔法等效果同時附帶傷害與特殊效果，則視為僅發生傷害），且游泳判定獲得 +4 獎勵修正。"
   },
   {
-    "name": "薩賓披風",
+    "name": "守護斗篷",
     "nameJp": "セービングマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "8000 G",
-    "effect": "迴避或抵抗失敗時魔法傷害-4，如果沒有進行迴避或抵抗則無效"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：白底紅紋的斗篷。對造成魔法傷害的效果進行迴避力、生命抵抗力或精神抵抗力判定並失敗時，承受的魔法傷害減少 4 點（不需進行上述判定之效果不適用）。"
   },
   {
-    "name": "<知識動物袋>",
-    "nameJp": "インテリ・アニマルサック",
+    "name": "智慧動物背包",
+    "nameJp": "インテリアニマルサック",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "9000 G",
-    "effect": "會以魔法文明語要你注意或指導你，探索、魔物知識、異常感知、危險感知、陷阱迴避+1"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：動物造型的雙肩背包。動物造型背包會將裝備者當作朋友以高高在上的語氣用魔法文明語搭話給出建議；只要裝備者習得魔法文明語會話，探索、魔物知識、異常感知、危險感知、陷阱迴避判定皆獲得 +1 獎勵修正。"
   },
   {
-    "name": "<英雄斗篷>",
+    "name": "英雄斗篷",
     "nameJp": "英雄のマント",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "10000 G",
-    "effect": "減輕吐息傷害2點"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：長版斗篷。受到能力名稱以「ブレス」「息」「息吹」「吐息」結尾之攻擊傷害時，傷害減少 2 點。此斗篷為屠龍英雄所穿斗篷的複製品，顏色與款式豐富，在大城鎮不難購得。"
+  },
+  {
+    "name": "龍鱗陣羽織",
+    "nameJp": "竜鱗の陣羽織",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "13000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：將龍鱗薄片加工編織而成的陣羽織。製作者：\"殺竜鬼\"ヴァンダル。具備「土／水・冰／炎／風／雷／純能量」其中 1 種屬性（市場購入時可自選）；受對應屬性且「生命抵抗力／半減」之魔法傷害效果時，抵抗成功改為完全無效化，抵抗失敗亦改為傷害減半（附帶特殊效果仍須承受）。"
   },
   {
     "name": "拉爾＝維涅的披肩",
-    "nameJp": "ラル＝ヴェイネの肩掛け",
+    "nameJp": "ラル=ヴェイネの肩掛け",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "15000 G",
-    "effect": "裝備者可用/戰鬥準備階段用暗號取得10s(1R){土，水・冰，炎，風，雷，衝擊，斷空}其中之一的抗性，對應屬性抵抗力+1，傷害-1。屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鑲飾珠寶的鮮豔披肩。輔助動作或戰鬥準備念暗號，10 秒（1 輪）內自「土／水・冰／炎／風／雷／衝擊／斷空」擇一，對該屬性魔法或效果的生命・精神抵抗力判定 +1，且承受該屬性之物理／魔法 HP 與 MP 傷害 −1（每次使用覆蓋舊屬性；視為〈拉爾＝維涅的寶飾品〉）。"
   },
   {
-    "name": "詩瑪蒂埃的斬風布",
+    "name": "斯馬爾提耶的切風布",
     "nameJp": "スマルティエの風切り布",
     "category": "裝飾品",
-    "slot": "背",
+    "slot": "背中",
     "price": "25000 G",
-    "effect": "1日僅限1次，戰鬥準備階段念出暗號在10秒(1R)內命中力判定與迴避力判定+2，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：色彩鮮豔的布帶。將長布帶中央繞於頸部、兩端長垂於背後，因魔力即使微風也會輕盈飄動並吸引眾人目光。輔助動作或戰鬥準備念暗號，10 秒（1 輪）內命中力判定與迴避力判定均獲得 +2 獎勵修正（每 3 分鐘／18 輪限用 1 次；視為〈斯馬爾提耶的裝飾品〉）。"
+  },
+  {
+    "name": "華麗龍鱗陣羽織",
+    "nameJp": "エレガントドラゴンスケールサーコート",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "28000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 17,
+    "isMagicItem": true,
+    "effect": "形狀：將複數龍鱗薄片加工編織而成的陣羽織。製作者：\"殺竜鬼\"ヴァンダル。效果同〈龍鱗陣羽織〉，但具備「2 種」屬性並同時對應兩者。"
+  },
+  {
+    "name": "威風堂堂・炎武帝斗篷",
+    "nameJp": "威風堂々たる炎武帝のマント",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "32800 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：華麗繡有格倫達爾聖印的紅色斗篷。對「毒屬性」「疾病屬性」「詛咒屬性」效果或傷害進行生命・精神抵抗力判定時 +4；每次觸發判定後不論成敗（含「且」連接之複合屬性僅其一符合而未獲 +4 修正時），強制受「2D」點炎屬性魔法傷害（抵抗：必中）。"
+  },
+  {
+    "name": "神威赫奕・炎武帝斗篷",
+    "nameJp": "神威赫奕たる炎武帝のマント",
+    "category": "裝飾品",
+    "slot": "背中",
+    "price": "76800 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 16,
+    "isMagicItem": true,
+    "effect": "形狀：以格倫達爾聖印為造型扣具、由熊熊燃燒火焰構成的斗篷。製作者：\"紅蓮の印\"グレンドル・ファイアブランド。裝備後背部烙印聖印，受達成值 25 之詛咒屬性效果，最大 HP 永久 −5 點（不累積）；在此狀態下對「毒屬性」「疾病屬性」「詛咒屬性」生命・精神抵抗力判定 +6；每次觸發判定後不論成敗，強制受「2D」點炎屬性魔法傷害（抵抗：必中；2D 出目 ≥ 10 時轉為詛咒屬性）。"
   },
 
   // ==================== 部位：手 ====================
   {
-    "name": "<戒指>",
+    "name": "戒指",
     "nameJp": "指輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "5~",
-    "effect": "串珠5~、天然石8~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾5G～、天然石8G～、寶石／銀製100G～"
   },
   {
-    "name": "<手帶>",
+    "name": "腕帶",
     "nameJp": "リストバンド",
     "category": "裝飾品",
     "slot": "手",
     "price": "7 G",
-    "effect": "綁在手上的布帶"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "戴於手腕之布製腕帶"
   },
   {
-    "name": "<手鐲>",
+    "name": "手鐲",
     "nameJp": "腕輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "9~",
-    "effect": "皮革9~、天然石12~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "皮革9G～、天然石12G～、寶石／銀製100G～"
   },
   {
-    "name": "<手套>",
+    "name": "手套",
     "nameJp": "手袋",
     "category": "裝飾品",
     "slot": "手",
     "price": "10~",
-    "effect": "布製、針織10~、皮革製18~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "布／針織10G～、皮製18G～"
   },
   {
-    "name": "<臂環>",
+    "name": "臂環",
     "nameJp": "アームレット",
     "category": "裝飾品",
     "slot": "手",
     "price": "20~",
-    "effect": "手臂上的手鐲"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "戴於上臂之手鐲"
   },
   {
-    "name": "詩瑪蒂埃能力增強的戒指",
-    "nameJp": "スマルティエの能力増強の指輪",
+    "name": "斯馬爾提耶的增強戒指",
+    "nameJp": "スマルティエの増強の指輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "400 G",
-    "effect": "特定能力值+1，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有寶石的銀戒指。對應器用度（巧み）、敏捷度（俊足）、筋力（剛力）、智力（知性）使該能力值恒常 +1（名稱依屬性具體稱為如〈斯馬爾提耶的巧手戒指〉等；無破壞增幅效果，視為〈斯馬爾提耶的裝飾品〉；不與其他同系統能力強化戒指／手環累積）。"
   },
   {
-    "name": "<能力增強的戒指>",
+    "name": "能力增強的戒指",
     "nameJp": "能力増強の指輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "500 G",
-    "effect": "特定能力值+1，破壞+13(靈巧度、敏捷度、筋力、智力)"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有各色石頭的銀戒指。使對應能力值恒常 +1（同能力值飾品不累積）。擲骰後宣告「破壞」（不可修復，每次行為判定限破壞 1 個），能力值一時變為原值 +13（無視其他同系戒指／手環恒常加值）。綠寶石（器用度）：〈巧手的戒指〉；紫寶石（敏捷度）：〈俊足的戒指〉；紅寶石（筋力）：〈剛力的戒指〉；藍寶石（智力）：〈知性的戒指〉。"
   },
   {
-    "name": "平衡戒指",
+    "name": "平準的戒指",
     "nameJp": "平準の指輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "500 G",
-    "effect": "最高能力-1，最低能力+2，破壞時該能力暫時以最高能力取代"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：黑色戒指。最高能力值 −1、最低能力值 +2（相同者自選 1 項；不可多枚同時裝備，且裝備期間令其他能力增強戒指／手環的恒常加成失效；裝備期間雖可透過破壞〈能力增強的戒指／手環〉獲得一時強化，但不可與〈平準的戒指〉同時破壞並累積效果）。使用被提升的最低能力值進行行為判定擲骰後，可破壞此戒改以被降低的最高能力值數值計算達成值。"
   },
   {
-    "name": "詩瑪蒂埃的能力增強的手鐲",
-    "nameJp": "スマルティエの能力増強の腕輪",
+    "name": "斯馬爾提耶的增強手環",
+    "nameJp": "スマルティエの増強の腕輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "900 G",
-    "effect": "特定能力值+2(靈巧度、敏捷度、筋力、智力)，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有寶石的銀手環。對應器用度（巧み）、敏捷度（俊足）、筋力（剛力）、智力（知性）使該能力值恒常 +2（名稱依屬性具體稱為如〈斯馬爾提耶的宗匠手環〉等；無破壞增幅效果，視為〈斯馬爾提耶的裝飾品〉；不與其他同系統能力強化戒指／手環累積）。"
   },
   {
-    "name": "能力增強的手鐲",
+    "name": "能力增強的手環",
     "nameJp": "能力増強の腕輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "1000 G",
-    "effect": "特定能力值+2，破壞+14(靈巧度、敏捷度、筋力、智力)"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有各色石頭的銀手環。使對應能力值恒常 +2（同能力值飾品不累積）。擲骰後宣告「破壞」（不可修復，每次行為判定限破壞 1 個），能力值一時變為原值 +14（無視其他同系戒指／手環恒常加值）。綠寶石（器用度）：〈宗匠的手環〉；紫寶石（敏捷度）：〈疾風的手環〉；紅寶石（筋力）：〈怪力的手環〉；藍寶石（智力）：〈叡智的手環〉。"
   },
   {
     "name": "水滴手鍊",
@@ -965,500 +1677,832 @@ export const accessoriesData = [
     "category": "裝飾品",
     "slot": "手",
     "price": "5000 G",
-    "effect": "湧出水來一天3次，1L，水・冰屬性傷害-1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鑲有藍色寶石的手鍊。念暗號可從手鍊的寶石中湧出最多 1 公升清水（每日限 3 次）；受到水・冰屬性傷害時減免 1 點。"
   },
   {
-    "name": "<信念環戒>",
+    "name": "信念的戒指",
     "nameJp": "信念のリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "5000 G",
-    "effect": "精神抵抗力判定+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：細銀戒。精神抵抗力判定獲得 +1 獎勵修正（與〈正向信念的戒指〉同時裝備不累積，僅取 +2）。"
   },
   {
-    "name": "<彩虹環戒>",
+    "name": "彩虹戒指",
     "nameJp": "レインボーリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "5000 G",
-    "effect": "發出各種顏色的光芒並照亮四周"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：表面反射彩虹光芒的金屬戒指。輔助動作念暗號可發出指定顏色的光，照亮半徑 10m（2～3 區域；白光視同【光亮術（ライト）】），唯有取下戒指才會熄滅。"
   },
   {
-    "name": "大型手套",
+    "name": "光水湧現之輝杯",
+    "nameJp": "光の水湧く輝きの杯",
+    "category": "裝飾品",
+    "slot": "手",
+    "price": "6000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：手背附有透明水晶杯的護手。製作者：\"妖精のあやし手\"デナ・ヴィドー。防護點 +1（多件不累積）；主動作念妖精語暗號（無需習得妖精語）使杯中湧出治癒之水，裝備者可立即飲用回復 20 點 HP（同座標友軍亦可以主動作飲用，水在 10 秒後消失；每日限 1 次，［獸變貌］狀態的リカント不可使用）。"
+  },
+  {
+    "name": "大手套",
     "nameJp": "大きな手袋",
     "category": "裝飾品",
     "slot": "手",
     "price": "8000 G",
-    "effect": "可以裝備超過本來必要力量5的武器和盾牌，裝備在雙手，一組的價格"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：大到超出雙手尺寸的手套。必須同時裝備於「部位：右手」與「部位：左手」（不可裝於「部位：其他」）。裝備者可裝備必要筋力最高達「自身筋力 + 5」的武器或盾牌（擊劍手技能則上限為「筋力半數（進位）+ 5」；雙手套組價）。"
   },
   {
-    "name": "<瑪娜手環>",
+    "name": "柳橙戒指",
+    "nameJp": "オレンジリング",
+    "category": "裝飾品",
+    "slot": "手",
+    "price": "8800 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 17,
+    "isMagicItem": true,
+    "effect": "形狀：如同貫穿小橘子般戴上的橘色戒指。製作者：\"終橙\"のハヤミ。承受炎屬性物理・魔法傷害時，若最終適用傷害 ≥ 6 點，強制變更為「5」點（不可再疊加其他減傷）；相對地，造成炎屬性物理・魔法傷害時，若合算傷害 ≥ 6 點，亦同樣強制變更為「5」點。"
+  },
+  {
+    "name": "魔力戒指",
     "nameJp": "マナリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "10000 G",
-    "effect": "傷害魔法的魔法傷害+1，兼具魔法發動體的功能"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：刻有魔法文明語的銀手環。古代宮廷魔術師愛用腕輪的廉價版。兼作〈魔法的發動體〉，且行使直接對目標造成傷害的魔法時，傷害 +1（【附魔武器】【實彈】等非直接傷害魔法不適用；與〈拉爾＝維涅的魔力戒指〉不累積，僅取較高者）。"
   },
   {
-    "name": "操作手鐲",
+    "name": "操縱的腕輪",
     "nameJp": "操りの腕輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "24800 G",
-    "effect": "裝備者有一隻看不見的手，可以自由使用。這個看不見的手可以裝備武器和盾牌以外的「用法：1H」的道具來使用。如果同時加上自己原有的手，可以使用「用法：2H」的道具。但仍不可使用武器和盾牌。\n可以裝備多個手鐲，可以生成多隻手。這樣可以用看不見的2隻手來使用「用法：2H」的道具。"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 16,
+    "isMagicItem": true,
+    "effect": "形狀：施有繁複裝飾的腕輪。產生 1 隻可自由操控的無形之手，可裝備並使用武器與盾牌以外的「用法：1H」道具（與自身 1 隻實手併用可使用「用法：2H」道具；不可使用武器與盾牌）。可同時裝備多只以增加無形之手數量（若產生 2 隻無形之手，亦可用 2 隻無形之手共同裝備使用「用法：2H」道具）。"
   },
   {
-    "name": "正確信念環戒",
+    "name": "正向信念的戒指",
     "nameJp": "正しき信念のリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "30000 G",
-    "effect": "精神抵抗判定+2"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：散發銀光的細戒指。精神抵抗力判定獲得 +2 獎勵修正（與〈信念的戒指〉同時裝備不累積，僅取 +2）。"
   },
   {
-    "name": "拉爾＝維涅的瑪娜手環",
-    "nameJp": "ラル＝ヴェイネのマナリング",
+    "name": "拉爾＝維涅的魔力戒指",
+    "nameJp": "ラル=ヴェイネのマナリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "40000 G",
-    "effect": "傷害魔法的魔法傷害+2，兼具魔法發動體的功能。屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：鑲飾寶石的銀手環。兼作〈魔法的發動體〉，且行使直接對目標造成傷害的魔法時，傷害 +2（【附魔武器】【實彈】等非直接傷害魔法不適用；視為〈拉爾＝維涅的寶飾品〉；與〈魔力戒指〉不累積，僅取較高者）。"
   },
   {
-    "name": "<穿隙戒指>",
-    "nameJp": "すり抜けリング",
+    "name": "穿隙戒指",
+    "nameJp": "くぐり抜けリング",
     "category": "裝飾品",
     "slot": "手",
     "price": "280000 G (非賣品)",
-    "effect": "【Arcane Relic】能如同液體般穿過門縫或細小間隙。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "如液體般穿過狹窄縫隙（詳見原書97頁）。"
   },
   {
-    "name": "<幸運戒指>",
-    "nameJp": "幸運の指輪",
+    "name": "幸運之戒",
+    "nameJp": "運の指輪",
     "category": "裝飾品",
     "slot": "手",
     "price": "370000 G (非賣品)",
-    "effect": "【Arcane Relic】所有行為判定與戰利品決定+4，但反動時可能變為-2。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "所有行為判定與戰利品決定+4，但反動時可能變為-2（詳見原書85頁）。"
   },
 
   // ==================== 部位：腰 ====================
   {
-    "name": "<腰帶>",
+    "name": "腰帶",
     "nameJp": "ベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "10~",
-    "effect": "簡單而薄弱。堅固一點的15~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "簡約細帶，寬版或精緻設計15G～"
   },
   {
-    "name": "<吊帶腰帶>",
+    "name": "吊襪帶",
     "nameJp": "ガーターベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "50~",
-    "effect": "女性用吊襪用"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "女性用襪帶"
   },
   {
-    "name": "<束腰>",
+    "name": "束腰",
     "nameJp": "コルセット",
     "category": "裝飾品",
     "slot": "腰",
     "price": "80~",
-    "effect": "可以輕易地看見身形"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "讓身形顯得修長美觀"
   },
   {
-    "name": "<多功能**腰帶>",
+    "name": "多功能＊＊腰帶",
     "nameJp": "多機能＊＊ベルト",
     "category": "裝飾品",
     "slot": "腰",
-    "price": "1000+20名譽點",
-    "effect": "追加「部位：腰部」的裝備，需要斥候3等"
+    "price": "1000+ G",
+    "honorPoints": 20,
+    "era": "さまざま",
+    "reputation": 0,
+    "isMagicItem": true,
+    "effect": "形狀：腰帶（各式各樣）。將名稱以「ベルト」結尾的腰帶客製化（需斥候技能 3 級），保留原效果並允許再額外裝備 1 件「部位：腰」的裝飾品（但不可再疊加名稱以「ベルト」結尾的物品）。若原腰帶本身為名譽道具，所需名譽點亦須一併合計（價格：原腰帶價格 + 1,000G + 20名譽點）。"
   },
   {
-    "name": "<脫逃腰帶>",
+    "name": "吸光螢之籠",
+    "nameJp": "吸光蛍の籠",
+    "category": "裝飾品",
+    "slot": "腰",
+    "price": "1200~",
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：附有小掛鉤與皮帶的蟲籠。琉恩放出籠中螢火蟲纏繞自身，每隻可吸光 1 小時（同一籠中多隻螢火蟲必須同時放出使用，可延長至最多 4 小時，不可只放部分留存部分；要分批使用須裝備多個蟲籠），期間完全消除［劍之誓約／月之肌］發光對隱密判定的 −4 懲罰。放回籠中後須花費「吸光時間 × 6 倍（每隻獨立計算，同時放出可節省排光時間）」排放光芒後方可再用。（含 1 隻螢火蟲 1,200G，每追加 1 隻 +1,000G，最多 4 隻）"
+  },
+  {
+    "name": "膽小鬼腰帶",
     "nameJp": "チキンベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "1500 G",
-    "effect": "將裝備者吹飛20m"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：紅色滾邊的白色腰帶。主動作念暗號可將自身強制彈飛 20m 並自動脫離亂戰區域（基本戰鬥固定退回我方後方區域；上級／熟練戰鬥可自選方向但不可調整距離），落地時強制承受 20 點落下傷害。"
   },
   {
-    "name": "太陽扣帶",
+    "name": "日輪的腰帶扣",
     "nameJp": "日輪のバックル",
     "category": "裝飾品",
     "slot": "腰",
     "price": "1500 G",
-    "effect": "對不死生物的生命/精神抵抗+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：日輪造型的腰帶扣。成為「分類：不死生物」魔法或特殊能力對象時，生命抵抗力與精神抵抗力判定獲得 +1 獎勵修正。"
   },
   {
-    "name": "無敵的變身腰帶",
+    "name": "無敵變身腰帶",
     "nameJp": "無敵に変身ベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "1500 G",
-    "effect": "唸出咒語、擺出姿勢，消耗1點MP以主動作來使用。\n產生鎧甲外觀變成任意鎧甲樣貌的幻覺，持續1小時。並不會對特殊效果和迴避力或防護點造成改變。\n並不會改變觸感，解除效果為輔助動作。\n是魔動機文明時代的小孩玩具。進行真偽判定的時候，可以看出是幻覺造成的。\n這個道具可以裝備<瑪娜能量匣>。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：附有華麗裝飾的腰帶。主動作念暗號、擺姿勢並消耗 1 點 MP，1 小時內以幻覺呈現任意鎧甲外觀（無數值與觸感變化，輔助動作解除，原為兒童玩具遇真偽判定直接露餡）。"
   },
   {
-    "name": "<飛彈捕捉器>",
+    "name": "飛彈陷阱傘",
     "nameJp": "ミサイルトラッパー",
     "category": "裝飾品",
     "slot": "腰",
     "price": "1660 G",
-    "effect": "像【投射防護術】一樣守護裝備者"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：收合狀態的雨傘。受到飛射道具攻擊時，可在進行迴避力判定前展開此收合傘（效果同【ミサイルプロテクション】）。若展開後擲 1D 出目 1～3 未能生效，可用主動作收合再戰；若出目 4～6 成功自動迴避，則此道具隨即破壞。"
   },
   {
-    "name": "<黑腰帶>",
+    "name": "黑帶",
     "nameJp": "ブラックベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "3000 G",
-    "effect": "防護點+1"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：黑色皮革腰帶。裝備者防護點 +1（與〈真・黑帶〉不累積，僅取較高者）。"
   },
   {
-    "name": "<劍刃襯裙>",
+    "name": "隱匿圍裙",
+    "nameJp": "スクリーンエプロン",
+    "category": "裝飾品",
+    "slot": "腰",
+    "price": "3000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：繫在腰間的短圍裙。製作者：\"戦闘メイド\"マーガレット。內側可用輔助動作收納 1 件純「用法：1H」武器或道具（不可收納 1H／2H 兼用武器）；輔助動作取出若為武器並立即用於攻擊，該次命中力判定 +1。"
+  },
+  {
+    "name": "劍刃襯裙",
     "nameJp": "ブレードスカート",
     "category": "裝飾品",
     "slot": "腰",
     "price": "4580 G",
-    "effect": "當裝備者在對近戰攻擊迴避的時候，高於達成值4以上成功時，可以對於攻擊者使用下述資料的近戰攻擊並造成物理傷害。追加傷害為「迴避時使用的戰士系技能(包含《射手的體術》之射手技能)+力量加值」。\n劍刃襯裙(威力10/C值10/追加傷害-/帶刃武器)"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 6,
+    "isMagicItem": true,
+    "effect": "形狀：四處突出尖刺的裙子。對近戰攻擊進行迴避力判定且達成值高出對方 4 點以上（或自動成功）時，視為以〈ブレードスカート〉（威力 20、C值 10、追加傷害「迴避使用之戰士系技能（含《射手體術》之射手技能）＋筋力獎勵」）命中攻擊者造成物理傷害。"
   },
   {
-    "name": "<霸者的帶扣>",
+    "name": "霸者的腰帶扣",
     "nameJp": "覇者のバックル",
     "category": "裝飾品",
     "slot": "腰",
     "price": "5000 G",
-    "effect": "發出魔力6的【閃電術】"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：模仿英雄臉孔的腰帶扣。主動作念暗號並消耗 10 點 MP，可從腰帶扣英雄口中發射魔力 6 的【ライトニング】（不可套用任何戰鬥特技）。"
   },
   {
-    "name": "<綁帶馬甲>",
+    "name": "綁帶束腰",
     "nameJp": "レースアップコルセット",
     "category": "裝飾品",
     "slot": "腰",
-    "price": "5000+50名譽點",
-    "effect": "【Battle Dancer】裝備者防護點+1（僅限習得舞鬥士技能3級以上者裝備時生效）。"
+    "price": "5000 G",
+    "honorPoints": 50,
+    "era": "現在",
+    "reputation": 0,
+    "isMagicItem": true,
+    "effect": "形狀：裝飾性高的束腰馬甲。僅當裝備者習得戰鬥舞者（バトルダンサー）技能 3 級以上時，防護點 +1。"
   },
   {
-    "name": "詩瑪蒂埃的武道帶",
+    "name": "斯馬爾提耶的武道帶",
     "nameJp": "スマルティエの武道帯",
     "category": "裝飾品",
     "slot": "腰",
     "price": "6000 G",
-    "effect": "使用練技<瞬息恢復>時恢復量可加上自身的生命力加值，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：色彩鮮豔的布帶。使用練技【リカバリィ】時，回復量額外加上裝備者的「生命力獎勵」（視為〈斯馬爾提耶的裝飾品〉）。"
   },
   {
-    "name": "<不撓的帶扣>",
+    "name": "不撓的腰帶扣",
     "nameJp": "不撓のバックル",
     "category": "裝飾品",
     "slot": "腰",
     "price": "12300 G",
-    "effect": "對<銃><魔法箭矢>的攻擊改用精神抵抗力判定"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 16,
+    "isMagicItem": true,
+    "effect": "形狀：粗獷厚重的腰帶扣。受到〈ガン〉或裝填〈魔力の矢／太矢〉之射擊攻擊時，可改以精神抵抗力判定對抗對方命中力判定；成功則算出傷害減半（若具備［マナ不干渉］種族特徵則完全無傷）。"
   },
   {
-    "name": "<真・黑腰帶>",
+    "name": "真・黑帶",
     "nameJp": "真・ブラックベルト",
     "category": "裝飾品",
     "slot": "腰",
-    "price": "20000+80名譽點",
-    "effect": "防護點+2，需要拳鬥士3等"
+    "price": "20000 G",
+    "honorPoints": 80,
+    "era": "現在",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：纏在腰上的黑色布帶。裝備者防護點 +2（需角鬥士技能 3 級；與〈黑帶〉不累積，僅取較高者）。"
   },
   {
     "name": "拉爾＝維涅的練魔帶",
-    "nameJp": "ラル＝ヴェイネの練魔帯",
+    "nameJp": "ラル=ヴェイネの練魔帯",
     "category": "裝飾品",
     "slot": "腰",
     "price": "26000 G",
-    "effect": "消費主動作讓魔力+1(最大+3)，施法後效果清0，沒用效果時每經過1R上升點-1，屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鑲飾寶石的腹帶。移動為「限制移動」的回合中，消耗主動作（每回合限 1 次）使所有魔力 +1（最高 +3；超過 +3 則魔力暴發受 6 點 HP 確定傷害，未提升魔力的回合則上升量 −1）。一旦行使魔法，所有提升的魔力歸零，且裝備者最大 MP 永久（至次日清晨 6 點）減少「（當時上升的魔力值 × 3）」點（若強制卸除亦不回復且寶帶魔力與〈拉爾＝維涅的寶飾品〉特典永久喪失）。"
   },
   {
-    "name": "綠化帶",
+    "name": "綠色腰帶",
     "nameJp": "グリーンベルト",
     "category": "裝飾品",
     "slot": "腰",
     "price": "35000 G",
-    "effect": "讓裝備者有如處於自然環境之中"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：綠色的寬版腰帶。裝備者不論身在任何地點或狀況下，皆可視自身或目標處於「自然環境」來發動技能、能力或接受相關效果加成。"
   },
   {
-    "name": "<次級臂球Ⅰ／Ⅱ／Ⅲ>",
+    "name": "次級臂球Ⅰ／Ⅱ／Ⅲ",
     "nameJp": "レッサー・アームスフィアⅠ／Ⅱ／Ⅲ",
     "category": "裝飾品",
     "slot": "腰",
     "price": "42000 / 64000 / 126000 G",
-    "effect": "【Arcane Relic】獲得擁有獨立筋力(1/5/10)的第3隻機械手臂(筋力獎勵0/0/+1)，可搭配持握武器或盾牌(不可裝飾品)，並兼具〈マギスフィア（中）〉功能。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 18,
+    "isMagicItem": true,
+    "effect": "形狀：裝備於體側的長方體魔動機，可伸展出機械臂（切換啟動另一臂球時，原臂球手臂自動收納且持有／裝備物掉落地面）。獲得筋力 1／5／10 的第 3 隻手臂（不增加行動次數，不可裝備裝飾品，不可疊加多個臂球同時啟動）；可與自身雙手自由組合裝備 2H 武器 + 1H 盾牌或 1H 武器 + 盾牌 + 1H 道具（單用此臂揮舞 1H 武器時筋力獎勵固定為 0／0／+1，與實手合持 2H 武器時取較低者筋力；習得《雙手利》可自選 2 件分別攻擊）；此外兼作〈魔動機球（中）〉可供行使魔動機術（不可用於【武器創造】或會損毀機球的魔法）。"
   },
   {
-    "name": "<臂球>",
+    "name": "臂球",
     "nameJp": "アームスフィア",
     "category": "裝飾品",
     "slot": "腰",
     "price": "248000 G",
-    "effect": "【Arcane Relic】獲得擁有獨立筋力20的第3隻機械手臂。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "獲得筋力20的腕作為第3隻手臂（詳見原書89頁）。"
   },
 
   // ==================== 部位：足 ====================
   {
-    "name": "<腳趾環>",
+    "name": "趾環",
     "nameJp": "トゥリング",
     "category": "裝飾品",
     "slot": "足",
     "price": "5~",
-    "effect": "串珠5~、天然石8~、寶石、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "珠飾5G～、天然石8G～、寶石／銀製100G～"
   },
   {
-    "name": "<時尚靴>",
+    "name": "時尚靴",
     "nameJp": "おしゃれ靴",
     "category": "裝飾品",
     "slot": "足",
     "price": "15~",
-    "effect": "時尚有裝飾的靴子"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "注重外觀裝飾之鞋款"
   },
   {
-    "name": "<腳鏈>",
+    "name": "腳鍊",
     "nameJp": "アンクレット",
     "category": "裝飾品",
     "slot": "足",
     "price": "20~",
-    "effect": "金屬製，某些地方有「命運」的意思"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "金屬製，某地區有「命運」之意；銀製100G～"
   },
   {
-    "name": "<靴子>",
+    "name": "短靴",
     "nameJp": "ブーツ",
     "category": "裝飾品",
     "slot": "足",
     "price": "20~",
-    "effect": "皮革製，通常到腳踝。長靴25~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "皮製及踝靴款；長靴25G～"
   },
   {
-    "name": "站立綁腿帶",
+    "name": "站睡護腿",
     "nameJp": "立ち寝のレギンス",
     "category": "裝飾品",
     "slot": "足",
     "price": "500 G",
-    "effect": "不會睡著也不會跌倒與休克"
+    "honorPoints": null,
+    "era": "現在",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：腳跟後方伸出支撐架的護腿。裝備者因睡眠效果或 HP ≤ 0 氣絕時，會保持站立而不陷入轉倒狀態（以【喚醒術（アウェイクン）】等甦醒後可立即行動不受起身懲罰；無法防止其他原因造成的轉倒）。"
   },
   {
-    "name": "<韋駄天靴>",
+    "name": "韋馱天長靴",
     "nameJp": "韋駄天ブーツ",
     "category": "裝飾品",
     "slot": "足",
     "price": "2000 G",
-    "effect": "移動力+5"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：白革與藍繩製成的長靴。移動力 +5（通常移動 +5m、全力移動 +15m；基本戰鬥可移動區域不變）。"
   },
   {
-    "name": "水蜘蛛之靴",
+    "name": "水蜘蛛涼鞋",
     "nameJp": "水蜘蛛のサンダル",
     "category": "裝飾品",
     "slot": "足",
     "price": "2000 G",
-    "effect": "可透過消費1MP可行走於水面(3分鐘)，此時迴避-1(不論在平地還是水上)"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 8,
+    "isMagicItem": true,
+    "effect": "形狀：涼鞋，念出暗號會大幅展開。念暗號並消耗 1 點 MP 可展開鞋底（持續 3 分鐘，可隨時以暗號提前解除，再展開須重新消耗 1 點 MP），期間可站立與行走於水面，但無論在地面或水面迴避力判定皆受 −1 懲罰且無法進行「全力移動」。"
   },
   {
-    "name": "<守護之靴>",
+    "name": "護身涼鞋",
     "nameJp": "身守りのサンダル",
     "category": "裝飾品",
     "slot": "足",
     "price": "2000 G",
-    "effect": "對於腳下觸發的陷阱迴避判定+2"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：鞋尖閃耀蒼色寶石的皮革涼鞋。對落穴、踏板開關、絆索等「踩踏或勾絆觸發」之陷阱進行陷阱迴避判定時獲得 +2 獎勵修正（可與〈探知之棒〉累積）。"
   },
   {
-    "name": "足弓墊",
+    "name": "輕飄靴／輕飄靴・優",
+    "nameJp": "ふわりブーツ／ふわりブーツ優",
+    "category": "裝飾品",
+    "slot": "足",
+    "price": "2000 / 9500 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：施有羽翼意匠的皮革長靴。製作者：\"大空の魔法王\"ステファノ・エラクシル。墜落中默念可減緩速度安全著陸（無法空中懸停，發動期間無防備使迴避力判定 −2）；2,000G 版使用 1 次即失去魔力，9,500G 版〈輕飄靴・優〉可無限次使用。"
+  },
+  {
+    "name": "無足跡布靴",
     "nameJp": "土踏まず",
     "category": "裝飾品",
     "slot": "足",
     "price": "2800 G",
-    "effect": "不會留下足跡"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：貼合雙腳的薄布靴。裝備者無論如何移動皆不會在地面留下任何足跡（此效果強制生效）。"
   },
   {
-    "name": "金色馬刺",
+    "name": "黃金馬刺",
     "nameJp": "黄金の拍車",
     "category": "裝飾品",
     "slot": "足",
     "price": "3000 G",
-    "effect": "騎獸<動物・幻獸>移動力+5"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：閃耀金光的馬刺。騎乘「分類：動物」或「分類：幻獸」的騎獸時，騎獸移動速度 +5（通常移動 +5m、全力移動 +15m）。"
   },
   {
-    "name": "詩瑪蒂埃的腳踝護套",
+    "name": "斯馬爾提耶的護踝",
     "nameJp": "スマルティエのアンクルスリーブ",
     "category": "裝飾品",
     "slot": "足",
     "price": "4500 G",
-    "effect": "從轉倒狀態起身當回合的行動判定懲罰修正減輕為-1(原為-2)，屬於詩瑪蒂埃的裝飾品之一"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：包覆腳踝的護套。從轉倒狀態起身的當回合，原本承受的行動判定懲罰修正減輕為「−1」（視為〈斯馬爾提耶的裝飾品〉）。"
   },
   {
-    "name": "<靜音鞋>",
+    "name": "無聲鞋",
     "nameJp": "サイレントシューズ",
     "category": "裝飾品",
     "slot": "足",
     "price": "5000 G",
-    "effect": "潛行判定+2"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：魔法布料製成的鞋。不易發出腳步聲的魔法布鞋，隱密判定獲得 +2 獎勵修正。"
   },
   {
-    "name": "<幸運之羽>",
+    "name": "空中舞者",
+    "nameJp": "エアダンサー",
+    "category": "裝飾品",
+    "slot": "足",
+    "price": "8000 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 15,
+    "isMagicItem": true,
+    "effect": "形狀：點綴羽毛紋樣的鞋履。製作者：\"大空の魔法王\"ステファノ・エラクシル。須從地面起舞，跳舞期間可踏空移動（不可全力移動；期間命中力與迴避力判定 −2，但以角鬥士或戰鬥舞者技能進行判定時免除此懲罰）；最長可連續起舞「生命力 × 10 秒（輪）」，結束後須休息 1 分鐘（6 輪）方可再用。"
+  },
+  {
+    "name": "幸運之羽靴",
     "nameJp": "幸運の羽",
     "category": "裝飾品",
     "slot": "足",
     "price": "10080 G",
-    "effect": "不容易受到貫通、突破的效果\n裝備者如果在「形狀：貫通」「形狀：突破」的效果範圍內，在決定會不會被捲入的擲骰，從「1～3」被捲入改成「1～2」被捲入。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：靴口覆有羽毛的短靴。位於「形狀：貫通」「形狀：突破」效果範圍內擲 1D 判定是否被捲入時，被捲入的出目範圍從「1～3」縮小為「1～2」。"
   },
   {
-    "name": "<雜技靴>",
+    "name": "輕業長靴",
     "nameJp": "軽業のブーツ",
     "category": "裝飾品",
     "slot": "足",
     "price": "11600 G",
-    "effect": "轉倒時可立即起身，不受轉倒或起身懲罰。但無法避免「被轉倒」本身，也無法防禦投摔攻擊或落下傷害。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 11,
+    "isMagicItem": true,
+    "effect": "形狀：點綴羽毛裝飾的長靴。即使遭受轉倒效果也能瞬間起身，完全不受轉倒或起身之懲罰修正（無法免除〈投擲〉或墜落之傷害）。"
   },
   {
-    "name": "<怪盜之足>",
+    "name": "怪盜之足",
     "nameJp": "怪盗の足",
     "category": "裝飾品",
     "slot": "足",
     "price": "20000 G",
-    "effect": "須具備魔法文明語會話能力。裝備者消耗10點MP吟唱咒語，可以無視障礙物移動2m的距離（基本戰鬥中不可跨區域）。使用這個效果為主動作。效果實行後，裝備者瞬間從世界上暫時消失，下回合裝備者的回合開始時從指定座標出現。在這1輪內，裝備者不會受到任何效果。\n如果指定的座標上有角色或物體，裝備者不能出現在該座標，會在原本的位置重現。同日多次使用時消耗MP變成10→20→30...每次+10。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：黑革長靴。主動作消耗 10 點 MP 並以魔法文明語喊出方向與距離（2m，需具備魔法文明語會話能力，無需目視目標地點），可無視障礙物進行 2m 座標移動（基本戰鬥不可跨區；單日多次使用時 MP 消耗依序遞增為 20、30…）。發動後裝備者暫時自世界消失（1 輪內不受任何效果影響），於下次自身回合開始時現身於目標座標（若該處已有物件或角色則退回原位現身）。"
   },
   {
-    "name": "拉爾＝維涅的俯視高跟靴",
-    "nameJp": "ラル＝ヴェイネのダウンルッカー",
+    "name": "拉爾＝維涅的高跟鞋",
+    "nameJp": "ラル=ヴェイネのダウンルッカー",
     "category": "裝飾品",
     "slot": "足",
     "price": "28000 G",
-    "effect": "魔力+1，常時承受{立足點不良狀態}懲罰(飛行或騎乘等無需接地狀態除外)，屬於拉爾＝維涅的寶飾品之一"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 14,
+    "isMagicItem": true,
+    "effect": "形狀：高跟的華麗鞋履。所有魔力 +1，但裝備者常時承受「立足點不佳」的懲罰修正（不與其他立足點不佳修正累積；處於飛行或騎乘等無需接地狀態時免除懲罰；視為〈拉爾＝維涅的寶飾品〉）。"
   },
   {
-    "name": "<影之深靴>",
+    "name": "影之深靴",
     "nameJp": "影の深靴",
     "category": "裝飾品",
     "slot": "足",
     "price": "76000 G",
-    "effect": "【Arcane Relic / 知名度20 / 古代魔法文明】身處黑暗或影子中(自身影子除外)時，可用制限移動將身形潛藏於影子中(現身需主動作)；潛藏期間無法視認或被選為直接目標。"
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 20,
+    "isMagicItem": true,
+    "effect": "形狀：漆黑的皮革長靴。身處包含夜暗在內的任何陰影（自身影子除外）時，可代替移動潛入影中（動作限制視為「限制移動」；現身需消耗主動作）；潛影期間無法移動或執行現身以外的主動作，他人無法視認亦不會成為直接效果目標（所在陰影因照明等原因消失則強制現身）。"
   },
   {
-    "name": "<暗影行>",
-    "nameJp": "シャドウウォーク",
+    "name": "影渡長靴",
+    "nameJp": "影渡りのブーツ",
     "category": "裝飾品",
     "slot": "足",
-    "price": "760000 G (非賣品)",
-    "effect": "【Arcane Relic】可潛入影子之中並自由移動。"
+    "price": "760000 G",
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "可潛入陰影並於影中移動（詳見原書98頁）。"
   },
 
-  // ==================== 部位：其他 / 複合部位 ====================
+  // ==================== 部位：任意 / 複合部位 ====================
   {
-    "name": "<繩結>",
+    "name": "編繩",
     "nameJp": "組み紐",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "1~",
-    "effect": "在某個地方有「流浪者」的意思。白色1~、其他3~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "某地區有「流浪者」之意；白色1G～、其他3G～"
   },
   {
-    "name": "<蝴蝶結>",
+    "name": "緞帶",
     "nameJp": "リボン",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "1~",
-    "effect": "白色1~、其他3~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "白色1G～、其他3G～"
   },
   {
-    "name": "<頭巾>",
+    "name": "頭巾帕",
     "nameJp": "バンダナ",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "5~",
-    "effect": "裝備在「部位：頭部」的時候，平常可以隱藏夢魘的角"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "裝備於「部位:頭」時，平時可隱藏ナイトメア之角"
   },
   {
-    "name": "<絲巾>",
+    "name": "圍巾巾帕",
     "nameJp": "スカーフ",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "7~",
-    "effect": "主要是女性在用，裝飾用的正方形布"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "多為女性使用之裝飾用正方形布料"
   },
   {
-    "name": "<穿環>",
+    "name": "穿環",
     "nameJp": "ピアス",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "8~",
-    "effect": "天然石8~、銀製100~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "天然石8G～、寶石／銀製100G～"
   },
   {
-    "name": "<鍊子>",
+    "name": "鍊條",
     "nameJp": "チェーン",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "30~",
-    "effect": "裝飾用的鍊子。與纏繞A階的<鎖鏈>不同。有顏色的35~"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "裝飾用鍊條，有色款35G～"
   },
   {
-    "name": "<軍師徽章>",
+    "name": "軍師徽章",
     "nameJp": "軍師徽章",
     "category": "裝飾品",
-    "slot": "頭/首/手/背/腰",
+    "slot": "頭・首・手・背中・腰",
     "price": "100 G",
-    "effect": "【War Leader】身著此裝飾品即可滿足行使「鼓砲」與「陣率」的基本裝備條件。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 6,
+    "isMagicItem": true,
+    "effect": "形狀：硬幣大小的簡約意匠徽章。穿戴即可滿足使用「鼓咆」與「陣率」的條件。"
   },
   {
-    "name": "◈<魔力壓榨環>",
+    "name": "魔力榨取環",
     "nameJp": "マナスクイーザー",
     "category": "裝飾品",
     "slot": "手/足",
     "price": "1000 G",
-    "effect": "【知名度13 / 魔動機文明】僅限裝著魔導義體（義手・義足）者可裝備（義手限裝備於[手]、義足限裝備於[足]，皆可用[其他]，每具義體限裝1個）。\n・以輔助動作默念，消耗自身「2」點HP並恢復「1」點MP（每個每手番限1次，1天合計最多使用「冒險者等級」次）。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：裝設於義手／義足的金屬環（裝於義手佔「部位：手」、義足佔「部位：足」，皆可裝於「部位：其他」，每隻義肢限裝 1 個）。輔助動作默念消耗自身 2 點 HP 回復 1 點 MP（每個榨取環每輪限 1 次，每日總次數上限為裝備者冒險者等級次）。"
   },
   {
-    "name": "◈<火砲掛架>",
+    "name": "火砲掛架",
     "nameJp": "アーティラリーホルダー",
     "category": "裝飾品",
-    "slot": "背/腰",
+    "slot": "背中+腰",
     "price": "3000 G",
-    "effect": "【知名度13 / 魔動機文明】單件同時佔用[背中]與[腰]兩格部位，且不可裝備於[其他]（仍可依<遊俠的**斗篷>或<多功能**腰帶>效果裝備斗篷或腰帶）。\n・可安裝並裝備魔動兵裝<光束槍（I～III）>（裝備者冒險者等級須滿足該<光束槍>的適正等級）。\n・裝備者除了自身主動作之外，每手番可額外使用1次所裝備的<光束槍>。\n・懲罰：迴避力判定受-1懲罰修正。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：具重量感的裝具。同時佔用「部位：背中」與「部位：腰」兩格（不可裝於「部位：其他」，可搭配〈野伏的＊＊斗篷〉或〈多功能＊＊腰帶〉額外裝備斗篷或腰帶）；可安裝符合裝備者適正等級的魔動兵裝〈光束槍（Ⅰ～Ⅲ）〉，並於自身主動作之外每輪額外使用 1 次該光束槍；因沉重龐大，迴避力判定 −1。"
   },
   {
-    "name": "<名聲軍師徽章>",
+    "name": "名聲的軍師徽章",
     "nameJp": "名声の軍師徽章",
     "category": "裝飾品",
-    "slot": "頭/首/手/背/腰",
-    "price": "3000+50名譽點",
-    "effect": "【War Leader】同時視為〈軍師徽章〉。每場戰鬥限1次，使用鼓砲時不論系統為何，皆可直接選擇與「前一回合所使用鼓砲相同階級」的鼓砲。"
+    "slot": "頭・首・手・背中・腰",
+    "price": "3000 G",
+    "honorPoints": 50,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：拳頭大小的醒目意匠徽章。兼作〈軍師徽章〉，可用於鼓咆與陣率；每位軍師每場戰鬥限 1 次，使用鼓咆時不論系統可選與前一輪同階級之鼓咆。"
   },
   {
-    "name": "置換人偶",
+    "name": "石皮符",
+    "nameJp": "石皮符",
+    "category": "裝飾品",
+    "slot": "任意",
+    "price": "3500 G",
+    "honorPoints": null,
+    "era": "古代魔法文明",
+    "reputation": 13,
+    "isMagicItem": true,
+    "effect": "形狀：琥珀色石頭製成的護符。製作者：\"万眼卿\"カルセイ・ライトファーグ。器用度與敏捷度各 −3、防護點 +1，可同時裝備多枚並累積效果；若器用度或敏捷度因此降至 0 以下，裝備者立即石化（解除目標值 26，解除後所有石皮符魔力盡失）。"
+  },
+  {
+    "name": "展示器小偶",
     "nameJp": "ディスプレイサー・ガジェット",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "5000 G",
-    "effect": "獲得額外的{裝備部位:其他}；若取下此人偶，透過該效果裝備的裝飾品也會同時解除並掉落地面。"
+    "honorPoints": null,
+    "era": "魔動機文明",
+    "reputation": 10,
+    "isMagicItem": true,
+    "effect": "形狀：綠色小人偶。使裝備者額外獲得 1 個「裝備部位：其他」欄位（取下此小偶時，該欄位裝備的飾品會隨之脫落掉地）。"
   },
   {
     "name": "勇者之證",
     "nameJp": "勇者の証",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "10000 G",
-    "effect": "必須在該劇本之間持續裝備著無法拿下。\n劇本結束時的能力值成長，如果沒有骰出特定骰數，追加擲1顆骰子並一定要用新的骰子成長（不可同時佩戴不同種類）：\n<勇者之證：技> 當骰子成長沒有骰到「1、2」的時候追加1骰\n<勇者之證：體> 當骰子成長沒有骰到「3、4」的時候追加1骰\n<勇者之證：心> 當骰子成長沒有骰到「5、6」的時候追加1骰"
+    "honorPoints": null,
+    "era": "神紀文明",
+    "reputation": 17,
+    "isMagicItem": true,
+    "effect": "形狀：設計精緻的徽章。須從冒險開始至結束全程裝備。劇本結束進行能力值成長擲骰時，若 2 顆骰子均未出現指定數字，可額外多擲 1 顆骰子並強制採用該結果（技：不含1與2；體：不含3與4；心：不含5與6；不同種類不可同時裝備）。"
   },
   {
-    "name": "<榮譽軍師徽章>",
+    "name": "榮譽的軍師徽章",
     "nameJp": "栄誉の軍師徽章",
     "category": "裝飾品",
-    "slot": "頭/首/手/背/腰",
-    "price": "20000+100名譽點",
-    "effect": "【War Leader】同時視為〈軍師徽章〉。每場戰鬥限1次，當場上有2名以上我方角色正套用「自身施展的5階鼓砲效果」時，可用補助動作使自身「陣氣」增加2點。"
+    "slot": "頭・首・手・背中・腰",
+    "price": "20000 G",
+    "honorPoints": 100,
+    "era": "魔動機文明",
+    "reputation": 12,
+    "isMagicItem": true,
+    "effect": "形狀：手掌大小的極華麗意匠徽章。兼作〈軍師徽章〉，可用於鼓咆與陣率；當有 2 體以上友軍正套用自身施展的 5 階鼓咆時，輔助動作自身陣氣 +2（每位軍師每場戰鬥限 1 次）。"
   },
   {
-    "name": "<大母碎片>",
+    "name": "大母的碎片",
     "nameJp": "大母の欠片",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "411400 G (非賣品)",
-    "effect": "【Arcane Relic】透過同調獲得追加MP與精神效果屬性耐性；對琉璃人影響尤強。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "透過同調獲得追加MP與精神效果屬性耐性，對フロウライト影響尤為強烈（詳見原書100頁）。"
   },
   {
-    "name": "<命運視水晶>",
+    "name": "命運視的水晶",
     "nameJp": "運命視の水晶",
     "category": "裝飾品",
-    "slot": "其他",
+    "slot": "任意",
     "price": "取引不能",
-    "effect": "【Arcane Relic】窺見自身轉生後的未來。"
+    "honorPoints": null,
+    "era": null,
+    "reputation": null,
+    "isMagicItem": false,
+    "effect": "能看見自身轉生後的未來（詳見原書100頁）。"
   }
 ];
