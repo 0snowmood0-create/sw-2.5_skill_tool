@@ -13,6 +13,10 @@ if (demonActionSimSection && Array.isArray(ruleSections) && !ruleSections.some(s
 // 頁面載入時啟用「技能檢索 / 道具檢索」卡片上的「+ 角色卡」快捷按鈕
 initCharSheetQuickAddObserver();
 
+// ==================== 頁面狀態記憶鍵值 ====================
+const STORAGE_KEY_MAIN_TAB = 'sw25_active_main_tab';
+const STORAGE_KEY_RULE_SUBTAB = 'sw25_active_rule_subtab';
+
 // ==================== 資料正規化讀取輔助（相容新舊 Schema） ====================
 function getSkillLevel(item) {
     if (typeof item.reqLevel === 'number') return item.reqLevel;
@@ -353,8 +357,8 @@ function attachRulePinButton(ruleId, fallbackTitle, htmlContent) {
     rulesContainer.prepend(bar);
 }
 
-// ==================== 1. 主頁籤切換 (同一層全站導覽) ====================
-window.switchMainTab = function(tabName) {
+// ==================== 1. 主頁籤切換 (同一層全站導覽 + 狀態記憶) ====================
+window.switchMainTab = function(tabName, updateHistory = true) {
     const secBards = document.getElementById('sec-bards');
     const secItems = document.getElementById('sec-items');
     const secRules = document.getElementById('sec-rules');
@@ -384,8 +388,9 @@ window.switchMainTab = function(tabName) {
         if (tabName === 'rules') {
             if (subtabsNav) subtabsNav.classList.remove('hidden');
             if (typeof window.switchRuleSubTab === 'function') {
-                const firstRuleId = (Array.isArray(ruleSections) && ruleSections.length > 0) ? ruleSections[0].id : 'bard_rules';
-                window.switchRuleSubTab(firstRuleId);
+                const defaultRuleId = (Array.isArray(ruleSections) && ruleSections.length > 0) ? ruleSections[0].id : 'bard_rules';
+                const savedSubTab = localStorage.getItem(STORAGE_KEY_RULE_SUBTAB) || defaultRuleId;
+                window.switchRuleSubTab(savedSubTab, updateHistory);
             }
         } else if (tabName === 'feat-tree') {
             if (subtabsNav) subtabsNav.classList.add('hidden');
@@ -449,10 +454,21 @@ window.switchMainTab = function(tabName) {
             }
         }
     }
+
+    // 寫入瀏覽器狀態記憶與網址 Hash
+    try {
+        localStorage.setItem(STORAGE_KEY_MAIN_TAB, tabName);
+    } catch (e) {
+        console.warn('無法寫入 localStorage:', e);
+    }
+
+    if (updateHistory && tabName !== 'rules') {
+        history.replaceState(null, '', `#${tabName}`);
+    }
 };
 
-// ==================== 2. 規則子頁籤切換 (職業規則區塊) ====================
-window.switchRuleSubTab = function(ruleKey) {
+// ==================== 2. 規則子頁籤切換 (職業規則區塊 + 狀態記憶) ====================
+window.switchRuleSubTab = function(ruleKey, updateHistory = true) {
     if (!ruleKey) return;
 
     const cleanTargetKey = ruleKey.replace(/^sec-/, '').replace(/_rules$/, '').toLowerCase();
@@ -474,6 +490,8 @@ window.switchRuleSubTab = function(ruleKey) {
     const rulesContainer = document.getElementById('rules-container');
     if (!rulesContainer) return;
 
+    let resolvedRuleId = ruleKey;
+
     if (Array.isArray(ruleSections) && ruleSections.length > 0) {
         const sectionData = ruleSections.find(s => {
             if (!s || !s.id) return false;
@@ -482,11 +500,22 @@ window.switchRuleSubTab = function(ruleKey) {
         });
 
         if (sectionData && sectionData.content) {
+            resolvedRuleId = sectionData.id;
             rulesContainer.innerHTML = sectionData.content;
             attachRulePinButton(sectionData.id, sectionData.title || ruleKey, sectionData.content);
         } else {
             console.warn(`[Rules Error] 在 ruleSections 中找不到匹配的 ID: "${ruleKey}"。可用的 ID 有:`, ruleSections.map(s => s.id));
         }
+    }
+
+    try {
+        localStorage.setItem(STORAGE_KEY_RULE_SUBTAB, resolvedRuleId);
+    } catch (e) {
+        console.warn('無法寫入 localStorage:', e);
+    }
+
+    if (updateHistory) {
+        history.replaceState(null, '', `#rules/${resolvedRuleId}`);
     }
 
     if (ruleKey.includes('power_table')) {
@@ -499,6 +528,39 @@ window.switchRuleSubTab = function(ruleKey) {
         setTimeout(() => initDemonActionSimulator(DEMON_ACTION_TABLES), 50);
     }
 };
+
+// ==================== 頁面狀態還原輔助 ====================
+function restoreLastActiveTab() {
+    const rawHash = window.location.hash.replace(/^#/, '');
+    let targetMainTab = '';
+    let targetSubTab = '';
+
+    if (rawHash) {
+        const [mainPart, subPart] = rawHash.split('/');
+        targetMainTab = mainPart;
+        targetSubTab = subPart || '';
+    } else {
+        targetMainTab = localStorage.getItem(STORAGE_KEY_MAIN_TAB) || 'bards';
+        targetSubTab = localStorage.getItem(STORAGE_KEY_RULE_SUBTAB) || '';
+    }
+
+    // 確認目標分頁按鈕存在，避免無效 Hash 導致空白
+    if (!document.getElementById(`tab-${targetMainTab}`)) {
+        targetMainTab = 'bards';
+    }
+
+    if (targetMainTab === 'rules' && targetSubTab) {
+        try {
+            localStorage.setItem(STORAGE_KEY_RULE_SUBTAB, targetSubTab);
+        } catch {}
+    }
+
+    window.switchMainTab(targetMainTab, false);
+}
+
+window.addEventListener('hashchange', () => {
+    restoreLastActiveTab();
+});
 
 // ==================== 3. 技能檢索 - 防抖與篩選邏輯 ====================
 let currentFilteredSkills = [];
@@ -1529,7 +1591,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncItemCategorySelectOptions(initialItems);
         itemCategorySynced = true;
     }
-    switchMainTab('bards');
+    restoreLastActiveTab();
     initCharSheetQuickAddObserver();
 });
 
