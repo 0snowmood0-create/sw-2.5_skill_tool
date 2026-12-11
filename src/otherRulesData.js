@@ -711,7 +711,7 @@ export const otherRulesContent = `
 
                 <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1">
                     <div class="font-bold text-amber-400 text-sm">【對象：1體、1體全、1體X】</div>
-                    <p class="text-zinc-300">以 1 名角色為對象，行使時必須明確宣告指定哪名角色。「全」「X」記號代表目標擁有多個部位時的處理差異（詳見下方第 9 節）。</p>
+                    <p class="text-zinc-300">以 1 名角色為對象，行使時必須明確宣告指定哪名角色。「全」「X」記號代表目標擁有多個部位時的處理差異（詳見下方第 10 節）。</p>
                 </div>
 
                 <div class="bg-zinc-900 p-3.5 rounded-lg border border-zinc-800 space-y-1">
@@ -871,6 +871,7 @@ export const otherRulesContent = `
                     <div>・<strong>○秒（△輪）／○分（△輪）／○小時／○日／○年：</strong>指定時間內持續（秒／分附記輪數）。</div>
                     <div>・<strong>永續：</strong>魔法效果永遠持續。</div>
                     <div>・<strong>一瞬／○秒（△輪）、一瞬／○分（△輪）：</strong>對目標造成持續「／」後方時間的影響。</div>
+                    <div>・<strong>其他：</strong>具有特殊效果時間的魔法，依個別魔法說明處理。</div>
                 </div>
                 <div class="bg-zinc-900 p-3 rounded border border-zinc-800 space-y-1 text-zinc-300">
                     <div class="font-bold text-cyan-300">【時間經過的管理】</div>
@@ -890,7 +891,8 @@ export const otherRulesContent = `
                 </div>
                 <div class="bg-zinc-900 p-3 rounded border border-zinc-800 space-y-1 text-zinc-300">
                     <div class="font-bold text-pink-400">【他者進行的強制解除】</div>
-                    <div>・<strong>達成值比對：</strong>使用【解除魔法】或《破咒》等（道具／魔物能力亦同），解除方（主動）與施放時達成值（被動，6 ゾロ依 +5 規則）比對，解除方超過或自動成功即解除。</div>
+                    <div>・<strong>適用範圍：</strong>【解除魔法】或《破咒》等強制解除手段，除魔法外亦適用於解除道具或魔物能力等效果。</div>
+                    <div>・<strong>達成值比對：</strong>解除方（能動側）與被解除魔法行使時的達成值（受動側，依行使時 6 ゾロ＋5 規則；<strong>不考慮受動側自動成功</strong>；若全體參加者皆忘記原達成值則重新決定）比對，解除方達成值<strong>超過</strong>或<strong>自動成功</strong>即解除。</div>
                     <div>・<strong>以角色／物體為對象解除（如【解毒術】）：</strong>僅擲 1 次判定，達成值高過該目標身上哪些效果即<strong>同時全部解除</strong>。</div>
                     <div>・<strong>以魔法／效果本身為對象解除（如【解除魔法】）：</strong>每次<strong>僅能解除「1 個」</strong>事先宣告指定的魔法。「／空間」整體算 1 個（整場解除）；「／全部」或「／X」則<strong>每名角色各算 1 個</strong>（僅解除單人）。</div>
                 </div>
@@ -984,7 +986,7 @@ export const otherRulesContent = `
                 <div class="bg-zinc-900 p-3 rounded border border-zinc-800 space-y-1 text-zinc-300">
                     <div class="font-bold text-emerald-400">【強化武器魔法的重複・累積】</div>
                     <div>・<strong>賦予屬性的魔法（原則限 1 種屬性）：</strong>武器已有魔法屬性時再施放<strong>不同屬性</strong>魔法，目標需選擇「接受新屬性（舊效果自動解除）」或「拒絕（維持舊效果）」。</div>
-                    <div>・<strong>同屬性可累積：</strong><strong>相同屬性</strong>的「異名」魔法可累積數值恩惠；永續帶屬性的魔法武器僅能累積同屬性魔法，異屬性完全無效。</div>
+                    <div>・<strong>同屬性可累積：</strong><strong>相同屬性</strong>的「異名」魔法可累積數值恩惠；永續帶屬性的魔法武器僅能累積同屬性魔法，異屬性完全無效（武器暫時取得/變更屬性時，亦需選擇以新屬性覆寫或維持舊屬性並取消適用）。</div>
                     <div>・<strong>不賦予屬性的武器強化魔法：</strong>只要是異名魔法<strong>全部皆可累積</strong>（即使武器已賦予屬性亦同）。</div>
                 </div>
             </div>
@@ -1006,7 +1008,7 @@ export const otherRulesContent = `
                     <div>・<strong>精神效果／精神效果（弱）：</strong>無精神魔物無效，可用【清醒術】解除。「（弱）」（含一般睡眠）受 HP/MP 傷害立即解除，他者可用主動作「喚醒（接觸／1體全）」。</div>
                     <div>・<strong>詛咒：</strong>【解除魔法】無效，需用【移除詛咒】。</div>
                     <div>・<strong>詛咒＋精神效果：</strong>對任一屬性無效化即全免疫；數值修正可累積（單一效果同時記載兩者僅套用一次）；解除時<strong>僅能以「解除詛咒」手段解除</strong>。</div>
-                    <div>・<strong>複數屬性（○○且××）：</strong>針對每名目標<strong>自動選取對該目標較不利的屬性</strong>結算。</div>
+                    <div>・<strong>複數屬性（○○且××）：</strong>針對每名目標<strong>自動選取對該目標較不利的屬性</strong>結算（若難以明確判定則由 GM 裁定；適用魔法以外效果亦同）。</div>
                 </div>
             </div>
         </div>
