@@ -2,6 +2,7 @@
 const STORAGE_KEY = 'sw25_character_sheets_v1';
 const ACTIVE_ID_KEY = 'sw25_active_character_id_v1';
 const STYLE_TAG_ID = 'sw25-char-console-style';
+const PICKER_DIALOG_ID = 'sw25-cc-target-picker-dialog';
 
 export const EXP_TABLE_A = [0, 1000, 2000, 3500, 5000, 7000, 9500, 12500, 16500, 21500, 28000, 36000, 46000, 58500, 73500, 93500];
 export const EXP_TABLE_B = [0, 500, 1500, 2500, 4000, 5500, 7500, 10000, 13000, 17000, 22000, 28500, 36500, 46500, 59000, 74000];
@@ -841,6 +842,27 @@ const SCOPED_CSS = `
   font-family: ui-monospace, monospace;
   font-size: 0.8rem;
 }
+.sw25-cc-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.sw25-cc-picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #09090b;
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.sw25-cc-picker-item.active-char {
+  border-color: rgba(245, 158, 11, 0.55);
+}
 `;
 
 function injectScopedStyles() {
@@ -904,7 +926,7 @@ function normalizeRacialFeatureItem(item) {
 
 function normalizeAbilityCardItem(item) {
   if (typeof item === 'string') {
-    return { name: item, featType: '', req: '', cost: '', range: '', riskNote: '', desc: '' };
+    return { name: item, featType: '', req: '', cost: '', range: '', element: '', resist: '', riskNote: '', desc: '' };
   }
   if (item && typeof item === 'object') {
     return {
@@ -913,11 +935,13 @@ function normalizeAbilityCardItem(item) {
       req: String(item.req || item.restriction || item.condition || ''),
       cost: String(item.cost || ''),
       range: String(item.range || ''),
+      element: String(item.element || ''),
+      resist: String(item.resist || ''),
       riskNote: String(item.riskNote || ''),
       desc: String(item.desc || '')
     };
   }
-  return { name: '', featType: '', req: '', cost: '', range: '', riskNote: '', desc: '' };
+  return { name: '', featType: '', req: '', cost: '', range: '', element: '', resist: '', riskNote: '', desc: '' };
 }
 
 function getDancerSkillLevel(skills = []) {
@@ -1436,7 +1460,9 @@ export function saveCharacter(updatedChar, options = {}) {
     alert('儲存失敗：瀏覽器儲存空間可能已滿（若上傳了較大的圖片檔，建議改用較小圖片或圖片網址）。');
     return normalized;
   }
-  localStorage.setItem(ACTIVE_ID_KEY, normalized.id);
+  if (options.setActive !== false) {
+    localStorage.setItem(ACTIVE_ID_KEY, normalized.id);
+  }
   return normalized;
 }
 
@@ -1520,14 +1546,21 @@ export function exportCharacterToPrintableExcel(rawChar) {
   });
 
   const abilityRowsHtml = abilityItems.length > 0
-    ? abilityItems.map(it => `
+    ? abilityItems.map(it => {
+      const fullDesc = [
+        it.element ? `屬性: ${it.element}` : '',
+        it.resist ? `抵抗: ${it.resist}` : '',
+        it.desc || ''
+      ].filter(Boolean).join(' / ');
+      return `
       <tr>
         <td class="center">${esc(it.kindLabel)}</td>
         <td colspan="2" class="bold">${esc(it.name)}</td>
         <td class="center">${esc(it.cost || '-')}</td>
         <td class="center">${esc(it.range || '-')}</td>
-        <td colspan="3">${nl2br(it.desc)}</td>
-      </tr>`).join('')
+        <td colspan="3">${nl2br(fullDesc)}</td>
+      </tr>`;
+    }).join('')
     : `<tr><td colspan="8" class="muted center">（無登錄魔法／咒歌／練技／闘理筆記）</td></tr>`;
 
   const weapons = eq.weapons || [];
@@ -1928,36 +1961,51 @@ function applyFeatEntry(featsArray, entry, ignoreIdx = -1) {
   return { action: 'added' };
 }
 
-export function addCardToActiveCharacter(encodedPayload) {
+// 實際將資料寫入指定角色 ID（若未指定 targetCharId 則使用目前啟用角色）
+export function addCardToCharacter(encodedPayload, targetCharId = null) {
   let payload;
   try {
     payload = parseCardPayload(encodedPayload);
   } catch (err) {
     console.warn('無法解析卡片資料:', err);
-    return;
+    return null;
   }
-  if (!payload || typeof payload !== 'object') return;
+  if (!payload || typeof payload !== 'object') return null;
 
-  const char = getActiveCharacter();
-  if (!char) return;
+  const list = loadAllCharacters();
+  const activeId = localStorage.getItem(ACTIVE_ID_KEY);
+  const targetId = targetCharId || activeId || list[0]?.id;
+  const char = list.find(c => c.id === targetId) || getActiveCharacter();
+  if (!char) return null;
+
   const data = payload.data || payload;
   const info = classifyCardPayload(payload);
   const name = String(data.name || payload.name || '').trim();
-  if (!name) return;
+  if (!name) return null;
 
+  const extra = data.extra || {};
   const reqLvText = (data.reqLevel || data.req_level) ? `Lv.${data.reqLevel || data.req_level}` : '';
   const subTypeText = data.subCategory || data.type || '';
   const catBadgeText = [data.category, subTypeText !== data.category ? subTypeText : '', reqLvText]
     .filter(Boolean)
     .join(' / ');
 
+  const rangeParts = [data.range, data.target].map(v => String(v || '').trim()).filter(Boolean);
+  const costParts = [
+    catBadgeText,
+    data.cost || data.mp || extra.mp || '',
+    data.duration ? `持續:${data.duration}` : ''
+  ].map(v => String(v || '').trim()).filter(Boolean);
+
   const cardObj = {
     name,
     featType: data.featType || subTypeText || '',
-    req: data.req || data.requirement || data.restriction || data.extra?.prerequisite || '',
-    cost: [catBadgeText, data.cost || data.mp || ''].filter(Boolean).join(' ｜ '),
-    range: data.range || data.target || '',
-    riskNote: data.risk || data.extra?.risk || data.riskNote || '',
+    req: data.req || data.requirement || data.restriction || extra.prerequisite || '',
+    cost: costParts.join(' ｜ '),
+    range: rangeParts.join(' ｜ '),
+    element: String(data.element ?? data.attribute ?? extra.element ?? '').trim(),
+    resist: String(data.resistance ?? data.resist ?? extra.resist ?? '').trim(),
+    riskNote: data.risk || extra.risk || data.riskNote || '',
     desc: data.effect || data.summary || data.description || ''
   };
 
@@ -2051,7 +2099,7 @@ export function addCardToActiveCharacter(encodedPayload) {
     if (!arr.some(x => x.name === cardObj.name)) arr.push(cardObj);
   }
 
-  saveCharacter(char, { syncMaxDelta: true });
+  saveCharacter(char, { syncMaxDelta: true, setActive: false });
   if (document.getElementById('sw25-cc-root')) {
     renderCharSheetConsole();
   }
@@ -2059,9 +2107,89 @@ export function addCardToActiveCharacter(encodedPayload) {
   const cardId = payload.id || data.id || name;
   document.querySelectorAll(`[data-char-add-id="${CSS.escape(String(cardId))}"]`).forEach(btn => {
     const prev = btn.innerHTML;
-    btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> 已加入';
-    setTimeout(() => { btn.innerHTML = prev; }, 1200);
+    btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> 已加入 (${escapeHtml(char.meta?.name || '')})`;
+    setTimeout(() => { btn.innerHTML = prev; }, 1400);
   });
+
+  return char;
+}
+
+// 彈出角色選擇器，讓使用者決定要將資料加入哪一位角色
+function openTargetCharacterPicker(encodedPayload) {
+  const chars = loadAllCharacters();
+  const activeId = localStorage.getItem(ACTIVE_ID_KEY) || chars[0]?.id;
+
+  let parsedName = '';
+  try {
+    const p = parseCardPayload(encodedPayload);
+    parsedName = String(p?.data?.name || p?.name || '').trim();
+  } catch {}
+
+  if (chars.length <= 1) {
+    addCardToCharacter(encodedPayload, chars[0]?.id || null);
+    return;
+  }
+
+  injectScopedStyles();
+  let dlg = document.getElementById(PICKER_DIALOG_ID);
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = PICKER_DIALOG_ID;
+    dlg.className = 'sw25-cc-dialog';
+    document.body.appendChild(dlg);
+  }
+
+  const listHtml = chars.map(c => {
+    const isActive = c.id === activeId;
+    return `
+      <div class="sw25-cc-picker-item ${isActive ? 'active-char' : ''}">
+        <div>
+          <strong style="font-size:0.92rem;">${escapeHtml(c.meta?.name || '未命名冒險者')}</strong>
+          <span class="sw25-cc-badge" style="margin-left:6px;">Lv.${c.computed?.adventurerLevel ?? 0}</span>
+          <span style="font-size:0.78rem; color:var(--cc-muted); margin-left:6px;">${escapeHtml(c.meta?.race || '')}</span>
+          ${isActive ? '<span class="sw25-cc-badge warn" style="margin-left:6px;">目前啟用</span>' : ''}
+        </div>
+        <button type="button" class="primary sm" data-pick-char-id="${escapeHtml(c.id)}">加入此角色</button>
+      </div>
+    `;
+  }).join('');
+
+  dlg.innerHTML = `
+    <h3 style="margin-top:0; color:var(--cc-accent);">選擇要加入資料的角色</h3>
+    <div style="font-size:0.84rem; color:var(--cc-muted);">
+      準備加入項目：${parsedName ? `<strong style="color:var(--cc-text);">${escapeHtml(parsedName)}</strong>` : '檢索資料'}
+    </div>
+    <div class="sw25-cc-picker-list">${listHtml}</div>
+    <div style="display:flex; justify-content:flex-end;">
+      <button type="button" class="sm" id="cc-picker-cancel">取消</button>
+    </div>
+  `;
+
+  dlg.querySelectorAll('[data-pick-char-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pickedId = btn.getAttribute('data-pick-char-id');
+      addCardToCharacter(encodedPayload, pickedId);
+      dlg.close();
+    });
+  });
+
+  dlg.querySelector('#cc-picker-cancel')?.addEventListener('click', () => {
+    dlg.close();
+  });
+
+  dlg.showModal();
+}
+
+export function addCardToActiveCharacter(encodedPayload, targetCharId = null) {
+  if (targetCharId) {
+    return addCardToCharacter(encodedPayload, targetCharId);
+  }
+  const chars = loadAllCharacters();
+  if (chars.length > 1) {
+    openTargetCharacterPicker(encodedPayload);
+    return null;
+  }
+  return addCardToCharacter(encodedPayload, chars[0]?.id || null);
 }
 
 export function initCharSheetQuickAddObserver() {
@@ -2826,7 +2954,12 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
               <button type="button" class="danger sm" data-cc-del-kind="${it.kind}" data-cc-del-idx="${it.idx}">移除</button>
             </div>
           </div>
-          <div class="sw25-cc-ability-meta">${it.cost ? `消耗/條件：${escapeHtml(it.cost)}` : ''} ${it.range ? `｜ 射程/對象：${escapeHtml(it.range)}` : ''}</div>
+          <div class="sw25-cc-ability-meta">
+            ${it.cost ? `消耗/條件：${escapeHtml(it.cost)}` : ''}
+            ${it.range ? `｜ 射程/對象：${escapeHtml(it.range)}` : ''}
+            ${it.element ? `｜ 屬性：${escapeHtml(it.element)}` : ''}
+            ${it.resist ? `｜ 抵抗：${escapeHtml(it.resist)}` : ''}
+          </div>
           <div class="sw25-cc-ability-desc">${escapeHtml(it.desc || '')}</div>
         </div>
       `;
@@ -3457,6 +3590,8 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       req: '',
       cost: document.getElementById('cc-ability-cost').value.trim(),
       range: document.getElementById('cc-ability-range').value.trim(),
+      element: '',
+      resist: '',
       riskNote: '',
       desc: document.getElementById('cc-ability-desc').value.trim()
     };
@@ -3473,16 +3608,19 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     const newKind = document.getElementById('cc-ability-kind').value;
     const name = document.getElementById('cc-ability-name').value.trim();
     if (!name) return;
+    const { kind: oldKind, idx: oldIdx } = editingCard;
+    const prevItem = normalizeAbilityCardItem(getCardArray(currentChar, oldKind)?.[oldIdx]);
     const updatedEntry = {
       name,
       featType: '',
       req: '',
       cost: document.getElementById('cc-ability-cost').value.trim(),
       range: document.getElementById('cc-ability-range').value.trim(),
+      element: prevItem.element || '',
+      resist: prevItem.resist || '',
       riskNote: '',
       desc: document.getElementById('cc-ability-desc').value.trim()
     };
-    const { kind: oldKind, idx: oldIdx } = editingCard;
     resetAbilityForm();
     commit(c => {
       const oldArr = getCardArray(c, oldKind);
@@ -3839,4 +3977,5 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
 window.renderCharSheetPage = () => renderCharSheetConsole('rules-container');
 window.renderCharSheetConsole = renderCharSheetConsole;
 window.addCardToActiveCharacter = addCardToActiveCharacter;
+window.addCardToCharacter = addCardToCharacter;
 window.exportCharacterToPrintableExcel = exportCharacterToPrintableExcel;
