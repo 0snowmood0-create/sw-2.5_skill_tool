@@ -42,12 +42,13 @@
                 <h1 class="text-xl md:text-2xl font-bold font-title text-amber-500 tracking-wider">SW2.5 速查對照表</h1> 
             </div>
             
-            <!-- 一級主頁籤導覽列 (同一層平鋪) -->
+            <!-- 一級主頁籤導覽列 (同一層平鋪，只放 button) -->
             <nav class="flex gap-2 text-sm md:text-base overflow-x-auto custom-scrollbar pb-1 max-w-full">
                 <button id="tab-races" onclick="switchMainTab('races')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-users mr-1"></i>種族
                 </button>
-                <button id="tab-bards" onclick="switchMainTab('bards')" class="main-tab-btn py-2 px-3 rounded-lg transition-all font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 whitespace-nowrap">
+                <!-- 將預設的 active 樣式移除，統一由 JS 初始化決定 -->
+                <button id="tab-bards" onclick="switchMainTab('bards')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>技能檢索
                 </button>
                 <button id="tab-items" onclick="switchMainTab('items')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
@@ -82,8 +83,9 @@
                 </button>
             </nav>
         </div>
-            <!-- 全域規則檢索區塊 (建議放在 #rule-subtabs-nav 上方) -->
-            <div class="relative mb-4">
+
+        <!-- 全域規則檢索區塊 -->
+        <div class="relative mb-4 max-w-7xl mx-auto px-4">
             <div class="relative flex items-center">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-zinc-400 text-sm"></i>
                 <input 
@@ -103,8 +105,10 @@
             </div>
 
             <!-- 即時搜尋結果下拉清單 -->
-            <div id="global-search-results" class="hidden absolute z-50 w-full mt-2 bg-zinc-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-96 overflow-y-auto divide-y divide-zinc-800/80">
-                <!-- 搜尋結果由 JS 動態渲染 -->
+            <div id="global-search-results" class="hidden absolute z-50 w-full left-0 px-4 mt-2">
+                <div class="bg-zinc-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-96 overflow-y-auto divide-y divide-zinc-800/80">
+                    <!-- 搜尋結果由 JS 動態渲染 -->
+                </div>
             </div>
         </div>
     </header>
@@ -112,8 +116,8 @@
     <!-- 主內容區 Main Container -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
 
-        <!-- ==================== TAB 1: 技能檢索介面 ==================== -->
-        <section id="sec-bards" class="space-y-6">
+        <!-- ==================== TAB 1: 技能檢索介面 (預設先隱藏，避免重整時閃爍) ==================== -->
+        <section id="sec-bards" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-4 gap-4 shadow-md">
                 <div class="md:col-span-2 relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-zinc-500"></i>
@@ -174,7 +178,6 @@
 
             <div id="bard-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
-
         <!-- ==================== TAB 2: 道具與裝備檢索介面 ==================== -->
         <section id="sec-items" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-md">
