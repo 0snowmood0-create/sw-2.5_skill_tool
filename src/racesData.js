@@ -7,4717 +7,1651 @@ window.jumpToRaceAnchor = function(anchorId) {
         block: 'start'
     });
 };
+
+export const racesData = [
+    // ================= 1. 人類 =================
+    {
+      id: "human",
+      title: "人類 (人間)",
+      source: "基礎規則書I",
+      impurity: 0,
+      intro: [
+        "拉克希雅（ラクシア）世界中數量最多、冒險者人數也最龐大的人族。外表與現實世界的人類無異，對任何技能都有適應性，並擁有開拓命運的力量。",
+        "15歲視為成年，壽命約100年。初期習得語言為「地方語」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+      ],
+      traits: [
+        {
+          name: "［劍之加護／變轉命運］",
+          desc: "遊戲內時間1天1次，在行為判定、傷害計算、戰利品決定任一擲骰時，將擲出的 2D 同時上下反轉（不能只反轉單顆）。點數依「1⇔6」、「2⇔5」、「3⇔4」轉換（例如擲出 1・4 合計 5，反轉後變為 6・3 合計 9，也可刻意反轉為較低點數）。若行為判定擲出「1・1」自動失敗，使用此效果可變為「6・6」自動成功（反之亦然）。",
+          upgrade: "【冒險者等級 6 級以上】使用［劍之加護／變轉命運］時，結果可再 +1。\n【冒險者等級 11 級以上】使用［劍之加護／變轉命運］時，結果可再 +2。\n※ 判定中的自動成功依然僅限原本擲出 6 ゾロ（反轉前為 1 ゾロ）的情況；將 6 ゾロ反轉為 1 ゾロ時仍視為自動失敗。使用威力表時，最大值上限為 12。"
+        }
+      ],
+      originTables: [
+        {
+          tableId: "rulebook_1",
+          tableName: "人類出生表（1）（規則書I）",
+          source: "基礎規則書I",
+          rows: [
+            { dice: "2~4", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 8, body: 4, mind: 9 }, initialExp: 2000 },
+            { dice: "5", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 6, body: 5, mind: 10 }, initialExp: 2000 },
+            { dice: "6", name: "輕戰士", initialSkills: "斥候1 & 劍士1", baseStats: { technique: 10, body: 7, mind: 4 }, initialExp: 2000 },
+            { dice: "7", name: "一般人", initialSkills: "無", baseStats: { technique: 7, body: 7, mind: 7 }, initialExp: 3000 },
+            { dice: "8", name: "傭兵", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 7, body: 10, mind: 4 }, initialExp: 2000 },
+            { dice: "9~10", name: "神官", initialSkills: "神官1", baseStats: { technique: 4, body: 8, mind: 9 }, initialExp: 2000 },
+            { dice: "11~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 4, mind: 10 }, initialExp: 2000 },
+            { dice: "※", name: "冒險者（※需經 GM 許可方可使用）", initialSkills: "無", baseStats: { technique: "2d", body: "2d", mind: "2d" }, initialExp: 3000 }
+          ]
+        },
+        {
+          tableId: "rulebook_2",
+          tableName: "人類出生表（2）（規則書II）",
+          source: "基礎規則書II",
+          rows: [
+            { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 9, body: 5, mind: 7 }, initialExp: 2500 },
+            { dice: "5", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 9, body: 6, mind: 6 }, initialExp: 2500 },
+            { dice: "6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 8, body: 8, mind: 5 }, initialExp: 2000 },
+            { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 7, body: 9, mind: 5 }, initialExp: 2000 },
+            { dice: "8", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 6, body: 8, mind: 7 }, initialExp: 2500 },
+            { dice: "9", name: "歌人", initialSkills: "吟遊詩人1", baseStats: { technique: 5, body: 7, mind: 9 }, initialExp: 2500 },
+            { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 6, mind: 10 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "supplement_ma",
+          tableName: "追加出生表（MA 擴充書）",
+          source: "メイガスアーツ (MA)",
+          rows: [
+            { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 6, body: 6, mind: 9 }, initialExp: 2000 },
+            { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 5, body: 6, mind: 10 }, initialExp: 2000 },
+            { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 8, body: 8, mind: 5 }, initialExp: 2500 },
+            { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 7, body: 6, mind: 8 }, initialExp: 2500 }
+          ]
+        }
+      ],
+      baseStatsFormula: {
+        technique: "依出生表決定（冒險者為 2d）",
+        body: "依出生表決定（冒險者為 2d）",
+        mind: "依出生表決定（冒險者為 2d）",
+        A: "2d",
+        B: "2d",
+        C: "2d",
+        D: "2d",
+        E: "2d",
+        F: "2d",
+        note: "決定「技・體・心」後，A～F 皆以 2d 擲骰決定。"
+      }
+    },
+  
+    // ================= 2. 精靈 =================
+    {
+      id: "elf",
+      title: "精靈 (エルフ)",
+      source: "基礎規則書I",
+      impurity: 0,
+      intro: [
+        "比人類高挑、擁有美麗優雅外貌的種族，擅長魔法，喜歡居住在湖泊或河川等淡水的水邊與湖畔。熱愛自然並享受悠長人生，但因好奇心旺盛，踏上旅途的精靈也不在少數。",
+        "雖然體格較人類纖細、肉體強度較弱，但頭腦聰明非常適合擔任魔法使；同時具備高靈巧與敏捷，幾乎擁有萬能的適性，唯一不擅長的大概只有正面肉搏戰，輕戰士或射手則完全能勝任。",
+        "15歲視為成年，最大壽命約500年（多在成年後成為冒險者，約300歲左右開始緩慢衰老）。初期習得語言為「精靈語」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+      ],
+      traits: [
+        {
+          name: "［暗視］",
+          desc: "在黑暗中也能像白天一樣視物。"
+        },
+        {
+          name: "［劍之加護／溫柔之水］",
+          desc: "在水中也能像在陸地上一樣毫無限制地行動。身處水中時，可不換氣持續活動 1 小時（在水中以外的環境則與其他種族相同）；在水中待滿 1 小時後，需要進行 1 分鐘的換氣。精靈在水中也能正常發聲。此外，對「毒屬性」、「疾病屬性」效果的生命抵抗力判定、精神抵抗力判定獲得 +2 加值修正。",
+          upgrade: "【冒險者等級 6 級以上】自身單手觸碰的1名同伴，也能獲得在水中自在活動的能力，以及對毒屬性、疾病屬性的抵抗力判定 +2 效果。\n【冒險者等級 11 級以上】全身浸入水中休息1小時，即可獲得與睡眠6小時同等的 HP、MP 回復，並解除睡眠不足的不利影響。此效果獨立於一般睡眠回復，可分開進行。"
+        }
+      ],
+      originTables: [
+        {
+          tableId: "rulebook_1",
+          tableName: "精靈出生表（1）（規則書I）",
+          source: "基礎規則書I",
+          rows: [
+            { dice: "2~3", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 12, body: 5, mind: 9 }, initialExp: 2500 },
+            { dice: "4", name: "藥師", initialSkills: "賢者1 & 遊俠1", baseStats: { technique: 10, body: 5, mind: 11 }, initialExp: 2000 },
+            { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 5, mind: 12 }, initialExp: 2000 },
+            { dice: "7", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 9, body: 4, mind: 13 }, initialExp: 2000 },
+            { dice: "8~9", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 10, body: 3, mind: 13 }, initialExp: 2000 },
+            { dice: "10~12", name: "射手", initialSkills: "射手1", baseStats: { technique: 13, body: 5, mind: 8 }, initialExp: 2500 }
+          ]
+        },
+        {
+          tableId: "rulebook_2",
+          tableName: "精靈出生表（2）（規則書II）",
+          source: "基礎規則書II",
+          rows: [
+            { dice: "2~4", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 11, body: 5, mind: 10 }, initialExp: 2500 },
+            { dice: "5~6", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 4, mind: 10 }, initialExp: 2500 },
+            { dice: "7", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 10, body: 2, mind: 14 }, initialExp: 2000 },
+            { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 4, mind: 11 }, initialExp: 2000 },
+            { dice: "10~12", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 9, body: 3, mind: 14 }, initialExp: 2500 }
+          ]
+        },
+        {
+          tableId: "supplement_ma",
+          tableName: "追加出生表（MA 擴充書）",
+          source: "メイガスアーツ (MA)",
+          rows: [
+            { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 10, body: 4, mind: 12 }, initialExp: 2000 },
+            { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 8, body: 5, mind: 13 }, initialExp: 2000 },
+            { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 12, body: 6, mind: 8 }, initialExp: 2500 }
+          ]
+        }
+      ],
+      baseStatsFormula: {
+        technique: "依出生表決定",
+        body: "依出生表決定",
+        mind: "依出生表決定",
+        A: "2d",
+        B: "2d",
+        C: "1d",
+        D: "2d",
+        E: "2d",
+        F: "2d",
+        note: "決定「技・體・心」後，C 為 1d，其餘 A、B、D、E、F 皆為 2d。"
+      }
+    },
+  
+    // ================= 3. 矮人 =================
+    {
+      id: "dwarf",
+      title: "矮人 (ドワーフ)",
+      source: "基礎規則書I",
+      impurity: 0,
+      intro: [
+        "身高雖比人類矮小，但擁有強健體魄與強韌肌肉的種族。多數男性蓄著濃密鬍鬚且體格壯碩；女性則沒有鬍鬚，即使成年也維持著宛如人類少女般的外貌，終生幾乎不會衰老。無論男女，包含頭髮在內的體毛多呈金屬色澤或鮮豔原色，甚至不乏粉紅、綠色等奇特髮色。",
+        "性格大多頑固一根筋，同時非常重情義、為同伴著想。擁有不斷鍛鍊自己變得更強的種族天性，能成為優秀戰士，也以打造精良武具與工藝品聞名。多數居住在山區礦山城鎮，但也有許多人為了尋求與蠻族戰鬥的舞台而積極與人類交流，成為傭兵或冒險者。",
+        "15歲視為成年，最大壽命約200年（多在成年後成為冒險者，直至死亡都不斷鍛鍊自我）。初期習得語言為「矮人語」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+      ],
+      traits: [
+        {
+          name: "［暗視］",
+          desc: "在黑暗中也能像白天一樣視物。"
+        },
+        {
+          name: "［劍之加護／炎身］",
+          desc: "完全不會受到炎屬性的物理傷害與魔法傷害。除非本人希望，否則也不會受到炎屬性的負面效果影響，身上的穿戴物亦不會著火。",
+          upgrade: "【冒險者等級 6 級以上】自身單手觸碰的1名同伴，也完全不會受到炎屬性的物理傷害、魔法傷害及任何不樂見的負面效果。\n【冒險者等級 11 級以上】自身受到純能量屬性傷害時，自動將算出傷害減半。純能量屬性中「抵抗：減半」的效果，視為「抵抗：消滅」處理。"
+        }
+      ],
+      originTables: [
+        {
+          tableId: "rulebook_1",
+          tableName: "矮人出生表（1）（規則書I）",
+          source: "基礎規則書I",
+          rows: [
+            { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 6, body: 8, mind: 6 }, initialExp: 2500 },
+            { dice: "5~6", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 4, body: 11, mind: 5 }, initialExp: 2000 },
+            { dice: "7", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 5, body: 10, mind: 5 }, initialExp: 2000 },
+            { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 4, body: 7, mind: 9 }, initialExp: 2000 },
+            { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 6, body: 7, mind: 7 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "rulebook_2",
+          tableName: "矮人出生表（2）（規則書II）",
+          source: "基礎規則書II",
+          rows: [
+            { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 3, body: 8, mind: 9 }, initialExp: 2500 },
+            { dice: "5~6", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 6, body: 9, mind: 5 }, initialExp: 2500 },
+            { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 5, body: 9, mind: 6 }, initialExp: 2500 },
+            { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 4, body: 8, mind: 8 }, initialExp: 2500 },
+            { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 6, mind: 9 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "supplement_ma",
+          tableName: "追加出生表（MA 擴充書）",
+          source: "メイガスアーツ (MA)",
+          rows: [
+            { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 4, body: 7, mind: 9 }, initialExp: 2000 },
+            { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 4, body: 10, mind: 6 }, initialExp: 2500 },
+            { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 5, body: 9, mind: 6 }, initialExp: 2500 }
+          ]
+        }
+      ],
+      baseStatsFormula: {
+        technique: "依出生表決定",
+        body: "依出生表決定",
+        mind: "依出生表決定",
+        A: "2d+6",
+        B: "1d",
+        C: "2d",
+        D: "2d",
+        E: "1d",
+        F: "2d+6",
+        note: "決定「技・體・心」後，A 與 F 為 2d+6，B 與 E 為 1d，C 與 D 為 2d。"
+      }
+    },
+  
+    // ================= 4. 塔彼特 =================
+    {
+      id: "tabbit",
+      title: "塔彼特 (タビット)",
+      source: "基礎規則書I",
+      impurity: 0,
+      intro: [
+        "身高約 1 公尺、外型如同直立兔子般的種族。體毛顏色多樣，手腳長有肉球，但使用工具與穿鞋的方式與人類相同。熱愛收集知識，將探求真理視為人生意義。",
+        "在魔法上展現卓越才能，具備駕馭幾乎所有魔法的素養，唯獨神聖魔法無論如何都無法習得。許多塔彼特認為「這是因為自己是在太古諸神之戰中落敗、被施加詛咒的神明後裔」（真相不明）。相對地，因手腳短小而動作遲鈍笨拙，屬於徹底的腦力勞動型種族。",
+        "10歲視為成年，壽命約50年（多在成年前約5歲左右便成為冒險者，並持續冒險直到生命盡頭）。初期習得語言為「神紀文明語」的讀文，以及「交易共通語」的會話與讀文；選擇不可的技能為「神官（プリースト）」。"
+      ],
+      traits: [
+        {
+          name: "［第六感］",
+          desc: "擅長察覺危險的能力。進行危險感知判定時，可以「冒險者等級 + 智力加值」作為基準值進行。",
+          upgrade: "【冒險者等級 6 級以上】陷阱迴避判定也能以「冒險者等級 + 智力加值」作為基準值進行。\n【冒險者等級 11 級以上】危險感知判定、陷阱迴避判定兩者皆獲得 +4 加值修正。"
+        }
+      ],
+      originTables: [
+        {
+          tableId: "rulebook_1",
+          tableName: "塔彼特出生表（1）（規則書I）",
+          source: "基礎規則書I",
+          rows: [
+            { dice: "2~5", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 6, body: 6, mind: 10 }, initialExp: 2000 },
+            { dice: "6~7", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 5, body: 7, mind: 10 }, initialExp: 2000 },
+            { dice: "8~9", name: "學者", initialSkills: "賢者1", baseStats: { technique: 5, body: 8, mind: 9 }, initialExp: 2500 },
+            { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 8, body: 5, mind: 9 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "rulebook_2",
+          tableName: "塔彼特出生表（2）（規則書II）",
+          source: "基礎規則書II",
+          rows: [
+            { dice: "2~5", name: "魔導師", initialSkills: "真語魔法師1 & 操靈魔法師1", baseStats: { technique: 5, body: 6, mind: 11 }, initialExp: 1000 },
+            { dice: "6~7", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 7, body: 5, mind: 10 }, initialExp: 2000 },
+            { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 6, body: 7, mind: 9 }, initialExp: 2500 },
+            { dice: "10~12", name: "藥師", initialSkills: "遊俠1", baseStats: { technique: 7, body: 6, mind: 9 }, initialExp: 2500 }
+          ]
+        },
+        {
+          tableId: "supplement_ma",
+          tableName: "追加出生表（MA 擴充書）",
+          source: "メイガスアーツ (MA)",
+          rows: [
+            { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 6, body: 6, mind: 10 }, initialExp: 2000 },
+            { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 5, body: 6, mind: 11 }, initialExp: 2000 },
+            { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 6, body: 7, mind: 9 }, initialExp: 2500 }
+          ]
+        }
+      ],
+      baseStatsFormula: {
+        technique: "依出生表決定",
+        body: "依出生表決定",
+        mind: "依出生表決定",
+        A: "1d",
+        B: "1d",
+        C: "1d",
+        D: "2d",
+        E: "2d+6",
+        F: "2d",
+        note: "決定「技・體・心」後，A、B、C 皆為 1d，E 為 2d+6，D 與 F 為 2d。"
+      }
+    },
+  
+    // ================= 5. 符民 =================
+    {
+      id: "runefolk",
+      title: "符民 (ルーンフォーク)",
+      source: "基礎規則書I",
+      impurity: 0,
+      intro: [
+        "並非自然誕生的種族，而是約 2000 年前興盛的魔動機文明所製造的人造人。基本上擁有與人類相同的外貌與肉體構造，飲食與睡眠也和人類無異。男性型多為高大體格，女性型多為嬌小體型；為了與人類區別，頸部必定覆蓋著硬質素材，此外耳朵、臉部局部或手腳等處也會有硬質素材部位（由玩家自行決定）。",
+        "筋力與靈巧度優異，能成為優秀的戰士或射手。由於聽不見神明的聲音、也看不見妖精，無法習得部分魔法使系技能；但也正因這份出身，常見修習承襲魔動機文明技術與知識的魔動機術者。",
+        "由名為「生成器（ジェネレーター）」的機械誕生，直到死亡為止外貌都不會改變（一般以成年姿態誕生）。壽命即為可運作期間，約 50 年內相當穩定，超過之後便可能突然停止機能（死亡）。多數符民在擁有生成器的聚落接受教育後踏入社會。",
+        "初期習得語言為「魔動機文明語」與「交易共通語」的會話與讀文；選擇不可的技能為「神官（プリースト）」、「妖精魔法師（フェアリーテイマー）」。"
+      ],
+      traits: [
+        {
+          name: "［暗視］",
+          desc: "在黑暗中也能像白天一樣視物。"
+        },
+        {
+          name: "［HP變換］",
+          desc: "消耗任意數值的 HP，使自身的 MP 回復等量數值。必須以主動作進行，且在遊戲內時間1天只能使用 1 次。",
+          upgrade: "【冒險者等級 6 級以上】可用輔助動作或戰鬥準備發動［HP變換］。\n【冒險者等級 11 級以上】［HP變換］的使用次數變為1天2次。"
+        }
+      ],
+      originTables: [
+        {
+          tableId: "rulebook_1",
+          tableName: "符民出生表（1）（規則書I）",
+          source: "基礎規則書I",
+          rows: [
+            { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 8, body: 10, mind: 8 }, initialExp: 2500 },
+            { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 12, body: 8, mind: 6 }, initialExp: 2500 },
+            { dice: "7", name: "戰士", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 9, body: 12, mind: 5 }, initialExp: 2000 },
+            { dice: "8~9", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 12, body: 8, mind: 6 }, initialExp: 2000 },
+            { dice: "10~12", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 9, body: 8, mind: 9 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "rulebook_2",
+          tableName: "符民出生表（2）（規則書II）",
+          source: "基礎規則書II",
+          rows: [
+            { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 6, mind: 8 }, initialExp: 2500 },
+            { dice: "5~6", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 10, body: 8, mind: 8 }, initialExp: 2500 },
+            { dice: "7", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 11, body: 9, mind: 6 }, initialExp: 2500 },
+            { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 9, mind: 9 }, initialExp: 2500 },
+            { dice: "10~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 9, mind: 10 }, initialExp: 2000 }
+          ]
+        },
+        {
+          tableId: "supplement_ma",
+          tableName: "追加出生表（MA 擴充書）",
+          source: "メイガスアーツ (MA)",
+          rows: [
+            { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 9, body: 9, mind: 8 }, initialExp: 2000 },
+            { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 10, body: 11, mind: 5 }, initialExp: 2500 },
+            { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 10, body: 9, mind: 7 }, initialExp: 2500 }
+          ]
+        }
+      ],
+      baseStatsFormula: {
+        technique: "依出生表決定",
+        body: "依出生表決定",
+        mind: "依出生表決定",
+        A: "2d",
+        B: "1d",
+        C: "2d",
+        D: "2d",
+        E: "2d",
+        F: "1d",
+        note: "決定「技・體・心」後，B 與 F 為 1d，其餘 A、C、D、E 皆為 2d。"
+      }
+    },
+    // ================= 6. 夢魘 =================
+  {
+    id: "nightmare",
+    title: "夢魘 (ナイトメア)",
+    source: "基礎規則書I",
+    impurity: 1,
+    intro: [
+      "從人類、精靈、矮人、龍人之中誕生的突變種。與生俱來在靈魂中帶有 1 點「穢度」，受其影響頭部生有 1～2 根小角、身上有痣，且膚色極端蒼白；除此之外的外貌與體格，無論出身種族為何都與人類十分相似。",
+      "由於帶有「穢度」，在社會上往往被視為忌諱之子而遭到迴避，但作為冒險者十分優秀，特別具備魔法戰士的高適性，因此在冒險者業界受到毫無歧視的歡迎。",
+      "15歲視為成年，最大壽命不明，且沒有因衰老而死的紀錄（許多人在成年前便成為冒險者，並幾乎持續冒險直到死亡）。初期習得語言與出身種族相同，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［異貌］",
+        desc: "以輔助動作瞬間變身為夢魘獨特的姿態，角會變大且肌膚轉為藍色。在此狀態下，行使魔法時不需要發聲與描繪魔法文字的動作，也不會受到鎧甲的懲罰修正。變回原貌需使用主動作。",
+        upgrade: "【冒險者等級 6 級以上】使用［異貌］時，自身進行的武器攻擊或直接對目標造成傷害的魔法行使，所產生的傷害全部 +1。\n【冒險者等級 11 級以上】使用［異貌］時，自身進行的命中力判定與魔法行使判定獲得 +1 加值修正。"
+      },
+      {
+        name: "［弱點］",
+        desc: "當 HP 受到銀製武器以及特定屬性（依出身種族決定：人類為土屬性、精靈為水・冰屬性、矮人為炎屬性、龍人為風屬性）的傷害時，傷害結果 +2 點。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_1",
+        tableName: "夢魘出生表（1）（規則書I）",
+        source: "基礎規則書I",
+        rows: [
+          { dice: "2~4", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 5, body: 13, mind: 12 }, initialExp: 2000 },
+          { dice: "5~6", name: "戰士", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 7, body: 15, mind: 8 }, initialExp: 2000 },
+          { dice: "7", name: "輕戰士", initialSkills: "劍士1 & 斥候1", baseStats: { technique: 11, body: 13, mind: 6 }, initialExp: 2000 },
+          { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 14, mind: 10 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 9, body: 9, mind: 12 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "rulebook_2",
+        tableName: "夢魘出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 13, mind: 9 }, initialExp: 2500 },
+          { dice: "5~6", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 9, body: 14, mind: 7 }, initialExp: 2500 },
+          { dice: "7", name: "射手", initialSkills: "射手1", baseStats: { technique: 10, body: 10, mind: 10 }, initialExp: 2500 },
+          { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 12, mind: 13 }, initialExp: 2000 },
+          { dice: "10~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 6, body: 11, mind: 13 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 7, body: 12, mind: 11 }, initialExp: 2000 },
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 8, body: 10, mind: 12 }, initialExp: 2000 },
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 10, body: 13, mind: 7 }, initialExp: 2500 },
+          { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 11, body: 9, mind: 10 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "2d",
+      C: "1d",
+      D: "1d",
+      E: "2d",
+      F: "2d",
+      note: "決定「技・體・心」後，C 與 D 為 1d，其餘 A、B、E、F 皆為 2d。"
+    }
+  },
+
+  // ================= 7. 獸化人 =================
+  {
+    id: "lycanth",
+    title: "獸化人 (リカント)",
+    source: "基礎規則書I",
+    impurity: 0,
+    intro: [
+      "阿爾弗雷姆大陸土生土長的人型種族，擁有覆蓋豐厚體毛的尾巴與獸耳，具備將頭部變化為肉食獸姿態的能力，主要擅長野外生活與活動。男性體格比人類略為高大，女性則與人類相近；體型纖細卻充滿肌肉、敏捷性優異，智性高且擅長識破陷阱，能成為優秀的戰士、密偵或獵人。",
+      "化為獸姿時雖能強化筋力，但相對地只能發出如低吼般的獨特發聲，導致無法使用多數魔法。過去曾因外貌與特性被誤認為狼人等變形怪而遭受迫害，至今仍抱持強烈敵對心。",
+      "15歲視為成年，壽命約150年。初期習得語言為「獸化人語（リカント語）」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視（獸變貌）］",
+        desc: "在黑暗中也能像白天一樣視物。但僅限處於［獸變貌］的獸姿狀態時才能獲得此效果。"
+      },
+      {
+        name: "［獸變貌］",
+        desc: "頭部變化為野獸姿態，全身肌肉獲得增強（變為獸姿或變回原貌皆需使用主動作）。處於獸姿時，筋力加值上升 2 點；同時除了「獸化人語」以外無法說出其他語言，且無法行使神聖魔法以外的魔法。",
+        upgrade: "【冒險者等級 6 級以上】1天僅限1次，可用輔助動作或戰鬥準備發動［獸變貌］。變回人類姿態仍需使用主動作。\n【冒險者等級 11 級以上】［獸變貌］時，敏捷度加值 +1（敏捷度數值本身不變）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_1",
+        tableName: "獸化人出生表（1）（規則書I）",
+        source: "基礎規則書I",
+        rows: [
+          { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 13, body: 5, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 9, mind: 6 }, initialExp: 2000 },
+          { dice: "7", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 7, mind: 7 }, initialExp: 2000 },
+          { dice: "8~9", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
+          { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 9, body: 8, mind: 8 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "rulebook_2",
+        tableName: "獸化人出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 9, mind: 8 }, initialExp: 2500 },
+          { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 11, body: 8, mind: 6 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 10, body: 8, mind: 7 }, initialExp: 2500 },
+          { dice: "8~9", name: "學者", initialSkills: "賢者1", baseStats: { technique: 10, body: 7, mind: 8 }, initialExp: 2500 },
+          { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 7, mind: 9 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 9, body: 7, mind: 9 }, initialExp: 2000 },
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 11, body: 8, mind: 6 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "1d+3",
+      C: "2d",
+      D: "2d",
+      E: "1d+6",
+      F: "1d",
+      note: "決定「技・體・心」後，A 與 F 為 1d，B 為 1d+3，C 與 D 為 2d，E 為 1d+6。"
+    }
+  },
+
+  // ================= 8. 龍人 =================
+  {
+    id: "dragon-kin",
+    title: "龍人 (リルドラケン)",
+    source: "基礎規則書I",
+    impurity: 0,
+    intro: [
+      "直立行走的小型龍族。雖有著看似凶惡的外表，但因受到第一之劍盧米埃爾的加護而被歸類為人族。與外表相反，性格熱愛交流且善於社交，成為交易商人者也為數眾多；雖有時會建立自己的國家，但更常見與人類國家共存。",
+      "從蛋中孵化，歷經 3 次蛻皮（約 30 歲）視為成年，壽命約 300 年。初期習得語言為「龍語（ドラゴン語）」的會話與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［鱗之皮膚］",
+        desc: "防護點 +1 點。"
+      },
+      {
+        name: "［尾巴即武器］",
+        desc: "可將〈尻尾〉作為武器使用。"
+      },
+      {
+        name: "［劍之加護／風之翼］",
+        desc: "使用背部的翅膀，1天合計可飛行 1 分鐘（6 輪），可每次飛行 10 秒（1 輪）分 6 次使用，亦可連續飛行 1 分鐘。飛行期間，近戰攻擊的命中力判定與迴避力判定獲得 +1 加值修正。飛行時的移動力與地面相同，但無法進行「全力移動」，且可抱著其他角色或行李搬運（可搬運重量約 200kg 左右）。",
+        upgrade: "【冒險者等級 6 級以上】使用［劍之加護／風之翼］時可進行「全力移動」。\n【冒險者等級 11 級以上】［劍之加護／風之翼］的使用時間變為1天合計2分鐘（12輪）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_1",
+        tableName: "龍人出生表（1）（規則書I）",
+        source: "基礎規則書I",
+        rows: [
+          { dice: "2~3", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 6, body: 12, mind: 7 }, initialExp: 2500 },
+          { dice: "4~5", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 6, body: 13, mind: 6 }, initialExp: 2000 },
+          { dice: "6~8", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 5, body: 14, mind: 6 }, initialExp: 2000 },
+          { dice: "9~10", name: "商人", initialSkills: "賢者1", baseStats: { technique: 5, body: 11, mind: 9 }, initialExp: 2500 },
+          { dice: "11~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 4, body: 13, mind: 8 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "rulebook_2",
+        tableName: "龍人出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 7, body: 12, mind: 6 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 6, body: 11, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 5, body: 12, mind: 8 }, initialExp: 2500 },
+          { dice: "8~9", name: "魔法使", initialSkills: "真語魔法師1 or 操靈魔法師1", baseStats: { technique: 4, body: 12, mind: 9 }, initialExp: 2000 },
+          { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 3, body: 12, mind: 10 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 5, body: 12, mind: 8 }, initialExp: 2000 },
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 4, body: 12, mind: 9 }, initialExp: 2000 },
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 6, body: 13, mind: 6 }, initialExp: 2500 },
+          { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 5, body: 13, mind: 7 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "2d",
+      C: "2d",
+      D: "2d+6",
+      E: "1d",
+      F: "2d",
+      note: "決定「技・體・心」後，A 與 E 為 1d，D 為 2d+6，其餘 B、C、F 皆為 2d。"
+    }
+  },
+
+  // ================= 9. 草原妖精 =================
+  {
+    id: "grassrunner",
+    title: "草原妖精 (グラスランナー)",
+    source: "基礎規則書II",
+    impurity: 0,
+    intro: [
+      "在草原上旅行的小型人族，性格開朗樂天、熱愛流浪。不知為何擁有不易對瑪那（魔法之源）產生反應的體質，因此對魔法沒什麼興趣。究竟來自何處、誕生於何地完全是個謎，由於他們不留紀錄，真相至今仍在迷霧之中；極少數情況下曾有人目擊他們在地下迷宮或「奈落魔域」中與魔神待在一起，甚至流傳著他們來自異世界的說法。",
+      "即使成年體格仍讓人誤以為是人類孩童，15歲迎來肉體成熟，壽命據說約 200 年（但多數情況下好奇心會殺死草原妖精）。初期習得語言為「草原妖精語（グラスランナー語）」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［瑪那不干涉］",
+        desc: "不具備 MP（表記為「無」），即使習得魔法使系技能，MP 最大值也不會上升（但可以使用〈魔晶石〉）。另一方面，只要精神抵抗力判定成功，任何效果一律視為「抵抗：消滅」處理。",
+        upgrade: "【冒險者等級 6 級以上】1天1次，可用主動作嘗試破魔（魔法破り）。以「射程：接觸」「對象：魔法1個」「基準值：冒險者等級 + 精神力加值」進行行為判定，依魔法解除規則與魔法行使判定達成值比拚（自動成功或達成值較高即解除魔法）。\n【冒險者等級 11 級以上】較難被魔法知覺察覺。與「知覺：魔法」的角色戰鬥時，命中力判定與迴避力判定獲得 +1 加值修正（對其進行的隱密判定等亦同）。"
+      },
+      {
+        name: "［與蟲或植物的心意相通］",
+        desc: "能隱約理解昆蟲與植物所感受到的事物。並非能夠對話，而是察覺到牠們正感受到危險，或感受其沙沙低語的程度。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_2",
+        tableName: "草原妖精出生表（1）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "盜賊", initialSkills: "斥候1", baseStats: { technique: 13, body: 0, mind: 12 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 14, body: 1, mind: 10 }, initialExp: 2500 },
+          { dice: "7", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 12, body: 1, mind: 12 }, initialExp: 2500 },
+          { dice: "8~9", name: "射手", initialSkills: "射手1", baseStats: { technique: 14, body: 0, mind: 11 }, initialExp: 2500 },
+          { dice: "10~12", name: "趣味人", initialSkills: "賢者1 or 吟遊詩人1", baseStats: { technique: 12, body: 0, mind: 13 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "rulebook_2_sub",
+        tableName: "草原妖精出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 11, body: 1, mind: 13 }, initialExp: 2500 },
+          { dice: "5~6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 14, body: 2, mind: 9 }, initialExp: 2000 },
+          { dice: "7", name: "旅人", initialSkills: "無", baseStats: { technique: 11, body: 2, mind: 12 }, initialExp: 3000 },
+          { dice: "8~9", name: "密偵", initialSkills: "劍士1 & 斥候1", baseStats: { technique: 15, body: 0, mind: 10 }, initialExp: 2000 },
+          { dice: "10~12", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 12, body: 0, mind: 13 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 13, body: 1, mind: 11 }, initialExp: 2500 },
+          { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 13, body: 0, mind: 12 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "2d",
+      C: "1d",
+      D: "2d+6",
+      E: "1d",
+      F: "2d+6",
+      note: "決定「技・體・心」後，C 與 E 為 1d，D 與 F 為 2d+6，A 與 B 為 2d。"
+    }
+  },
+
+  // ================= 10. 樹精靈 =================
+  {
+    id: "dryad-kin",
+    title: "樹精靈 (メリア)",
+    source: "基礎規則書II",
+    impurity: 0,
+    intro: [
+      "在整個拉克希雅世界中也十分罕見、由植物演化為人族的種族。外表與人類極為相似，但特徵是頭部、肩膀、手腕等顯眼部位會綻放 1～數朵花，並隨情緒變化而盛開或凋萎。雖有男女之別且外形近似人類，但內部是接近植物的單純構造，因此具備優異的生命力與耐久力，且具有不需要睡眠、以種子形式繁衍後代等相當特殊的生態。",
+      "雖然能力上沒有差異，但存在「短命種」與「長命種」：短命種將種子埋入土中約半年便化為幼兒姿態，再約半年即成年，壽命約 10 年；長命種則約 1 年化為幼兒、20 歲成年，壽命約 300 年。初期習得語言為「妖精語」的會話與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［繁茂的生命］",
+        desc: "即使不睡眠也不會對行動造成任何阻礙，終生不眠也能持續活動。每當一天開始（早上 6 點）時，HP 自動回復最大值的 2 成（無條件進位），MP 則回復至最大值。雖可依自身意願入睡，但無法透過睡眠獲得 HP、MP 回復效果。",
+        upgrade: "【冒險者等級 6 級以上】處於自然環境且陽光照射得到的情況下，生命抵抗力判定、生死判定獲得 +4 加值修正。\n【冒險者等級 11 級以上】除了早上6點的回復外，傍晚18點時也能同樣回復 HP 與 MP。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_2",
+        tableName: "樹精靈出生表（1）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 9, body: 8, mind: 12 }, initialExp: 2500 },
+          { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 8, body: 8, mind: 13 }, initialExp: 2000 },
+          { dice: "7", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 8, body: 7, mind: 14 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 8, body: 6, mind: 15 }, initialExp: 2000 },
+          { dice: "10~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 6, mind: 16 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "rulebook_2_sub",
+        tableName: "樹精靈出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 10, body: 7, mind: 12 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 10, body: 8, mind: 11 }, initialExp: 2500 },
+          { dice: "7", name: "魔導師", initialSkills: "真語魔法師1 & 操靈魔法師1", baseStats: { technique: 8, body: 5, mind: 16 }, initialExp: 1000 },
+          { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 7, body: 7, mind: 15 }, initialExp: 2500 },
+          { dice: "10~12", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 9, body: 9, mind: 11 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 7, body: 7, mind: 15 }, initialExp: 2000 },
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 6, body: 7, mind: 16 }, initialExp: 2000 },
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 8, body: 9, mind: 12 }, initialExp: 2500 },
+          { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 9, body: 7, mind: 13 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "1d",
+      C: "1d",
+      D: "2d+6",
+      E: "1d",
+      F: "1d",
+      note: "決定「技・體・心」後，D 為 2d+6，其餘 A、B、C、E、F 皆為 1d。"
+    }
+  },
+
+  // ================= 11. 半魔人 =================
+  {
+    id: "demon-hybrid",
+    title: "半魔人 (ティエンス)",
+    source: "基礎規則書II",
+    impurity: 0,
+    intro: [
+      "主要分布於阿爾弗雷姆大陸北部的種族，據說是魔法文明時代透過魔法將人類與魔物合成所創造，以警備「奈落之壁」為使命。特徵為優異體格與強韌肉體，擁有金屬色澤的頭髮與寶石般的雙瞳，且體內瑪那結晶化而成的寶玉會顯現在額頭、胸口或手背等處（位置與數量因個體而異）。",
+      "15歲成年，壽命約 50 年，但可依自身意志進入假死狀態，假死期間不會衰老；欲從假死中甦醒，需將合計 20 點的 MP 注入該寶玉中。初期習得語言為「魔神語」的會話與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［相通的意識］",
+        desc: "在 1 分鐘（6 輪）期間內，可與 10m 以內（基本戰鬥中為鄰接區域）視線所及或彼此熟識的任意 1 名角色進行思念溝通。無需習得共通語言，但溝通仍需花費與一般對話相同的時間；無法同時對複數對象使用，指定或切換對象需以輔助動作或戰鬥準備進行。若對動物、幻獸類騎獸使用，除上述效果外還可鼓舞騎獸，使其（若為多部位則為全部位）命中力判定與迴避力判定獲得 +1 加值修正。",
+        upgrade: "【冒險者等級 6 級以上】［相通的意識］可共享思念的距離變為「30m 以內（基本戰鬥中為全區域）」。\n【冒險者等級 11 級以上】鼓舞騎獸時給予的命中力判定、迴避力判定加值修正再 +1（合計 +2）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_2",
+        tableName: "半魔人出生表（1）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 10, body: 11, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 9, body: 13, mind: 6 }, initialExp: 2000 },
+          { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 8, body: 12, mind: 8 }, initialExp: 2000 },
+          { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 7, body: 12, mind: 9 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔法使", initialSkills: "真語魔法師1", baseStats: { technique: 6, body: 12, mind: 10 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "rulebook_2_sub",
+        tableName: "半魔人出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 11, body: 12, mind: 5 }, initialExp: 2500 },
+          { dice: "5~6", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 10, body: 10, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "魔法戰士", initialSkills: "戰士1 & 真語魔法師1", baseStats: { technique: 9, body: 11, mind: 8 }, initialExp: 1000 },
+          { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 7, body: 11, mind: 10 }, initialExp: 2000 },
+          { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 8, body: 11, mind: 9 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 7, body: 12, mind: 9 }, initialExp: 2000 },
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 8, body: 10, mind: 10 }, initialExp: 2000 },
+          { dice: "-", name: "鍊金術師", initialSkills: "鍊金術師1 (アルケミスト)", baseStats: { technique: 9, body: 11, mind: 8 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "2d",
+      C: "1d",
+      D: "1d+3",
+      E: "2d",
+      F: "2d+3",
+      note: "決定「技・體・心」後，C 為 1d，D 為 1d+3，F 為 2d+3，其餘 A、B、E 皆為 2d。"
+    }
+  },
+
+  // ================= 12. 矮精靈 =================
+  {
+    id: "leprechaun",
+    title: "矮精靈 (レプラカーン)",
+    source: "基礎規則書II",
+    impurity: 0,
+    intro: [
+      "身高約 130cm 的嬌小種族，棲息於阿爾弗雷姆大陸各地，主要分布於都市區域。據說在魔動機文明時代曾為其發展作出貢獻，在道具使用與魔動機術上展現優異才能。",
+      "特徵為長有體毛的大耳朵，男性多蓄著濃密鬍鬚。常以獨居或家族為單位靜靜棲息在地下或魔動機文明遺跡等地，平時極少現身；因為他們擁有隱身能力，並運用這份力量盡量不讓人類看見自己地生活著，不過一旦遇到中意的對象便會現身並與之同行。多數雖隱居避世，但也有人在暗中助人或惡作劇。",
+      "15歲成年，壽命據信約 200 年。初期習得語言為「交易共通語」與「魔動機文明語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視］",
+        desc: "在黑暗中也能像白天一樣視物。"
+      },
+      {
+        name: "［無形之手］",
+        desc: "在裝飾品的裝備欄位中，視為擁有 2 個「部位：其他」。",
+        upgrade: "【冒險者等級 6 級以上】裝飾品的「裝備部位：其他」再多1個（合計視為擁有3個）。\n【冒險者等級 11 級以上】每10秒（1輪）僅限1次，可用輔助動作進行裝飾品的交換／裝備／收納。"
+      },
+      {
+        name: "［無影工匠］",
+        desc: "消耗 5 點 MP 並以主動作默念即可隱藏身形。效果比照【隱形術（コンシール・セルフ）】魔法處理（持續時間等亦相同），但沒有裝備等方面的限制。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "rulebook_2",
+        tableName: "矮精靈出生表（1）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 13, body: 5, mind: 5 }, initialExp: 2500 },
+          { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 12, body: 6, mind: 5 }, initialExp: 2500 },
+          { dice: "7", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 14, body: 4, mind: 5 }, initialExp: 2500 },
+          { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 11, body: 4, mind: 8 }, initialExp: 2000 },
+          { dice: "10~12", name: "鍊金術師", initialSkills: "鍊金術師1", baseStats: { technique: 11, body: 5, mind: 7 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "rulebook_2_sub",
+        tableName: "矮精靈出生表（2）（規則書II）",
+        source: "基礎規則書II",
+        rows: [
+          { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 12, body: 5, mind: 6 }, initialExp: 2500 },
+          { dice: "5~6", name: "趣味人", initialSkills: "賢者1 & 吟遊詩人1", baseStats: { technique: 13, body: 4, mind: 6 }, initialExp: 2000 },
+          { dice: "7", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 12, body: 4, mind: 7 }, initialExp: 2000 },
+          { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 5, mind: 8 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔導師", initialSkills: "真語魔法師1 or 操靈魔法師1", baseStats: { technique: 11, body: 3, mind: 9 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_ma",
+        tableName: "追加出生表（MA 擴充書）",
+        source: "メイガスアーツ (MA)",
+        rows: [
+          { dice: "-", name: "魔神使", initialSkills: "魔神使1 (デーモンルーラー)", baseStats: { technique: 12, body: 4, mind: 7 }, initialExp: 2000 },
+          { dice: "-", name: "森羅導師", initialSkills: "森羅導師1 (ドルイド)", baseStats: { technique: 11, body: 4, mind: 8 }, initialExp: 2000 },
+          { dice: "-", name: "騎手", initialSkills: "騎手1 (ライダー)", baseStats: { technique: 13, body: 6, mind: 4 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "1d",
+      C: "2d",
+      D: "2d",
+      E: "2d",
+      F: "2d",
+      note: "決定「技・體・心」後，B 為 1d，其餘 A、C、D、E、F 皆為 2d。"
+    }
+  },
+  // ================= 14. 守護者 =================
+  {
+    id: "spriggan",
+    title: "守護者 (スプリガン)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "存在於阿爾弗雷姆大陸、偶爾能在古代魔法文明時代遺跡中見到的古老種族，如今數量稀少、幾乎難得一見。有一說法認為他們原本是巨人族，透過魔法力量抽除了「穢度」才成為守護者，但真相不明。幼年時期有著滿臉皺紋的醜陋外貌，但過了出生後 10 年便與一般人類孩童幾乎無異；然而自此之後即便年歲增長也不會再長高，永遠維持在約 10 歲孩童般的體格不再成長，因此對人類而言顯得相當不自然。",
+      "在古代魔法文明時代作為秘寶的守護者而備受重用，至今仍有人繼承當時的命令守護著遺跡（甚至已不記得自己在守護什麼）。最大的特徵是變身為巨人的能力：平時身材嬌小靈活，一旦進入戰鬥便能巨人化（身高約 3m）發揮優異的強韌度，且防具也能隨之變化。此外，他們有感嘆自己孩子外貌醜陋而與人類嬰兒調包的惡習，偶爾會發生被當作人類扶養長大的孩子其實是守護者的事件（不過因數量稀少且極少生育，外界並不怎麼知曉）。",
+      "對斥候、戰士等技能具備適性，屬於前衛取向的種族。壽命約 350 年，「穢度」為 0 點。初期習得語言為「交易共通語」、「魔法文明語」、「巨人語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視］",
+        desc: "在黑暗中也能像白天一樣視物。"
+      },
+      {
+        name: "［巨人化］",
+        desc: "以主動作巨人化並進入巨人形態。進入巨人形態後，敏捷度「-6」，筋力與生命力「+12」（最大 HP 連同現在值一併上升）。此外，「裝備中的鎧甲」會自動替換為巨人形態預先準備好的防具（需事先準備）；「手持的武器、盾牌、其他道具」在巨人形態下仍可繼續攜帶，也可與鎧甲一樣替換為預先準備好的裝備（無需花費換裝動作，平時手持的物品也不會遺失）。\n巨人化需消耗主動作，且一旦進入巨人形態便無法依自身意志變回原貌，需經過 10 分鐘（60 輪）才會自動恢復原狀（裝備亦恢復為巨人化前的狀態，HP 最大值連同現在值一併減少）。巨人化 1 天最多只能進行 2 次。",
+        upgrade: "【冒險者等級 6 級以上】1 天可巨人化的次數增加為最多 3 次。此外，巨人化期間即使未滿 10 分鐘，也能依自身意志變回原貌（變回原貌的動作為主動作）。\n【冒險者等級 11 級以上】變身為巨人形態與變回原貌，皆可用輔助動作或戰鬥準備進行。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "守護者出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 11, body: 9, mind: 8 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 9, mind: 7 }, initialExp: 2500 },
+          { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 12, mind: 6 }, initialExp: 2000 },
+          { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 12, mind: 5 }, initialExp: 2000 },
+          { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 11, body: 11, mind: 6 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "守護者出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 13, body: 9, mind: 6 }, initialExp: 2500 },
+          { dice: "5~6", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 9, body: 11, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "戰舞士", initialSkills: "戰舞士1 (バトルダンサー)", baseStats: { technique: 12, body: 10, mind: 6 }, initialExp: 2000 },
+          { dice: "8~9", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 11, body: 10, mind: 7 }, initialExp: 2500 },
+          { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 9, mind: 9 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "2d",
+      C: "1d",
+      D: "1d",
+      E: "2d",
+      F: "1d",
+      note: "決定「技・體・心」後，B 與 E 為 2d，其餘 A、C、D、F 皆為 1d。"
+    }
+  },
+
+  // ================= 15. 深淵之子 =================
+  {
+    id: "abyss-born",
+    title: "深淵之子 (アビスボーン)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "在「奈落魔域」中懷孕並生產而極罕見誕生的變異種，目前僅確認過由人類所生的案例。體格高大結實，身體局部的皮膚或眼睛呈現暗紫色，給人彷彿與魔神身體一部分替換般的印象（數據上無特殊修正）；變異部位以外幾乎與人類無異，可透過服裝或裝飾品隱藏自己身為深淵之子的身分。",
+      "一般認為是魔神肉體與人類胎兒融合而成，但實態不明。在阿爾弗雷姆大陸上因魔神遭到忌諱，使其與夢魘並列為容易受到歧視對待的種族；因此常見在誕生的「奈落魔域」中被扶養至一定程度自立，或是被遺棄在「奈落魔域」中設法存活並逃脫的案例（當然也有被雙親帶往外界、在愛中扶養長大的例子）。",
+      "同時具備戰士與魔法使的適性，適合擔任魔法戰士。壽命約 100 年，「穢度」為 0 點。初期習得語言為「交易共通語」與「地方語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［奈落的落胤］",
+        desc: "創角時須從「深淵軀幹（アビストランク）／深淵之臂（アビスアーム）／深淵之眼（アビスアイ）」中擇一作為種族特徵，同時必須選擇與該能力綁定的「深淵詛咒（アビスカース）」（創角時隨機擲 3 次決定並從中採用 1 項）。\n深淵詛咒表中指定的「承受效果時機」：「攜行時」視為「常時」，「裝備時」視為「發揮能力效果時」。創角獲得的深淵詛咒無法變更，但日後可消耗 3 個〈深淵碎片（アビスシャード）〉擲 1 次「深淵詛咒表」，選擇變更為指定內容或維持原狀（無論選哪邊，消耗的〈深淵碎片〉皆會消失）。此外，本種族特徵帶來的「深淵詛咒」在「奈落魔域」內完全不會發揮效果。"
+      },
+      {
+        name: "［奈落的落胤／深淵軀幹 (アビストランク)］",
+        desc: "選擇此特徵時，胸部與腹部等軀幹部位會覆蓋著光滑的暗紫色皮膚（穿著衣服時看不出來，但若露出上半身，會給不知情的人如魔神般駭人的印象）。常時防護點 +1 點。",
+        upgrade: "【冒險者等級 6 級以上】防護點再 +1（合計 +2）。\n【冒險者等級 11 級以上】防護點再 +1（合計 +3）。"
+      },
+      {
+        name: "［奈落的落胤／深淵之臂 (アビスアーム)］",
+        desc: "選擇此特徵時，任意單側手臂從肩膀至指尖會覆蓋著光滑的暗紫色皮膚（可用長袖衣物與手套遮掩，但若露出手臂會給不知情的人如魔神般駭人的印象）。使用近戰武器造成傷害時，追加傷害 +2 點（用法為「1H拳」或「2H」的武器效果相同；遠程武器或用法為「1H#」「2H#」且視為未使用手臂的武器則無效）。持有《雙手利》等技能時，僅限使用覆蓋暗紫色皮膚的那側手臂進行攻擊時適用此效果。",
+        upgrade: "【冒險者等級 6 級以上】近戰攻擊的追加傷害再 +1 點（合計 +3 點）。\n【冒險者等級 11 級以上】近戰攻擊的追加傷害再 +1 點（合計 +4 點）。"
+      },
+      {
+        name: "［奈落的落胤／深淵之眼 (アビスアイ)］",
+        desc: "選擇此特徵時，任意單側眼睛的眼白部分染成暗紫色。染色的眼睛 1 天合計最多只能睜開 1 分鐘（6 輪）；其餘時間必須閉著該眼，但不會被視為「單眼失明的不利狀況」（不會受到單眼失明的懲罰修正）。雖可用眼罩或太陽眼鏡遮掩，但若讓人直接看見染色的裸眼會給予如魔神般駭人的印象。\n睜開暗紫色眼睛期間，所有命中力判定獲得 +1 加值修正（睜眼狀態以 10 秒／1 輪為單位管理）。",
+        upgrade: "【冒險者等級 6 級以上】對命中力判定的加值修正再 +1（合計 +2）。\n【冒險者等級 11 級以上】睜開暗紫色眼睛的時間不再有限制（可常時睜開）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "深淵之子出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 8, body: 10, mind: 9 }, initialExp: 2500 },
+          { dice: "5~6", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 11, body: 7, mind: 9 }, initialExp: 2500 },
+          { dice: "7", name: "傭兵", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 8, body: 11, mind: 8 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔法使", initialSkills: "真語魔法師1 or 操靈魔法師1", baseStats: { technique: 6, body: 8, mind: 13 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 9, body: 9, mind: 9 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "深淵之子出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 6, body: 10, mind: 11 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 11, body: 6, mind: 10 }, initialExp: 2500 },
+          { dice: "7", name: "戰舞士", initialSkills: "戰舞士1 (バトルダンサー)", baseStats: { technique: 10, body: 8, mind: 9 }, initialExp: 2000 },
+          { dice: "8~9", name: "森羅導師", initialSkills: "森羅導師1", baseStats: { technique: 7, body: 8, mind: 12 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 8, body: 6, mind: 13 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "1d",
+      C: "1d+6",
+      D: "2d",
+      E: "2d",
+      F: "1d",
+      note: "決定「技・體・心」後，B 與 F 為 1d，C 為 1d+6，其餘 A、D、E 皆為 2d。"
+    }
+  },
+
+  // ================= 16. 慧人 =================
+  {
+    id: "highman",
+    title: "慧人 (ハイマン)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "在古代魔法文明時代，為了以魔術方式讓人類進化而誕生出的種族。原本被認為在魔動機文明時代已經滅絕，但以〈大破局〉為契機，保存於地下遺跡休眠狀態中的慧人們陸續甦醒，世代延續至今。正因這段經緯，慧人的存在極為稀少，且其卓越頭腦與高魔力令人矚目，對魔術師公會與冒險者而言是極為能幹的存在。",
+      "肌膚與毛髮如雪般純白，雙瞳呈淡紅或藍色，身體某處與生俱來印有小型魔法陣，行使魔法時會為收束瑪那而發出微光。特徵為傲人的智力與高魔力，偶爾會以既視感的形式閃現前世記憶並化為深奧知識派上用場；對所有魔法使系技能皆具適性，相對地極不擅長肉搏戰。",
+      "15歲視為成年，壽命僅約 30 年（在衰老之前，某天心臟便會突然停止而迎向死亡），「穢度」為 0 點。初期習得語言為「交易共通語」與「魔法文明語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［魔法之子］",
+        desc: "所有魔力 +1 點。此外，當魔法行使判定擲出自動成功（6 ゾロ）時，該次行使魔法的「消耗 MP」變為「0」（包含各種擴大的消耗 MP 亦全部變為 0，魔法仍照常發揮效果）；若原本打算以〈魔晶石〉或使魔等代為消耗 MP，該次也不會被消耗。",
+        upgrade: "【冒險者等級 6 級以上】魔法行使判定擲出自動失敗（1 ゾロ）時，消耗 MP 同樣變為「0」。\n【冒險者等級 11 級以上】所有魔力再 +1 點（合計 +2 點）。"
+      },
+      {
+        name: "［既視感 (デジャヴ)］",
+        desc: "1 天僅限 1 次，在嘗試進行「觀察判定組合」或「知識判定組合」的判定時，只要事前宣言，該次判定即可獲得 +2 加值修正。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "慧人出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 7, body: 6, mind: 14 }, initialExp: 2000 },
+          { dice: "5~6", name: "學者", initialSkills: "賢者1", baseStats: { technique: 7, body: 5, mind: 15 }, initialExp: 2500 },
+          { dice: "7", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 6, body: 7, mind: 14 }, initialExp: 2000 },
+          { dice: "8~9", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 7, mind: 13 }, initialExp: 2000 },
+          { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 8, mind: 13 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "慧人出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "軍師", initialSkills: "軍師1 (ウォーリーダー)", baseStats: { technique: 9, body: 7, mind: 11 }, initialExp: 2500 },
+          { dice: "5~6", name: "天地使", initialSkills: "天地使1 (ジオマンサー)", baseStats: { technique: 8, body: 7, mind: 12 }, initialExp: 2500 },
+          { dice: "7", name: "森羅導師", initialSkills: "森羅導師1", baseStats: { technique: 6, body: 6, mind: 15 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 8, body: 6, mind: 13 }, initialExp: 2000 },
+          { dice: "10~12", name: "吟遊詩人", initialSkills: "賢者1 & 吟遊詩人1", baseStats: { technique: 5, body: 7, mind: 15 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "1d",
+      C: "2d",
+      D: "1d",
+      E: "1d",
+      F: "1d",
+      note: "決定「技・體・心」後，A 與 C 為 2d，其餘 B、D、E、F 皆為 1d。"
+    }
+  },
+
+  // ================= 17. 螢石人 =================
+  {
+    id: "fluorite",
+    title: "螢石人 (フロウライト)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "放眼全世界也相當罕見、擁有礦石身體的種族。外型與人類極為相似，由高透明度礦物構成的身軀能像人類一樣滑順活動，姿態在多數人族眼中顯得十分夢幻。相當於頭部的部位會散發微弱光芒，這道光的閃爍與色調會隨螢石人的心情不斷變化，使他們能展現出令人難以想像是礦石的豐富表情；平時為了避免招惹無謂麻煩或過度好奇的視線，多數人會穿著覆蓋全身的長袍或斗篷，並以兜帽或帽子遮住臉龐。",
+      "乍看之下宛如魔法生物，但他們是貨真價實的人族，也是擁有無「穢度」靈魂的存在。懷抱強烈求知欲並渴望與其他種族積極交流；雖然因礦物身軀而有許多與一般人族截然不同之處，但仍具備完整五感且能正常發聲（其運作原理至今仍未解明）。",
+      "正如「行走的魔晶石」之稱，擁有極為優異的精神力與充沛 MP，具備極高的魔法使素養；同時也有人活用礦物身軀的硬度成為重戰士，但與硬度成反比的是身體較為脆裂，有時難以承受強烈衝擊或傷害。在地底以礦石狀態度過數年至數十年後，才現身於地表並覺醒自我，自此之後據信可活到約 400 歲左右。初期習得語言為「交易共通語」與「任意 1 種語言」的會話與讀文；選擇不可的技能為「增強師（エンハンサー）」。"
+    ],
+    traits: [
+      {
+        name: "［靈魂之輝］",
+        desc: "以本人為中心照亮「2～3 區域（半徑 10m）」範圍的明亮光芒，點亮或熄滅皆可用輔助動作進行。"
+      },
+      {
+        name: "［礦石的生命］",
+        desc: "不需要飲食與呼吸，完全不會受到毒、疾病屬性的影響。同時，以此角色為對象的「藥草」、「藥水」、「藥品」分類道具完全無法發揮效果，也無法獲得「食事」的效果。行使魔法時可與其他種族一樣發聲（在水中無法發聲）。"
+      },
+      {
+        name: "［晶石的身軀］",
+        desc: "不會浮在水面上。此外，防護點常時 +2 點，MP 最大值 +15 點。",
+        upgrade: "【冒險者等級 6 級以上】防護點再 +1 點（合計 +3 點），MP 最大值再 +15 點（合計 +30 點）。\n【冒險者等級 11 級以上】防護點再 +1 點（合計 +4 點），MP 最大值再 +15 點（合計 +45 點）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "螢石人出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 7, body: 3, mind: 9 }, initialExp: 2000 },
+          { dice: "5~6", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 7, body: 0, mind: 12 }, initialExp: 2000 },
+          { dice: "7", name: "魔導師", initialSkills: "真語魔法師1 & 操靈魔法師1", baseStats: { technique: 6, body: 0, mind: 13 }, initialExp: 1000 },
+          { dice: "8~9", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 5, body: 1, mind: 13 }, initialExp: 2000 },
+          { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 7, body: 1, mind: 11 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "螢石人出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "魔法戰士", initialSkills: "戰士1 & 真語魔法師1", baseStats: { technique: 7, body: 2, mind: 10 }, initialExp: 1000 },
+          { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 3, mind: 10 }, initialExp: 2000 },
+          { dice: "7", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 1, mind: 13 }, initialExp: 2000 },
+          { dice: "8~9", name: "森羅導師", initialSkills: "森羅導師1", baseStats: { technique: 5, body: 2, mind: 12 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 6, body: 1, mind: 12 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "2d",
+      C: "2d+6",
+      D: "2d",
+      E: "1d",
+      F: "2d+6",
+      note: "決定「技・體・心」後，E 為 1d，C 與 F 為 2d+6，其餘 A、B、D 皆為 2d。"
+    }
+  },
+  // ================= 13. 血族 =================
+  {
+    id: "arv",
+    title: "血族 (アルヴ)",
+    source: "擴充規則書",
+    impurity: 1,
+    intro: [
+      "以阿爾弗雷姆大陸北部為中心、棲息於各地的稀有種族。外貌特徵為如蠟般蒼白的肌膚、黑色的眼球，以及閃耀著金色或紅色的瞳孔；身高與人類無異，但多數體型纖細，具備優異的智力而生命力較為薄弱。由於其外貌、靈魂中帶有「穢度」以及特殊的生態，常被誤認為蠻族而遭到迫害，多數血族為了避免麻煩而盡量隱居生活，極為罕見。",
+      "他們最大的特徵同時也是難點，在於必須吸取他人的「瑪那」才能維生。血族可從接觸的對象體內吸取瑪那，且每 1 週必須吸取 1 次（1 點）以上；因此難以完全遠離人煙獨居（無法從同族身上吸取），大多在能理解他們的村落或有伴侶的都市中低調生活。也因為這項種族特徵容易被誤解為蠻族，他們傾向盡可能隱藏真實身分度日。傳說他們是受星神哈露拉引導、由吸血鬼轉生而成的姿態，因此哈露拉信徒也為數眾多。",
+      "與生俱來帶有 1 點「穢度」，15 歲視為成年，壽命約 250 年左右。初期習得語言為「交易共通語」與「地方語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視］",
+        desc: "在黑暗中也能像白天一樣視物。"
+      },
+      {
+        name: "［吸精］",
+        desc: "以「射程／形狀：接觸／-」，吸取「對象：1體」的瑪那化為己用（主動作）。此效果無需進行判定並視為「抵抗：必中」，對對象的 MP 造成「使用者的精神力加值 + 使用者的『穢度』」點的確定傷害，同時使使用者的 MP 回復與該適用傷害相同的數值。此效果 1 天最多只能使用與「精神力加值」相同的次數，且僅能對持有 MP 的「分類：人族（血族以外）」「分類：蠻族」角色使用，對其他對象無效。",
+        upgrade: "【冒險者等級 6 級以上】［吸精］的「射程／形狀」變更為「1（10m）／起點指定」。\n【冒險者等級 11 級以上】對 MP 造成的確定傷害再 +2 點（變為「使用者的精神力加值 + 使用者的『穢度』+ 2」點）。"
+      },
+      {
+        name: "［無法吸取瑪那的懲罰］",
+        desc: "若血族角色在未吸取瑪那的狀態下經過 1 週，所有行為判定將受到 -4 懲罰修正，且無法透過睡眠回復 HP 與 MP；若維持該狀態再經過 1 週，便會衰弱死亡。只要能成功吸取哪怕 1 次瑪那，此狀態便會立即解除（吸取瑪那的對象無論是 PC 或 NPC 皆可）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "血族出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 5, mind: 8 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
+          { dice: "7", name: "魔法使", initialSkills: "真語魔法師1", baseStats: { technique: 9, body: 5, mind: 11 }, initialExp: 2000 },
+          { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 6, mind: 9 }, initialExp: 2000 },
+          { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 10, body: 5, mind: 10 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "血族出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 13, body: 4, mind: 8 }, initialExp: 2500 },
+          { dice: "5~6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 7, mind: 7 }, initialExp: 2000 },
+          { dice: "7", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 9, body: 4, mind: 12 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 9, body: 6, mind: 10 }, initialExp: 2000 },
+          { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 9, body: 7, mind: 9 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "1d+3",
+      C: "2d+3",
+      D: "2d",
+      E: "1d+6",
+      F: "1d",
+      note: "決定「技・體・心」後，A 與 F 為 1d，B 為 1d+3，C 為 2d+3，D 為 2d，E 為 1d+6。"
+    }
+  },
+
+  // ================= 黑暗矮人 =================
+  {
+    id: "dark-dwarf",
+    title: "黑暗矮人 (ダークドワーフ)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "在神明戰爭時代背叛人族、向蠻族之王宣誓效忠的古老矮人們的末裔。然而他們的靈魂中並沒有「穢度」，本質上依然屬於人族。外貌與普通矮人相差無幾，但或許是長年生活於地下世界的緣故，肌膚呈現近乎透明的蒼白色，毛髮也多為白、銀或淡金等淺色系；另一方面，瞳色多為鮮明的紅色或黑色，且因瞳孔較大，依眼型或表情有時甚至看不見眼白。",
+      "身材矮小且肌肉結實，男性蓄有鬍鬚，女性則與普通矮人相同，會在人類少女般的體格時停止成長。在蠻族社會中居於鍛造工匠地位的黑暗矮人，對於開發新武器與防具不遺餘力，因此也有人為了追求地下世界無法獲得的新知識與技術而來到地上。成為 PC 的黑暗矮人，是在地上與人族共同生活的過程中回想起自己身為人族之人；他們放棄返回地下世界，為了贏得人族的信賴而踏上冒險者之路。",
+      "15 歲視為成年，壽命約 200 歲左右。初期習得語言為「交易共通語」、「矮人語」與「泛用蠻族語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視］",
+        desc: "在黑暗中也能像白天一樣視物。"
+      },
+      {
+        name: "［黑炎的驅使者］",
+        desc: "在武器、拳頭或箭彈等之上纏繞黑色火焰以增強傷害。使自身近戰攻擊或遠程攻擊所產生的 1 次物理傷害或魔法傷害轉為炎屬性，並使追加傷害 +3 點（此效果例外地對持有「○炎無效」或「劍之加護／炎身」的對象亦有效；若同時對複數對象造成傷害，則從中任選 1 體適用效果）。使用此效果需消耗輔助動作，每輪僅限 1 次，1 天合計最多使用 1 分鐘（6 輪），且每次使用需消耗 3 點 HP。",
+        upgrade: "【冒險者等級 6 級以上】可將 HP 消耗改為 5 點，藉此使追加傷害再 +2 點（合計 +5 點）。\n【冒險者等級 11 級以上】可將 HP 消耗改為 10 點，藉此在獲得 6 級強化（傷害合計 +5 點）的基礎上，使適用傷害的對象在 10 秒（1 輪）期間內防護點 -2 點（最低 0）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "黑暗矮人出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 10, mind: 10 }, initialExp: 2000 },
+          { dice: "5~6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 8, body: 12, mind: 6 }, initialExp: 2000 },
+          { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 7, body: 11, mind: 8 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 8, body: 10, mind: 8 }, initialExp: 2000 },
+          { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 9, body: 10, mind: 7 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "黑暗矮人出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 8, body: 11, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "鍊金術師", initialSkills: "鍊金術師1", baseStats: { technique: 9, body: 9, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "戰舞士", initialSkills: "戰舞士1 (バトルダンサー)", baseStats: { technique: 9, body: 11, mind: 6 }, initialExp: 2000 },
+          { dice: "8~9", name: "軍師", initialSkills: "軍師1 (ウォーリーダー)", baseStats: { technique: 8, body: 9, mind: 9 }, initialExp: 2500 },
+          { dice: "10~12", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 8, body: 8, mind: 10 }, initialExp: 2000 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d+6",
+      B: "1d",
+      C: "2d",
+      D: "1d",
+      E: "1d",
+      F: "2d+6",
+      note: "決定「技・體・心」後，A 與 F 為 2d+6，C 為 2d，其餘 B、D、E 皆為 1d。"
+    }
+  },
+
+  // ================= 暗影 =================
+  {
+    id: "shadow",
+    title: "暗影 (シャドウ)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "原本主要棲息於阿爾弗雷姆大陸西方的雷澤爾多恩大陸之種族，成為 PC 的多半是從西方大陸漂流或渡海而來之人。正如其名，擁有宛如影子般的灰色肌膚，以及能夠看穿黑暗的 3 隻眼睛，容貌充滿神秘氣息；其眼瞳呈藍、綠、金等色澤，宛如貓眼般會隨光線變化，髮色多為銀髮或白髮，偶有黑髮。身高比人類略高，如鞭子般柔韌的四肢兼具靈巧與敏捷性，具備足以勝任隱密、密偵與暗殺者的優異能力。",
+      "另一方面智力不算高、精神力也偏低，並不適合擔任魔法使；但額頭上閃耀的第三隻眼被認為擁有驅魔之力，因此對魔法的抗性高得驚人。自遠古以來便作為傭兵或暗殺者維生，極為重視契約，以一旦立下約定便絕不違背聞名。由於在阿爾弗雷姆大陸上是稀有種族，常被無知之人誤認為蠻族，因此很少定居，常可見他們以「流浪者」的身分為沒有戰鬥能力之人提供力量。",
+      "15 歲視為成年，壽命約 100 年左右，天生「穢度」為 0 點。初期習得語言為「暗影語（シャドウ語）」與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［暗視］",
+        desc: "在黑暗中也能像白天一樣視物。"
+      },
+      {
+        name: "［月光的守護］",
+        desc: "精神抵抗力常時 +4 點。",
+        upgrade: "【冒險者等級 6 級以上】常時減輕 3 點所受到的毒、疾病、詛咒屬性物理・魔法傷害。\n【冒險者等級 11 級以上】精神抵抗力再 +2（合計 +6），且毒、疾病、詛咒屬性傷害再減輕 3 點（合計減輕 6 點）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "暗影出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 15, body: 6, mind: 6 }, initialExp: 2500 },
+          { dice: "5~6", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 17, body: 7, mind: 3 }, initialExp: 2500 },
+          { dice: "7", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 16, body: 7, mind: 4 }, initialExp: 2500 },
+          { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 14, body: 8, mind: 5 }, initialExp: 2000 },
+          { dice: "10~12", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 15, body: 9, mind: 3 }, initialExp: 2000 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "暗影出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 17, body: 5, mind: 5 }, initialExp: 2000 },
+          { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 18, body: 6, mind: 3 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 16, body: 6, mind: 5 }, initialExp: 2500 },
+          { dice: "8~9", name: "鍊金術師", initialSkills: "鍊金術師1", baseStats: { technique: 14, body: 8, mind: 5 }, initialExp: 2500 },
+          { dice: "10~12", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 13, body: 7, mind: 7 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "1d",
+      C: "2d",
+      D: "2d",
+      E: "2d",
+      F: "2d",
+      note: "決定「技・體・心」後，A 與 B 為 1d，其餘 C、D、E、F 皆為 2d。"
+    }
+  },
+
+  // ================= 旭日 =================
+  {
+    id: "soleil",
+    title: "旭日 (ソレイユ)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "主要棲息於西方雷澤爾多恩大陸的高大種族，在阿爾弗雷姆大陸極為罕見。身材高挑且擁有極為勻稱、厚實的肌肉美，俊男美女眾多；性格陽光積極、樂天開朗，容易與任何人打成一片。他們也被認為是太陽神提丹的眷屬，原本棲息於密林或群島海域等未開化之地，據信是出海捕魚漂流者才逐漸散布至世界各地。",
+      "作為種族特徵，能讓自己的肉體瞬間發光以炫惑敵人雙眼，白天對睡眠具備高度抗性且在陽光下能回復 HP；相對地，一到夜晚便會立刻睡著。擁有極為優異的筋力，但智力與精神力相當貧弱，且或許是為了誇耀肉體，傾向不太穿戴鎧甲。他們的語言也是活用擺姿勢（Posing）的無聲語言，極具特色，並擁有在身上刺上太陽圖騰刺青的文化。",
+      "15 歲視為成年，壽命據信約 300 年左右，「穢度」為 0 點。初期習得語言為「旭日語（ソレイユ語）」的會話與「交易共通語」的會話與讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［閃耀肉體］",
+        desc: "以輔助動作使肉體發光，炫惑附近對象的眼睛或轉移其注意力。以「射程／形狀：接觸／-」選擇 1 體角色（或任意 1 個部位）為對象，使對象在 10 秒（1 輪）期間內命中力、迴避力、魔法行使判定受到 -2 懲罰修正（視為「抵抗：必中」，無視對象的知覺與智能皆會產生影響；但若使用此效果的角色裝備了〈金屬鎧〉分類防具，對象受到的懲罰修正則變為 -1）。此效果 1 天僅能使用 1 次。",
+        upgrade: "【冒險者等級 6 級以上】此效果的範圍擴大為「1 區域（半徑 6m）／20」內的任意所有對象。\n【冒險者等級 11 級以上】此效果 1 天最多可使用 2 次。"
+      },
+      {
+        name: "［太陽的再生］",
+        desc: "沐浴陽光 10 分鐘即可回復「10」點 HP。此效果 1 天合計最多可使用 1 小時份（合計 60 點），以每 10 分鐘為單位使用。"
+      },
+      {
+        name: "［太陽之子］",
+        desc: "從早上 6 點至晚上 6 點（18 點）前夕為止，無論室內或室外，對精神效果屬性的生命・精神抵抗力判定獲得 +4 加值修正；相對地，從晚上 6 點至早上 6 點前夕為止，對精神效果屬性的生命・精神抵抗力判定受到 -4 懲罰修正。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "旭日出生表（1）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 13, mind: 4 }, initialExp: 2000 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 12, mind: 2 }, initialExp: 2500 },
+          { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 15, mind: 1 }, initialExp: 2000 },
+          { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 12, body: 14, mind: 0 }, initialExp: 2000 },
+          { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 10, body: 13, mind: 3 }, initialExp: 2500 }
+        ]
+      },
+      {
+        tableId: "supplement_2",
+        tableName: "旭日出生表（2）",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 11, body: 14, mind: 1 }, initialExp: 2500 },
+          { dice: "5~6", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 11, body: 13, mind: 2 }, initialExp: 2500 },
+          { dice: "7", name: "鍊金術師", initialSkills: "鍊金術師1", baseStats: { technique: 10, body: 11, mind: 5 }, initialExp: 2500 },
+          { dice: "8~9", name: "趣味人", initialSkills: "吟遊詩人1", baseStats: { technique: 11, body: 11, mind: 4 }, initialExp: 2500 },
+          { dice: "10~12", name: "斥候", initialSkills: "斥候1", baseStats: { technique: 12, body: 11, mind: 3 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "2d",
+      C: "1d+6",
+      D: "2d",
+      E: "1d",
+      F: "2d",
+      note: "決定「技・體・心」後，A 與 E 為 1d，C 為 1d+6，其餘 B、D、F 皆為 2d。"
+    }
+  },
+  // ================= 霜晶人 =================
+  {
+    id: "sasquatch",
+    title: "霜晶人 (サスカッチ)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "在魔法文明時代於尼菲爾吉（ニーフェルギ）誕生的種族。由於靈魂中宿有與月神希恩（シーン）的「劍之誓約」，獲得了在寒冷環境下也易於活動的肉體，但同時對「穢度」的耐性比其他種族更低，且信仰神明時有著只能選擇月神的限制。",
+      "體格多數筋肉隆起、比人類高大一至兩圈（平均身高女性為 2m、男性為 2m20cm）。最大特徵是身體關節處（多半在肩膀、前臂、小腿、背部）長有粗硬的體毛，毛色為白、灰、銀等如雪般的色彩；這些體毛是體內營養結晶化而成，可依自身意志硬化，因硬化後看起來宛如石英（Quartz），故被稱為意為「居於石英之下者」的薩斯卡奇（霜晶人）。",
+      "對拳鬥士、闘學士（ヴァイタルスミス）等技能具備高度適性，屬於前衛取向的種族。壽命約 80 年，死後包含體毛在內的體表會完全結晶化而化為雕像；若是在壽命尚存的狀態下死亡，即使已成為結晶像，只要使用一定程度完整的頭部與脊椎，仍可依照一般規則進行蘇生。「穢度」為 0 點。初期習得語言為「尼菲爾吉特區語」的會話與讀文、「交易共通語」的會話與讀文，以及「神紀文明語」的讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［知識的偏重］",
+        desc: "針對「分類：蠻族」的角色或其行為所進行的知識或觀察相關判定獲得 +2 加值修正（例如對蠻族的魔物知識判定、針對蠻族奇襲的危險感知判定、針對蠻族設置陷阱的探索判定與陷阱迴避判定等）。另一方面，針對「分類：魔動機」的角色或其行為所進行的知識、觀察相關判定則受到 -2 懲罰修正。"
+      },
+      {
+        name: "［劍之誓約／月神］",
+        desc: "嘗試從死亡中蘇生時，若結果會使「穢度」變為 2～4 點，則無論受到任何蘇生效果皆會無效化，無法復活（活著的狀態下「穢度」達到 2 點以上並不會因此死亡；達到 5 點以上時會不死者化這點與一般規則相同）。此外，因習得神官技能而決定信仰神明時，除了月神希恩以外無法選擇其他神明。"
+      },
+      {
+        name: "［劍之誓約／雪白武裝］",
+        desc: "以輔助動作或戰鬥準備消耗「3」點 HP，在接下來的 3 分鐘（18 輪）期間內防護點 +1，且自身所承受的水・冰屬性所有物理傷害、魔法傷害 -3 點。此效果每 10 秒（1 輪）僅能使用 1 次，且不可累積。",
+        upgrade: "【冒險者等級 6 級以上】使用效果時額外消耗「3」點 HP（合計 6 點），可在效果持續期間內，除了原本效果外再使筋力加值 +2 點。\n【冒險者等級 11 級以上】此效果最多可同時累積 2 次份。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "霜晶人出生表",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~5", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 12, mind: 5 }, initialExp: 2000 },
+          { dice: "6~7", name: "闘學士", initialSkills: "闘學士1 (ヴァイタルスミス)", baseStats: { technique: 10, body: 10, mind: 7 }, initialExp: 2000 },
+          { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 8, body: 9, mind: 10 }, initialExp: 2000 },
+          { dice: "10~12", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 8, mind: 7 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "1d",
+      B: "2d",
+      C: "2d",
+      D: "1d+6",
+      E: "2d",
+      F: "1d",
+      note: "決定「技・體・心」後，A 與 F 為 1d，D 為 1d+6，其餘 B、C、E 皆為 2d。"
+    }
+  },
+
+  // ================= 月雪民 =================
+  {
+    id: "lune",
+    title: "月雪民 (リューン)",
+    source: "擴充規則書",
+    impurity: 0,
+    intro: [
+      "在魔法文明時代於尼菲爾吉（ニーフェルギ）誕生的種族。平均身高男性約 180cm、女性約 170cm，體型纖細且肉感不深，肌膚白皙並有著宛如淡雪般柔軟的觸感，因此無論男女皆給人中性且帶點神秘的印象。此外，月雪民從前臂至手部必定浮現出如雪結晶般的紋樣，紋樣呈寒色系（白～帶藍的色調），並以該處為中心全身籠罩著宛如月光般的淡淡寒色微光，因而被稱為意為「月下之雪」的リューン（月雪民）；加上雖有個人差異，但臉部或頸部浮現紋樣的例子也十分常見。",
+      "這些紋樣在月雪民情緒高昂時會因血流而發出暖色光芒，進入名為「燃燒之雪（燃ゆる雪）」的狀態。平時月雪民體溫偏低、觸摸起來涼冰冰的，但處於「燃燒之雪」期間體溫會急遽上升、周圍升起水蒸氣，僅在此時會因思考敏銳化等因素連帶提升駕馭魔法的能力。對魔法使系技能具備適性，屬於後衛取向的種族。",
+      "壽命約 80 年。臨終之際肉體會彷彿溶入空中般化作光粒消散，但手部與手臂上的紋樣會保持原形化作冰雕細工留在原地；這份冰雕細工擁有與人骨同等的強度，暴露於任何溫度下皆不會變化，對其使用蘇生手段即可復活該角色（但死亡經過 72 小時後連冰雕細工也會化作光粒消失，此後便無法再蘇生）。「穢度」為 0 點。初期習得語言為「尼菲爾吉特區語」的會話與讀文、「交易共通語」的會話與讀文，以及「神紀文明語」的讀文，無選擇不可的技能。"
+    ],
+    traits: [
+      {
+        name: "［月光之肌］",
+        desc: "全身常時纏繞著會作用於所有觀測自身認知的靈性淡光，因此隱密判定受到 -4 懲罰修正（即使以衣物等遮蓋全身，此效果也不會消失）。另一方面，這道光無法作為照明使用。"
+      },
+      {
+        name: "［劍之誓約／月神］",
+        desc: "嘗試從死亡中蘇生時，若結果會使「穢度」變為 2～4 點，則無論受到任何蘇生效果皆會無效化，無法復活（活著的狀態下「穢度」達到 2 點以上並不會因此死亡；達到 5 點以上時會不死者化這點與一般規則相同）。此外，因習得神官技能而決定信仰神明時，除了月神希恩以外無法選擇其他神明。"
+      },
+      {
+        name: "［劍之誓約／燃燒之雪］",
+        desc: "以輔助動作消耗「2」點 HP，在接下來的 10 秒（1 輪）期間內魔法行使判定獲得 +1 加值修正，且自身所承受的水・冰屬性所有物理傷害、魔法傷害 -3 點。此效果不可累積，且 1 天之內累計最多只能使用 1 分鐘（6 輪）。",
+        upgrade: "【冒險者等級 6 級以上】使用效果時額外消耗「3」點 HP（合計 5 點），可使效果變為 2 倍（魔法行使判定 +2、水・冰屬性承受傷害 -6）。\n【冒險者等級 11 級以上】1 天之內可使用此效果的時間變為累計 2 分鐘（12 輪）。"
+      }
+    ],
+    originTables: [
+      {
+        tableId: "supplement_1",
+        tableName: "月雪民出生表",
+        source: "擴充規則書",
+        rows: [
+          { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 10, body: 8, mind: 9 }, initialExp: 2500 },
+          { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 7, body: 9, mind: 11 }, initialExp: 2000 },
+          { dice: "7", name: "闘學士", initialSkills: "闘學士1 (ヴァイタルスミス)", baseStats: { technique: 9, body: 9, mind: 9 }, initialExp: 2000 },
+          { dice: "8~9", name: "魔法使", initialSkills: "咒詛魔法師1 (ウィッチ)", baseStats: { technique: 8, body: 7, mind: 12 }, initialExp: 2000 },
+          { dice: "10~12", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 10, body: 9, mind: 8 }, initialExp: 2500 }
+        ]
+      }
+    ],
+    baseStatsFormula: {
+      technique: "依出生表決定",
+      body: "依出生表決定",
+      mind: "依出生表決定",
+      A: "2d",
+      B: "2d",
+      C: "1d",
+      D: "1d",
+      E: "2d",
+      F: "2d",
+      note: "決定「技・體・心」後，C 與 D 為 1d，其餘 A、B、E、F 皆為 2d。"
+    }
+  }
+  ];
+
+// 將 racesData 轉換為 HTML 卡片的渲染函式
+function renderRaceCards(dataList) {
+  return dataList.map(race => {
+    // 1. 渲染種族簡介
+    const introHtml = race.intro
+      .map(p => `<p class="leading-relaxed">${p}</p>`)
+      .join("");
+
+    // 2. 渲染種族特徵（含 Lv6 / Lv11 強化區塊）
+    const traitsHtml = race.traits
+      .map(trait => `
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-lg p-3 space-y-2">
+          <div class="font-bold text-amber-300 text-sm">${trait.name}</div>
+          <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">${trait.desc}</p>
+          ${trait.upgrade ? `
+            <div class="mt-2 pt-2 border-t border-zinc-800/80 text-xs text-amber-200/90 bg-amber-500/5 rounded p-2 whitespace-pre-line">
+              ${trait.upgrade}
+            </div>
+          ` : ""}
+        </div>
+      `)
+      .join("");
+
+    // 3. 渲染能力值決定表（A~F）
+    const f = race.baseStatsFormula;
+    const statsFormulaHtml = `
+      <div class="bg-zinc-900/70 border border-zinc-800 rounded-lg p-3">
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs mb-2">
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">A (靈巧)</span><span class="font-bold text-amber-300">${f.A}</span></div>
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">B (敏捷)</span><span class="font-bold text-amber-300">${f.B}</span></div>
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">C (筋力)</span><span class="font-bold text-amber-300">${f.C}</span></div>
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">D (生命)</span><span class="font-bold text-amber-300">${f.D}</span></div>
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">E (智力)</span><span class="font-bold text-amber-300">${f.E}</span></div>
+          <div class="bg-zinc-800/80 rounded p-1.5"><span class="text-zinc-400 block">F (精神)</span><span class="font-bold text-amber-300">${f.F}</span></div>
+        </div>
+        ${f.note ? `<p class="text-[11px] text-zinc-400">${f.note}</p>` : ""}
+      </div>
+    `;
+
+    // 4. 渲染出生表（支援多本規則書擴充）
+    const originTablesHtml = race.originTables
+      .map(table => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-zinc-200">${table.tableName}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">${table.source}</span>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-zinc-800">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-800">
+                <tr>
+                  <th class="py-2 px-2.5 w-14">2D</th>
+                  <th class="py-2 px-2.5">出生</th>
+                  <th class="py-2 px-2.5">初期所有技能</th>
+                  <th class="py-2 px-2.5">基礎能力值 (技/體/心)</th>
+                  <th class="py-2 px-2.5 text-right">初期經驗點</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-800/70 text-zinc-300">
+                ${table.rows.map(row => `
+                  <tr class="hover:bg-zinc-800/40">
+                    <td class="py-1.5 px-2.5 font-mono text-amber-400">${row.dice}</td>
+                    <td class="py-1.5 px-2.5 font-medium text-zinc-100">${row.name}</td>
+                    <td class="py-1.5 px-2.5">${row.initialSkills}</td>
+                    <td class="py-1.5 px-2.5 font-mono">
+                      技 ${row.baseStats.technique} / 體 ${row.baseStats.body} / 心 ${row.baseStats.mind}
+                    </td>
+                    <td class="py-1.5 px-2.5 text-right font-mono text-amber-300">${row.initialExp.toLocaleString()} 點</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `)
+      .join("");
+
+    // 組裝整張 .race-card（id 自動加上 "race-" 前綴以對應 jumpToRaceAnchor）
+    return `
+      <div id="race-${race.id}" class="race-card space-y-4">
+        <div class="race-card-header">
+          <div class="flex items-center gap-2.5">
+            <h3 class="race-card-title">${race.title}</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+              穢度 ${race.impurity}
+            </span>
+          </div>
+          <span class="text-xs text-zinc-400">${race.source}</span>
+        </div>
+
+        <!-- 種族簡介 -->
+        <div class="text-sm text-zinc-300 space-y-1.5">
+          ${introHtml}
+        </div>
+
+        <!-- 種族特徵 -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">種族特徵與強化</h4>
+          ${traitsHtml}
+        </div>
+
+        <!-- 能力值決定表 -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">能力值決定表</h4>
+          ${statsFormulaHtml}
+        </div>
+
+        <!-- 出生表 -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">出生表</h4>
+          ${originTablesHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 export const racesContent = `
 <div class="space-y-4 pt-1">
-<!-- 頁頭標題卡片 -->
-<div class="bg-zinc-900/90 border border-amber-500/30 rounded-xl p-5 shadow-lg">
-    <div class="flex items-center gap-3 mb-2">
-        <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400">
-            <i class="fa-solid fa-users text-2xl"></i>
-        </div>
-        <div>
-            <h2 class="text-xl font-bold text-amber-400 tracking-wider">SW2.5 種族資料 (Race Information)</h2>
-            <p class="text-xs text-zinc-400">提供拉克希雅世界各種族的初期能力、出身表、種族特徵與語言說明。</p>
-        </div>
-    </div>
-</div>
-    <!-- 種族快捷跳轉按鈕列（僅顯示種族名稱） -->
-    <div class="flex flex-wrap gap-1.5 bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 shadow-md">
-        <button type="button" onclick="jumpToRaceAnchor('race-human')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">人類</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-elf')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">精靈</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-dwarf')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">矮人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-tabbit')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">塔彼特</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-runefolk')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">符民</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-nightmare')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">夢魘</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-lycanth')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">獸化人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-dragon-kin')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">龍人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-grassrunner')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">草原妖精</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-dryad-kin')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">樹精靈</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-demon-hybrid')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">半魔人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-leprechaun')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">矮精靈</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-arv')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">血族</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-spriggan')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">守護者</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-abyss-born')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">深淵之子</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-highman')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">慧人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-fluorite')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">螢石人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-sasquatch')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">霜晶人</button>
-        <button type="button" onclick="jumpToRaceAnchor('race-lune')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-500/20 text-zinc-200 hover:text-amber-300 border border-zinc-700 hover:border-amber-500/50 transition-all">月雪民</button>
-    </div>
-
-
-
-    <!-- 人類 (Human) -->
-    <div id="race-human" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-    
-        <!-- 種族標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    人類
-                    <span class="text-xs text-zinc-500 font-normal font-mono">(Human)</span>
-                </h3>
+    <!-- 頁頭標題卡片 -->
+    <div class="bg-zinc-900/90 border border-amber-500/30 rounded-xl p-5 shadow-lg">
+        <div class="flex items-center gap-3 mb-2">
+            <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400">
+                <i class="fa-solid fa-users text-2xl"></i>
             </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">約 100 歲（15歲成人）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 種族背景簡介 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            人類是拉克希雅世界存在數量最多的人族。外表看起來和現實世界的人類沒有區別。能夠適應所有的技能，且在冒險者中數量最多。
-        </p>
-    
-        <!-- 基本屬性、限制技能與語言 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-language mr-1"></i>初始習得語言
-                </span>
-                <p class="text-zinc-300">地方語、交易共通語的「會話語」與「閱讀」</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-ban mr-1"></i>限制技能
-                </span>
-                <p class="text-zinc-300">無限制（可適應所有技能）</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-                </span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-    
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center">
-                <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-            </h4>
-    
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">A</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">B</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">C</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">D</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">E</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">F</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-amber-500/30 space-y-3 text-xs">
-            <h4 class="font-bold text-amber-300 text-sm flex items-center">
-                <i class="fa-solid fa-shield-halved mr-1.5"></i>種族特徵：［劍之加護／命運轉變］
-            </h4>
-    
-            <div class="space-y-2 text-zinc-300 leading-relaxed">
-                <p>
-                    <strong class="text-amber-400">［劍之加護／命運轉變］：</strong>
-                    在遊戲時間中，一天一次，可將行為判定、傷害計算、戰利品決定的 2d 擲骰數字上下反轉。（骰子數字「1」變為「6」、「2」變為「5」、「3」變為「4」）。高數值變為低數值不能避免，也不能只選擇 2d 中的其中一顆骰子進行翻面。
-                </p>
-            </div>
-    
-            <!-- 種族特徵等級提升 -->
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-                <p>
-                    <strong class="text-amber-400 font-medium">［命運轉變 LV2］（冒險者等級 6 以上）：</strong>
-                    在使用［劍之加護／命運轉變］後的結果 +1（但 66 轉 11 仍視為自動失敗）。
-                </p>
-                <p>
-                    <strong class="text-amber-400 font-medium">［命運轉變 LV2］（冒險者等級 11 以上）：</strong>
-                    在使用［劍之加護／命運轉變］後的結果 +2（但 66 轉 11 仍視為自動失敗）。
-                </p>
-            </div>
-        </div>
-    
-        <!-- 出身表（規則書 I） -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>人類出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 I・A 表出身</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士和斥侯</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">4</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">一般人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans text-zinc-500">無</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">3000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">傭兵</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士 or 拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">4</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9~10</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40 bg-amber-500/5 font-sans">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-400 font-bold">*</td>
-                            <td class="p-2 border-r border-zinc-800 text-amber-400 font-bold">冒險者</td>
-                            <td class="p-2 border-r border-zinc-800 text-zinc-500">無（自由選擇）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">2d</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2d</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">2d</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">3000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 出身表（規則書 II） -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>人類出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 II・B 表出身</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">劍士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">歌手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    
-    
-    <!-- 精靈 (Elf) -->
-    <div id="race-elf" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-    
-        <!-- 種族標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    精靈
-                    <span class="text-xs text-zinc-500 font-normal font-mono">(Elf)</span>
-                </h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">約 500 歲（15歲成人）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 種族背景簡介 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            精靈是比人類更加高挑、更加美麗優雅的種族，擅長魔法。喜歡生活在湖泊、河流等淡水湖畔與河邊。熱愛自然，雖然喜歡舒適地享受漫長的人生，但因為強烈的好奇心而外出旅行的精靈也不在少數。相比人類更加嬌嫩、聰明且擅長使用魔法；更快更靈巧的特性使他們非常適合成為遊俠或輕戰士。15 歲視為成人，外表看起來衰老得非常緩慢，大部分在成人之後才會成為冒險者。
-        </p>
-    
-        <!-- 基本屬性、限制技能與語言 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-language mr-1"></i>初始習得語言
-                </span>
-                <p class="text-zinc-300">精靈語、交易共通語的「會話語」與「閱讀」</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-ban mr-1"></i>限制技能
-                </span>
-                <p class="text-zinc-300">無限制（無不能選擇的技能）</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-                </span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-    
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center">
-                <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-            </h4>
-    
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">A</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">B</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">C</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">D</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">E</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">F</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-teal-500/30 space-y-3 text-xs">
-            <h4 class="font-bold text-teal-300 text-sm flex items-center">
-                <i class="fa-solid fa-eye mr-1.5"></i>種族特徵：［暗視］、［劍之加護／柔和之水］
-            </h4>
-    
-            <div class="space-y-2 text-zinc-300 leading-relaxed">
-                <p>
-                    <strong class="text-teal-400">［暗視］：</strong>
-                    在黑暗中視物如白天一樣清楚。
-                </p>
-    
-                <div class="pt-2 border-t border-zinc-800/80">
-                    <p>
-                        <strong class="text-teal-400">［劍之加護／柔和之水］：</strong>
-                        在水中也可以像在陸地上一樣，毫無任何限制地行動。在水中 1 小時以內都不需要換氣；若在水中超過 1 小時，則必須進行 1 分鐘的換氣。精靈在水中也可以正常發出聲音。此外，對［毒屬性］與［疾病屬性］效果，生命抵抗判定與精神抵抗判定獲得 +2 修正。
-                    </p>
-                </div>
-            </div>
-    
-            <!-- 種族特徵等級提升 -->
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-                <p>
-                    <strong class="text-teal-400 font-medium">［柔和之水 LV2］（冒險者等級 6 以上）：</strong>
-                    自己單手碰觸的一人也能獲得相同效果（在水中無限制行動、不需要換氣，以及毒／疾病抵抗判定 +2 修正）。
-                </p>
-                <p>
-                    <strong class="text-teal-400 font-medium">［柔和之水 LV3］（冒險者等級 11 以上）：</strong>
-                    藉由全身在水中休息 1 小時，可獲得相當於睡眠 6 小時的回復效果，且可與一般的睡眠回復效果分開計算。
-                </p>
-            </div>
-        </div>
-    
-        <!-- 出身表（規則書 I） -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>精靈出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 I・A 表出身</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~3</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">劍士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">藥師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者和遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">3</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 出身表（規則書 II） -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>精靈出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 II・B 表出身</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">斥候</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">14</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">3</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">14</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- 矮人 (Dwarf) -->
-    <div id="race-dwarf" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-        <!-- 標題 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">矮人 <span class="text-xs text-zinc-500 font-normal font-mono">(Dwarf)</span></h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">約 200 歲（15 歲成人）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 背景 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            矮人是比人類更矮，但擁有更健壯身體與強韌肌肉的種族。大多男性長著濃密鬍鬚；女性則沒有鬍鬚，即使成人後仍保有少女般的身段。體毛與頭髮多為銀色或紅色，亦有少數綠色或粉色。性格頑固直爽、極度重視同伴，天生具有鍛鍊自我變強的種族本能，非常適合成為優秀戰士，所打造的精良武器與工藝品亦極為著名。多數生活於山脈間的礦山城鎮，但因尋求與蠻族的戰鬥而積極與人類交流，成為傭兵或冒險者的不在少數。15 歲視為成人，至死都在不斷鍛鍊自己。
-        </p>
-    
-        <!-- 基本資料 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-language mr-1"></i>初始習得語言</span>
-                <p class="text-zinc-300">矮人語、交易共通語的「會話語」與「閱讀」</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-ban mr-1"></i>限制技能</span>
-                <p class="text-zinc-300">無限制（無不能選擇的技能）</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-dice mr-1"></i>種族分類</span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <span class="text-amber-400 font-bold block text-xs"><i class="fa-solid fa-dice mr-1"></i>種族能力值</span>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono text-xs">
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">A</span><strong class="text-cyan-300">2d+6</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">B</span><strong class="text-cyan-300">1d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">C</span><strong class="text-cyan-300">2d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">D</span><strong class="text-amber-300">2d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">E</span><strong class="text-amber-300">1d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">F</span><strong class="text-amber-300">2d+6</strong></div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-orange-500/30 space-y-3 text-xs">
-            <div class="space-y-1">
-                <h4 class="font-bold text-orange-300 text-sm flex items-center">
-                    <i class="fa-solid fa-eye mr-1.5"></i>［暗視］
-                </h4>
-                <p class="text-zinc-300 leading-relaxed">在黑暗中視物如白天一樣清楚。</p>
-            </div>
-    
-            <div class="pt-3 border-t border-zinc-800/80 space-y-2">
-                <h4 class="font-bold text-orange-300 text-sm flex items-center">
-                    <i class="fa-solid fa-fire mr-1.5"></i>［劍之加護／炎身］
-                </h4>
-                <p class="text-zinc-300 leading-relaxed">
-                    完全免疫火屬性的魔法與物理傷害，且可自由決定身上攜帶的物品是否受到火屬性效果影響。
-                </p>
-                <div class="pt-2 border-t border-zinc-800/60 space-y-1.5 text-zinc-400">
-                    <p><strong class="text-orange-400 font-medium">［炎身 LV2］（冒險者等級 6 以上）：</strong>
-                        自己單手碰觸的一人也能獲得相同效果（完全免疫火屬性魔法及物理傷害，身上物品不受火屬性影響）。
-                    </p>
-                    <p><strong class="text-orange-400 font-medium">［炎身 LV3］（冒險者等級 11 以上）：</strong>
-                        受到純能量攻擊時傷害減半；若該效果為［抵抗：減半］時，直接變為［抵抗：消滅］。
-                    </p>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 規則書 I -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>矮人出身背景對照表（規則書 I）</span>
-                <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-            </h4>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 規則書 II -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>矮人出身背景對照表（規則書 II）</span>
-                <span class="text-[10px] text-zinc-500 font-normal">B 表及擴充出身</span>
-            </h4>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">3</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練技（練體士）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">咒歌（吟遊詩人）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <!-- 擴充出身 -->
-                        <tr class="bg-zinc-900/50">
-                            <td colspan="7" class="p-2 text-amber-300 font-bold font-sans">擴充出身</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">4</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">4</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    
-    
-    <!-- 塔彼特 (Tabbit) -->
-    <div id="race-tabbit" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-        <!-- 標題 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">塔彼特 <span class="text-xs text-zinc-500 font-normal font-mono">(Tabbit)</span></h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">約 50 歲（10 歲成人）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 背景 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            塔彼特族是身高 1 米左右、外表看起來像是直立兔子的種族。體毛顏色各式各樣，手腳掌上長著肉球，能像人類一樣使用道具與穿鞋。愛好蒐集知識，因痴迷於探尋真相而生。有著卓越的魔法才能與掌握複雜魔法的資質，唯獨無法學會神聖魔法（多數認為源於眾神之戰中詛咒之族的後裔傳承）。相對地，因短手短腳而行動較為遲鈍笨拙。10 歲視為成人，多數在 6 歲左右即成為冒險者並探索直至死亡。
-        </p>
-    
-        <!-- 基本資料 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-language mr-1"></i>初始習得語言</span>
-                <p class="text-zinc-300">「神紀文明語」的閱讀，以及交易共通語的「會話語」與「閱讀」</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-ban mr-1"></i>限制技能</span>
-                <p class="text-pink-400 font-bold">神聖魔法（無法選擇與習得）</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-dice mr-1"></i>種族分類</span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <span class="text-amber-400 font-bold block text-xs"><i class="fa-solid fa-dice mr-1"></i>種族能力值</span>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono text-xs">
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">A</span><strong class="text-cyan-300">1d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">B</span><strong class="text-cyan-300">1d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">C</span><strong class="text-cyan-300">1d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">D</span><strong class="text-amber-300">2d</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">E</span><strong class="text-amber-300">2d+6</strong></div>
-                <div class="bg-zinc-900 rounded p-2"><span class="block text-zinc-500">F</span><strong class="text-amber-300">2d</strong></div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-pink-500/30 space-y-3 text-xs">
-            <div class="space-y-1">
-                <h4 class="font-bold text-pink-300 text-sm flex items-center">
-                    <i class="fa-solid fa-brain mr-1.5"></i>［第六感］
-                </h4>
-                <p class="text-zinc-300 leading-relaxed">
-                    擁有強悍的危險感知能力。當進行危險感知判定時，改為使用「冒險者等級 + 智力加值」進行判定。
-                </p>
-                <div class="pt-2 border-t border-zinc-800/60 space-y-1.5 text-zinc-400">
-                    <p><strong class="text-pink-400 font-medium">［第六感 LV2］（冒險者等級 6 以上）：</strong>
-                        進行陷阱迴避判定時，亦改為使用「冒險者等級 + 智力加值」進行判定。
-                    </p>
-                    <p><strong class="text-pink-400 font-medium">［第六感 LV3］（冒險者等級 11 以上）：</strong>
-                        進行危險感知判定與陷阱迴避判定時，使用「冒險者等級 + 智力加值」判定並獲得 +4 修正。
-                    </p>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 規則書 I -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>塔彼特出身背景對照表（規則書 I）</span>
-                <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-            </h4>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~5</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6~7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 規則書 II -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>塔彼特出身背景對照表（規則書 II）</span>
-                <span class="text-[10px] text-zinc-500 font-normal">B 表及擴充出身</span>
-            </h4>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~5</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法 ＆ 真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">1000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6~7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">咒歌（吟遊詩人）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">藥師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <!-- 擴充出身 -->
-                        <tr class="bg-zinc-900/50">
-                            <td colspan="7" class="p-2 text-amber-300 font-bold font-sans">擴充出身</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">-</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- 符民 (Runefolk) -->
-    <div id="race-runefolk" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-    
-        <!-- 種族標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    符民
-                    <span class="text-xs text-zinc-500 font-normal font-mono">(Runefolk)</span>
-                </h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">約 50 年（機能停止）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 種族背景簡介 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            符民是約兩千年前魔動機文明所創造的人造人。男性型體型高大，女性型則十分嬌小。頸部及部分關節／臉部被硬質素材覆蓋。力氣與靈敏度極佳，極適合做為戰士與射手。由於無法聽見神之聲音或看見妖精，極不擅長魔法，但時常成為魔動機師。外貌終生不變。
-        </p>
-    
-        <!-- 基本屬性、限制技能與語言 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-language mr-1"></i>初始習得語言
-                </span>
-                <p class="text-zinc-300">魔動機文明語、交易共通語的「會話語」與「閱讀」</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-ban mr-1"></i>限制技能
-                </span>
-                <p class="text-pink-400 font-bold">妖精使、神官、德魯伊</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-                </span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-    
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center">
-                <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-            </h4>
-    
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">A</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">B</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">C</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">D</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">E</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">F</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-blue-500/30 space-y-3 text-xs">
-            <h4 class="font-bold text-blue-300 text-sm flex items-center">
-                <i class="fa-solid fa-eye mr-1.5"></i>種族特徵：［暗視］、［HP轉換］
-            </h4>
-    
-            <div class="space-y-2 text-zinc-300 leading-relaxed">
-                <p>
-                    <strong class="text-blue-400">［暗視］：</strong>
-                    在黑暗中視物如白天一樣清楚。
-                </p>
-    
-                <div class="pt-2 border-t border-zinc-800/80">
-                    <p>
-                        <strong class="text-blue-400">［HP轉換］：</strong>
-                        主動作消耗任意 HP，恢復等量 MP。轉換需花費 10 秒（1 輪），一天限用一次。
-                    </p>
-                </div>
-            </div>
-    
-            <!-- 種族特徵等級提升 -->
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-                <p>
-                    <strong class="text-blue-400 font-medium">［HP轉換 LV2］（冒險者等級 6 以上）：</strong>
-                    改為可用「輔助動作」進行轉換。
-                </p>
-                <p>
-                    <strong class="text-blue-400 font-medium">［HP轉換 LV3］（冒險者等級 11 以上）：</strong>
-                    一天可用 2 次。
-                </p>
-            </div>
-        </div>
-    
-        <!-- 出身表（規則書 I & II） -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>符民出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 I・II</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身（R1 / R2）</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者 / 密偵</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者 / 斥候</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8 / 12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10 / 6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8 / 8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手 / 練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手 / 練技</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12 / 10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8 / 8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6 / 8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士 / 輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士（拳鬥士） / 輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9 / 11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12 / 9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5 / 6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000 / 2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機師 / 吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機術 / 咒歌</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12 / 8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8 / 9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6 / 9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000 / 2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師 / 操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法 / 操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9 / 7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8 / 9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9 / 10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    
-    
-    <!-- 夢魘 (Nightmare) -->
-    <div id="race-nightmare" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-    
-        <!-- 種族標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-purple-950 text-purple-300 border border-purple-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-purple-400">
-                    夢魘
-                    <span class="text-xs text-zinc-500 font-normal font-mono">(ナイトメア / Nightmare)</span>
-                </h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-purple-400">1</strong></span>
-                <span>壽命：<strong class="text-zinc-200">不定（幾乎無老死記錄）</strong></span>
-            </div>
-        </div>
-    
-        <!-- 種族背景簡介 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            由人類、精靈、矮人或龍人的父母所生、發生突變的種族（人類所生佔大多數）。頭部生有 1～2 隻小角，身上帶有斑點，膚色白皙。多為卓越的魔法戰士，極受冒險者歡迎。
-        </p>
-    
-        <!-- 基本屬性、限制技能與語言 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-purple-400 font-bold block mb-1">
-                    <i class="fa-solid fa-language mr-1"></i>初始習得語言
-                </span>
-                <p class="text-zinc-300">與父母的種族相同</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-purple-400 font-bold block mb-1">
-                    <i class="fa-solid fa-ban mr-1"></i>限制技能
-                </span>
-                <p class="text-zinc-300">無</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-purple-400 font-bold block mb-1">
-                    <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-                </span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-    
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h4 class="text-xs font-bold text-purple-400 flex items-center">
-                <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-            </h4>
-    
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">A</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">B</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">C</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">D</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">E</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">F</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-purple-500/30 space-y-3 text-xs">
-            <h4 class="font-bold text-purple-300 text-sm flex items-center">
-                <i class="fa-solid fa-shield-halved mr-1.5"></i>種族特徵：［弱點］、［異貌］
-            </h4>
-    
-            <div class="space-y-2 text-zinc-300 leading-relaxed">
-                <div>
-                    <strong class="text-purple-400">［弱點］：</strong>
-                    受到銀製武器，以及根據出生種族決定的弱點屬性攻擊時，算出傷害 +2。
-                    <div class="text-zinc-400 mt-1">
-                        人類：土／精靈：水・冰／矮人：火／龍人：風
-                    </div>
-                </div>
-    
-                <div class="pt-2 border-t border-zinc-800/80">
-                    <strong class="text-purple-400">［異貌］：</strong>
-                    補助動作（一天數次），瞬間變為頭角變大、膚色蒼白的夢魘姿態。身穿鎧甲施法無減值懲罰，且不須出聲或動作（仍需發動體）即可行使魔法；解除需花費 10 秒（1 輪）。
-                </div>
-            </div>
-    
-            <!-- 種族特徵等級提升 -->
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-                <p>
-                    <strong class="text-purple-300 font-medium">［異貌 LV2］（冒險者等級 6 以上）：</strong>
-                    異貌使用時，無論物理或魔法攻擊傷害 <strong class="text-emerald-400">+1</strong>。
-                </p>
-                <p>
-                    <strong class="text-purple-300 font-medium">［異貌 LV3］（冒險者等級 11 以上）：</strong>
-                    異貌使用時，命中力判定與魔法行使判定 <strong class="text-emerald-400">+1</strong>。
-                </p>
-            </div>
-        </div>
-    
-        <!-- 規則書 I - A表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-purple-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>夢魘出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 I・A 表</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-purple-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">傭兵</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士 or 拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">15</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士 &amp; 斥侯</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">14</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 規則書 II - B表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-purple-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>夢魘出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 II・B 表</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-purple-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">咒歌</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練技</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">14</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-purple-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 擴充規則出身表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-purple-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>夢魘出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">擴充規則</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-purple-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">-</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    
-    
-    <!-- 獸化人（里坎特）Lycanth -->
-    <div id="race-lycanth" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-    
-        <!-- 種族標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div class="flex items-center gap-2">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    獸化人（里坎特）
-                    <span class="text-xs text-zinc-500 font-normal font-mono">(Lycanth)</span>
-                </h3>
-            </div>
-            <div class="text-xs text-zinc-400 flex items-center gap-3">
-                <span>污穢度：<strong class="text-amber-400">0</strong></span>
-                <span>壽命：<strong class="text-zinc-200">150 年</strong></span>
-            </div>
-        </div>
-    
-        <!-- 種族背景簡介 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            阿魯符雷姆大陸擁有類人外貌的土著種族，長有被濃密體毛覆蓋的尾巴與耳朵，具備將頭部轉變為肉食動物的能力，相當擅長野外生活。身材纖細卻擁有強健肌肉與優秀敏捷性，聰明且擅長看穿陷阱。變為野獸樣貌時可強化筋力，但會失去語言能力且無法使用多種魔法；過去曾因此被誤認為蠻族而遭受迫害，擁有強烈的鬥爭心。
-        </p>
-    
-        <!-- 基本屬性、限制技能與語言 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-language mr-1"></i>初始習得語言
-                </span>
-                <p class="text-zinc-300">獸化人語及交易共通語的會話與閱讀</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-ban mr-1"></i>限制技能
-                </span>
-                <p class="text-zinc-300">無限制（可適應所有技能）</p>
-            </div>
-    
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <span class="text-amber-400 font-bold block mb-1">
-                    <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-                </span>
-                <p class="text-zinc-300">人族</p>
-            </div>
-    
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center">
-                <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-            </h4>
-    
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">A</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">B</div>
-                    <div class="text-sm font-bold text-zinc-200">1d+3</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">C</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">D</div>
-                    <div class="text-sm font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">E</div>
-                    <div class="text-sm font-bold text-zinc-200">1d+6</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">F</div>
-                    <div class="text-sm font-bold text-zinc-200">1d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950 p-4 rounded-lg border border-amber-500/30 space-y-3 text-xs">
-            <h4 class="font-bold text-amber-300 text-sm flex items-center">
-                <i class="fa-solid fa-shield-halved mr-1.5"></i>種族特徵：［暗視（獸化）］、［獸化］
-            </h4>
-    
-            <div class="space-y-2 text-zinc-300 leading-relaxed">
-                <p>
-                    <strong class="text-amber-400">［暗視（獸化）］：</strong>
-                    在黑暗中視物如白天一樣（僅在「獸化」狀態時發揮功用）。
-                </p>
-    
-                <div class="pt-2 border-t border-zinc-800/80">
-                    <strong class="text-orange-400">［獸化］：</strong>
-                    頭部變成野獸外貌、全身肌肉加強（變化與回復皆須主動作）。此時筋力加值
-                    <strong class="text-emerald-400">+2</strong>，
-                    但僅能使用獸化人語，且無法使用真語魔法、操靈魔法、妖精魔法與魔動機術（神聖魔法仍可使用）。
-                </div>
-            </div>
-    
-            <!-- 種族特徵等級提升 -->
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-                <p>
-                    <strong class="text-amber-400 font-medium">［獸化 LV2］（冒險者等級 6 以上）：</strong>
-                    一天一次可以用輔助動作進行獸化（回復一樣須主動作）。
-                </p>
-                <p>
-                    <strong class="text-amber-400 font-medium">［獸化 LV3］（冒險者等級 11 以上）：</strong>
-                    獸化時敏捷加值 <strong class="text-emerald-400">+1</strong>。
-                </p>
-            </div>
-        </div>
-    
-        <!-- 規則書 I - A表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>獸化人出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 I・A 表</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">斥侯</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 規則書 II - B表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>獸化人出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">規則書 II・B 表</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">咒歌</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練技</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    
-        <!-- 擴充規則出身表 -->
-        <div class="space-y-2">
-            <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-                <span><i class="fa-solid fa-table-list mr-1.5"></i>獸化人出身背景對照表</span>
-                <span class="text-[10px] text-zinc-500 font-normal">擴充規則</span>
-            </h4>
-    
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-    
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">-</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">-</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-    
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <!-- 龍人 (Lildraken) 卡片 -->
-    <div id="race-lildraken" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-        <!-- 標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
             <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs px-2 py-0.5 font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded">人族</span>
-                    <h2 class="text-xl font-bold text-white">
-                        龍人
-                        <span class="text-sm font-normal text-zinc-400">リルドラケン / Lildraken</span>
-                    </h2>
-                </div>
-                <p class="text-xs text-zinc-400">成人：3 次脫皮（約 30 歲）｜壽命：約 300 年</p>
-            </div>
-            <span class="px-2.5 py-1 text-xs font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 rounded-full">穢れ：0</span>
-        </div>
-    
-        <!-- 種族描述 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            以雙足站立的小型龍。雖然外表看似蠻族，但同樣起源自第一之劍魯米耶爾，屬於人族的一員並與人類友好共存。與外表不同，十分熱衷於對外交流，成為交易商人的龍人也不在少數；卵生，經歷三次脫皮（約 30 歲）後便被視作成年。
-        </p>
-    
-        <!-- 基本資訊 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">📖 初始習得語言</h4>
-                <p class="text-zinc-200">龍語及交易共通語的會話與閱讀</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">🚫 不能選擇的技能</h4>
-                <p class="text-zinc-200">無</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">🧬 種族分類</h4>
-                <p class="text-zinc-200">人族</p>
-            </div>
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">種族能力值骰點</h3>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">技 A（器用）</div>
-                    <div class="text-lg font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">技 B（敏捷）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">體 C（筋力）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">體 D（生命）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d+6</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">心 E（智力）</div>
-                    <div class="text-lg font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">心 F（精神）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950/40 p-4 rounded-lg border border-sky-500/30 space-y-3">
-            <h3 class="text-sm font-bold text-sky-400 flex items-center gap-2">
-                <span>✦</span> 種族特徵
-            </h3>
-    
-            <div class="space-y-2 text-xs text-zinc-300">
-                <div>
-                    <span class="font-bold text-sky-400">[鱗的皮膚]</span>
-                    防護點 <span class="text-emerald-400 font-semibold">+1</span>。
-                </div>
-                <div>
-                    <span class="font-bold text-sky-400">[尾巴武器]</span>
-                    能將尾巴作為武器使用。
-                </div>
-                <div>
-                    <span class="font-bold text-sky-400">[劍之加護／風之翼]</span>
-                    補助動作宣言，使用背上的翅膀一天可飛行合計 1 分鐘（6 輪，可分次使用）。飛行速度最快與通常移動相同，飛行期間近接命中與迴避
-                    <span class="text-emerald-400 font-semibold">+1</span>
-                    （運送其他角色或貨物時，總重量需在 200kg 以內）。
-                </div>
-            </div>
-    
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-xs text-zinc-300">
-                <div>
-                    <span class="font-bold text-sky-400">[風之翼 Lv2]</span>
-                    <span class="text-zinc-400">（冒險者等級 6 以上）</span>
-                    飛行時可使用「全力移動」。
-                </div>
-                <div>
-                    <span class="font-bold text-sky-400">[風之翼 Lv3]</span>
-                    <span class="text-zinc-400">（冒險者等級 11 以上）</span>
-                    一天可飛行合計時間延長至
-                    <span class="text-emerald-400 font-semibold">2 分鐘</span>。
-                </div>
-            </div>
-        </div>
-    
-        <!-- 出身背景對照表 -->
-        <div class="pt-3 border-t border-zinc-800">
-            <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">出身背景對照表</h3>
-    
-            <!-- 規則書 II -->
-            <div class="mb-4">
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-bold text-amber-400">規則書 II</span>
-                    <div class="flex-1 border-t border-zinc-800"></div>
-                </div>
-                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-700">
-                            <tr>
-                                <th class="py-2 px-2">2d</th>
-                                <th class="py-2 px-2">出身</th>
-                                <th class="py-2 px-2">初始技能</th>
-                                <th class="py-2 px-1 text-center">技</th>
-                                <th class="py-2 px-1 text-center">體</th>
-                                <th class="py-2 px-1 text-center">心</th>
-                                <th class="py-2 px-2 text-right">初始經驗</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">2~3</td><td class="py-1.5 px-2 font-medium text-white">遊俠</td><td class="py-1.5 px-2">遊俠</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">7</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">4~5</td><td class="py-1.5 px-2 font-medium text-white">拳鬥士</td><td class="py-1.5 px-2">拳鬥士</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">6~8</td><td class="py-1.5 px-2 font-medium text-white">戰士</td><td class="py-1.5 px-2">戰士</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">14</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">9~10</td><td class="py-1.5 px-2 font-medium text-white">商人</td><td class="py-1.5 px-2">學者</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">9</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">11~12</td><td class="py-1.5 px-2 font-medium text-white">神官</td><td class="py-1.5 px-2">神聖魔法</td><td class="py-1.5 px-1 text-center">4</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">2~4</td><td class="py-1.5 px-2 font-medium text-white">射手</td><td class="py-1.5 px-2">射手</td><td class="py-1.5 px-1 text-center">7</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">5~6</td><td class="py-1.5 px-2 font-medium text-white">輕戰士</td><td class="py-1.5 px-2">輕戰士</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">7</td><td class="py-1.5 px-2 font-medium text-white">練體士</td><td class="py-1.5 px-2">練技</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">8~9</td><td class="py-1.5 px-2 font-medium text-white">魔法使</td><td class="py-1.5 px-2">操靈魔法 or 真語魔法</td><td class="py-1.5 px-1 text-center">4</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">9</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">10~12</td><td class="py-1.5 px-2 font-medium text-white">妖精使</td><td class="py-1.5 px-2">妖精魔法</td><td class="py-1.5 px-1 text-center">3</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">10</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-    
-            <!-- 擴充規則 -->
-            <div>
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-bold text-sky-400">擴充規則</span>
-                    <div class="flex-1 border-t border-zinc-800"></div>
-                </div>
-                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-700">
-                            <tr>
-                                <th class="py-2 px-2">2d</th>
-                                <th class="py-2 px-2">出身</th>
-                                <th class="py-2 px-2">初始技能</th>
-                                <th class="py-2 px-1 text-center">技</th>
-                                <th class="py-2 px-1 text-center">體</th>
-                                <th class="py-2 px-1 text-center">心</th>
-                                <th class="py-2 px-2 text-right">初始經驗</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">魔神使</td><td class="py-1.5 px-2">召異魔法</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">森羅導師</td><td class="py-1.5 px-2">德魯伊</td><td class="py-1.5 px-1 text-center">4</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">9</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">騎手</td><td class="py-1.5 px-2">騎手</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">煉金術師</td><td class="py-1.5 px-2">賦術</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">7</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">軍師</td><td class="py-1.5 px-2">－</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">天地使</td><td class="py-1.5 px-2">－</td><td class="py-1.5 px-1 text-center">4</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">8</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">舞者</td><td class="py-1.5 px-2">舞鬥士</td><td class="py-1.5 px-1 text-center">6</td><td class="py-1.5 px-1 text-center">14</td><td class="py-1.5 px-1 text-center">5</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    
-    <!-- 草原妖精 (Grassrunner) 卡片 -->
-    <div id="race-grassrunner" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-        <!-- 標題與基本資訊 -->
-        <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs px-2 py-0.5 font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded">人族</span>
-                    <h2 class="text-xl font-bold text-white">
-                        草原妖精
-                        <span class="text-sm font-normal text-zinc-400">グラスランナー / Grassrunner</span>
-                    </h2>
-                </div>
-                <p class="text-xs text-zinc-400">成人：15 歲｜壽命：約 200 歲</p>
-            </div>
-            <span class="px-2.5 py-1 text-xs font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 rounded-full">穢れ：0</span>
-        </div>
-    
-        <!-- 種族描述 -->
-        <p class="text-sm text-zinc-300 leading-relaxed">
-            旅行在草原上的小小人族，樂天而且喜歡漫無目的流浪的種族。不知道為什麼，草原妖精擁有不會對瑪那產生反應的體質，也因此對魔法沒有興趣。是個來源與出生都是一團謎的種族（也有來自異世界的說法）；15 歲時肉體就算成熟，據說壽命約 200 年，不過很多草原妖精因為好奇心而死於非命。
-        </p>
-    
-        <!-- 基本資訊 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">📖 初始習得語言</h4>
-                <p class="text-zinc-200">草原妖精語及交易共通語的會話與閱讀</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">🚫 不能選擇的技能</h4>
-                <p class="text-zinc-200">無限制（但習得魔法亦無 MP 額度）</p>
-            </div>
-            <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-                <h4 class="font-bold text-zinc-400 mb-1">🧬 種族分類</h4>
-                <p class="text-zinc-200">人族</p>
-            </div>
-        </div>
-    
-        <!-- 種族能力值 -->
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-            <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">種族能力值骰點</h3>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">技 A（器用）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">技 B（敏捷）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-cyan-400">體 C（筋力）</div>
-                    <div class="text-lg font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">體 D（生命）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d+6</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">心 E（智力）</div>
-                    <div class="text-lg font-bold text-zinc-200">1d</div>
-                </div>
-                <div class="bg-zinc-900 rounded p-2">
-                    <div class="text-[10px] text-amber-400">心 F（精神）</div>
-                    <div class="text-lg font-bold text-zinc-200">2d+6</div>
-                </div>
-            </div>
-        </div>
-    
-        <!-- 種族特徵 -->
-        <div class="bg-zinc-950/40 p-4 rounded-lg border border-lime-500/30 space-y-3">
-            <h3 class="text-sm font-bold text-lime-400 flex items-center gap-2">
-                <span>✦</span> 種族特徵
-            </h3>
-    
-            <div class="space-y-2 text-xs text-zinc-300">
-                <div>
-                    <span class="font-bold text-lime-400">[瑪那絕緣]</span>
-                    沒有 MP，就算習得魔法也不會獲得 MP（可使用魔晶石）；另外如果精神抵抗成功，一律變為「消滅」。
-                </div>
-                <div>
-                    <span class="font-bold text-lime-400">[與蟲或植物溝通]</span>
-                    並不能夠與昆蟲或植物對話，溝通程度大概是昆蟲或植物會告知危險，或者能夠感受到昆蟲或植物的不安。
-                </div>
-            </div>
-    
-            <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-xs text-zinc-300">
-                <div>
-                    <span class="font-bold text-lime-400">[瑪那絕緣 Lv2]</span>
-                    <span class="text-zinc-400">（冒險者等級 6 以上）</span>
-                    一天一次，可使用主動作嘗試破除魔法（射程：接觸、對象：魔法），以「冒險者等級 + 精神力加值」為基礎值進行判定，目標值為該魔法的行使值，只要高於行使值便可以破除。
-                </div>
-                <div>
-                    <span class="font-bold text-lime-400">[瑪那絕緣 Lv3]</span>
-                    <span class="text-zinc-400">（冒險者等級 11 以上）</span>
-                    難以被魔法知覺感知。和「知覺：魔法」的角色戰鬥時，命中、迴避 +1，隱密判定也 +1。
-                </div>
-            </div>
-        </div>
-    
-        <!-- 出身背景對照表 -->
-        <div class="pt-3 border-t border-zinc-800">
-            <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">出身背景對照表</h3>
-    
-            <!-- 規則書 II－A 表 -->
-            <div class="mb-4">
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-bold text-amber-400">規則書 II－A 表出身</span>
-                    <div class="flex-1 border-t border-zinc-800"></div>
-                </div>
-                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-700">
-                            <tr>
-                                <th class="py-2 px-2">2d</th>
-                                <th class="py-2 px-2">出身</th>
-                                <th class="py-2 px-2">初始技能</th>
-                                <th class="py-2 px-1 text-center">技</th>
-                                <th class="py-2 px-1 text-center">體</th>
-                                <th class="py-2 px-1 text-center">心</th>
-                                <th class="py-2 px-2 text-right">初始經驗</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">2~4</td><td class="py-1.5 px-2 font-medium text-white">盜賊</td><td class="py-1.5 px-2">斥侯</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">5~6</td><td class="py-1.5 px-2 font-medium text-white">輕戰士</td><td class="py-1.5 px-2">輕戰士</td><td class="py-1.5 px-1 text-center">14</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">10</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">7</td><td class="py-1.5 px-2 font-medium text-white">遊俠</td><td class="py-1.5 px-2">遊俠</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">8~9</td><td class="py-1.5 px-2 font-medium text-white">射手</td><td class="py-1.5 px-2">射手</td><td class="py-1.5 px-1 text-center">14</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">10~12</td><td class="py-1.5 px-2 font-medium text-white">嗜好家</td><td class="py-1.5 px-2">學者 or 咒歌</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-    
-            <!-- 規則書 II－B 表 -->
-            <div class="mb-4">
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-bold text-amber-400">規則書 II－B 表出身</span>
-                    <div class="flex-1 border-t border-zinc-800"></div>
-                </div>
-                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-700">
-                            <tr>
-                                <th class="py-2 px-2">2d</th>
-                                <th class="py-2 px-2">出身</th>
-                                <th class="py-2 px-2">初始技能</th>
-                                <th class="py-2 px-1 text-center">技</th>
-                                <th class="py-2 px-1 text-center">體</th>
-                                <th class="py-2 px-1 text-center">心</th>
-                                <th class="py-2 px-2 text-right">初始經驗</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">2~4</td><td class="py-1.5 px-2 font-medium text-white">學者</td><td class="py-1.5 px-2">學者</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">5~6</td><td class="py-1.5 px-2 font-medium text-white">拳鬥士</td><td class="py-1.5 px-2">拳鬥士</td><td class="py-1.5 px-1 text-center">14</td><td class="py-1.5 px-1 text-center">2</td><td class="py-1.5 px-1 text-center">9</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">7</td><td class="py-1.5 px-2 font-medium text-white">旅人</td><td class="py-1.5 px-2">無</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">2</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-2 text-right">3000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">8~9</td><td class="py-1.5 px-2 font-medium text-white">密偵</td><td class="py-1.5 px-2">輕戰士 &amp; 斥侯</td><td class="py-1.5 px-1 text-center">15</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">10</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2">10~12</td><td class="py-1.5 px-2 font-medium text-white">吟遊詩人</td><td class="py-1.5 px-2">咒歌</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-    
-            <!-- 擴充出身 -->
-            <div>
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-xs font-bold text-sky-400">擴充出身</span>
-                    <div class="flex-1 border-t border-zinc-800"></div>
-                </div>
-                <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-700">
-                            <tr>
-                                <th class="py-2 px-2">2d</th>
-                                <th class="py-2 px-2">出身</th>
-                                <th class="py-2 px-2">初始技能</th>
-                                <th class="py-2 px-1 text-center">技</th>
-                                <th class="py-2 px-1 text-center">體</th>
-                                <th class="py-2 px-1 text-center">心</th>
-                                <th class="py-2 px-2 text-right">初始經驗</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">騎手</td><td class="py-1.5 px-2">騎手</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">煉金術師</td><td class="py-1.5 px-2">賦術</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">0</td><td class="py-1.5 px-1 text-center">12</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">軍師</td><td class="py-1.5 px-2">軍師技能</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-2 text-right">2500</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">天地使</td><td class="py-1.5 px-2">天地使技能</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                            <tr class="hover:bg-zinc-900/50"><td class="py-1.5 px-2 text-zinc-500">－</td><td class="py-1.5 px-2 font-medium text-white">舞者</td><td class="py-1.5 px-2">舞鬥士</td><td class="py-1.5 px-1 text-center">13</td><td class="py-1.5 px-1 text-center">1</td><td class="py-1.5 px-1 text-center">11</td><td class="py-1.5 px-2 text-right">2000</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h2 class="text-xl font-bold text-amber-400 tracking-wider">SW2.5 種族資料 (Race Information)</h2>
+                <p class="text-xs text-zinc-400">提供拉克希雅世界各種族的初期能力、出身表、種族特徵與語言說明。</p>
             </div>
         </div>
     </div>
 
-<!-- 樹精靈 (Dryad-kin) 卡片 -->
-<div id="race-dryad-kin" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                樹精靈 <span class="text-xs text-zinc-500 font-normal font-mono">(Dryad-kin)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">短命種 10 年 / 長命種 300 年</strong></span>
-        </div>
+    <!-- 種族快捷跳轉按鈕列（套用 .race-nav-bar 與 .race-nav-btn） -->
+<div class="race-nav-bar bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 shadow-md">
+  <div class="race-nav-bar bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 shadow-md">
+        <button<div class="race-nav-bar bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 shadow-md">
+        <button type="button" onclick="jumpToRaceAnchor('race-human')" class="race-nav-btn">人類</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-elf')" class="race-nav-btn">精靈</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-dwarf')" class="race-nav-btn">矮人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-tabbit')" class="race-nav-btn">塔彼特</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-runefolk')" class="race-nav-btn">符民</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-nightmare')" class="race-nav-btn">夢魘</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-lycanth')" class="race-nav-btn">獸化人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-dragon-kin')" class="race-nav-btn">龍人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-grassrunner')" class="race-nav-btn">草原妖精</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-dryad-kin')" class="race-nav-btn">樹精靈</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-demon-hybrid')" class="race-nav-btn">半魔人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-leprechaun')" class="race-nav-btn">矮精靈</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-arv')" class="race-nav-btn">血族</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-spriggan')" class="race-nav-btn">守護者</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-abyss-born')" class="race-nav-btn">深淵之子</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-highman')" class="race-nav-btn">慧人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-fluorite')" class="race-nav-btn">螢石人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-dark-dwarf')" class="race-nav-btn">黑暗矮人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-shadow')" class="race-nav-btn">暗影</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-soleil')" class="race-nav-btn">旭日</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-sasquatch')" class="race-nav-btn">霜晶人</button>
+        <button type="button" onclick="jumpToRaceAnchor('race-lune')" class="race-nav-btn">月雪民</button>
+    </div>
+    </div>
     </div>
 
-    <!-- 種族背景簡介 -->
-    <p class="text-sm text-zinc-300 leading-relaxed bg-zinc-950 p-3.5 rounded-lg border border-zinc-800/80">
-        在拉克希雅世界也非常少見，是由植物變為人族的種族。外表與人類相同，但在頭、肩膀、手腕等地方可以明顯看到開有 1～數朵花，隨著感情起伏開花或萎蔫。內部為單純的植物構造，生命力與耐力相當優秀，不需要睡眠並以種子方式繁衍。短命種種下一週可長為幼兒、半年成人（壽命約 10 年）；長命種 1 年成幼兒、20 歲成人（壽命約 300 年）。
-    </p>
-
-    <!-- 基本屬性、限制技能與語言 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">妖精語的會話及交易共通語的「會話語」與「閱讀」</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-dice mr-1"></i>種族能力值
-            </span>
-            <div class="grid grid-cols-6 gap-1 text-center font-mono mt-2">
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">A</span>
-                    <span class="text-cyan-300 font-bold">1d</span>
-                </div>
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">B</span>
-                    <span class="text-cyan-300 font-bold">1d</span>
-                </div>
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">C</span>
-                    <span class="text-cyan-300 font-bold">1d</span>
-                </div>
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">D</span>
-                    <span class="text-cyan-300 font-bold">2d+6</span>
-                </div>
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">E</span>
-                    <span class="text-cyan-300 font-bold">1d</span>
-                </div>
-                <div class="bg-zinc-900 rounded p-1">
-                    <span class="text-zinc-500 block">F</span>
-                    <span class="text-cyan-300 font-bold">1d</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-teal-500/30 space-y-3 text-xs">
-        <div class="space-y-1">
-            <h4 class="font-bold text-teal-300 text-sm flex items-center">
-                <i class="fa-solid fa-seedling mr-1.5"></i>［旺盛的生命力］
-            </h4>
-            <p class="text-zinc-300 leading-relaxed">
-                不須睡眠也不會影響行動，能夠一生不睡眠持續活動。一到 1 天的開始（6 點），自動回復 20% HP（無條件捨去），MP 回到最大值（可以睡眠，但不會獲得回復效果）。
-            </p>
-
-            <div class="pt-2 border-t border-zinc-800/60 space-y-1.5 text-zinc-400">
-                <p>
-                    <strong class="text-teal-400 font-medium">［旺盛的生命力 LV2］（冒險者等級 6 以上）：</strong>
-                    在自然環境（《I》P108）下，只要是陽光照射得到的狀況，生命抵抗、生死判定 +4。
-                </p>
-                <p>
-                    <strong class="text-teal-400 font-medium">［旺盛的生命力 LV3］（冒險者等級 11 以上）：</strong>
-                    1 天 18 點，自動回復 20% HP（無條件捨去），MP 回到最大值。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 出身背景對照表 -->
-    <div class="space-y-3">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>樹精靈出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 II / 擴充</span>
-        </h4>
-
-        <!-- A 表 -->
-        <div class="space-y-2">
-            <h5 class="text-xs font-bold text-zinc-400">規則書 II・A 表出身</h5>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">14</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">15</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">16</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- B 表 -->
-        <div class="space-y-2">
-            <h5 class="text-xs font-bold text-zinc-400">規則書 II・B 表出身</h5>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">操靈 &amp; 真語魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">16</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">1000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">吟遊詩人</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">咒歌</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">15</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">練技</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- 擴充出身 -->
-        <div class="space-y-2">
-            <h5 class="text-xs font-bold text-zinc-400">擴充出身</h5>
-            <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-                <table class="w-full text-left text-xs text-zinc-300">
-                    <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                        <tr>
-                            <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                            <th class="p-2 border-r border-zinc-800">出身</th>
-                            <th class="p-2 border-r border-zinc-800">初始技能</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                            <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                            <th class="p-2 text-right">初始經驗值</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">15</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">德魯伊</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">16</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                        <tr class="hover:bg-zinc-900/40">
-                            <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                            <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                            <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                            <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 半魔人 (Demon-hybrid) 卡片 -->
-<div id="race-demon-hybrid" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                半魔人 <span class="text-xs text-zinc-500 font-normal font-mono">(Demon-hybrid)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 50 歲（15 歲成人，可假死停滯）</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景簡介 -->
-    <p class="text-sm text-zinc-300 leading-relaxed bg-zinc-950 p-3.5 rounded-lg border border-zinc-800/80">
-        半魔人，主要出現在阿魯符雷姆大陸的北方。是在魔法文明時代用魔法將人類和魔物融合的人造種族，使命是守護奈落之牆。擁有強健的肉體，金屬色系的頭髮以及寶石色的眼睛。此外由體內的瑪那結晶化的寶玉會出現在額頭、胸口、手指甲…等地方（有個體差異）。在 15 歲成人，壽命約 50 年，但可以憑自我意識進入假死狀態，期間不會變老。要從假死狀態甦醒須由他人對寶玉注入 20 點 MP。
-    </p>
-
-    <!-- 基本屬性、限制技能與語言 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">魔神語的會話及交易共通語的「會話語」與「閱讀」</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-dice mr-1"></i>種族能力值
-            </span>
-            <div class="grid grid-cols-6 gap-1 text-center font-mono mt-2">
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">A</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">B</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">C</span><span class="text-cyan-300 font-bold">1d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">D</span><span class="text-cyan-300 font-bold">1d+3</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">E</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">F</span><span class="text-cyan-300 font-bold">2d+3</span></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-indigo-500/30 space-y-3 text-xs">
-        <div class="space-y-1">
-            <h4 class="font-bold text-indigo-300 text-sm flex items-center">
-                <i class="fa-solid fa-link mr-1.5"></i>［心靈相通］
-            </h4>
-            <p class="text-zinc-300 leading-relaxed">
-                可指定 10m 以內、可看見對方，且相互瞭解的任一角色互通思考。不需擁有共通語言，但花費時間和一般對話相同。不可同時對複數對象使用，對象的指定和交換可由輔助動作進行。對動物或幻獸的騎獸使用，除了上述效果外，可鼓舞騎獸，使該騎獸（複數部位全體適用）命中和迴避 +1。鼓舞的效果為連續 1 分（6 回合）期間有效，每 6 小時可用 1 次。
-            </p>
-
-            <div class="pt-2 border-t border-zinc-800/60 space-y-1.5 text-zinc-400">
-                <p>
-                    <strong class="text-indigo-400 font-medium">［心靈相通 LV2］（冒險者等級 6 以上）：</strong>
-                    對象可指定 30m 以內的角色。
-                </p>
-                <p>
-                    <strong class="text-indigo-400 font-medium">［心靈相通 LV3］（冒險者等級 11 以上）：</strong>
-                    對騎獸的鼓舞效果再 +1（共 +2）。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- A 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>半魔人出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・A 表</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎藝</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔法使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- B 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>半魔人出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・B 表</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">斥侯</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔法戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士 &amp; 真語魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">1000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 擴充出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>半魔人擴充出身</span>
-            <span class="text-[10px] text-zinc-500 font-normal">擴充</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<!-- 矮精靈 (Leprechaun) 卡片 -->
-<div id="race-leprechaun" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                矮精靈 <span class="text-xs text-zinc-500 font-normal font-mono">(Leprechaun)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 200 歲（15 歲成人）</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景簡介 -->
-    <p class="text-sm text-zinc-300 leading-relaxed bg-zinc-950 p-3.5 rounded-lg border border-zinc-800/80">
-        矮精靈是身高約 130cm 左右，個子嬌小的種族。雖然確認在古代魔法文明時代就已經存在，但依舊無法得知其源自何處。有著毛茸茸的大耳朵為特徵，大多數男性還留有濃密的鬍鬚，經常在地下或魔動機文明遺跡等地以個人或家族單位定居；在魔動機文明時代對其發展有所貢獻，讓人見識到在使用道具與魔動機術上有著優秀的才能。此外還有著能隱藏姿態的能力，盡可能避免在外人前出現，雖然大多數不與他人接觸、隱藏起來生活著，但其中也有在不為人知的情況下提供幫助，又或者是惡作劇的人。
-    </p>
-
-    <!-- 基本屬性、限制技能與語言 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">魔動機文明語及交易共通語的「會話語」與「閱讀」</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-dice mr-1"></i>種族能力值
-            </span>
-            <div class="grid grid-cols-6 gap-1 text-center font-mono mt-2">
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">A</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">B</span><span class="text-cyan-300 font-bold">1d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">C</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">D</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">E</span><span class="text-cyan-300 font-bold">2d</span></div>
-                <div class="bg-zinc-900 rounded p-1"><span class="text-zinc-500 block">F</span><span class="text-cyan-300 font-bold">2d</span></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-amber-500/30 space-y-3 text-xs">
-        <div class="space-y-1">
-            <h4 class="font-bold text-amber-300 text-sm flex items-center">
-                <i class="fa-solid fa-ghost mr-1.5"></i>［夜視］、［無形之手］與［隱形高手］
-            </h4>
-
-            <p class="text-zinc-300 leading-relaxed">
-                <strong class="text-amber-300">［夜視］：</strong>
-                在黑暗中視物如白天一樣。
-            </p>
-
-            <p class="text-zinc-300 leading-relaxed">
-                <strong class="text-amber-300">［無形之手］：</strong>
-                裝飾品的裝備欄的「其他」欄位會被視為有 2 個。
-            </p>
-
-            <p class="text-zinc-300 leading-relaxed">
-                <strong class="text-amber-300">［隱形高手］：</strong>
-                消耗 5MP，以主動作消失，效果與【自我隱匿術】視為相同（目標：術者／射程／形狀：術者／—／時間：1 小時）。術者對於以「五感」「機械」「魔法」作為知覺者會成為透明，同時聲音與味道也會感知不到；只有在直接接觸的場合，才會對術者的存在有所知覺，【瑪那偵測】之類能探知到瑪那或魔力的魔法與道具等也能感知到。術者在進行「限制移動」以外的移動，或是進行伴隨行為判定的任何主動作時，此魔法的效果會立刻消失。
-            </p>
-
-            <div class="pt-2 border-t border-zinc-800/60 space-y-1.5 text-zinc-400">
-                <p>
-                    <strong class="text-amber-400 font-medium">［無形之手 LV2］（冒險者等級 6 以上）：</strong>
-                    裝飾品的裝備欄的「其他」欄位再 +1（合計 3）。
-                </p>
-                <p>
-                    <strong class="text-amber-400 font-medium">［無形之手 LV3］（冒險者等級 11 以上）：</strong>
-                    裝飾品的交換 1 回合 1 次以輔助動作執行。
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- A 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>矮精靈出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・A 表</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">斥侯</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">14</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- B 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>矮精靈出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・B 表</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">嗜好家</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者 &amp; 咒歌</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔導師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">真語 or 操靈魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">3</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 擴充出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>矮精靈擴充出身</span>
-            <span class="text-[10px] text-zinc-500 font-normal">擴充</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">德魯伊（森羅魔法）</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">4</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">煉金術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">賦術</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">14</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-zinc-500">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<!-- 血族 (Arv) -->
-<div id="race-arv" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                血族 <span class="text-xs text-zinc-500 font-normal font-mono">(Arv / アルヴ)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-pink-400">1</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 250 歲（15 歲成人）</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景 -->
-    <p class="text-sm text-zinc-300 leading-relaxed bg-zinc-950 p-3.5 rounded-lg border border-zinc-800/80">
-        以阿魯符雷姆大陸的北方為中心，在各地生活的稀少種族。外觀的特徵是有如蠟一般蒼白的皮膚，以及漆黑的眼球，瞳孔多為赤紅或是金色。身高與人類接近，多有纖細的身材，智力高但體力差。因為這樣的外觀並且因為靈魂已有污穢，以及其生態上的習性，因此常被誤認為蠻族，備受迫害因此極力遠離人煙，也因此為極為少見的種族。血族可以從接觸的對象吸收瑪那，此外為了生存必須每一周從他種族（限定蠻族或人族）吸取瑪那，因此完全與他種族斷絕聯繫是極為困難的。因為這樣的種族特徵時常被誤會為蠻族，多數人會隱藏身影躲起來隱居。據說血族是受到星神的引導從吸血鬼轉生的，也因此多信仰星神。此外 15 歲為成人，壽命 250 年左右。
-    </p>
-
-    <!-- 基本資料 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">地方語及交易共通語的「會話語」與「閱讀」</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-            </span>
-            <p class="text-zinc-300">人族</p>
-        </div>
-    </div>
-
-    <!-- 種族能力值 -->
-    <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-        <h4 class="text-xs font-bold text-amber-400">
-            <i class="fa-solid fa-dice mr-1"></i>種族能力值
-        </h4>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">A</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">B</div>
-                <div class="text-cyan-300 font-bold">1d+3</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">C</div>
-                <div class="text-cyan-300 font-bold">2d+3</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">D</div>
-                <div class="text-cyan-300 font-bold">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">E</div>
-                <div class="text-cyan-300 font-bold">1d+6</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">F</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-red-500/30 space-y-3 text-xs">
-        <h4 class="font-bold text-red-300 text-sm flex items-center">
-            <i class="fa-solid fa-vial-circle-check mr-1.5"></i>種族特徵：［夜視］與［魔力攝取］
-        </h4>
-
-        <div class="space-y-2 text-zinc-300 leading-relaxed">
-            <p>
-                <strong class="text-red-300">［夜視］：</strong>
-                在黑暗中視物如白天一樣。
-            </p>
-            <p>
-                <strong class="text-red-300">［魔力攝取］：</strong>
-                目標：一體／射程／形狀：接觸／—。吸收對方的瑪納，化為己用。主動作執行，該效果不需判定〔抵抗：必中〕，將對方的 MP 減少〔以使用者的精神力加值 + 使用者的污穢點〕點，並回復使用者的 MP（不可回復高於 MAX MP；該效果無論任何原因都不會減輕）。此外此效果一天最多可執行精神力加值次，且對於不具有 MP 的角色以及〔人族〕〔蠻族〕以外的角色是無效的。
-            </p>
-            <p>
-                <strong class="text-red-300">※ 一周以上未吸收瑪娜的副作用：</strong>
-                如果血族的角色一周沒有從其他種族吸收瑪娜的話，所有的技能判定 -4，且 HP 與 MP 無法回復；此狀態下再持續一周的話會衰弱致死，如果在死之前從他種族吸收瑪娜（人族、蠻族限定）的話副作用即刻解除。
-            </p>
-        </div>
-
-        <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-            <p>
-                <strong class="text-red-400 font-medium">［魔力攝取 LV2］（冒險者等級 6 以上）：</strong>
-                目標：一體／射程／形狀：1（10m）／起點指定。
-            </p>
-            <p>
-                <strong class="text-red-400 font-medium">［魔力攝取 LV3］（冒險者等級 11 以上）：</strong>
-                目標：一體／射程／形狀：1（10m）／起點指定。將對方的 MP 減少〔以使用者的精神力加值 + 使用者的污穢點 + 2〕點，並回復使用者的 MP。
-            </p>
-        </div>
-    </div>
-
-    <!-- 擴充 A 表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>血族出身背景對照表（擴充 A 表）</span>
-            <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">斥侯</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔法使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 擴充 B 表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>血族出身背景對照表（擴充 B 表）</span>
-            <span class="text-[10px] text-zinc-500 font-normal">B 表與擴充出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">4</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔動機師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔動機術</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">軍師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">軍師技能</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">天地使技能</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">－</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-
-<!-- 守護者 (Spriggan) -->
-<div id="race-spriggan" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                守護者 <span class="text-xs text-zinc-500 font-normal font-mono">(Spriggan / スプリガン)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 350 歲</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景 -->
-    <p class="text-sm text-zinc-300 leading-relaxed bg-zinc-950 p-3.5 rounded-lg border border-zinc-800/80">
-        生活在阿魯符雷姆大陸，古代魔法文明時代的遺跡偶爾可以見到的古老種族，如今數量稀少、幾乎看不到。傳說中原本是巨人族，藉由魔法的力量將污穢去除就是守護者，但這並無可靠性。兒童時期長得非常醜陋，出生 10 年後外表跟普通的人類小孩十分接近，但隨著年紀增長外表卻不會發生改變。古代魔法文明時期作為祕寶的守護者備受重視，到了現代還有不少繼承著當初的命令、持續守護著遺跡。守護者最大的特徵是便生成巨人的能力——平常體型嬌小身手靈活，戰鬥時可以巨人化（3m 左右）發揮優秀的體能，此時防具也會發生變化。此外，因為自身的孩子長相醜陋，有與人類的小孩掉包的惡習，偶爾會發生作為人類而養育卻發現實際上是守護者的情形；由於數量稀少又不常生育，也因此少為人知，壽命 350 年。
-    </p>
-
-    <!-- 基本資料 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">魔法文明語、交易共通語及巨人語的「會話語」與「閱讀」</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-            </span>
-            <p class="text-zinc-300">人族</p>
-        </div>
-    </div>
-
-    <!-- 種族能力值 -->
-    <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-        <h4 class="text-xs font-bold text-amber-400">
-            <i class="fa-solid fa-dice mr-1"></i>種族能力值
-        </h4>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">A</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">B</div>
-                <div class="text-cyan-300 font-bold">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">C</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">D</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">E</div>
-                <div class="text-cyan-300 font-bold">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-zinc-500">F</div>
-                <div class="text-cyan-300 font-bold">1d</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-stone-500/30 space-y-3 text-xs">
-        <h4 class="font-bold text-stone-300 text-sm flex items-center">
-            <i class="fa-solid fa-person-arrow-up-from-line mr-1.5"></i>種族特徵：［夜視］與［巨人化］
-        </h4>
-
-        <div class="space-y-2 text-zinc-300 leading-relaxed">
-            <p>
-                <strong class="text-stone-300">［夜視］：</strong>
-                在黑暗中視物如白天一樣。
-            </p>
-            <p>
-                <strong class="text-stone-300">［巨人化］：</strong>
-                主動作巨人化，巨人型態時敏捷度 -6，筋力和生命力 +12（現有 HP 和上限提升）。此外裝備中的鎧甲會切換成巨人型態用鎧甲（需事先準備），手所持的武器、盾、其他道具會直接繼承。巨人化需要用主動作執行，此外一旦巨人化就無法以自己的意思變回原本的體型，10 分（60 回合）就會回復原體格，HP 也會跟著減少 12。巨人化一天只能執行 2 次。
-            </p>
-        </div>
-
-        <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-            <p>
-                <strong class="text-stone-400 font-medium">［巨人化 LV2］（冒險者等級 6 以上）：</strong>
-                巨人化一天只能執行 3 次，且可以用主動作主動回復體型。
-            </p>
-            <p>
-                <strong class="text-stone-400 font-medium">［巨人化 LV3］（冒險者等級 11 以上）：</strong>
-                型態的變化可用輔助動作執行。
-            </p>
-        </div>
-    </div>
-
-    <!-- A 表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>守護者出身背景對照表（A 表）</span>
-            <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">密偵</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">斥侯</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">輕戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">拳鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">5</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">遊俠</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- B 表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>守護者出身背景對照表（B 表）</span>
-            <span class="text-[10px] text-zinc-500 font-normal">B 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">射手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">13</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">騎手</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">8</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰舞士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">舞鬥士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">12</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">6</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">練體士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">練技</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">11</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">7</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">10</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">9</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<!-- 深淵之子 (Abyss-born) -->
-<div id="race-abyss-born" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                深淵之子
-                <span class="text-xs text-zinc-500 font-normal font-mono">(Abyss-born / アビスボーン)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 100 歲</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景 -->
-    <p class="text-sm text-zinc-300 leading-relaxed">
-        在「奈落的魔域」懷孕並出生的新生兒很稀少出現的異端兒（就目前而言只有確認到人類所生出的案例）。體格高大壯碩，身體一部份的皮膚或眼睛會變換為暗紫色，宛如被魔神替換了一部份身體一樣（數值上並無任何影響）；變質的部分以外幾乎和人類無異，可服裝和裝飾隱藏深淵之子的身分。被視為魔神的肉體和人類的胎兒融合而生，但實際情況並不清楚；在阿魯符雷姆大陸魔神是被排斥的存在，因此深淵之子和夢魔一樣備受排擠，大多在出生地的「奈落的魔域」成長到具備一定的自理能力之後就會離開（當然被雙親養育並且帶離的例子也有）。具備戰士和魔法師的適性，相當適合魔法戰士，壽命 100 年。
-    </p>
-
-    <!-- 基本資訊 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">交易共通語及地方語的「會話語」與「閱讀」</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-dice mr-1"></i>種族能力值
-            </span>
-            <div class="grid grid-cols-6 gap-1 text-center font-mono">
-                <div><span class="text-zinc-500">A</span><p class="text-cyan-300 font-bold">2d</p></div>
-                <div><span class="text-zinc-500">B</span><p class="text-cyan-300 font-bold">1d</p></div>
-                <div><span class="text-zinc-500">C</span><p class="text-cyan-300 font-bold">1d+6</p></div>
-                <div><span class="text-zinc-500">D</span><p class="text-cyan-300 font-bold">2d</p></div>
-                <div><span class="text-zinc-500">E</span><p class="text-cyan-300 font-bold">2d</p></div>
-                <div><span class="text-zinc-500">F</span><p class="text-cyan-300 font-bold">1d</p></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-violet-500/30 space-y-3 text-xs">
-        <div class="space-y-2">
-            <h4 class="font-bold text-violet-300 text-sm flex items-center">
-                <i class="fa-solid fa-dna mr-1.5"></i>種族特徵：［深淵之子］
-            </h4>
-
-            <p class="text-zinc-300 leading-relaxed">
-                角色創建時種族特徵由以下三種選一種：<strong>［深淵之身］／［深淵之臂］／［深淵之眼］</strong>。此時會獲得對應的能力，並且獲得深淵詛咒擲骰 3 次選擇一項詛咒。角色創建時獲得的詛咒在之後如果有獲得深淵碎片，透過消耗 3 片再次擲骰決定，且可自由決定是否變更（不論變更與否碎片都會被消耗）。作為種族特徵的深淵詛咒在「奈落的魔域」內不會發揮效果。
-            </p>
-
-            <div class="pt-2 border-t border-zinc-800/60 space-y-3">
-                <div>
-                    <strong class="text-violet-400 font-medium">［深淵之臂 (アビスアーム)］</strong>
-                    <p class="text-zinc-300 leading-relaxed mt-1">
-                        角色的其中一臂（任意）從肩膀到手指的部分會被深紫色的皮膚所覆蓋（長袖加手套可以隱藏，當手臂裸露出來時不了解的人會感覺到宛如魔神一般恐怖的印象）。使用近距離武器攻擊時，<strong class="text-amber-300">追加傷害 +2</strong>（如果是左右開弓，只有被深紫色皮膚所覆蓋的手臂的武器會有效果）。
-                    </p>
-                    <p class="text-violet-300 mt-1">LV6：追加傷害再 +1。LV11：追加傷害再 +1。</p>
-                </div>
-
-                <div class="border-t border-zinc-800/60 pt-2">
-                    <strong class="text-violet-400 font-medium">［深淵之身 (アビストランク)］</strong>
-                    <p class="text-zinc-300 leading-relaxed mt-1">
-                        角色的胸部或腹部等軀幹的部分會被深紫色的皮膚所覆蓋（穿著上衣時並不明顯，裸露上半身時不了解的人會感覺到宛如魔神一般恐怖的印象）。<strong class="text-amber-300">防護點 +1。</strong>
-                    </p>
-                    <p class="text-violet-300 mt-1">LV6：防護點再 +1。LV11：防護點再 +1。</p>
-                </div>
-
-                <div class="border-t border-zinc-800/60 pt-2">
-                    <strong class="text-violet-400 font-medium">［深淵之眼 (アビストアイ)］</strong>
-                    <p class="text-zinc-300 leading-relaxed mt-1">
-                        角色的其中一眼（任意）眼白的部分會呈現深紫色。該眼睛一日時間內只能打開 1 分（6 回合），雖然平時處於單眼狀態但並不會受到不良影響（可使用眼帶等裝飾隱藏）。暗紫色的眼睛張開時<strong class="text-amber-300">所有的命中判定 +1。</strong>
-                    </p>
-                    <p class="text-violet-300 mt-1">LV6：所有命中判定再 +1。LV11：不再受到每日 1 分鐘的時間限制。</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- A 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>深淵之子出身背景對照表 (A 表)</span>
-            <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">2~4</td><td class="p-2 font-sans">遊俠</td><td class="p-2 font-sans">遊俠</td><td class="p-2 text-center text-cyan-300 font-bold">8</td><td class="p-2 text-center text-amber-300 font-bold">10</td><td class="p-2 text-center text-emerald-300 font-bold">9</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">5~6</td><td class="p-2 font-sans">密偵</td><td class="p-2 font-sans">斥侯</td><td class="p-2 text-center text-cyan-300 font-bold">11</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">9</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 font-sans">傭兵</td><td class="p-2 font-sans">戰士 or 拳鬥士</td><td class="p-2 text-center text-cyan-300 font-bold">8</td><td class="p-2 text-center text-amber-300 font-bold">11</td><td class="p-2 text-center text-emerald-300 font-bold">8</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">8~9</td><td class="p-2 font-sans">魔法使</td><td class="p-2 font-sans">真語魔法 or 操靈魔法</td><td class="p-2 text-center text-cyan-300 font-bold">6</td><td class="p-2 text-center text-amber-300 font-bold">8</td><td class="p-2 text-center text-emerald-300 font-bold">13</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">10~12</td><td class="p-2 font-sans">魔動機師</td><td class="p-2 font-sans">魔動機術</td><td class="p-2 text-center text-cyan-300 font-bold">9</td><td class="p-2 text-center text-amber-300 font-bold">9</td><td class="p-2 text-center text-emerald-300 font-bold">9</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- B 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>深淵之子出身背景對照表 (B 表)</span>
-            <span class="text-[10px] text-zinc-500 font-normal">B 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">2~4</td><td class="p-2 font-sans">學者</td><td class="p-2 font-sans">學者</td><td class="p-2 text-center text-cyan-300 font-bold">6</td><td class="p-2 text-center text-amber-300 font-bold">10</td><td class="p-2 text-center text-emerald-300 font-bold">11</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">5~6</td><td class="p-2 font-sans">輕戰士</td><td class="p-2 font-sans">輕戰士</td><td class="p-2 text-center text-cyan-300 font-bold">11</td><td class="p-2 text-center text-amber-300 font-bold">6</td><td class="p-2 text-center text-emerald-300 font-bold">10</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 font-sans">戰舞士</td><td class="p-2 font-sans">舞鬥士</td><td class="p-2 text-center text-cyan-300 font-bold">10</td><td class="p-2 text-center text-amber-300 font-bold">8</td><td class="p-2 text-center text-emerald-300 font-bold">9</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">8~9</td><td class="p-2 font-sans">森羅導師</td><td class="p-2 font-sans">德魯伊</td><td class="p-2 text-center text-cyan-300 font-bold">7</td><td class="p-2 text-center text-amber-300 font-bold">8</td><td class="p-2 text-center text-emerald-300 font-bold">12</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">10~12</td><td class="p-2 font-sans">魔神使</td><td class="p-2 font-sans">召異魔法</td><td class="p-2 text-center text-cyan-300 font-bold">8</td><td class="p-2 text-center text-amber-300 font-bold">6</td><td class="p-2 text-center text-emerald-300 font-bold">13</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-
-<!-- 慧人 (Highman) -->
-<div id="race-highman" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                慧人
-                <span class="text-xs text-zinc-500 font-normal font-mono">(Highman / ハイマン)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 30 歲 (15歲成人)</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景 -->
-    <p class="text-sm text-zinc-300 leading-relaxed">
-        擁有白皙皮膚與髮色，給人美麗瘦弱印象的人族。在身上的某處，刻有著為了收束瑪那而存在的小型魔方陣，在使用魔法時會擴大並散發光芒。慧人是魔法文明時代，以創造完美人類為目標的魔法實驗的產物，並以高超的智能與優異的魔力為傲；然而最後計畫以失敗而終，導致生命力與壽命承受了極大的缺陷。慧人 15 歲成人，壽命僅約 30 歲；成長速度與人類沒有差異，在老化前就會壽終而逝。另外，偶而前世的記憶會以既視感的形式甦醒。
-    </p>
-
-    <!-- 基本資訊 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">交易共通語及魔法文明語的「會話語」與「閱讀」</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-zinc-300">無限制</p>
-        </div>
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-dice mr-1"></i>種族能力值
-            </span>
-            <div class="grid grid-cols-6 gap-1 text-center font-mono">
-                <div><span class="text-zinc-500">A</span><p class="text-cyan-300 font-bold">2d</p></div>
-                <div><span class="text-zinc-500">B</span><p class="text-cyan-300 font-bold">1d</p></div>
-                <div><span class="text-zinc-500">C</span><p class="text-cyan-300 font-bold">2d</p></div>
-                <div><span class="text-zinc-500">D</span><p class="text-cyan-300 font-bold">1d</p></div>
-                <div><span class="text-zinc-500">E</span><p class="text-cyan-300 font-bold">1d</p></div>
-                <div><span class="text-zinc-500">F</span><p class="text-cyan-300 font-bold">1d</p></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-cyan-500/30 space-y-3 text-xs">
-        <h4 class="font-bold text-cyan-300 text-sm flex items-center">
-            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>種族特徵：［魔法的天賜之子］與［即視感］
-        </h4>
-
-        <div class="space-y-1">
-            <strong class="text-cyan-300 font-medium">［魔法的天賜之子］</strong>
-            <p class="text-zinc-300 leading-relaxed">
-                所有的魔力上升 1 點。同時，行使判定在自動成功（6 同數）的場合下，該魔法的 MP 消耗成為 0（魔法會產生效果）；在使用魔晶石或使魔的情況下，同樣不會消耗。
-            </p>
-        </div>
-
-        <div class="border-t border-zinc-800/60 pt-2 space-y-1">
-            <strong class="text-cyan-300 font-medium">［即視感］</strong>
-            <p class="text-zinc-300 leading-relaxed">
-                一天一次，除了魔法的「行使判定」以外，在進行以智力加值為基準的判定時，可以事先宣言，使判定獲得 <strong class="text-amber-300">+2 的加值</strong>。
-            </p>
-        </div>
-    </div>
-
-    <!-- A 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>慧人出身背景對照表 (A 表)</span>
-            <span class="text-[10px] text-zinc-500 font-normal">A 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">2~4</td><td class="p-2 font-sans">妖精使</td><td class="p-2 font-sans">妖精魔法</td><td class="p-2 text-center text-cyan-300 font-bold">7</td><td class="p-2 text-center text-amber-300 font-bold">6</td><td class="p-2 text-center text-emerald-300 font-bold">14</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">5~6</td><td class="p-2 font-sans">學者</td><td class="p-2 font-sans">學者</td><td class="p-2 text-center text-cyan-300 font-bold">7</td><td class="p-2 text-center text-amber-300 font-bold">5</td><td class="p-2 text-center text-emerald-300 font-bold">15</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 font-sans">魔術師</td><td class="p-2 font-sans">真語魔法</td><td class="p-2 text-center text-cyan-300 font-bold">6</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">14</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">8~9</td><td class="p-2 font-sans">操靈術師</td><td class="p-2 font-sans">操靈魔法</td><td class="p-2 text-center text-cyan-300 font-bold">7</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">13</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">10~12</td><td class="p-2 font-sans">神官</td><td class="p-2 font-sans">魔動機術</td><td class="p-2 text-center text-cyan-300 font-bold">6</td><td class="p-2 text-center text-amber-300 font-bold">8</td><td class="p-2 text-center text-emerald-300 font-bold">13</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- B 表出身 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>慧人出身背景對照表 (B 表)</span>
-            <span class="text-[10px] text-zinc-500 font-normal">B 表出身</span>
-        </h4>
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">2~4</td><td class="p-2 font-sans">軍師</td><td class="p-2 font-sans">學者</td><td class="p-2 text-center text-cyan-300 font-bold">9</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">11</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">5~6</td><td class="p-2 font-sans">天地使</td><td class="p-2 font-sans">天地使</td><td class="p-2 text-center text-cyan-300 font-bold">8</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">12</td><td class="p-2 text-right text-amber-400 font-bold">2500</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 font-sans">森羅導師</td><td class="p-2 font-sans">德魯伊</td><td class="p-2 text-center text-cyan-300 font-bold">6</td><td class="p-2 text-center text-amber-300 font-bold">6</td><td class="p-2 text-center text-emerald-300 font-bold">15</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">8~9</td><td class="p-2 font-sans">魔神使</td><td class="p-2 font-sans">召異魔法</td><td class="p-2 text-center text-cyan-300 font-bold">8</td><td class="p-2 text-center text-amber-300 font-bold">6</td><td class="p-2 text-center text-emerald-300 font-bold">13</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                    <tr class="hover:bg-zinc-900/40"><td class="p-2 text-center text-amber-300 font-bold">10~12</td><td class="p-2 font-sans">吟遊詩人</td><td class="p-2 font-sans">學者與咒歌</td><td class="p-2 text-center text-cyan-300 font-bold">5</td><td class="p-2 text-center text-amber-300 font-bold">7</td><td class="p-2 text-center text-emerald-300 font-bold">15</td><td class="p-2 text-right text-amber-400 font-bold">2000</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<!-- 螢石人 (Fluorite) -->
-<div id="race-fluorite" class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-5 shadow-md">
-
-    <!-- 種族標題與基本資訊 -->
-    <div class="flex flex-wrap justify-between items-center border-b border-zinc-800 pb-3 gap-2">
-        <div class="flex items-center gap-2">
-            <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-            <h3 class="text-lg font-bold text-amber-400">
-                螢石人
-                <span class="text-xs text-zinc-500 font-normal font-mono">(Fluorite / フロウライト)</span>
-            </h3>
-        </div>
-        <div class="text-xs text-zinc-400 flex items-center gap-3">
-            <span>污穢度：<strong class="text-amber-400">0</strong></span>
-            <span>壽命：<strong class="text-zinc-200">約 400 歲</strong></span>
-        </div>
-    </div>
-
-    <!-- 種族背景簡介 -->
-    <p class="text-sm text-zinc-300 leading-relaxed">
-        螢石人乃是放眼整個世界也極為稀有，持有礦石身體的種族。其樣貌與人類神似，那由高透明度礦物所構成的身體卻與人類一樣能流暢行動的樣子相當夢幻；相當於頭部的部分會發出微光，由於光芒的明滅與色調會隨螢石人的心情改變，因此能表現出讓人無法與礦石聯想在一起的豐富表情。為了避免不必要的爭議與好奇的視線，一般都會用斗篷或大衣覆蓋全身，就連臉也會用兜帽或帽子掩蓋至看不見的程度。乍看之下雖然像是魔法生物，但他們毫無疑問是人族，持有著不含「污穢」的靈魂。具有強烈的求知心，對其他種族也很積極地交流；雖然是礦物的身體，但與普通人族並沒有太大差異，持有一般的五感，也能正常地發聲（但原理為何直到現在還沒有解明）。如同其「活生生的魔晶石」的別稱，擁有非常優秀的精神力與充沛的 MP，作為魔法師來說有非常高的素質；同時，也有活用堅固的礦物身體，進而成為重戰士的個體，但同時身體與其堅固呈現反比地相當脆弱，無法承受太強的傷害。螢石人在地底中作為礦石度過數年至十數年，不久後便會出現在地上並獲得自我，之後能生存約 400 歲左右的程度。
-    </p>
-
-    <!-- 基本屬性、限制技能與語言 -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-language mr-1"></i>初始習得語言
-            </span>
-            <p class="text-zinc-300">任意一個語言及交易共通語的「會話語」與「閱讀」</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-ban mr-1"></i>限制技能
-            </span>
-            <p class="text-pink-400 font-bold">練體士（無法選擇）</p>
-        </div>
-
-        <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-1">
-            <span class="text-amber-400 font-bold block mb-1">
-                <i class="fa-solid fa-layer-group mr-1"></i>種族分類
-            </span>
-            <p class="text-zinc-300">人族</p>
-        </div>
-
-    </div>
-
-    <!-- 種族能力值 -->
-    <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center">
-            <i class="fa-solid fa-dice mr-1.5"></i>種族能力值
-        </h4>
-
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono">
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-cyan-400">A</div>
-                <div class="text-sm font-bold text-zinc-200">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-cyan-400">B</div>
-                <div class="text-sm font-bold text-zinc-200">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-cyan-400">C</div>
-                <div class="text-sm font-bold text-zinc-200">2d+6</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-amber-400">D</div>
-                <div class="text-sm font-bold text-zinc-200">2d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-amber-400">E</div>
-                <div class="text-sm font-bold text-zinc-200">1d</div>
-            </div>
-            <div class="bg-zinc-900 rounded p-2">
-                <div class="text-[10px] text-amber-400">F</div>
-                <div class="text-sm font-bold text-zinc-200">2d+6</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 種族特徵 -->
-    <div class="bg-zinc-950 p-4 rounded-lg border border-sky-500/30 space-y-3 text-xs">
-        <h4 class="font-bold text-sky-300 text-sm flex items-center">
-            <i class="fa-solid fa-gem mr-1.5"></i>種族特徵
-            <span class="text-zinc-400 font-normal ml-1">［靈魂光輝］、［礦石生命］、［晶石的身體］</span>
-        </h4>
-
-        <div class="space-y-2 text-zinc-300 leading-relaxed">
-            <p>
-                <strong class="text-sky-400">［靈魂光輝］：</strong>
-                以本人為中心，能以明亮的光芒照亮半徑 10m 的空間，點亮或熄滅都以輔助動作進行。
-            </p>
-
-            <p>
-                <strong class="text-sky-400">［礦石生命］：</strong>
-                不需要飲食、呼吸，不受毒、疾病屬性影響。此外，對道具分類為「藥品」「食物」的道具等，自口攝取的道具效果不會產生影響；行使魔法時，與其他種族一樣需要發聲（無法在水中發聲）。
-            </p>
-
-            <p>
-                <strong class="text-sky-400">［晶石的身體］：</strong>
-                無法在水中浮起。此外，防護點上升 2 點、MP 的最大值上升 15 點。
-            </p>
-        </div>
-
-        <!-- 種族特徵等級提升 -->
-        <div class="pt-2 border-t border-zinc-800/60 space-y-2 text-zinc-400">
-            <p>
-                <strong class="text-sky-400 font-medium">［晶石的身體 LV2］（冒險者等級 6 以上）：</strong>
-                無法在水中浮起。此外，防護點上升 3 點、MP 的最大值上升 30 點。
-            </p>
-
-            <p>
-                <strong class="text-sky-400 font-medium">［晶石的身體 LV3］（冒險者等級 11 以上）：</strong>
-                無法在水中浮起。此外，防護點上升 4 點、MP 的最大值上升 45 點。
-            </p>
-        </div>
-    </div>
-
-    <!-- 規則書 III - A表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>螢石人出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・A 表</span>
-        </h4>
-
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">3</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">9</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">真語魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">0</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔導師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">真語魔法與操靈魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">0</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">1000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">操靈術師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">操靈魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">1</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">學者</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">1</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">11</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2500</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 規則書 III - B表 -->
-    <div class="space-y-2">
-        <h4 class="text-xs font-bold text-amber-400 flex items-center justify-between">
-            <span><i class="fa-solid fa-table-list mr-1.5"></i>螢石人出身背景對照表</span>
-            <span class="text-[10px] text-zinc-500 font-normal">規則書 III・B 表</span>
-        </h4>
-
-        <div class="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950">
-            <table class="w-full text-left text-xs text-zinc-300">
-                <thead class="bg-zinc-900 text-amber-400 font-bold border-b border-zinc-800">
-                    <tr>
-                        <th class="p-2 border-r border-zinc-800 text-center">2d 骰值</th>
-                        <th class="p-2 border-r border-zinc-800">出身</th>
-                        <th class="p-2 border-r border-zinc-800">初始技能</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">技</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">體</th>
-                        <th class="p-2 border-r border-zinc-800 text-center">心</th>
-                        <th class="p-2 text-right">初始經驗值</th>
-                    </tr>
-                </thead>
-
-                <tbody class="divide-y divide-zinc-800/60 font-mono text-[11px]">
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2~4</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔法戰士</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">戰士與真語魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">1000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">5~6</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神官</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">神聖魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">3</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">10</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">7</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">妖精魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">1</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">13</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">8~9</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">森羅導師</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">德魯伊</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">5</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">2</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-
-                    <tr class="hover:bg-zinc-900/40">
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">10~12</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">魔神使</td>
-                        <td class="p-2 border-r border-zinc-800 font-sans">召異魔法</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-cyan-300 font-bold">6</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-amber-300 font-bold">1</td>
-                        <td class="p-2 border-r border-zinc-800 text-center text-emerald-300 font-bold">12</td>
-                        <td class="p-2 text-right text-amber-400 font-bold">2000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</div>
-
-    <!-- ==================== 新增種族：霜晶人（サスカッチ） ==================== -->
-    <div id="race-sasquatch" class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-amber-500/40 transition-all">
-        <div class="p-4 bg-zinc-950/70 border-b border-zinc-800 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    霜晶人 <span class="text-xs text-zinc-400 font-normal font-mono">(サスカッチ / Sasquatch)</span>
-                </h3>
-            </div>
-            <div class="flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">分類：人族</span>
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">初期穢れ：0點</span>
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">壽命：約80年</span>
-            </div>
-        </div>
-
-        <div class="p-4 space-y-4 text-xs text-zinc-300 leading-relaxed">
-            <!-- 基本資料與語言 -->
-            <div class="bg-zinc-950/50 p-3 rounded-lg border border-zinc-800/80 space-y-1.5">
-                <p>魔法文明時代於常冬之地「尼費爾吉」與月神辛簽訂「劍之誓約」誕生的人族。女性平均身高約 2m、男性約 2m20cm，體格魁梧，肩、背、前臂與小腿生有體內營養結晶化而成的雪白體毛（硬化時宛如波浪狀石英甲冑，源於古稱「居於石英之下者」）。可與人類通婚。</p>
-                <div class="pt-1.5 border-t border-zinc-800/60 flex flex-wrap gap-x-6 gap-y-1 text-zinc-400">
-                    <span><strong class="text-amber-300">初期習得語言：</strong>尼費爾吉特區語（會話/讀文）、交易共通語（會話/讀文）、神紀文明語（讀文）</span>
-                    <span><strong class="text-amber-300">不可選擇技能：</strong>無</span>
-                </div>
-            </div>
-
-            <!-- 文化、歷史與習俗細節（可摺疊檢視） -->
-            <details class="bg-zinc-950/40 border border-zinc-800 rounded-lg p-3">
-                <summary class="font-bold text-cyan-300 cursor-pointer select-none">
-                    <i class="fa-solid fa-scroll mr-1.5 text-amber-400"></i>點擊展開：歷史背景、生理特徵與文化習俗細節
-                </summary>
-                <div class="mt-2.5 pt-2.5 border-t border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-3 text-zinc-300">
-                    <div class="space-y-1.5">
-                        <div><strong class="text-amber-300">● 英雄後裔與外界誤解：</strong>世代守護尼費爾吉的英雄末裔，當地人極為敬重（亦有年長者施壓要求必須為繭都而戰）；但因背影酷似白毛蠻族「博格」，常被不熟悉尼費爾吉的外界人族誤認並攻擊。</div>
-                        <div><strong class="text-amber-300">● 闘學士的起源：</strong>雖常被期待站在前線，但尼費爾吉發祥技能「生命工匠（ヴァイタルスミス）」正是源於具備知性才華的霜晶人「一邊站在前衛一邊不忘學習」而開創。</div>
-                    </div>
-                    <div class="space-y-1.5">
-                        <div><strong class="text-amber-300">● 儲蓄本能與毛髮禮儀：</strong>為維持結晶體毛的營養偏好高熱量飲食（肥肉、濃粥）。親友會互相梳理體毛，但忌諱外人無端觸碰；成人男女習慣剃除心臟周圍的胸毛以示覺悟（故有「毛還沒掉光的小童」一語）。</div>
-                        <div><strong class="text-amber-300">● 結晶化與英雄像：</strong>死後體表完全結晶如冰雕安置於靈安所，殉職者則供奉為「英雄像」；隨歲月剝落的結晶碎片會由家屬裝入小袋珍藏（類比遺骨）。</div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- 種族特徵與強化 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="bg-zinc-950/40 p-3 rounded-lg border border-zinc-800 space-y-2">
-                    <div class="font-bold text-amber-400 border-b border-zinc-800 pb-1">種族特徵</div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［知識的偏差］</span>：對「分類：蠻族」之角色或行動的知識、觀察判定 <span class="text-emerald-400 font-bold">+2</span>；對「分類：魔動機」之角色或行動的知識、觀察判定 <span class="text-red-400 font-bold">-2</span>。
-                    </div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［劍之加護／月神］</span>：死亡蘇生後「穢れ」若變為 2～4 點則任何蘇生皆無效化（生存時達 2 點以上不會死亡；5 點以上仍不死生物化）。習得牧師技能時<span class="text-amber-300 font-bold">僅能信仰「月神辛」</span>。
-                    </div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［劍之加護／白之武裝］</span>：輔助動作或戰鬥準備消耗 <span class="text-pink-400 font-bold">HP 3 點</span>，持續 3 分鐘（18 輪）內<span class="text-emerald-400 font-bold">防護點 +1</span>，且承受的水・冰屬性物理／魔法傷害 <span class="text-emerald-400 font-bold">-3 點</span>（每 10 秒限用 1 次，不可疊加）。
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="bg-amber-950/15 p-3 rounded-lg border border-amber-900/30 space-y-1.5">
-                        <div class="font-bold text-amber-400">種族特徵強化（強化［劍之加護／白之武裝］）</div>
-                        <div><span class="text-amber-300 font-bold">6 級：</span>使用時額外多消耗 HP 3 點（合計 6 點），效果期間內追加獲得<span class="text-emerald-400 font-bold">筋力加值 +2 點</span>。</div>
-                        <div><span class="text-amber-300 font-bold">11 級：</span>效果可同時疊加至最多 <span class="text-emerald-400 font-bold">2 層</span>。</div>
-                    </div>
-
-                    <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800">
-                        <div class="font-bold text-cyan-300 mb-1.5">能力值決定骰法</div>
-                        <div class="grid grid-cols-6 text-center font-mono bg-zinc-900 rounded py-1.5 border border-zinc-800/80">
-                            <div><span class="text-zinc-500 block text-[10px]">A</span><span class="text-amber-300 font-bold">1d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">B</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">C</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">D</span><span class="text-amber-300 font-bold">1d+6</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">E</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">F</span><span class="text-amber-300 font-bold">1d</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 出身表 -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-xs text-center border-collapse bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
-                    <thead>
-                        <tr class="bg-zinc-900 text-zinc-400 border-b border-zinc-800">
-                            <th class="py-1.5 px-2">2d</th>
-                            <th class="py-1.5 px-2">出身</th>
-                            <th class="py-1.5 px-2">初期所有技能</th>
-                            <th class="py-1.5 px-2">技</th>
-                            <th class="py-1.5 px-2">體</th>
-                            <th class="py-1.5 px-2">心</th>
-                            <th class="py-1.5 px-2">初期經驗點</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 text-zinc-200">
-                        <tr><td class="py-1.5 font-mono text-amber-400">2～5</td><td>戰士</td><td class="text-cyan-300">戰士（ファイター）</td><td>10</td><td>12</td><td>5</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">6～7</td><td>闘學士</td><td class="text-cyan-300">生命工匠（ヴァイタルスミス）</td><td>10</td><td>10</td><td>7</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">8～9</td><td>神官</td><td class="text-cyan-300">神官（プリースト）</td><td>8</td><td>9</td><td>10</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">10～12</td><td>密偵</td><td class="text-cyan-300">斥候（スカウト）</td><td>12</td><td>8</td><td>7</td><td class="text-emerald-300">2,500 點</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 新增種族：月雪民（リューン） ==================== -->
-    <div id="race-lune" class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-amber-500/40 transition-all">
-        <div class="p-4 bg-zinc-950/70 border-b border-zinc-800 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5">
-                <span class="text-xs px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">人族</span>
-                <h3 class="text-lg font-bold text-amber-400">
-                    月雪民 <span class="text-xs text-zinc-400 font-normal font-mono">(リューン / Lune)</span>
-                </h3>
-            </div>
-            <div class="flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">分類：人族</span>
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">初期穢れ：0點</span>
-                <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">壽命：約80年</span>
-            </div>
-        </div>
-
-        <div class="p-4 space-y-4 text-xs text-zinc-300 leading-relaxed">
-            <!-- 基本資料與語言 -->
-            <div class="bg-zinc-950/50 p-3 rounded-lg border border-zinc-800/80 space-y-1.5">
-                <p>魔法文明時代於尼費爾吉與月神辛簽訂「劍之誓約」誕生的人族，名稱意為「月下之雪」。男性平均身高約 180cm、女性約 170cm，體型纖細、肌膚雪白微涼，前臂至手部（少數在臉或頸）浮現雪結晶紋樣並纏繞靈性微光。情緒激昂發動「燃燒之雪」時紋樣轉為暖色強光，體溫急升並散發海風與柑橘清香的水蒸氣。可與人類通婚。</p>
-                <div class="pt-1.5 border-t border-zinc-800/60 flex flex-wrap gap-x-6 gap-y-1 text-zinc-400">
-                    <span><strong class="text-amber-300">初期習得語言：</strong>尼費爾吉特區語（會話/讀文）、交易共通語（會話/讀文）、神紀文明語（讀文）</span>
-                    <span><strong class="text-amber-300">不可選擇技能：</strong>無</span>
-                </div>
-            </div>
-
-            <!-- 文化、歷史與習俗細節（可摺疊檢視） -->
-            <details class="bg-zinc-950/40 border border-zinc-800 rounded-lg p-3">
-                <summary class="font-bold text-cyan-300 cursor-pointer select-none">
-                    <i class="fa-solid fa-scroll mr-1.5 text-amber-400"></i>點擊展開：歷史背景、生理特徵與文化習俗細節
-                </summary>
-                <div class="mt-2.5 pt-2.5 border-t border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-3 text-zinc-300">
-                    <div class="space-y-1.5">
-                        <div><strong class="text-amber-300">● 感情控制與坦率美學：</strong>因情緒起伏會直接引起發光與發熱，自幼普遍透過賞月冥想與調息修養情緒；但家人與戀人間亦信奉「燃燒之雪不會說謊」，推崇坦率接納彼此的光熱。</div>
-                        <div><strong class="text-amber-300">● 服飾與青春期情結：</strong>體溫低抗寒、衣物遮不住靈光，且發熱時需散發水蒸氣，服飾普遍清涼暴露。青春期常有人因柔白肌膚自卑而憧憬霜晶人或矮人；亦有人在發光處刺青作為龐克頹廢時尚。</div>
-                    </div>
-                    <div class="space-y-1.5">
-                        <div><strong class="text-amber-300">● 「月歸」與冰之墓標：</strong>臨終時肉體化為光粒消散僅留手腕「冰細工」（72小時內可蘇生，逾時光化），稱為「月歸」。生前因無法隱藏光芒與真心，許多人希望臨終時獨自靜靜離去。悼念時會將逝者遺物在靈安所凍結成「冰之墓標」。</div>
-                        <div><strong class="text-amber-300">● 禁忌舊習：</strong>剪下的頭髮與指甲在本人死亡時亦會光化；古時曾採集月雪民頭髮讓其進入險地測知生死，現代已列為非人道禁忌全面禁止。</div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- 種族特徵與強化 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="bg-zinc-950/40 p-3 rounded-lg border border-zinc-800 space-y-2">
-                    <div class="font-bold text-amber-400 border-b border-zinc-800 pb-1">種族特徵</div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［月光之肌］</span>：全身常時纏繞影響觀測認知的靈性淡光，進行<span class="text-red-400 font-bold">隱密判定承受 -4 減值修正</span>（即使以衣物遮蓋全身亦不消失；此微光亦無法作為照明使用）。
-                    </div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［劍之加護／月神］</span>：死亡蘇生後「穢れ」若變為 2～4 點則任何蘇生皆無效化（生存時達 2 點以上不會死亡；5 點以上仍不死生物化）。習得牧師技能時<span class="text-amber-300 font-bold">僅能信仰「月神辛」</span>。
-                    </div>
-                    <div>
-                        <span class="text-cyan-300 font-bold">［劍之加護／燃燒之雪］</span>：輔助動作消耗 <span class="text-pink-400 font-bold">HP 2 點</span>，持續 10 秒（1 輪）內<span class="text-emerald-400 font-bold">魔法行使判定 +1</span>，且承受的水・冰屬性物理／魔法傷害 <span class="text-emerald-400 font-bold">-3 點</span>（不可疊加，每日累計限用 1 分鐘／6 輪）。
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="bg-amber-950/15 p-3 rounded-lg border border-amber-900/30 space-y-1.5">
-                        <div class="font-bold text-amber-400">種族特徵強化（強化［劍之加護／燃燒之雪］）</div>
-                        <div><span class="text-amber-300 font-bold">6 級：</span>使用時額外多消耗 HP 3 點（合計 5 點），效果變為 <span class="text-emerald-400 font-bold">2 倍（魔法行使判定 +2、水・冰屬性受傷害 -6 點）</span>。</div>
-                        <div><span class="text-amber-300 font-bold">11 級：</span>每日累計可使用時間上限提升為 <span class="text-emerald-400 font-bold">2 分鐘（12 輪）</span>。</div>
-                    </div>
-
-                    <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800">
-                        <div class="font-bold text-cyan-300 mb-1.5">能力值決定骰法</div>
-                        <div class="grid grid-cols-6 text-center font-mono bg-zinc-900 rounded py-1.5 border border-zinc-800/80">
-                            <div><span class="text-zinc-500 block text-[10px]">A</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">B</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">C</span><span class="text-amber-300 font-bold">1d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">D</span><span class="text-amber-300 font-bold">1d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">E</span><span class="text-amber-300 font-bold">2d</span></div>
-                            <div><span class="text-zinc-500 block text-[10px]">F</span><span class="text-amber-300 font-bold">2d</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 出身表 -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-xs text-center border-collapse bg-zinc-950 rounded-lg overflow-hidden border border-zinc-800">
-                    <thead>
-                        <tr class="bg-zinc-900 text-zinc-400 border-b border-zinc-800">
-                            <th class="py-1.5 px-2">2d</th>
-                            <th class="py-1.5 px-2">出身</th>
-                            <th class="py-1.5 px-2">初期所有技能</th>
-                            <th class="py-1.5 px-2">技</th>
-                            <th class="py-1.5 px-2">體</th>
-                            <th class="py-1.5 px-2">心</th>
-                            <th class="py-1.5 px-2">初期經驗點</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-800/60 text-zinc-200">
-                        <tr><td class="py-1.5 font-mono text-amber-400">2～4</td><td>射手</td><td class="text-cyan-300">射手（シューター）</td><td>10</td><td>8</td><td>9</td><td class="text-emerald-300">2,500 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">5～6</td><td>神官</td><td class="text-cyan-300">神官（プリースト）</td><td>7</td><td>9</td><td>11</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">7</td><td>闘學士</td><td class="text-cyan-300">生命工匠（ヴァイタルスミス）</td><td>9</td><td>9</td><td>9</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">8～9</td><td>魔法使い</td><td class="text-cyan-300">咒法師（ウィッチ）</td><td>8</td><td>7</td><td>12</td><td class="text-emerald-300">2,000 點</td></tr>
-                        <tr><td class="py-1.5 font-mono text-amber-400">10～12</td><td>輕戰士</td><td class="text-cyan-300">輕戰士（フェンサー）</td><td>10</td><td>9</td><td>8</td><td class="text-emerald-300">2,500 點</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+    <!-- 自動渲染所有 racesData 的種族卡片 -->
+    ${renderRaceCards(racesData)}
 </div>
 `;
