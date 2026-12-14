@@ -1,3 +1,4 @@
+import { racesData } from './racesData.js';
 // SW2.5 冒險者角色卡跑團控制台（單檔 JS 模組，可直接掛載至 #rules-container 或指定容器）
 const STORAGE_KEY = 'sw25_character_sheets_v1';
 const ACTIVE_ID_KEY = 'sw25_active_character_id_v1';
@@ -6,237 +7,6 @@ const PICKER_DIALOG_ID = 'sw25-cc-target-picker-dialog';
 
 export const EXP_TABLE_A = [0, 1000, 2000, 3500, 5000, 7000, 9500, 12500, 16500, 21500, 28000, 36000, 46000, 58500, 73500, 93500];
 export const EXP_TABLE_B = [0, 500, 1500, 2500, 4000, 5500, 7500, 10000, 13000, 17000, 22000, 28500, 36500, 46500, 59000, 74000];
-
-const RACE_PRESET_LIST = [
-  {
-    name: '人類',
-    enName: 'Human',
-    features: [
-      {
-        name: '［劍之加護／命運轉變］',
-        timing: '1次/日（Lv.6/11強化）',
-        desc: '可將行為判定、傷害計算、戰利品決定的 2d 擲骰數字上下反轉（1↔6、2↔5、3↔4）；不可只翻單顆或刻意避開變低。Lv.6 反轉後 +1，Lv.11 反轉後 +2（66 轉 11 仍為自動失敗）。'
-      }
-    ]
-  },
-  {
-    name: '精靈',
-    enName: 'Elf',
-    features: [
-      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［劍之加護／柔和之水］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '水中無限制行動、1 小時內免換氣（逾時需換氣 1 分鐘）、水中可發聲；毒／疾病屬性的生命與精神抵抗 +2。Lv.6 可單手碰觸 1 名對象獲得相同效果；Lv.11 水中休息 1 小時等同睡眠 6 小時回復。'
-      }
-    ]
-  },
-  {
-    name: '矮人',
-    enName: 'Dwarf',
-    features: [
-      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［劍之加護／炎身］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '完全免疫火屬性魔法與物理傷害，可自由決定攜帶物品是否受火屬性影響。Lv.6 可單手碰觸 1 人獲得相同效果；Lv.11 純能量攻擊減半、［抵抗：減半］改為［抵抗：消滅］。'
-      }
-    ]
-  },
-  {
-    name: '塔彼特',
-    enName: 'Tabbit',
-    features: [
-      {
-        name: '［第六感］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '危險感知判定改以「冒險者等級 + 智力加值」進行（無法習得神聖魔法）。Lv.6 陷阱迴避亦改用此基準；Lv.11 危險感知與陷阱迴避額外 +4。'
-      }
-    ]
-  },
-  {
-    name: '符民',
-    enName: 'Runefolk',
-    features: [
-      { name: '［暗視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［HP轉換］',
-        timing: '1次/日（Lv.6/11強化）',
-        desc: '主動作消耗任意 HP 回復等量 MP（1 輪／10 秒，每日 1 次；不可選妖精使、神官、德魯伊）。Lv.6 改為輔助動作；Lv.11 每日可用 2 次。'
-      }
-    ]
-  },
-  {
-    name: '夢魘',
-    enName: 'Nightmare',
-    features: [
-      { name: '［弱點］', timing: '常時', desc: '受銀製武器與出身種族弱點屬性攻擊時，算出傷害 +2（人類：土／精靈：水・冰／矮人：火／龍人：風）。' },
-      {
-        name: '［異貌］',
-        timing: '每日數次（Lv.6/11強化）',
-        desc: '輔助動作變為夢魘姿態：穿鎧甲施法無懲罰、免發聲與動作（仍需發動體）；解除需 1 輪（10 秒）。Lv.6 異貌期間物理或魔法攻擊傷害 +1；Lv.11 命中力與魔法行使 +1。'
-      }
-    ]
-  },
-  {
-    name: '獸化人（里坎特）',
-    enName: 'Lycanth',
-    features: [
-      { name: '［暗視（獸化）］', timing: '獸化時', desc: '僅在「獸化」狀態時於黑暗中視物如白天。' },
-      {
-        name: '［獸化］',
-        timing: '主動作（Lv.6/11強化）',
-        desc: '主動作變化／回復：筋力加值 +2，但僅能說獸化人語，且無法使用真語、操靈、妖精魔法與魔動機術（神聖魔法可用）。Lv.6 每日 1 次可用輔助動作獸化；Lv.11 獸化時敏捷加值 +1。'
-      }
-    ]
-  },
-  {
-    name: '龍人',
-    enName: 'Lildraken',
-    features: [
-      { name: '［鱗的皮膚］', timing: '常時', desc: '防護點 +1。' },
-      { name: '［尾巴武器］', timing: '常時', desc: '可將尾巴作為武器使用。' },
-      {
-        name: '［劍之加護／風之翼］',
-        timing: '1分/日（Lv.6/11強化）',
-        desc: '輔助動作宣言，每日合計飛行 1 分鐘（6 輪，負重含貨物限 200kg 內），飛行期間近接命中與迴避 +1。Lv.6 可使用「全力移動」；Lv.11 每日飛行上限 2 分鐘。'
-      }
-    ]
-  },
-  {
-    name: '草原妖精',
-    enName: 'Grassrunner',
-    features: [
-      {
-        name: '［瑪那絕緣］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '無 MP 額度（可用魔晶石）；精神抵抗成功時一律變為「消滅」。Lv.6 每日 1 次主動作嘗試破除魔法；Lv.11 對「知覺：魔法」角色戰鬥時命中、迴避與隱密 +1。'
-      },
-      { name: '［與蟲或植物溝通］', timing: '常時', desc: '無法對話，但可感受昆蟲／植物的不安或危險警示。' }
-    ]
-  },
-  {
-    name: '樹精靈',
-    enName: 'Dryad-kin',
-    features: [
-      {
-        name: '［旺盛的生命力］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '免睡眠可持續活動；每日 6 點自動回復 20% HP（無條件捨去）並回滿 MP。Lv.6 自然環境且有陽光下生命抵抗、生死判定 +4；Lv.11 每日 18 點亦自動回復 20% HP 並回滿 MP。'
-      }
-    ]
-  },
-  {
-    name: '半魔人',
-    enName: 'Demon-hybrid',
-    features: [
-      {
-        name: '［心靈相通］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '10m 內可見且相互瞭解的 1 名對象互通思考（輔助動作可切換對象）；對動物／幻獸騎獸使用可鼓舞使其 1 分（6 輪）內命中、迴避 +1（每 6 小時 1 次）。Lv.6 射程 30m；Lv.11 騎獸鼓舞再 +1。'
-      }
-    ]
-  },
-  {
-    name: '矮精靈',
-    enName: 'Leprechaun',
-    features: [
-      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［無形之手］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '裝飾品「其他」欄位視為有 2 個。Lv.6 再 +1（共 3 個）；Lv.11 每回合 1 次可用輔助動作交換裝飾品。'
-      },
-      {
-        name: '［隱形高手］',
-        timing: 'MP 5 / 主動作',
-        desc: '消耗 5 MP 以主動作施展同【自我隱匿術】（1 小時）；進行「限制移動」以外移動或伴隨判定之主動作時解除。'
-      }
-    ]
-  },
-  {
-    name: '血族',
-    enName: 'Arv',
-    features: [
-      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［魔力攝取］',
-        timing: '主動作（Lv.6/11強化）',
-        desc: '主動作／射程接觸／必中：減少目標 MP〔精神力加值 + 污穢點〕並回復自身 MP（每日最多精神力加值次；限有 MP 之〔人族〕〔蠻族〕；每週須吸取 1 次）。Lv.6 射程 1(10m) 起點指定；Lv.11 吸取量 +2。'
-      }
-    ]
-  },
-  {
-    name: '守護者',
-    enName: 'Spriggan',
-    features: [
-      { name: '［夜視］', timing: '常時', desc: '黑暗中視物如白天。' },
-      {
-        name: '［巨人化］',
-        timing: '主動作 / 2次/日（Lv.6/11強化）',
-        desc: '主動作巨人化（每日 2 次，持續 10 分／60 輪後自動解除並扣 12 HP）：敏捷 -6，筋力與生命力 +12，鎧甲切換為巨人型態用鎧甲。Lv.6 每日 3 次且可主動作主動解除；Lv.11 改為輔助動作。'
-      }
-    ]
-  },
-  {
-    name: '深淵之子',
-    enName: 'Abyss-born',
-    features: [
-      {
-        name: '［深淵之臂］（三選一範例）',
-        timing: '建角三選一（Lv.6/11強化）',
-        desc: '單側深紫臂近接武器追加傷害 +2（Lv.6 +1 / Lv.11 +1）；另可選［深淵之身］（防護點 +1）或［深淵之眼］（命中 +1，1分/日），並擲深淵詛咒 3 次選 1 項。'
-      }
-    ]
-  },
-  {
-    name: '慧人',
-    enName: 'Highman',
-    features: [
-      { name: '［魔法的天賜之子］', timing: '常時', desc: '所有魔力 +1；魔法行使判定 6 同數自動成功時，該次 MP 消耗為 0（魔晶石／使魔亦不消耗）。' },
-      { name: '［即視感］', timing: '1次/日', desc: '魔法行使判定以外以智力加值為基準的判定可事前宣言 +2。' }
-    ]
-  },
-  {
-    name: '螢石人',
-    enName: 'Fluorite',
-    features: [
-      { name: '［靈魂光輝］', timing: '輔助動作', desc: '輔助動作開關，以自身為中心照亮半徑 10m。' },
-      { name: '［礦石生命］', timing: '常時', desc: '免飲食、呼吸，免疫毒／疾病屬性；口服藥品與食物無效（無法選練體士）。' },
-      {
-        name: '［晶石的身體］',
-        timing: '常時（Lv.6/11強化）',
-        desc: '無法在水中浮起；防護點 +2、最大 MP +15。Lv.6 防護點 +3、最大 MP +30；Lv.11 防護點 +4、最大 MP +45。'
-      }
-    ]
-  },
-  {
-    name: '霜晶人',
-    enName: 'Sasquatch',
-    features: [
-      { name: '［知識的偏差］', timing: '常時', desc: '對「分類：蠻族」知識／觀察 +2；對「分類：魔動機」知識／觀察 -2。' },
-      { name: '［劍之加護／月神］', timing: '常時', desc: '蘇生後穢れ若為 2～4 點則蘇生無效（生存時穢れ ≥2 不死）；若習得牧師僅能信仰「月神辛」。' },
-      {
-        name: '［劍之加護／白之武裝］',
-        timing: '3 HP / 3分（Lv.6/11強化）',
-        desc: '輔助動作或戰鬥準備消耗 3 HP，3 分鐘（18 輪）內防護點 +1、水／冰屬性物理與魔法傷害 -3（每 10 秒 1 次，不可疊加）。Lv.6 再耗 3 HP 筋力加值 +2；Lv.11 可疊加至 2 層。'
-      }
-    ]
-  },
-  {
-    name: '月雪民',
-    enName: 'Lune',
-    features: [
-      { name: '［月光之肌］', timing: '常時', desc: '全身常時纏繞靈性淡光，隱密判定 -4（遮蓋亦不消失，且無法當照明）。' },
-      { name: '［劍之加護／月神］', timing: '常時', desc: '蘇生後穢れ若為 2～4 點則蘇生無效（生存時穢れ ≥2 不死）；若習得牧師僅能信仰「月神辛」。' },
-      {
-        name: '［劍之加護／燃燒之雪］',
-        timing: '2 HP / 1輪（Lv.6/11強化）',
-        desc: '輔助動作耗 2 HP，1 輪（10 秒）內魔法行使判定 +1、水／冰屬性傷害 -3（每日累計 1 分／6 輪）。Lv.6 再耗 3 HP 效果 2 倍；Lv.11 每日上限 2 分鐘。'
-      }
-    ]
-  }
-];
 
 const MAGIC_SKILLS = new Set([
   '真語魔法', '操靈魔法', '神聖魔法', '魔動機術', '妖精魔法',
@@ -264,7 +34,7 @@ const SKILL_EXP_TABLE_MAP = {
   '森羅魔法': 'B',
   '斥候': 'B',
   '遊俠': 'B',
-  '賢者': 'B',
+  '學者': 'B',
   '吟遊詩人': 'B',
   '練技師': 'B',
   '練技': 'B',
@@ -304,11 +74,11 @@ const AUTO_FEATS_BY_SKILL = [
   { skill: '遊俠', minLv: 9, name: '魔藥大師', aliases: [], req: '遊俠Lv.9', cost: '戰鬥準備/1次/R', range: '自身〈藥水〉', desc: '對自身使用〈藥水〉分類道具時，可改以戰鬥準備或補助動作使用。' },
   { skill: '遊俠', minLv: 12, name: '縮地', aliases: [], req: '遊俠Lv.12', cost: '常時', range: '全力移動回合', desc: '進行全力移動的回合也可執行通常移動可做的動作（移動類別與迴避 -4 不變）。' },
   { skill: '遊俠', minLv: 15, name: '跑射', aliases: [], req: '遊俠Lv.15', cost: '常時', range: '通常移動回合', desc: '進行通常移動的回合也可執行限制移動可做的動作（移動類別不變）。' },
-  { skill: '賢者', minLv: 5, name: '銳眼', aliases: [], req: '賢者Lv.5', cost: '常時', range: '戰利品決定', desc: '決定戰利品時的骰面 +1（戰利品決定數值+1）。' },
-  { skill: '賢者', minLv: 7, name: '弱點看破', aliases: ['弱點識破'], req: '賢者Lv.7', cost: '常時', range: '魔物知識判定', desc: '以賢者技能進行魔物知識判定並達弱點值時，自身適用的弱點效果／增傷加倍（弱點效果2倍）。' },
-  { skill: '賢者', minLv: 9, name: '魔力節約', aliases: [], req: '賢者Lv.9', cost: '常時', range: '消耗 MP 時', desc: '魔法或能力消耗 MP 時可減免 1 點（最低消耗 1 點，於倍加前計算）。' },
-  { skill: '賢者', minLv: 12, name: '魔力耐性', aliases: [], req: '賢者Lv.12', cost: '常時', range: '受魔法傷害時', desc: '自身受到的所有魔法傷害常時 -5。' },
-  { skill: '賢者', minLv: 15, name: '賢者智慧', aliases: [], req: '賢者Lv.15', cost: '1次/判定', range: '賢者基準判定', desc: '使用賢者技能基準值進行行為判定時，確認 2D 骰面後可選擇重骰 1 次。' }
+  { skill: '學者', minLv: 5, name: '銳眼', aliases: [], req: '學者Lv.5', cost: '常時', range: '戰利品決定', desc: '決定戰利品時的骰面 +1（戰利品決定數值+1）。' },
+  { skill: '學者', minLv: 7, name: '弱點看破', aliases: ['弱點識破'], req: '學者Lv.7', cost: '常時', range: '魔物知識判定', desc: '以賢者技能進行魔物知識判定並達弱點值時，自身適用的弱點效果／增傷加倍（弱點效果2倍）。' },
+  { skill: '學者', minLv: 9, name: '魔力節約', aliases: [], req: '學者Lv.9', cost: '常時', range: '消耗 MP 時', desc: '魔法或能力消耗 MP 時可減免 1 點（最低消耗 1 點，於倍加前計算）。' },
+  { skill: '學者', minLv: 12, name: '魔力耐性', aliases: [], req: '學者Lv.12', cost: '常時', range: '受魔法傷害時', desc: '自身受到的所有魔法傷害常時 -5。' },
+  { skill: '學者', minLv: 15, name: '賢者智慧', aliases: [], req: '學者Lv.15', cost: '1次/判定', range: '賢者基準判定', desc: '使用賢者技能基準值進行行為判定時，確認 2D 骰面後可選擇重骰 1 次。' }
 ];
 
 const NON_SLOT_FEAT_NAMES = new Set(['銳眼', '弱點看破', '弱點識破']);
@@ -346,7 +116,120 @@ const ABILITY_LABELS = [
   ['int', '知力'],
   ['mnd', '精神力']
 ];
+const PASSIVE_FEAT_BUFF_RULES = [
+  {
+    match: ['回避行動Ⅰ', '迴避行動Ⅰ', '回避行動I', '迴避行動I', '回避行動1', '迴避行動1'],
+    name: '迴避行動Ⅰ',
+    stat: 'evasion',
+    value: 1,
+    checkArmor: 'nonMetalOnly',
+    note: '未裝備金屬鎧時生效'
+  },
+  {
+    match: ['回避行動Ⅱ', '迴避行動Ⅱ', '回避行動II', '迴避行動II', '回避行動2', '迴避行動2'],
+    name: '迴避行動Ⅱ',
+    stat: 'evasion',
+    value: 2,
+    checkArmor: 'nonMetalOnly',
+    note: '未裝備金屬鎧時生效'
+  },
+  {
+    match: ['頑強'],
+    name: '頑強',
+    stat: 'maxHp',
+    value: 15,
+    note: '戰士或拳鬥士Lv.5以上'
+  },
+  {
+    match: ['魔力強化Ⅰ', '魔力強化I', '魔力強化1'],
+    name: '魔力強化Ⅰ',
+    stat: 'magicPower',
+    value: 1,
+    note: '常時'
+  },
+  {
+    match: ['魔力強化Ⅱ', '魔力強化II', '魔力強化2'],
+    name: '魔力強化Ⅱ',
+    stat: 'magicPower',
+    value: 2,
+    note: '常時'
+  },
+  {
+    match: ['防具習熟A／盾', '防具習熟A/盾'],
+    name: '防具習熟A／盾',
+    stat: 'defense',
+    value: 1,
+    checkShield: true,
+    note: '裝備盾牌時生效'
+  },
+  {
+    match: ['防具習熟S／盾', '防具習熟S/盾'],
+    name: '防具習熟S／盾',
+    stat: 'defense',
+    value: 2,
+    checkShield: true,
+    note: '裝備盾牌時生效'
+  },
+  {
+    match: ['超頑強'],
+    name: '超頑強',
+    stat: 'maxHp',
+    value: 15,
+    note: '戰士或拳鬥士Lv.13以上'
+  },
+];
 
+function syncPassiveFeatBuffs(char, autoFeats = []) {
+  const existing = Array.isArray(char.combatSync?.activeBuffs) ? char.combatSync.activeBuffs : [];
+  // 1. 清除舊的自動特技修正，保留玩家手動新增的項目
+  const manualBuffs = existing.filter(b => b && b.source !== 'feat');
+
+  // 2. 收集角色目前所有的特技名稱（自選 feats + 技能達標 autoFeats）
+  const normalizeName = (s) => String(s || '').replace(/[《》〈〉\[\]\s]/g, '');
+  const ownedNames = new Set([
+    ...(char.feats || []).map(f => normalizeName(f.name)),
+    ...(autoFeats || []).map(af => normalizeName(af.name))
+  ]);
+
+  // 3. 檢查裝備條件（金屬鎧 / 盾牌）
+  const armor = char.equipment?.armor || {};
+  const isEquippedArmor = armor.equipped !== false && Boolean(String(armor.name || '').trim());
+  const armorCat = String(armor.category || '');
+  const isWearingMetalArmor = isEquippedArmor && armorCat.includes('金屬鎧') && !armorCat.includes('非金屬');
+
+  const shield = char.equipment?.shield || {};
+  const isEquippedShield = shield.equipped !== false && Boolean(String(shield.name || '').trim());
+
+  // 4. 產生自動特技 Buff
+  const generatedFeatBuffs = [];
+  PASSIVE_FEAT_BUFF_RULES.forEach(rule => {
+    const matched = rule.match.some(m => ownedNames.has(normalizeName(m)));
+    if (!matched) return;
+    if (rule.checkArmor === 'nonMetalOnly' && isWearingMetalArmor) return;
+    if (rule.checkShield && !isEquippedShield) return;
+
+    generatedFeatBuffs.push({
+      source: 'feat',
+      name: rule.name,
+      stat: rule.stat,
+      value: rule.value,
+      note: rule.note || ''
+    });
+  });
+
+  // 自動習得「強韌」（戰士Lv.7）也同步列入顯示
+  if (autoFeats.some(f => f.name === '強韌')) {
+    generatedFeatBuffs.push({
+      source: 'feat',
+      name: '強韌（自動習得）',
+      stat: 'maxHp',
+      value: 15,
+      note: '戰士Lv.7自動習得'
+    });
+  }
+
+  char.combatSync.activeBuffs = [...generatedFeatBuffs, ...manualBuffs];
+}
 const SCOPED_CSS = `
 .sw25-cc-root {
   --cc-bg: #0f172a;
@@ -859,6 +742,49 @@ const SCOPED_CSS = `
 }
 `;
 
+function getResolvedRaceList() {
+  const externalRaces = (typeof racesData !== 'undefined' && Array.isArray(racesData))
+    ? racesData
+    : (typeof window !== 'undefined' && Array.isArray(window.racesData) ? window.racesData : []);
+
+  return externalRaces.map(r => {
+    const rawTitle = String(r.title || r.name || r.id || '').trim();
+    const match = rawTitle.match(/^(.+?)\s*\((.+?)\)$/);
+    const name = match ? match[1].trim() : rawTitle;
+    const enName = match ? match[2].trim() : String(r.enName || r.englishName || '').trim();
+
+    const rawTraits = Array.isArray(r.traits)
+      ? r.traits
+      : (Array.isArray(r.features) ? r.features : []);
+
+    const features = rawTraits.map(t => {
+      if (typeof t === 'string') {
+        return { name: t.replace(/^[［\[]|[］\]]$/g, '').trim(), timing: '常時', desc: '' };
+      }
+      const cleanName = String(t.name || '').replace(/^[［\[]|[］\]]$/g, '').trim();
+      const baseDesc = t.desc || t.effect || t.description || '';
+      const fullDesc = t.upgrade
+        ? `${baseDesc}\n${t.upgrade}`
+        : baseDesc;
+      return {
+        name: cleanName,
+        timing: t.timing || (t.upgrade ? '常時 / 含等級強化' : '常時'),
+        desc: fullDesc.trim()
+      };
+    });
+
+    return {
+      id: r.id,
+      name,
+      enName,
+      impurity: r.impurity ?? 0,
+      features,
+      originTables: r.originTables || [],
+      baseStatsFormula: r.baseStatsFormula || null
+    };
+  });
+}
+
 function injectScopedStyles() {
   if (document.getElementById(STYLE_TAG_ID)) return;
   const style = document.createElement('style');
@@ -1121,14 +1047,21 @@ function normalizeWeaponItem(w) {
 
 export function createDefaultCharacter(overrides = {}) {
   const id = overrides.id || `char_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const raceList = getResolvedRaceList();
+  const defaultRaceObj = raceList.find(r => r.name === '人類') || raceList[0] || null;
+  const defaultRaceName = defaultRaceObj ? defaultRaceObj.name : '人類';
+  const defaultRacialFeatures = defaultRaceObj ? defaultRaceObj.features.map(f => ({ ...f })) : [];
+  const defaultImpurity = defaultRaceObj ? (defaultRaceObj.impurity ?? 0) : 0;
+
   const baseChar = {
     schemaVersion: 'sw25.char.v1',
     id,
     updatedAt: nowIso(),
     meta: {
       name: '未命名冒險者',
-      race: '人類',
-      racialFeatures: [],
+      race: defaultRaceName,
+      impurity: defaultImpurity,
+      racialFeatures: defaultRacialFeatures,
       gender: '',
       age: '',
       portrait: '',
@@ -1180,7 +1113,7 @@ export function createDefaultCharacter(overrides = {}) {
       ...(overrides.meta || {}),
       racialFeatures: Array.isArray(overrides.meta?.racialFeatures)
         ? overrides.meta.racialFeatures.map(normalizeRacialFeatureItem)
-        : []
+        : baseChar.meta.racialFeatures
     },
     abilities: {
       dex: normalizeAbilityInput(overrides.abilities?.dex),
@@ -1223,6 +1156,7 @@ function getExpCost(expTable, level) {
   const lv = Math.max(0, Math.min(15, parseInt(level, 10) || 0));
   return expTable === 'B' ? EXP_TABLE_B[lv] : EXP_TABLE_A[lv];
 }
+
 function getBuffSum(activeBuffs, statKey) {
   if (!Array.isArray(activeBuffs)) return 0;
   return activeBuffs.reduce((acc, buff) => {
@@ -1238,7 +1172,7 @@ function getBuffSum(activeBuffs, statKey) {
 export function recalculateCharacter(rawChar, options = {}) {
   const char = JSON.parse(JSON.stringify(rawChar || {}));
   char.meta = {
-    name: '未命名冒險者', race: '人類', racialFeatures: [], gender: '', age: '', portrait: '',
+    name: '未命名冒險者', race: '人類', impurity: 0, racialFeatures: [], gender: '', age: '', portrait: '',
     expTotal: 3000, expUsed: 0, honorPoints: 0, honorRank: '無名', moneyG: 1200, notes: '',
     ...(char.meta || {})
   };
@@ -1297,6 +1231,18 @@ export function recalculateCharacter(rawChar, options = {}) {
   const prevMaxHp = toSafeNumber(char.derived?.maxHp, 0);
   const prevMaxMp = toSafeNumber(char.derived?.maxMp, 0);
   const monsterKnowledge = String(char.derived?.monsterKnowledge ?? '-');
+
+  const skills = (Array.isArray(char.skills) ? char.skills : []).map(sk => {
+    const name = String(sk?.name || '').trim();
+    const lv = Math.max(0, Math.min(15, parseInt(sk?.level, 10) || 0));
+    const table = (sk?.expTable === 'A' || sk?.expTable === 'B')
+      ? sk.expTable
+      : (SKILL_EXP_TABLE_MAP[name] || 'A');
+    return { name, expTable: table, level: lv, magicPower: toSafeNumber(sk?.magicPower, 0) };
+  });
+
+  const autoFeats = getAutoFeatsForSkills(skills);
+  syncPassiveFeatBuffs(char, autoFeats);
   const buffs = char.combatSync.activeBuffs;
 
   const abilityTotals = {};
@@ -1307,16 +1253,10 @@ export function recalculateCharacter(rawChar, options = {}) {
     abilityMods[key] = calcAbilityMod(total);
   });
 
-  const skills = (Array.isArray(char.skills) ? char.skills : []).map(sk => {
-    const name = String(sk?.name || '').trim();
-    const lv = Math.max(0, Math.min(15, parseInt(sk?.level, 10) || 0));
-    const table = (sk?.expTable === 'A' || sk?.expTable === 'B')
-      ? sk.expTable
-      : (SKILL_EXP_TABLE_MAP[name] || 'A');
-    const magicPower = MAGIC_SKILLS.has(name)
-      ? lv + abilityMods.int + getBuffSum(buffs, 'magicPower')
-      : toSafeNumber(sk?.magicPower, 0);
-    return { name, expTable: table, level: lv, magicPower };
+  skills.forEach(sk => {
+    if (MAGIC_SKILLS.has(sk.name)) {
+      sk.magicPower = sk.level + abilityMods.int + getBuffSum(buffs, 'magicPower');
+    }
   });
 
   const expUsed = skills.reduce((sum, sk) => sum + getExpCost(sk.expTable, sk.level), 0);
@@ -1324,10 +1264,8 @@ export function recalculateCharacter(rawChar, options = {}) {
   const adventurerLv = maxSkillLevel;
   const featMaxSlots = getMaxFeatSlots(adventurerLv, skills);
   const featSlotUsed = countSlotConsumingFeats(char.feats);
-  const autoFeats = getAutoFeatsForSkills(skills);
-  const hasToughness = autoFeats.some(f => f.name === '強韌');
 
-  const maxHp = Math.max(0, abilityTotals.vit + adventurerLv * 3 + (hasToughness ? 15 : 0) + getBuffSum(buffs, 'maxHp'));
+  const maxHp = Math.max(0, abilityTotals.vit + adventurerLv * 3 + getBuffSum(buffs, 'maxHp'));
   const casterLevelsSum = skills
     .filter(s => MAGIC_SKILLS.has(s.name))
     .reduce((sum, s) => sum + s.level, 0);
@@ -1572,10 +1510,12 @@ export async function exportCharacterToPrintableExcel(rawChar) {
     ['移動力 (m)', `通常 ${d.moveNormal ?? 0}m / 限制 10m / 全力 ${d.moveFull ?? 0}m`]
   ];
 
+  const impurityDisplay = (m.impurity !== undefined && m.impurity !== null && m.impurity !== '') ? m.impurity : '-';
+
   const p1Rows = [
     { height: 28, cells: pad8([cTitle('SW2.5 自製角色卡 • P1_基本與能力（A4 縱向版）')], 1) },
     { height: 24, cells: [cLbl('角色名稱'), cMidB(m.name || ''), cMid(''), cMid(''), cLbl('種族'), cMidB(m.race || ''), cLbl('年齡／性別'), cMid([m.age, m.gender].filter(Boolean).join(' / ') || '-')] },
-    { height: 24, cells: [cLbl('冒險者等級'), cMidB(`Lv.${c.adventurerLevel ?? 0}`), cLbl('所持金'), cMid(`${m.moneyG ?? 0} G`), cLbl('名譽點'), cMid(`${m.honorPoints ?? 0}（${m.honorRank || '無名'}）`), cLbl('穢度'), cMid('-')] },
+    { height: 24, cells: [cLbl('冒險者等級'), cMidB(`Lv.${c.adventurerLevel ?? 0}`), cLbl('所持金'), cMid(`${m.moneyG ?? 0} G`), cLbl('名譽點'), cMid(`${m.honorPoints ?? 0}（${m.honorRank || '無名'}）`), cLbl('穢度'), cMid(impurityDisplay)] },
     { height: 24, cells: [cLbl('經驗點（總計）'), cMidB(m.expTotal ?? 0), cLbl('已用 EXP'), cMid(m.expUsed ?? 0), cLbl('剩餘 EXP'), cMidB(c.expRemaining ?? 0), cMid(''), cMid('')] },
     blankRow(),
     { height: 24, cells: pad8([cSec('二、六大能力值與能力加值')], 2) },
@@ -1924,7 +1864,7 @@ export async function exportCharacterToPrintableExcel(rawChar) {
 </workbook>`);
 
   xl.folder('_rels').file('workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
   <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
@@ -2548,15 +2488,15 @@ const CONSOLE_TEMPLATE = `
                 <option value="奈落魔法|A">奈落魔法 (表A)</option>
                 <option value="祕奧魔法|A">祕奧魔法 (表A)</option>
                 <option value="咒詛魔法|A">咒詛魔法 (表A)</option>
-                <option value="森羅魔法|B">森羅魔法 (表B)</option>
+                <option value="森羅魔法|A">森羅魔法 (表B)</option>
               </optgroup>
               <optgroup label="其他技能">
                 <option value="斥候|B">斥候 (表B)</option>
                 <option value="遊俠|B">遊俠 (表B)</option>
-                <option value="賢者|B">賢者 (表B)</option>
+                <option value="學者|B">賢者 (表B)</option>
                 <option value="吟遊詩人|B">吟遊詩人 (表B)</option>
                 <option value="練技師|B">練技師 (表B)</option>
-                <option value="賦術師|B">賦術師 (表B)</option>
+                <option value="煉金術師|B">煉金術師 (表B)</option>
                 <option value="騎士|B">騎士 (表B)</option>
                 <option value="軍師|B">軍師 (表B)</option>
                 <option value="天地使|B">天地使 (表B)</option>
@@ -3156,29 +3096,54 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       `;
     }).join('');
 
+    const STAT_DISPLAY_MAP = {
+      magicPower: '魔力', evasion: '迴避力', defense: '防護點',
+      maxHp: 'HP上限', maxMp: 'MP上限', lifeResist: '生命抵抗',
+      mindResist: '精神抵抗', initiative: '先制值', moveNormal: '移動力',
+      dex: '靈巧度', agi: '敏捷度', str: '筋力',
+      vit: '生命力', int: '知力', mnd: '精神力'
+    };
+
     const buffs = currentChar.combatSync.activeBuffs || [];
     document.getElementById('cc-buff-list').innerHTML = buffs.length === 0
       ? `<div style="color:var(--cc-muted); font-size:0.82rem;">目前無生效中的 Buff / 風險減值修正</div>`
-      : buffs.map((b, idx) => `
-        <div class="sw25-cc-buff-item">
-          <span><strong>${escapeHtml(b.name || '修正')}</strong> (${escapeHtml(b.stat)}: ${b.value >= 0 ? '+' + b.value : b.value})</span>
-          <button type="button" class="danger sm" data-cc-del-buff="${idx}">移除</button>
-        </div>
-      `).join('');
+      : buffs.map((b, idx) => {
+        const isFeatAuto = b.source === 'feat';
+        const statLabel = STAT_DISPLAY_MAP[b.stat] || b.stat;
+        const valText = b.value >= 0 ? `+${b.value}` : `${b.value}`;
+        return `
+          <div class="sw25-cc-buff-item" style="${isFeatAuto ? 'border-color: rgba(245, 158, 11, 0.45);' : ''}">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              ${isFeatAuto
+                ? '<span class="sw25-cc-badge warn">特技自動</span>'
+                : '<span class="sw25-cc-badge">手動</span>'
+              }
+              <span><strong>${escapeHtml(b.name || '修正')}</strong> (${escapeHtml(statLabel)}: <strong>${valText}</strong>)</span>
+              ${b.note ? `<span style="font-size:0.74rem; color:var(--cc-muted);">※ ${escapeHtml(b.note)}</span>` : ''}
+            </div>
+            ${isFeatAuto
+              ? '<span style="font-size:0.73rem; color:var(--cc-muted);">特技連動</span>'
+              : `<button type="button" class="danger sm" data-cc-del-buff="${idx}">移除</button>`
+            }
+          </div>
+        `;
+      }).join('');
 
     renderPortraitPreview();
 
     const raceSelect = document.getElementById('cc-meta-race');
+    const racePresetList = getResolvedRaceList();
     const currentRaceVal = currentChar.meta.race || '';
-    const hasPreset = RACE_PRESET_LIST.some(r => r.name === currentRaceVal);
+    const hasPreset = racePresetList.some(r => r.name === currentRaceVal);
     raceSelect.innerHTML = [
       ...(!currentRaceVal ? ['<option value="">-- 請選擇種族 --</option>'] : []),
       ...(!hasPreset && currentRaceVal
         ? [`<option value="${escapeHtml(currentRaceVal)}" selected>${escapeHtml(currentRaceVal)}（自訂）</option>`]
         : []),
-      ...RACE_PRESET_LIST.map(r =>
-        `<option value="${escapeHtml(r.name)}" ${r.name === currentRaceVal ? 'selected' : ''}>${escapeHtml(r.name)} (${escapeHtml(r.enName)})</option>`
-      )
+      ...racePresetList.map(r => {
+        const suffix = r.enName ? ` (${escapeHtml(r.enName)})` : '';
+        return `<option value="${escapeHtml(r.name)}" ${r.name === currentRaceVal ? 'selected' : ''}>${escapeHtml(r.name)}${suffix}</option>`;
+      })
     ].join('');
 
     document.getElementById('cc-meta-name').value = currentChar.meta.name || '';
@@ -3478,7 +3443,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
 
   document.getElementById('cc-meta-race').addEventListener('change', e => {
     const nextRace = e.target.value;
-    const preset = RACE_PRESET_LIST.find(r => r.name === nextRace);
+    const preset = getResolvedRaceList().find(r => r.name === nextRace);
     const existingFeatures = currentChar.meta.racialFeatures || [];
 
     let shouldAutofill = Boolean(preset);
@@ -3490,10 +3455,13 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
 
     commit(c => {
       c.meta.race = nextRace;
-      if (preset && shouldAutofill) {
-        c.meta.racialFeatures = preset.features.map(f => ({ ...f }));
-        if (editingRacialIdx !== null) {
-          editingRacialIdx = null;
+      if (preset) {
+        c.meta.impurity = preset.impurity ?? 0;
+        if (shouldAutofill) {
+          c.meta.racialFeatures = preset.features.map(f => ({ ...f }));
+          if (editingRacialIdx !== null) {
+            editingRacialIdx = null;
+          }
         }
       }
     }, {});
@@ -4124,3 +4092,4 @@ window.renderCharSheetConsole = renderCharSheetConsole;
 window.addCardToActiveCharacter = addCardToActiveCharacter;
 window.addCardToCharacter = addCardToCharacter;
 window.exportCharacterToPrintableExcel = exportCharacterToPrintableExcel;
+window.racesData = racesData;

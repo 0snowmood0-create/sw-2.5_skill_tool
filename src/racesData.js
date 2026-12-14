@@ -34,7 +34,7 @@ export const racesData = [
           rows: [
             { dice: "2~4", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 8, body: 4, mind: 9 }, initialExp: 2000 },
             { dice: "5", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 6, body: 5, mind: 10 }, initialExp: 2000 },
-            { dice: "6", name: "輕戰士", initialSkills: "斥候1 & 劍士1", baseStats: { technique: 10, body: 7, mind: 4 }, initialExp: 2000 },
+            { dice: "6", name: "輕戰士", initialSkills: "斥候1 & 輕戰士1", baseStats: { technique: 10, body: 7, mind: 4 }, initialExp: 2000 },
             { dice: "7", name: "一般人", initialSkills: "無", baseStats: { technique: 7, body: 7, mind: 7 }, initialExp: 3000 },
             { dice: "8", name: "傭兵", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 7, body: 10, mind: 4 }, initialExp: 2000 },
             { dice: "9~10", name: "神官", initialSkills: "神官1", baseStats: { technique: 4, body: 8, mind: 9 }, initialExp: 2000 },
@@ -48,10 +48,10 @@ export const racesData = [
           source: "基礎規則書II",
           rows: [
             { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 9, body: 5, mind: 7 }, initialExp: 2500 },
-            { dice: "5", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 9, body: 6, mind: 6 }, initialExp: 2500 },
+            { dice: "5", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 9, body: 6, mind: 6 }, initialExp: 2500 },
             { dice: "6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 8, body: 8, mind: 5 }, initialExp: 2000 },
             { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 7, body: 9, mind: 5 }, initialExp: 2000 },
-            { dice: "8", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 6, body: 8, mind: 7 }, initialExp: 2500 },
+            { dice: "8", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 6, body: 8, mind: 7 }, initialExp: 2500 },
             { dice: "9", name: "歌人", initialSkills: "吟遊詩人1", baseStats: { technique: 5, body: 7, mind: 9 }, initialExp: 2500 },
             { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 6, mind: 10 }, initialExp: 2000 }
           ]
@@ -110,8 +110,8 @@ export const racesData = [
           tableName: "精靈出生表（1）（規則書I）",
           source: "基礎規則書I",
           rows: [
-            { dice: "2~3", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 12, body: 5, mind: 9 }, initialExp: 2500 },
-            { dice: "4", name: "藥師", initialSkills: "賢者1 & 遊俠1", baseStats: { technique: 10, body: 5, mind: 11 }, initialExp: 2000 },
+            { dice: "2~3", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 12, body: 5, mind: 9 }, initialExp: 2500 },
+            { dice: "4", name: "藥師", initialSkills: "學者1 & 遊俠1", baseStats: { technique: 10, body: 5, mind: 11 }, initialExp: 2000 },
             { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 5, mind: 12 }, initialExp: 2000 },
             { dice: "7", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 9, body: 4, mind: 13 }, initialExp: 2000 },
             { dice: "8~9", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 10, body: 3, mind: 13 }, initialExp: 2000 },
@@ -123,7 +123,7 @@ export const racesData = [
           tableName: "精靈出生表（2）（規則書II）",
           source: "基礎規則書II",
           rows: [
-            { dice: "2~4", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 11, body: 5, mind: 10 }, initialExp: 2500 },
+            { dice: "2~4", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 11, body: 5, mind: 10 }, initialExp: 2500 },
             { dice: "5~6", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 4, mind: 10 }, initialExp: 2500 },
             { dice: "7", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 10, body: 2, mind: 14 }, initialExp: 2000 },
             { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 4, mind: 11 }, initialExp: 2000 },
@@ -195,9 +195,9 @@ export const racesData = [
           tableName: "矮人出生表（2）（規則書II）",
           source: "基礎規則書II",
           rows: [
-            { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 3, body: 8, mind: 9 }, initialExp: 2500 },
+            { dice: "2~4", name: "學者", initialSkills: "學者1", baseStats: { technique: 3, body: 8, mind: 9 }, initialExp: 2500 },
             { dice: "5~6", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 6, body: 9, mind: 5 }, initialExp: 2500 },
-            { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 5, body: 9, mind: 6 }, initialExp: 2500 },
+            { dice: "7", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 5, body: 9, mind: 6 }, initialExp: 2500 },
             { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 4, body: 8, mind: 8 }, initialExp: 2500 },
             { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 6, mind: 9 }, initialExp: 2000 }
           ]
@@ -253,7 +253,7 @@ export const racesData = [
           rows: [
             { dice: "2~5", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 6, body: 6, mind: 10 }, initialExp: 2000 },
             { dice: "6~7", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 5, body: 7, mind: 10 }, initialExp: 2000 },
-            { dice: "8~9", name: "學者", initialSkills: "賢者1", baseStats: { technique: 5, body: 8, mind: 9 }, initialExp: 2500 },
+            { dice: "8~9", name: "學者", initialSkills: "學者1", baseStats: { technique: 5, body: 8, mind: 9 }, initialExp: 2500 },
             { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 8, body: 5, mind: 9 }, initialExp: 2000 }
           ]
         },
@@ -322,7 +322,7 @@ export const racesData = [
           tableName: "符民出生表（1）（規則書I）",
           source: "基礎規則書I",
           rows: [
-            { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 8, body: 10, mind: 8 }, initialExp: 2500 },
+            { dice: "2~4", name: "學者", initialSkills: "學者1", baseStats: { technique: 8, body: 10, mind: 8 }, initialExp: 2500 },
             { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 12, body: 8, mind: 6 }, initialExp: 2500 },
             { dice: "7", name: "戰士", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 9, body: 12, mind: 5 }, initialExp: 2000 },
             { dice: "8~9", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 12, body: 8, mind: 6 }, initialExp: 2000 },
@@ -335,8 +335,8 @@ export const racesData = [
           source: "基礎規則書II",
           rows: [
             { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 6, mind: 8 }, initialExp: 2500 },
-            { dice: "5~6", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 10, body: 8, mind: 8 }, initialExp: 2500 },
-            { dice: "7", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 11, body: 9, mind: 6 }, initialExp: 2500 },
+            { dice: "5~6", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 10, body: 8, mind: 8 }, initialExp: 2500 },
+            { dice: "7", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 11, body: 9, mind: 6 }, initialExp: 2500 },
             { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 9, mind: 9 }, initialExp: 2500 },
             { dice: "10~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 9, mind: 10 }, initialExp: 2000 }
           ]
@@ -395,7 +395,7 @@ export const racesData = [
         rows: [
           { dice: "2~4", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 5, body: 13, mind: 12 }, initialExp: 2000 },
           { dice: "5~6", name: "戰士", initialSkills: "戰士1 or 拳鬥士1", baseStats: { technique: 7, body: 15, mind: 8 }, initialExp: 2000 },
-          { dice: "7", name: "輕戰士", initialSkills: "劍士1 & 斥候1", baseStats: { technique: 11, body: 13, mind: 6 }, initialExp: 2000 },
+          { dice: "7", name: "輕戰士", initialSkills: "輕戰士1 & 斥候1", baseStats: { technique: 11, body: 13, mind: 6 }, initialExp: 2000 },
           { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 14, mind: 10 }, initialExp: 2000 },
           { dice: "10~12", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 9, body: 9, mind: 12 }, initialExp: 2000 }
         ]
@@ -406,7 +406,7 @@ export const racesData = [
         source: "基礎規則書II",
         rows: [
           { dice: "2~4", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 13, mind: 9 }, initialExp: 2500 },
-          { dice: "5~6", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 9, body: 14, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 9, body: 14, mind: 7 }, initialExp: 2500 },
           { dice: "7", name: "射手", initialSkills: "射手1", baseStats: { technique: 10, body: 10, mind: 10 }, initialExp: 2500 },
           { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 5, body: 12, mind: 13 }, initialExp: 2000 },
           { dice: "10~12", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 6, body: 11, mind: 13 }, initialExp: 2000 }
@@ -469,7 +469,7 @@ export const racesData = [
           { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 13, body: 5, mind: 7 }, initialExp: 2500 },
           { dice: "5~6", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 9, mind: 6 }, initialExp: 2000 },
           { dice: "7", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 7, mind: 7 }, initialExp: 2000 },
-          { dice: "8~9", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
+          { dice: "8~9", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
           { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 9, body: 8, mind: 8 }, initialExp: 2500 }
         ]
       },
@@ -480,8 +480,8 @@ export const racesData = [
         rows: [
           { dice: "2~4", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 8, body: 9, mind: 8 }, initialExp: 2500 },
           { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 11, body: 8, mind: 6 }, initialExp: 2500 },
-          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 10, body: 8, mind: 7 }, initialExp: 2500 },
-          { dice: "8~9", name: "學者", initialSkills: "賢者1", baseStats: { technique: 10, body: 7, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 10, body: 8, mind: 7 }, initialExp: 2500 },
+          { dice: "8~9", name: "學者", initialSkills: "學者1", baseStats: { technique: 10, body: 7, mind: 8 }, initialExp: 2500 },
           { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 7, mind: 9 }, initialExp: 2000 }
         ]
       },
@@ -543,7 +543,7 @@ export const racesData = [
           { dice: "2~3", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 6, body: 12, mind: 7 }, initialExp: 2500 },
           { dice: "4~5", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 6, body: 13, mind: 6 }, initialExp: 2000 },
           { dice: "6~8", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 5, body: 14, mind: 6 }, initialExp: 2000 },
-          { dice: "9~10", name: "商人", initialSkills: "賢者1", baseStats: { technique: 5, body: 11, mind: 9 }, initialExp: 2500 },
+          { dice: "9~10", name: "商人", initialSkills: "學者1", baseStats: { technique: 5, body: 11, mind: 9 }, initialExp: 2500 },
           { dice: "11~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 4, body: 13, mind: 8 }, initialExp: 2500 }
         ]
       },
@@ -553,8 +553,8 @@ export const racesData = [
         source: "基礎規則書II",
         rows: [
           { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 7, body: 12, mind: 6 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 6, body: 11, mind: 8 }, initialExp: 2500 },
-          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 5, body: 12, mind: 8 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 6, body: 11, mind: 8 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 5, body: 12, mind: 8 }, initialExp: 2500 },
           { dice: "8~9", name: "魔法使", initialSkills: "真語魔法師1 or 操靈魔法師1", baseStats: { technique: 4, body: 12, mind: 9 }, initialExp: 2000 },
           { dice: "10~12", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 3, body: 12, mind: 10 }, initialExp: 2000 }
         ]
@@ -613,10 +613,10 @@ export const racesData = [
         source: "基礎規則書II",
         rows: [
           { dice: "2~4", name: "盜賊", initialSkills: "斥候1", baseStats: { technique: 13, body: 0, mind: 12 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 14, body: 1, mind: 10 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 14, body: 1, mind: 10 }, initialExp: 2500 },
           { dice: "7", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 12, body: 1, mind: 12 }, initialExp: 2500 },
           { dice: "8~9", name: "射手", initialSkills: "射手1", baseStats: { technique: 14, body: 0, mind: 11 }, initialExp: 2500 },
-          { dice: "10~12", name: "趣味人", initialSkills: "賢者1 or 吟遊詩人1", baseStats: { technique: 12, body: 0, mind: 13 }, initialExp: 2500 }
+          { dice: "10~12", name: "趣味人", initialSkills: "學者1 or 吟遊詩人1", baseStats: { technique: 12, body: 0, mind: 13 }, initialExp: 2500 }
         ]
       },
       {
@@ -624,10 +624,10 @@ export const racesData = [
         tableName: "草原妖精出生表（2）（規則書II）",
         source: "基礎規則書II",
         rows: [
-          { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 11, body: 1, mind: 13 }, initialExp: 2500 },
+          { dice: "2~4", name: "學者", initialSkills: "學者1", baseStats: { technique: 11, body: 1, mind: 13 }, initialExp: 2500 },
           { dice: "5~6", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 14, body: 2, mind: 9 }, initialExp: 2000 },
           { dice: "7", name: "旅人", initialSkills: "無", baseStats: { technique: 11, body: 2, mind: 12 }, initialExp: 3000 },
-          { dice: "8~9", name: "密偵", initialSkills: "劍士1 & 斥候1", baseStats: { technique: 15, body: 0, mind: 10 }, initialExp: 2000 },
+          { dice: "8~9", name: "密偵", initialSkills: "輕戰士1 & 斥候1", baseStats: { technique: 15, body: 0, mind: 10 }, initialExp: 2000 },
           { dice: "10~12", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 12, body: 0, mind: 13 }, initialExp: 2500 }
         ]
       },
@@ -691,7 +691,7 @@ export const racesData = [
         source: "基礎規則書II",
         rows: [
           { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 10, body: 7, mind: 12 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 10, body: 8, mind: 11 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 10, body: 8, mind: 11 }, initialExp: 2500 },
           { dice: "7", name: "魔導師", initialSkills: "真語魔法師1 & 操靈魔法師1", baseStats: { technique: 8, body: 5, mind: 16 }, initialExp: 1000 },
           { dice: "8~9", name: "吟遊詩人", initialSkills: "吟遊詩人1", baseStats: { technique: 7, body: 7, mind: 15 }, initialExp: 2500 },
           { dice: "10~12", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 9, body: 9, mind: 11 }, initialExp: 2500 }
@@ -762,7 +762,7 @@ export const racesData = [
           { dice: "5~6", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 10, body: 10, mind: 8 }, initialExp: 2500 },
           { dice: "7", name: "魔法戰士", initialSkills: "戰士1 & 真語魔法師1", baseStats: { technique: 9, body: 11, mind: 8 }, initialExp: 1000 },
           { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 7, body: 11, mind: 10 }, initialExp: 2000 },
-          { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 8, body: 11, mind: 9 }, initialExp: 2500 }
+          { dice: "10~12", name: "學者", initialSkills: "學者1", baseStats: { technique: 8, body: 11, mind: 9 }, initialExp: 2500 }
         ]
       },
       {
@@ -822,7 +822,7 @@ export const racesData = [
         tableName: "矮精靈出生表（1）（規則書II）",
         source: "基礎規則書II",
         rows: [
-          { dice: "2~4", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 13, body: 5, mind: 5 }, initialExp: 2500 },
+          { dice: "2~4", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 13, body: 5, mind: 5 }, initialExp: 2500 },
           { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 12, body: 6, mind: 5 }, initialExp: 2500 },
           { dice: "7", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 14, body: 4, mind: 5 }, initialExp: 2500 },
           { dice: "8~9", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 11, body: 4, mind: 8 }, initialExp: 2000 },
@@ -835,7 +835,7 @@ export const racesData = [
         source: "基礎規則書II",
         rows: [
           { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 12, body: 5, mind: 6 }, initialExp: 2500 },
-          { dice: "5~6", name: "趣味人", initialSkills: "賢者1 & 吟遊詩人1", baseStats: { technique: 13, body: 4, mind: 6 }, initialExp: 2000 },
+          { dice: "5~6", name: "趣味人", initialSkills: "學者1 & 吟遊詩人1", baseStats: { technique: 13, body: 4, mind: 6 }, initialExp: 2000 },
           { dice: "7", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 12, body: 4, mind: 7 }, initialExp: 2000 },
           { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 5, mind: 8 }, initialExp: 2000 },
           { dice: "10~12", name: "魔導師", initialSkills: "真語魔法師1 or 操靈魔法師1", baseStats: { technique: 11, body: 3, mind: 9 }, initialExp: 2000 }
@@ -894,7 +894,7 @@ export const racesData = [
         source: "擴充規則書",
         rows: [
           { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 11, body: 9, mind: 8 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 9, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 12, body: 9, mind: 7 }, initialExp: 2500 },
           { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 12, mind: 6 }, initialExp: 2000 },
           { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 11, body: 12, mind: 5 }, initialExp: 2000 },
           { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 11, body: 11, mind: 6 }, initialExp: 2500 }
@@ -908,7 +908,7 @@ export const racesData = [
           { dice: "2~4", name: "射手", initialSkills: "射手1", baseStats: { technique: 13, body: 9, mind: 6 }, initialExp: 2500 },
           { dice: "5~6", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 9, body: 11, mind: 8 }, initialExp: 2500 },
           { dice: "7", name: "戰舞士", initialSkills: "戰舞士1 (バトルダンサー)", baseStats: { technique: 12, body: 10, mind: 6 }, initialExp: 2000 },
-          { dice: "8~9", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 11, body: 10, mind: 7 }, initialExp: 2500 },
+          { dice: "8~9", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 11, body: 10, mind: 7 }, initialExp: 2500 },
           { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 9, mind: 9 }, initialExp: 2000 }
         ]
       }
@@ -977,8 +977,8 @@ export const racesData = [
         tableName: "深淵之子出生表（2）",
         source: "擴充規則書",
         rows: [
-          { dice: "2~4", name: "學者", initialSkills: "賢者1", baseStats: { technique: 6, body: 10, mind: 11 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 11, body: 6, mind: 10 }, initialExp: 2500 },
+          { dice: "2~4", name: "學者", initialSkills: "學者1", baseStats: { technique: 6, body: 10, mind: 11 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 11, body: 6, mind: 10 }, initialExp: 2500 },
           { dice: "7", name: "戰舞士", initialSkills: "戰舞士1 (バトルダンサー)", baseStats: { technique: 10, body: 8, mind: 9 }, initialExp: 2000 },
           { dice: "8~9", name: "森羅導師", initialSkills: "森羅導師1", baseStats: { technique: 7, body: 8, mind: 12 }, initialExp: 2000 },
           { dice: "10~12", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 8, body: 6, mind: 13 }, initialExp: 2000 }
@@ -1028,7 +1028,7 @@ export const racesData = [
         source: "擴充規則書",
         rows: [
           { dice: "2~4", name: "妖精使", initialSkills: "妖精魔法師1", baseStats: { technique: 7, body: 6, mind: 14 }, initialExp: 2000 },
-          { dice: "5~6", name: "學者", initialSkills: "賢者1", baseStats: { technique: 7, body: 5, mind: 15 }, initialExp: 2500 },
+          { dice: "5~6", name: "學者", initialSkills: "學者1", baseStats: { technique: 7, body: 5, mind: 15 }, initialExp: 2500 },
           { dice: "7", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 6, body: 7, mind: 14 }, initialExp: 2000 },
           { dice: "8~9", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 7, body: 7, mind: 13 }, initialExp: 2000 },
           { dice: "10~12", name: "神官", initialSkills: "神官1", baseStats: { technique: 6, body: 8, mind: 13 }, initialExp: 2000 }
@@ -1043,7 +1043,7 @@ export const racesData = [
           { dice: "5~6", name: "天地使", initialSkills: "天地使1 (ジオマンサー)", baseStats: { technique: 8, body: 7, mind: 12 }, initialExp: 2500 },
           { dice: "7", name: "森羅導師", initialSkills: "森羅導師1", baseStats: { technique: 6, body: 6, mind: 15 }, initialExp: 2000 },
           { dice: "8~9", name: "魔神使", initialSkills: "魔神使1", baseStats: { technique: 8, body: 6, mind: 13 }, initialExp: 2000 },
-          { dice: "10~12", name: "吟遊詩人", initialSkills: "賢者1 & 吟遊詩人1", baseStats: { technique: 5, body: 7, mind: 15 }, initialExp: 2000 }
+          { dice: "10~12", name: "吟遊詩人", initialSkills: "學者1 & 吟遊詩人1", baseStats: { technique: 5, body: 7, mind: 15 }, initialExp: 2000 }
         ]
       }
     ],
@@ -1097,7 +1097,7 @@ export const racesData = [
           { dice: "5~6", name: "魔術師", initialSkills: "真語魔法師1", baseStats: { technique: 7, body: 0, mind: 12 }, initialExp: 2000 },
           { dice: "7", name: "魔導師", initialSkills: "真語魔法師1 & 操靈魔法師1", baseStats: { technique: 6, body: 0, mind: 13 }, initialExp: 1000 },
           { dice: "8~9", name: "操靈術師", initialSkills: "操靈魔法師1", baseStats: { technique: 5, body: 1, mind: 13 }, initialExp: 2000 },
-          { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 7, body: 1, mind: 11 }, initialExp: 2500 }
+          { dice: "10~12", name: "學者", initialSkills: "學者1", baseStats: { technique: 7, body: 1, mind: 11 }, initialExp: 2500 }
         ]
       },
       {
@@ -1159,7 +1159,7 @@ export const racesData = [
         source: "擴充規則書",
         rows: [
           { dice: "2~4", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 12, body: 5, mind: 8 }, initialExp: 2500 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 12, body: 6, mind: 7 }, initialExp: 2500 },
           { dice: "7", name: "魔法使", initialSkills: "真語魔法師1", baseStats: { technique: 9, body: 5, mind: 11 }, initialExp: 2000 },
           { dice: "8~9", name: "神官", initialSkills: "神官1", baseStats: { technique: 10, body: 6, mind: 9 }, initialExp: 2000 },
           { dice: "10~12", name: "學者", initialSkills: "賢者1", baseStats: { technique: 10, body: 5, mind: 10 }, initialExp: 2500 }
@@ -1283,7 +1283,7 @@ export const racesData = [
         source: "擴充規則書",
         rows: [
           { dice: "2~4", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 15, body: 6, mind: 6 }, initialExp: 2500 },
-          { dice: "5~6", name: "劍士", initialSkills: "劍士1", baseStats: { technique: 17, body: 7, mind: 3 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 17, body: 7, mind: 3 }, initialExp: 2500 },
           { dice: "7", name: "密偵", initialSkills: "斥候1", baseStats: { technique: 16, body: 7, mind: 4 }, initialExp: 2500 },
           { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 14, body: 8, mind: 5 }, initialExp: 2000 },
           { dice: "10~12", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 15, body: 9, mind: 3 }, initialExp: 2000 }
@@ -1296,7 +1296,7 @@ export const racesData = [
         rows: [
           { dice: "2~4", name: "魔動機師", initialSkills: "魔動機師1", baseStats: { technique: 17, body: 5, mind: 5 }, initialExp: 2000 },
           { dice: "5~6", name: "射手", initialSkills: "射手1", baseStats: { technique: 18, body: 6, mind: 3 }, initialExp: 2500 },
-          { dice: "7", name: "練體士", initialSkills: "增強師1", baseStats: { technique: 16, body: 6, mind: 5 }, initialExp: 2500 },
+          { dice: "7", name: "練體士", initialSkills: "練體士1", baseStats: { technique: 16, body: 6, mind: 5 }, initialExp: 2500 },
           { dice: "8~9", name: "鍊金術師", initialSkills: "鍊金術師1", baseStats: { technique: 14, body: 8, mind: 5 }, initialExp: 2500 },
           { dice: "10~12", name: "騎手", initialSkills: "騎手1", baseStats: { technique: 13, body: 7, mind: 7 }, initialExp: 2500 }
         ]
@@ -1349,7 +1349,7 @@ export const racesData = [
         source: "擴充規則書",
         rows: [
           { dice: "2~4", name: "神官", initialSkills: "神官1", baseStats: { technique: 9, body: 13, mind: 4 }, initialExp: 2000 },
-          { dice: "5~6", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 12, body: 12, mind: 2 }, initialExp: 2500 },
+          { dice: "5~6", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 12, body: 12, mind: 2 }, initialExp: 2500 },
           { dice: "7", name: "戰士", initialSkills: "戰士1", baseStats: { technique: 10, body: 15, mind: 1 }, initialExp: 2000 },
           { dice: "8~9", name: "拳鬥士", initialSkills: "拳鬥士1", baseStats: { technique: 12, body: 14, mind: 0 }, initialExp: 2000 },
           { dice: "10~12", name: "野伏", initialSkills: "遊俠1", baseStats: { technique: 10, body: 13, mind: 3 }, initialExp: 2500 }
@@ -1470,7 +1470,7 @@ export const racesData = [
           { dice: "5~6", name: "神官", initialSkills: "神官1", baseStats: { technique: 7, body: 9, mind: 11 }, initialExp: 2000 },
           { dice: "7", name: "闘學士", initialSkills: "闘學士1 (ヴァイタルスミス)", baseStats: { technique: 9, body: 9, mind: 9 }, initialExp: 2000 },
           { dice: "8~9", name: "魔法使", initialSkills: "咒詛魔法師1 (ウィッチ)", baseStats: { technique: 8, body: 7, mind: 12 }, initialExp: 2000 },
-          { dice: "10~12", name: "輕戰士", initialSkills: "劍士1", baseStats: { technique: 10, body: 9, mind: 8 }, initialExp: 2500 }
+          { dice: "10~12", name: "輕戰士", initialSkills: "輕戰士1", baseStats: { technique: 10, body: 9, mind: 8 }, initialExp: 2500 }
         ]
       }
     ],

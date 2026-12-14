@@ -823,7 +823,7 @@ export const ruleSections = [
               </div>
             </div>
             <p class="text-xs text-zinc-300 leading-relaxed">
-              藉由裝備〈妖精使的寶石〉並以「妖精語」呼喚契約妖精，借用自然屬性與純能量力量的魔法體系。
+              藉由裝備〈妖精使的寶石〉並以「妖精語」呼喚契約妖精，借用自然屬性與純能量力量的魔法體系。妖精魔法分為<strong class="text-amber-300">基本妖精魔法</strong>（隨時可用，上限等同妖精使技能等級）、<strong class="text-amber-300">屬性妖精魔法</strong>（土、水・冰、炎、風、光、闇 6 系統，依契約模式選擇 3～6 個）與<strong class="text-amber-300">特殊妖精魔法</strong>（僅限全系統契約模式可用）。
             </p>
           </div>
   
@@ -855,16 +855,66 @@ export const ruleSections = [
                 </table>
               </div>
               <ul class="list-disc list-inside space-y-1 text-zinc-400">
-                <li>〈妖精使的寶石〉視為「裝備部位任意」飾品，需依契約模式將 3 至 6 顆寶石分別裝備於不同部位。</li>
-                <li><strong class="text-amber-300">〈寶石盒〉：</strong>可將 4 顆寶石組合為一件裝備使用的飾品。</li>
-                <li><strong class="text-amber-300">〈華美的寶石飾品〉：</strong>可將 6 顆寶石組合為一件裝備使用的飾品。</li>
+                <li>〈妖精使的寶石〉視為「裝備部位任意」飾品，需依契約模式將 3 至 6 顆寶石分別裝備於不同部位；購得更貴的寶石後，較便宜的寶石可<strong class="text-zinc-200">以半價出售</strong>。</li>
+                <li>〈妖精使的寶石〉為<strong class="text-zinc-200">該妖精使專用</strong>，借用他人寶石無法行使自身妖精魔法，但可預先準備備用寶石。</li>
+                <li><strong class="text-amber-300">〈寶石盒〉：</strong>可將 4 顆寶石組合為一件裝備使用的飾品（3 系統或 4 系統契約 1 個即可；全系統契約需再加 2 顆寶石或改用 2 個寶石盒）。</li>
+                <li><strong class="text-amber-300">〈華美的寶石飾品〉：</strong>可將 6 顆寶石組合為一件裝備使用的飾品，無需在意系統選擇。</li>
               </ul>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
+            <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
+              <i class="fa-solid fa-wand-sparkles mr-2 text-amber-500"></i>2. 每日契約、系統選擇與階級限制
+            </h3>
+            <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-3 text-xs leading-relaxed">
+              <p>妖精使每天<strong class="text-amber-300">上午 6:00（日出）</strong>與妖精契約，決定當日可使用的屬性系統與階級上限（基本妖精魔法不受此表限制，上限為妖精使技能等級）：</p>
+              <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                <li><strong class="text-amber-300">4 系統選擇（基本）：</strong>6 系統任選 4 個，可使用與妖精使技能等級相同的階級。</li>
+                <li><strong class="text-amber-300">3 系統選擇（需技能 Lv.3 以上）：</strong>6 系統任選 3 個，可使用高於自身技能等級的屬性魔法階級（Lv.15 無選擇意義）。</li>
+                <li><strong class="text-amber-300">全系統選擇（需技能 Lv.3 以上）：</strong>選擇全部 6 系統並可使用「特殊妖精魔法」，但屬性魔法階級受限（表內為 <span class="text-amber-300">屬性階級 &amp; 特殊階級</span>）。</li>
+                <li><strong class="text-amber-300">【召喚妖精】限制：</strong>僅能召喚當日已選系統屬性的妖精；召喚多屬性的「古代種妖精」時，須將其所有屬性皆選為系統。</li>
+              </ul>
+              <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse border border-zinc-800">
+                  <thead>
+                    <tr class="bg-zinc-900 text-amber-400 border-b border-zinc-800">
+                      <th class="p-1.5 border-r border-zinc-800">技能 Lv.</th>
+                      <th class="p-1.5 border-r border-zinc-800">4 系統 (基本)</th>
+                      <th class="p-1.5 border-r border-zinc-800">3 系統</th>
+                      <th class="p-1.5">全系統 (屬性&amp;特殊)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-800 text-zinc-300">
+                    <tr><td class="p-1 border-r border-zinc-800">1</td><td class="p-1 border-r border-zinc-800">1</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">－</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">2</td><td class="p-1 border-r border-zinc-800">2</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">－</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">3</td><td class="p-1 border-r border-zinc-800">3</td><td class="p-1 border-r border-zinc-800">4</td><td class="p-1">2&amp;1</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">4</td><td class="p-1 border-r border-zinc-800">4</td><td class="p-1 border-r border-zinc-800">5</td><td class="p-1">3&amp;1</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">5</td><td class="p-1 border-r border-zinc-800">5</td><td class="p-1 border-r border-zinc-800">6</td><td class="p-1">4&amp;1</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">6</td><td class="p-1 border-r border-zinc-800">6</td><td class="p-1 border-r border-zinc-800">8</td><td class="p-1">4&amp;2</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">7</td><td class="p-1 border-r border-zinc-800">7</td><td class="p-1 border-r border-zinc-800">9</td><td class="p-1">5&amp;2</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">8</td><td class="p-1 border-r border-zinc-800">8</td><td class="p-1 border-r border-zinc-800">10</td><td class="p-1">6&amp;2</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">9</td><td class="p-1 border-r border-zinc-800">9</td><td class="p-1 border-r border-zinc-800">12</td><td class="p-1">6&amp;3</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">10</td><td class="p-1 border-r border-zinc-800">10</td><td class="p-1 border-r border-zinc-800">13</td><td class="p-1">7&amp;3</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">11</td><td class="p-1 border-r border-zinc-800">11</td><td class="p-1 border-r border-zinc-800">14</td><td class="p-1">8&amp;3</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">12</td><td class="p-1 border-r border-zinc-800">12</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">8&amp;4</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">13</td><td class="p-1 border-r border-zinc-800">13</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">9&amp;4</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">14</td><td class="p-1 border-r border-zinc-800">14</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">10&amp;4</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">15</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">10&amp;5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-zinc-400 space-y-1">
+                <p class="font-semibold text-zinc-300">妖精喜好的寶石（依色彩外觀為主，單顆寶石不可兼任 2 屬性；高階妖精偏好更華麗昂貴的寶石）：</p>
+                <p><strong class="text-zinc-200">土：</strong>黃～褐色（黃玉、金綠玉、琥珀等）｜<strong class="text-zinc-200">水・冰：</strong>藍色（藍鑽、藍寶石、海藍寶石、水蛋白石、堇青石等）｜<strong class="text-zinc-200">炎：</strong>紅・橙色（紅寶石、尖晶石、石榴石、火蛋白石、日光石等）</p>
+                <p><strong class="text-zinc-200">風：</strong>綠色（祖母綠、碧璽、硬玉、橄欖石等）｜<strong class="text-zinc-200">光：</strong>無色透明或星光／貓眼光條（鑽石、鋯石、月長石、星光紅／藍寶石、貓眼石等）｜<strong class="text-zinc-200">闇：</strong>黑色、多色混合或變色寶石（黑瑪瑙、蛋白石、縞瑪瑙、變色寶石等）</p>
+              </div>
             </div>
           </div>
   
           <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
             <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
-              <i class="fa-solid fa-shield-halved mr-2 text-amber-500"></i>2. 行使條件、鎧甲限制與屬性分類
+              <i class="fa-solid fa-shield-halved mr-2 text-amber-500"></i>3. 行使條件、鎧甲限制與屬性分類
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
               <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-2">
