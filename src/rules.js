@@ -55,7 +55,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4 font-bold text-amber-400">輕戰士 (Fencer)</td>
                                 <td class="py-2.5 px-2 text-center text-cyan-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">命中 / 迴避 / 追加傷害</td>
-                                <td class="py-2.5 px-4">輕裝高速技巧派，武器與防具必筋上限減半，但所有武器 C 值（爆擊值）-1，擅長高迴避與高爆擊爆發。</td>
+                                <td class="py-2.5 px-4">輕裝高速技巧派，武器與防具必筋必須在自身筋力一半以下（小數點無條件進位），但所有武器 C 值（爆擊值）-1，擅長高迴避與高爆擊爆發。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-amber-400">射手 (Shooter)</td>

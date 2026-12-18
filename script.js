@@ -7,6 +7,7 @@ import { reputationRankContent } from './src/reputationRankData.js';
 import { renderCharSheetConsole, initCharSheetQuickAddObserver } from './src/charSheetConsole.js';
 import { DEMON_ACTION_TABLES } from './src/data-demon_act.js';
 import { demonActionSimSection } from './src/data-demonSimSection.js'; // 依實際檔名與路徑調整
+import { getFairyToolsHTML, initFairyTools } from './src/fairy_tool.js';
 if (demonActionSimSection && Array.isArray(ruleSections) && !ruleSections.some(s => s.id === demonActionSimSection.id)) {
     ruleSections.push(demonActionSimSection);
 }
@@ -418,6 +419,12 @@ window.switchMainTab = function(tabName, updateHistory = true) {
             if (rulesContainer) {
                 rulesContainer.innerHTML = getFieldToolsHTML();
                 initFieldTools();
+            }
+        } else if (tabName === 'fairy_tools') {
+            if (subtabsNav) subtabsNav.classList.add('hidden');
+            if (rulesContainer) {
+                rulesContainer.innerHTML = getFairyToolsHTML();
+                initFairyTools();
             }
         } else if (tabName === 'char-sheet') {
             if (subtabsNav) subtabsNav.classList.add('hidden');
