@@ -1,4 +1,6 @@
+import { renderCompanionManager } from './companionManager.js';
 import { racesData } from './racesData.js';
+import { mountDatabase } from './Item/data-mounts.js';
 // SW2.5 冒險者角色卡跑團控制台（單檔 JS 模組，可直接掛載至 #rules-container 或指定容器）
 const STORAGE_KEY = 'sw25_character_sheets_v1';
 const ACTIVE_ID_KEY = 'sw25_active_character_id_v1';
@@ -2150,9 +2152,65 @@ export function addCardToCharacter(encodedPayload, targetCharId = null) {
       });
     }
   } else if (info.bucket === 'item') {
-    const cat = data.category || '';
+    const cat = String(data.category || '');
+    const subCat = String(data.subCategory || data.type || '');
+    const checkText = `${cat} ${subCat} ${name} ${conciseDesc}`;
+
+    // 1. 優先攔截：騎獸／魔像／妖精／魔神 → 直接送到 companionManager.js
+    let companionKind = null;
+    if (/騎獸|騎乘/.test(checkText)) companionKind = 'mount';
+    else if (/魔像|ゴーレム/.test(checkText)) companionKind = 'golem';
+    else if (/妖精/.test(checkText)) companionKind = 'fairy';
+    else if (/魔神/.test(checkText)) companionKind = 'daemon';
+
+    if (companionKind && typeof window.addCompanionFromData === 'function') {
+      const riderSkill = (char.skills || []).find(s => /騎手|ライダー|rider/i.test(s?.name || ''));
+      const riderLv = Number(riderSkill?.level) || Number(window.currentRiderLevel) || 0;
+      const itemLv = parseInt(data.reqLevel || data.req_level || data.level, 10) || 0;
+      const effectiveLv = companionKind === 'mount'
+        ? (riderLv || itemLv || 1)
+        : (itemLv || 1);
+
+      const mountDb =
+        (typeof mountDatabase !== 'undefined' && Array.isArray(mountDatabase) ? mountDatabase : null) ||
+        window.mountDatabase ||
+        window.SW25_MOUNT_DATABASE ||
+        [];
+
+      const added = window.addCompanionFromData(char.id, {
+        kind: companionKind,
+        name,
+        level: effectiveLv,
+        riderLevel: riderLv || undefined,
+        skills: conciseDesc,
+        mountDatabase: mountDb
+      });
+
+      if (companionKind === 'mount' && riderLv > 0 && typeof window.syncMountsWithRiderLevel === 'function') {
+        window.syncMountsWithRiderLevel(char.id, riderLv, { mountDatabase: mountDb });
+      }
+
+      if (document.getElementById('sw25-cc-root')) {
+        renderCharSheetConsole();
+      }
+      if (added && typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('sw25:rider-level-synced', {
+          detail: { charId: char.id, riderLevel: riderLv || effectiveLv }
+        }));
+      }
+
+      const cardId = payload.id || data.id || name;
+      document.querySelectorAll(`[data-char-add-id="${CSS.escape(String(cardId))}"]`).forEach(btn => {
+        const prev = btn.innerHTML;
+        btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> 已加入夥伴 (${escapeHtml(char.meta?.name || '')})`;
+        setTimeout(() => { btn.innerHTML = prev; }, 1400);
+      });
+
+      return char;
+    }
+
+    // 2. 鎧甲（支援多件清單）
     if (cat.includes('鎧甲') || cat.includes('金屬鎧') || cat.includes('非金屬鎧')) {
-      // 1. 確保 armors 陣列存在，並相容舊存檔的單一 armor 物件
       char.equipment.armors = Array.isArray(char.equipment.armors) ? char.equipment.armors : [];
       if (
         char.equipment.armors.length === 0 &&
@@ -2165,7 +2223,6 @@ export function addCardToCharacter(encodedPayload, targetCharId = null) {
         });
       }
 
-      // 2. 新增到陣列（如果身上還沒穿鎧甲就自動裝備）
       const hasEquipped = char.equipment.armors.some(a => a.equipped !== false);
       const newArmor = {
         name,
@@ -2176,19 +2233,33 @@ export function addCardToCharacter(encodedPayload, targetCharId = null) {
         equipped: !hasEquipped
       };
       char.equipment.armors.push(newArmor);
-
-      // 3. 同步更新單一欄位 char.equipment.armor（維持原本公式與特技判定相容）
       char.equipment.armor = char.equipment.armors.find(a => a.equipped !== false) || newArmor;
     } else if (cat.includes('盾')) {
-      char.equipment.shield = {
+      // 3. 盾牌（支援多件清單）
+      char.equipment.shields = Array.isArray(char.equipment.shields) ? char.equipment.shields : [];
+      if (
+        char.equipment.shields.length === 0 &&
+        char.equipment.shield &&
+        String(char.equipment.shield.name || '').trim()
+      ) {
+        char.equipment.shields.push({
+          ...char.equipment.shield,
+          equipped: char.equipment.shield.equipped !== false
+        });
+      }
+      const hasEquipped = char.equipment.shields.some(s => s.equipped !== false);
+      const newShield = {
         name,
         category: cat,
         reqStr: parseInt(data.reqStr ?? data.req_str, 10) || 0,
         evasionMod: parseInt(data.evasionMod ?? data.evasion, 10) || 0,
         defense: parseInt(data.defense, 10) || 0,
-        equipped: true
+        equipped: !hasEquipped
       };
+      char.equipment.shields.push(newShield);
+      char.equipment.shield = char.equipment.shields.find(s => s.equipped !== false) || newShield;
     } else if (cat === '裝飾品' || cat === '飾品裝備' || Boolean(data.slot)) {
+      // 4. 裝飾品
       const slot = inferAccessorySlotFromData(data);
       char.equipment.accessories.push({
         slot,
@@ -2197,6 +2268,7 @@ export function addCardToCharacter(encodedPayload, targetCharId = null) {
         equipped: true
       });
     } else {
+      // 5. 其他物品與消耗品
       const usageStr = String(data.usage || '').trim();
       const defaultSlot = inferAccessorySlotFromData(data);
       const combinedNote = [
@@ -2536,12 +2608,13 @@ const CONSOLE_TEMPLATE = `
       </div>
 
       <div class="sw25-cc-card">
-        <div class="sw25-cc-tabs">
-          <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-skills">技能等級與魔力</button>
-          <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-feats">戰鬥特技與魔法筆記</button>
-          <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-equip">裝備與物品（武器／防具／飾品／其他）</button>
-          <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-runner">跑團檢定與冒險日誌</button>
-        </div>
+      <div class="sw25-cc-tabs">
+        <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-skills">技能等級與魔力</button>
+        <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-feats">戰鬥特技與魔法筆記</button>
+        <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-equip">裝備與物品（武器／防具／飾品／其他）</button>
+        <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-companions">🐾 騎獸／魔像／召喚物</button>
+        <button type="button" class="sw25-cc-tab-btn" data-cc-tab="tab-runner">跑團檢定與冒險日誌</button>
+    </div>
 
         <div class="sw25-cc-pane" id="cc-pane-tab-skills">
           <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
@@ -2777,6 +2850,7 @@ const CONSOLE_TEMPLATE = `
           </div>
           <div class="sw25-cc-slot-grid" id="cc-misc-list"></div>
         </div>
+        <div class="sw25-cc-pane" id="cc-pane-tab-companions"></div>
 
         <div class="sw25-cc-pane" id="cc-pane-tab-runner">
           <h3>快速擲骰與檢定</h3>
@@ -3401,6 +3475,15 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
   };
 
   container.innerHTML = CONSOLE_TEMPLATE;
+  const companionApi = renderCompanionManager('cc-pane-tab-companions', {
+    getCharId: () => currentChar?.id || 'shared',
+    getRiderLevel: () => {
+      const sk = (currentChar?.skills || []).find(s => /騎手|ライダー|rider/i.test(s?.name || ''));
+      return sk?.level ?? window.currentRiderLevel ?? null;
+    },
+    mountDatabase: mountDatabase || window.mountDatabase || [],
+    onRollLog: (msg) => appendLog(`🐾 ${msg}`)
+  });
 
   document.getElementById('cc-btn-export-excel').addEventListener('click', () => {
     exportCharacterToPrintableExcel(currentChar);
@@ -3462,14 +3545,30 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     appendLog(`🗑️ 已清除「${escapeHtml(currentChar.meta.name || '角色')}」的立繪。`);
   });
 
-  document.getElementById('cc-char-select').addEventListener('change', e => {
-    localStorage.setItem(ACTIVE_ID_KEY, e.target.value);
-    currentChar = getActiveCharacter();
-    resetRacialForm();
-    resetFeatForm();
-    resetAbilityForm();
-    updateUI();
-  });
+  const getMountDb = () =>
+  (typeof mountDatabase !== 'undefined' && Array.isArray(mountDatabase) ? mountDatabase : null) ||
+  window.mountDatabase ||
+  [];
+
+document.getElementById('cc-char-select').addEventListener('change', e => {
+  localStorage.setItem(ACTIVE_ID_KEY, e.target.value);
+  currentChar = getActiveCharacter();
+
+  const applyRiderLv =
+    typeof applyCharacterCardRiderLevel === 'function'
+      ? applyCharacterCardRiderLevel
+      : window.applyCharacterCardRiderLevel;
+
+  if (typeof applyRiderLv === 'function') {
+    applyRiderLv(currentChar.id, currentChar, { mountDatabase: getMountDb() });
+  }
+
+  companionApi?.refresh();
+  resetRacialForm();
+  resetFeatForm();
+  resetAbilityForm();
+  updateUI();
+});
 
   document.getElementById('cc-btn-new-char').addEventListener('click', () => {
     const name = prompt('請輸入新冒險者名稱：', '新冒險者');
@@ -4154,10 +4253,43 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     saveAllCharacters(Array.from(map.values()));
     localStorage.setItem(ACTIVE_ID_KEY, lastId);
     currentChar = getActiveCharacter();
+
+    const mountDb =
+      (typeof mountDatabase !== 'undefined' && Array.isArray(mountDatabase) && mountDatabase.length ? mountDatabase : null) ||
+      (Array.isArray(window.mountDatabase) && window.mountDatabase.length ? window.mountDatabase : null) ||
+      (Array.isArray(window.SW25_MOUNT_DATABASE) && window.SW25_MOUNT_DATABASE.length ? window.SW25_MOUNT_DATABASE : []);
+
+    const applyRiderLv =
+      (typeof applyCharacterCardRiderLevel === 'function' && applyCharacterCardRiderLevel) ||
+      window.applyCharacterCardRiderLevel;
+    const syncMounts =
+      (typeof syncMountsWithRiderLevel === 'function' && syncMountsWithRiderLevel) ||
+      window.syncMountsWithRiderLevel;
+
+    if (typeof applyRiderLv === 'function') {
+      list.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const targetId = item.id;
+        if (!targetId) return;
+        const appliedLv = applyRiderLv(targetId, item, { mountDatabase: mountDb });
+        // 若匯入卡未直接帶出騎手等級，改從重算後的 currentChar 補同步一次
+        if (!appliedLv && typeof syncMounts === 'function') {
+          const fallbackLv =
+            currentChar.id === targetId
+              ? (currentChar.skills?.find(s => /ライダー|騎手|rider/i.test(s.name))?.level ?? window.currentRiderLevel)
+              : window.currentRiderLevel;
+          if (fallbackLv > 0) {
+            syncMounts(targetId, fallbackLv, { mountDatabase: mountDb });
+          }
+        }
+      });
+    }
+
     resetRacialForm();
     resetFeatForm();
     resetAbilityForm();
     updateUI();
+    companionApi?.refresh?.();
     return importedCount;
   };
 
