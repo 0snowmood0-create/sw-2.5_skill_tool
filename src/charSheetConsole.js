@@ -964,15 +964,31 @@ function evaluateFeatRequirement(reqText, char, featName = '') {
     }
   }
 
-  const skillMatches = [...raw.matchAll(/([\u4e00-\u9fa5A-Za-z]+)\s*(?:Lv\.?|等級)\s*(\d+)/gi)];
+  const skillMatches = [...raw.matchAll(/([\u4e00-\u9fa5A-Za-z\/／]+)\s*(?:Lv\.?|等級)\s*(\d+)/gi)];
   for (const m of skillMatches) {
-    const skName = m[1];
-    if (skName === '冒險者') continue;
+    const rawSkGroup = m[1].trim();
+    if (rawSkGroup === '冒險者') continue;
     const needSkLv = Number(m[2]);
-    const found = skills.find(s => s.name === skName || s.name.includes(skName));
-    const curSkLv = found?.level ?? 0;
-    if (curSkLv < needSkLv) {
-      return { status: 'unmet', text: `需${skName}Lv.${needSkLv}（目前Lv.${curSkLv}）` };
+
+    // 支援「戰士或舞鬥士」、「戰士/舞鬥士」、「戰士／舞鬥士」等 OR 條件
+    const candidates = rawSkGroup
+      .split(/\s*(?:或|\/|／)\s*/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    let maxCurLv = 0;
+    const matched = candidates.some(cand => {
+      const found = skills.find(s => s.name === cand || s.name.includes(cand));
+      const lv = found?.level ?? 0;
+      if (lv > maxCurLv) maxCurLv = lv;
+      return lv >= needSkLv;
+    });
+
+    if (!matched) {
+      return {
+        status: 'unmet',
+        text: `需${rawSkGroup}Lv.${needSkLv}（目前最高Lv.${maxCurLv}）`
+      };
     }
   }
 
