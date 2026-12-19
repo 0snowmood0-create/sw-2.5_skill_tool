@@ -40,7 +40,7 @@ const COMPANION_SCOPED_CSS = `
 .sw25-cm-core-btn { background: transparent; color: #94a3b8; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 999px; padding: 1px 6px; font-size: 11px; cursor: pointer; white-space: nowrap; }
 .sw25-cm-core-btn:hover { color: #fbbf24; border-color: rgba(245, 158, 11, 0.6); }
 .sw25-cm-table-wrap { overflow-x: auto; margin-bottom: 10px; }
-.sw25-cm-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
+.sw25-cm-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
 .sw25-cm-table th, .sw25-cm-table td { border-bottom: 1px solid rgba(148, 163, 184, 0.16); padding: 8px 6px; text-align: center; vertical-align: middle; }
 .sw25-cm-table th { color: #94a3b8; font-weight: 600; font-size: 12px; white-space: nowrap; }
 .sw25-cm-table td.left { text-align: left; }
@@ -68,8 +68,18 @@ function cmEscape(str) {
 }
 
 function cmToNum(v, fallback = 0) {
-  const n = Number(v);
-  return Number.isFinite(n) ? n : fallback;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : fallback;
+  const s = String(v ?? '').trim();
+  if (!s) return fallback;
+  const direct = Number(s);
+  if (Number.isFinite(direct)) return direct;
+  // 支援從「2d+6」「2d-1」「+8」這類打擊字串抽出追加傷害數值
+  const modMatch = s.match(/(?:\d+d\d+)?\s*([+-]\s*\d+)$/i);
+  if (modMatch) {
+    const n = Number(modMatch[1].replace(/\s+/g, ''));
+    if (Number.isFinite(n)) return n;
+  }
+  return fallback;
 }
 
 function injectCompanionStyles() {
@@ -223,9 +233,6 @@ function syncCoreFlags(comp, preferredIdx = null, mountData = null) {
   comp.corePart = String(parts[targetIdx]?.name || '');
 }
 
-/**
- * 將單一字串或陣列拆成獨立的特殊能力項目（以「●」分開各部位能力，不把弱點混入）
- */
 export function parseSkillItems(skills) {
   if (Array.isArray(skills)) {
     return skills.flatMap(s => parseSkillItems(s));
@@ -270,11 +277,11 @@ function parseExtraBonuses(extraText) {
     ['hp', /(?:最大)?hp|生命/i],
     ['mp', /(?:最大)?mp|魔力/i],
     ['hit', /命中/],
-    ['dmg', /傷害|打擊/],
+    ['dmg', /追加傷害|傷害|打擊/],
     ['eva', /迴避/],
     ['def', /防護(?:點)?|裝甲/]
   ];
-  const labelMap = { hp: 'HP', mp: 'MP', hit: '命中', dmg: '傷害', eva: '迴避', def: '防護' };
+  const labelMap = { hp: 'HP', mp: 'MP', hit: '命中', dmg: '追加傷害', eva: '迴避', def: '防護' };
 
   const tokens = text
     .split(/[,，;；\n、/|｜]+/)
@@ -496,7 +503,7 @@ export function resolveMountLevelParts(
       ? maxMp
       : Math.max(0, Math.min(maxMp, cmToNum(prev.mp, maxMp)));
     const hit = cmToNum(p.hit, 0);
-    const dmg = cmToNum(p.dmg ?? p.damage, 0);
+    const dmg = cmToNum(p.dmg ?? p.damage ?? p.strike ?? p.打擊, 0);
     const eva = cmToNum(p.eva, 0);
     const def = cmToNum(p.def, 0);
     const name = String(p.name || (idx === 0 ? '本體' : `部位${idx + 1}`));
@@ -658,12 +665,13 @@ export function renderCompanionManager(targetContainerId, options = {}) {
   };
 
   const roll2D = (base, label) => {
+    const baseNum = cmToNum(base, 0);
     const d1 = Math.floor(Math.random() * 6) + 1;
     const d2 = Math.floor(Math.random() * 6) + 1;
     const sum = d1 + d2;
-    const total = sum + cmToNum(base, 0);
+    const total = sum + baseNum;
     const tag = sum === 12 ? ' <strong style="color:#34d399">[自動成功!]</strong>' : (sum === 2 ? ' <strong style="color:#f87171">[自動失敗!]</strong>' : '');
-    logRoll(`<strong>${cmEscape(label)}</strong>：2D(${d1}+${d2}=${sum}) ${base >= 0 ? '+ ' + base : '- ' + Math.abs(base)} = <strong>${total}</strong>${tag}`);
+    logRoll(`<strong>${cmEscape(label)}</strong>：2D(${d1}+${d2}=${sum}) ${baseNum >= 0 ? '+ ' + baseNum : '- ' + Math.abs(baseNum)} = <strong>${total}</strong>${tag}`);
   };
 
   const render = () => {
@@ -773,15 +781,16 @@ export function renderCompanionManager(targetContainerId, options = {}) {
                         <th style="width:190px;">HP / 上限</th>
                         <th style="width:170px;">MP / 上限</th>
                         <th style="width:74px;">命中</th>
-                        <th style="width:74px;">傷害</th>
+                        <th style="width:86px;">追加傷害</th>
                         <th style="width:74px;">迴避</th>
                         <th style="width:74px;">防護</th>
-                        <th style="width:110px;">操作</th>
+                        <th style="width:140px;">操作</th>
                       </tr>
                     </thead>
                     <tbody>
                       ${comp.parts.map((p, pIdx) => {
                         const isCore = pIdx === corePartIdx;
+                        const dmgVal = cmToNum(p.dmg, 0);
                         return `
                         <tr data-cm-pidx="${pIdx}">
                           <td class="left">
@@ -820,12 +829,13 @@ export function renderCompanionManager(targetContainerId, options = {}) {
                             </div>
                           </td>
                           <td><input class="sw25-cm-input sw25-cm-num" type="number" data-cm-pfield="hit" value="${p.hit}" /></td>
-                          <td><input class="sw25-cm-input sw25-cm-num" type="number" data-cm-pfield="dmg" value="${p.dmg}" /></td>
+                          <td><input class="sw25-cm-input sw25-cm-num" type="number" data-cm-pfield="dmg" value="${dmgVal}" title="2D 追加傷害修正值" /></td>
                           <td><input class="sw25-cm-input sw25-cm-num" type="number" data-cm-pfield="eva" value="${p.eva}" /></td>
                           <td><input class="sw25-cm-input sw25-cm-num" type="number" data-cm-pfield="def" value="${p.def}" /></td>
                           <td>
                             <div style="display:flex; gap:4px; justify-content:center;">
                               <button type="button" class="sw25-cm-btn sm" data-cm-roll="hit" title="擲命中判定">🎲命</button>
+                              <button type="button" class="sw25-cm-btn sm" data-cm-roll="dmg" title="擲追加傷害 (2D+追加傷害)">🎲傷</button>
                               <button type="button" class="sw25-cm-btn sm" data-cm-roll="eva" title="擲迴避判定">🎲避</button>
                               ${comp.parts.length > 1 ? `<button type="button" class="sw25-cm-btn danger sm" data-cm-action="del-part">刪</button>` : ''}
                             </div>
@@ -851,7 +861,7 @@ export function renderCompanionManager(targetContainerId, options = {}) {
                     <div style="margin-top:4px; margin-bottom:8px; font-size:11.5px; color:${globalParsed.summaries.length ? '#34d399' : '#64748b'};">
                       ${globalParsed.summaries.length
                         ? `全體加成：${cmEscape(globalParsed.summaries.join('、'))}`
-                        : '全體加成：無（可填如「命中+1、防護+2」）'}
+                        : '全體加成：無（可填如「命中+1、追加傷害+1、防護+2」）'}
                     </div>
                     <div style="font-size:11.5px; color:#94a3b8; margin-bottom:6px;">單一部位強化（依部位分開計算）</div>
                     <div class="sw25-cm-part-extra-list">
@@ -863,7 +873,7 @@ export function renderCompanionManager(targetContainerId, options = {}) {
                           <div class="sw25-cm-part-extra-row">
                             <div class="sw25-cm-part-extra-top">
                               <span class="sw25-cm-part-extra-tag">${cmEscape(pName)}</span>
-                              <input class="sw25-cm-input" data-cm-part-extra="${cmEscape(pName)}" value="${cmEscape(pVal)}" placeholder="如：命中+1、防護+2" style="flex:1; padding:4px 7px; font-size:12px;" />
+                              <input class="sw25-cm-input" data-cm-part-extra="${cmEscape(pName)}" value="${cmEscape(pVal)}" placeholder="如：命中+1、追加傷害+1、防護+2" style="flex:1; padding:4px 7px; font-size:12px;" />
                             </div>
                             ${pSum.length ? `<div class="sw25-cm-part-extra-sum">套用：${cmEscape(pSum.join('、'))}</div>` : ''}
                           </div>
@@ -1068,6 +1078,7 @@ export function renderCompanionManager(targetContainerId, options = {}) {
       const p = comp?.parts[pIdx];
       if (!comp || !p) return;
       if (rollMode === 'hit') roll2D(p.hit, `${comp.name}(${p.name}) 命中判定`);
+      if (rollMode === 'dmg') roll2D(p.dmg, `${comp.name}(${p.name}) 追加傷害`);
       if (rollMode === 'eva') roll2D(p.eva, `${comp.name}(${p.name}) 迴避判定`);
     }
   });
@@ -1258,7 +1269,7 @@ export function addCompanionFromData(charId, rawData = {}) {
       const maxHp = Math.max(0, cmToNum(p.maxHp ?? p.hp, 20));
       const maxMp = Math.max(0, cmToNum(p.maxMp ?? p.mp, 0));
       const hit = cmToNum(p.hit, 0);
-      const dmg = cmToNum(p.dmg ?? p.damage, 0);
+      const dmg = cmToNum(p.dmg ?? p.damage ?? p.strike ?? p.打擊, 0);
       const eva = cmToNum(p.eva, 0);
       const def = cmToNum(p.def, 0);
       return {
