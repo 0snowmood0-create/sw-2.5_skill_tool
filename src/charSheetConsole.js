@@ -105,7 +105,7 @@ function parseReplacementFeat(name) {
   return { baseName, rank, isReplacement: rank > 0 };
 }
 
-const EVASION_SKILLS = new Set(['戰士', '輕戰士', '拳鬥士', '舞鬥士', '生命工匠', '闘學士']);
+const EVASION_SKILLS = new Set(['戰士', '輕戰士', '拳鬥士', '舞鬥士', '闘學士']);
 const ACCESSORY_SLOTS = ['頭', '臉', '耳', '首', '背', '右手', '左手', '腰', '足', '其他'];
 
 const ABILITY_LABELS = [
@@ -116,6 +116,7 @@ const ABILITY_LABELS = [
   ['int', '知力'],
   ['mnd', '精神力']
 ];
+
 const PASSIVE_FEAT_BUFF_RULES = [
   {
     match: ['回避行動Ⅰ', '迴避行動Ⅰ', '回避行動I', '迴避行動I', '回避行動1', '迴避行動1'],
@@ -138,7 +139,16 @@ const PASSIVE_FEAT_BUFF_RULES = [
     name: '頑強',
     stat: 'maxHp',
     value: 15,
+    minSkill: { names: ['戰士', '拳鬥士'], lv: 5 },
     note: '戰士或拳鬥士Lv.5以上'
+  },
+  {
+    match: ['超頑強'],
+    name: '超頑強',
+    stat: 'maxHp',
+    value: 15,
+    minSkill: { names: ['戰士', '拳鬥士'], lv: 13 },
+    note: '戰士或拳鬥士Lv.13以上'
   },
   {
     match: ['魔力強化Ⅰ', '魔力強化I', '魔力強化1'],
@@ -169,29 +179,19 @@ const PASSIVE_FEAT_BUFF_RULES = [
     value: 2,
     checkShield: true,
     note: '裝備盾牌時生效'
-  },
-  {
-    match: ['超頑強'],
-    name: '超頑強',
-    stat: 'maxHp',
-    value: 15,
-    note: '戰士或拳鬥士Lv.13以上'
-  },
+  }
 ];
 
 function syncPassiveFeatBuffs(char, autoFeats = []) {
   const existing = Array.isArray(char.combatSync?.activeBuffs) ? char.combatSync.activeBuffs : [];
-  // 1. 清除舊的自動特技修正，保留玩家手動新增的項目
   const manualBuffs = existing.filter(b => b && b.source !== 'feat');
 
-  // 2. 收集角色目前所有的特技名稱（自選 feats + 技能達標 autoFeats）
   const normalizeName = (s) => String(s || '').replace(/[《》〈〉\[\]\s]/g, '');
   const ownedNames = new Set([
     ...(char.feats || []).map(f => normalizeName(f.name)),
     ...(autoFeats || []).map(af => normalizeName(af.name))
   ]);
 
-  // 3. 檢查裝備條件（金屬鎧 / 盾牌）
   const armor = char.equipment?.armor || {};
   const isEquippedArmor = armor.equipped !== false && Boolean(String(armor.name || '').trim());
   const armorCat = String(armor.category || '');
@@ -200,13 +200,19 @@ function syncPassiveFeatBuffs(char, autoFeats = []) {
   const shield = char.equipment?.shield || {};
   const isEquippedShield = shield.equipped !== false && Boolean(String(shield.name || '').trim());
 
-  // 4. 產生自動特技 Buff
+  const skills = char.skills || [];
   const generatedFeatBuffs = [];
+
   PASSIVE_FEAT_BUFF_RULES.forEach(rule => {
     const matched = rule.match.some(m => ownedNames.has(normalizeName(m)));
     if (!matched) return;
     if (rule.checkArmor === 'nonMetalOnly' && isWearingMetalArmor) return;
     if (rule.checkShield && !isEquippedShield) return;
+
+    if (rule.minSkill) {
+      const ok = skills.some(s => rule.minSkill.names.includes(s.name) && (s.level ?? 0) >= rule.minSkill.lv);
+      if (!ok) return;
+    }
 
     generatedFeatBuffs.push({
       source: 'feat',
@@ -217,7 +223,6 @@ function syncPassiveFeatBuffs(char, autoFeats = []) {
     });
   });
 
-  // 自動習得「強韌」（戰士Lv.7）也同步列入顯示
   if (autoFeats.some(f => f.name === '強韌')) {
     generatedFeatBuffs.push({
       source: 'feat',
@@ -230,6 +235,7 @@ function syncPassiveFeatBuffs(char, autoFeats = []) {
 
   char.combatSync.activeBuffs = [...generatedFeatBuffs, ...manualBuffs];
 }
+
 const SCOPED_CSS = `
 .sw25-cc-root {
   --cc-bg: #0f172a;
@@ -554,7 +560,7 @@ const SCOPED_CSS = `
 }
 .sw25-cc-equip-grid {
   display: grid;
-  grid-template-columns: 95px 2.2fr 0.9fr 1fr 1fr;
+  grid-template-columns: 95px 1.2fr 1.8fr 0.8fr 0.9fr 0.9fr;
   gap: 8px;
   align-items: end;
 }
@@ -970,7 +976,6 @@ function evaluateFeatRequirement(reqText, char, featName = '') {
     if (rawSkGroup === '冒險者') continue;
     const needSkLv = Number(m[2]);
 
-    // 支援「戰士或舞鬥士」、「戰士/舞鬥士」、「戰士／舞鬥士」等 OR 條件
     const candidates = rawSkGroup
       .split(/\s*(?:或|\/|／)\s*/)
       .map(s => s.trim())
@@ -1061,6 +1066,20 @@ function normalizeWeaponItem(w) {
   };
 }
 
+function normalizeArmorOrShieldItem(item, defaultCategory = '防具-金屬鎧甲') {
+  if (!item || typeof item !== 'object') {
+    return { name: '', category: defaultCategory, reqStr: 0, evasionMod: 0, defense: 0, equipped: false };
+  }
+  return {
+    name: String(item.name || ''),
+    category: String(item.category || defaultCategory),
+    reqStr: toSafeNumber(item.reqStr, 0),
+    evasionMod: toSafeNumber(item.evasionMod, 0),
+    defense: toSafeNumber(item.defense, 0),
+    equipped: item.equipped !== false
+  };
+}
+
 export function createDefaultCharacter(overrides = {}) {
   const id = overrides.id || `char_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
   const raceList = getResolvedRaceList();
@@ -1113,8 +1132,10 @@ export function createDefaultCharacter(overrides = {}) {
     },
     equipment: {
       weapons: [],
-      armor: { name: '', category: '防具-金屬鎧甲', reqStr: 0, evasionMod: 0, defense: 0, equipped: true },
-      shield: { name: '', category: '防具-盾牌', reqStr: 0, evasionMod: 0, defense: 0, equipped: true },
+      armors: [],
+      shields: [],
+      armor: { name: '', category: '防具-金屬鎧甲', reqStr: 0, evasionMod: 0, defense: 0, equipped: false },
+      shield: { name: '', category: '防具-盾牌', reqStr: 0, evasionMod: 0, defense: 0, equipped: false },
       accessories: [],
       miscItems: []
     },
@@ -1144,6 +1165,12 @@ export function createDefaultCharacter(overrides = {}) {
     equipment: {
       ...baseChar.equipment,
       ...(overrides.equipment || {}),
+      armors: Array.isArray(overrides.equipment?.armors)
+        ? overrides.equipment.armors.map(a => normalizeArmorOrShieldItem(a, '防具-金屬鎧甲'))
+        : [],
+      shields: Array.isArray(overrides.equipment?.shields)
+        ? overrides.equipment.shields.map(s => normalizeArmorOrShieldItem(s, '防具-盾牌'))
+        : [],
       armor: { ...baseChar.equipment.armor, ...(overrides.equipment?.armor || {}) },
       shield: { ...baseChar.equipment.shield, ...(overrides.equipment?.shield || {}) },
       weapons: Array.isArray(overrides.equipment?.weapons) ? overrides.equipment.weapons.map(normalizeWeaponItem) : [],
@@ -1217,24 +1244,33 @@ export function recalculateCharacter(rawChar, options = {}) {
 
   const rawArmor = char.equipment?.armor || {};
   const rawShield = char.equipment?.shield || {};
+
+  const normArmors = (Array.isArray(char.equipment?.armors) ? char.equipment.armors : [])
+    .filter(a => a && String(a.name || '').trim())
+    .map(a => normalizeArmorOrShieldItem(a, '防具-金屬鎧甲'));
+  if (normArmors.length === 0 && String(rawArmor.name || '').trim()) {
+    normArmors.push(normalizeArmorOrShieldItem(rawArmor, '防具-金屬鎧甲'));
+  }
+  const activeArmor = normArmors.find(a => a.equipped) || {
+    name: '', category: '防具-非金屬鎧甲', reqStr: 0, evasionMod: 0, defense: 0, equipped: false
+  };
+
+  const normShields = (Array.isArray(char.equipment?.shields) ? char.equipment.shields : [])
+    .filter(s => s && String(s.name || '').trim())
+    .map(s => normalizeArmorOrShieldItem(s, '防具-盾牌'));
+  if (normShields.length === 0 && String(rawShield.name || '').trim()) {
+    normShields.push(normalizeArmorOrShieldItem(rawShield, '防具-盾牌'));
+  }
+  const activeShield = normShields.find(s => s.equipped) || {
+    name: '', category: '防具-盾牌', reqStr: 0, evasionMod: 0, defense: 0, equipped: false
+  };
+
   char.equipment = {
     weapons: (Array.isArray(char.equipment?.weapons) ? char.equipment.weapons : []).map(normalizeWeaponItem),
-    armor: {
-      name: String(rawArmor.name || ''),
-      category: String(rawArmor.category || '防具-金屬鎧甲'),
-      reqStr: toSafeNumber(rawArmor.reqStr, 0),
-      evasionMod: toSafeNumber(rawArmor.evasionMod, 0),
-      defense: toSafeNumber(rawArmor.defense, 0),
-      equipped: rawArmor.equipped !== false
-    },
-    shield: {
-      name: String(rawShield.name || ''),
-      category: String(rawShield.category || '防具-盾牌'),
-      reqStr: toSafeNumber(rawShield.reqStr, 0),
-      evasionMod: toSafeNumber(rawShield.evasionMod, 0),
-      defense: toSafeNumber(rawShield.defense, 0),
-      equipped: rawShield.equipped !== false
-    },
+    armors: normArmors,
+    shields: normShields,
+    armor: activeArmor,
+    shield: activeShield,
     accessories: (Array.isArray(char.equipment?.accessories) ? char.equipment.accessories : []).map(normalizeAccessoryItem),
     miscItems: (Array.isArray(char.equipment?.miscItems) ? char.equipment.miscItems : []).map(normalizeMiscItem)
   };
@@ -1287,12 +1323,17 @@ export function recalculateCharacter(rawChar, options = {}) {
     .reduce((sum, s) => sum + s.level, 0);
   const maxMp = Math.max(0, abilityTotals.mnd + casterLevelsSum * 3 + getBuffSum(buffs, 'maxMp'));
 
-  const sorceryLv = skills.find(s => ['真語魔法', '魔術師'].includes(s.name))?.level || 0;
-  const sorcererLv = skills.find(s => ['操靈魔法', '操靈術師'].includes(s.name))?.level || 0;
-  const wizardLevel = (sorceryLv > 0 && sorcererLv > 0) ? Math.min(sorceryLv, sorcererLv) : 0;
-  const wizardPower = (sorceryLv > 0 && sorcererLv > 0)
-    ? Math.max(sorceryLv, sorcererLv) + abilityMods.int + getBuffSum(buffs, 'magicPower')
-    : 0;
+  const sorceryLv = skills
+  .filter(s => ['真語魔法', '魔術師'].includes(s.name))
+  .reduce((max, s) => Math.max(max, s.level), 0);
+const sorcererLv = skills
+  .filter(s => ['操靈魔法', '操靈術師'].includes(s.name))
+  .reduce((max, s) => Math.max(max, s.level), 0);
+const wizardLevel = (sorceryLv > 0 && sorcererLv > 0) ? Math.min(sorceryLv, sorcererLv) : 0;
+const wizardPower = (sorceryLv > 0 && sorcererLv > 0)
+  ? Math.max(sorceryLv, sorcererLv) + abilityMods.int + getBuffSum(buffs, 'magicPower')
+  : 0;
+
 
   const maxEvasionSkillLv = skills
     .filter(s => EVASION_SKILLS.has(s.name))
@@ -2111,14 +2152,33 @@ export function addCardToCharacter(encodedPayload, targetCharId = null) {
   } else if (info.bucket === 'item') {
     const cat = data.category || '';
     if (cat.includes('鎧甲') || cat.includes('金屬鎧') || cat.includes('非金屬鎧')) {
-      char.equipment.armor = {
+      // 1. 確保 armors 陣列存在，並相容舊存檔的單一 armor 物件
+      char.equipment.armors = Array.isArray(char.equipment.armors) ? char.equipment.armors : [];
+      if (
+        char.equipment.armors.length === 0 &&
+        char.equipment.armor &&
+        String(char.equipment.armor.name || '').trim()
+      ) {
+        char.equipment.armors.push({
+          ...char.equipment.armor,
+          equipped: char.equipment.armor.equipped !== false
+        });
+      }
+
+      // 2. 新增到陣列（如果身上還沒穿鎧甲就自動裝備）
+      const hasEquipped = char.equipment.armors.some(a => a.equipped !== false);
+      const newArmor = {
         name,
         category: cat,
         reqStr: parseInt(data.reqStr ?? data.req_str, 10) || 0,
         evasionMod: parseInt(data.evasionMod ?? data.evasion, 10) || 0,
         defense: parseInt(data.defense, 10) || 0,
-        equipped: true
+        equipped: !hasEquipped
       };
+      char.equipment.armors.push(newArmor);
+
+      // 3. 同步更新單一欄位 char.equipment.armor（維持原本公式與特技判定相容）
+      char.equipment.armor = char.equipment.armors.find(a => a.equipped !== false) || newArmor;
     } else if (cat.includes('盾')) {
       char.equipment.shield = {
         name,
@@ -2491,7 +2551,7 @@ const CONSOLE_TEMPLATE = `
                 <option value="戰士|A">戰士 (表A)</option>
                 <option value="拳鬥士|A">拳鬥士 (表A)</option>
                 <option value="舞鬥士|A">舞鬥士 (表A / 特技+1)</option>
-                <option value="生命工匠|A">生命工匠 (表A / 闘理・格闘)</option>
+                <option value="闘學士|A"> (表A / 闘理・格闘)</option>
                 <option value="輕戰士|B">輕戰士 (表B)</option>
                 <option value="射手|B">射手 (表B)</option>
               </optgroup>
@@ -2504,12 +2564,12 @@ const CONSOLE_TEMPLATE = `
                 <option value="奈落魔法|A">奈落魔法 (表A)</option>
                 <option value="祕奧魔法|A">祕奧魔法 (表A)</option>
                 <option value="咒詛魔法|A">咒詛魔法 (表A)</option>
-                <option value="森羅魔法|A">森羅魔法 (表B)</option>
+                <option value="森羅魔法|A">森羅魔法 (表A)</option>
               </optgroup>
               <optgroup label="其他技能">
                 <option value="斥候|B">斥候 (表B)</option>
                 <option value="遊俠|B">遊俠 (表B)</option>
-                <option value="學者|B">賢者 (表B)</option>
+                <option value="學者|B">學者 (表B)</option>
                 <option value="吟遊詩人|B">吟遊詩人 (表B)</option>
                 <option value="練技師|B">練技師 (表B)</option>
                 <option value="煉金術師|B">煉金術師 (表B)</option>
@@ -2612,37 +2672,44 @@ const CONSOLE_TEMPLATE = `
         <div class="sw25-cc-pane" id="cc-pane-tab-equip">
           <h3>
             <span>防具與盾牌欄位</span>
-            <span class="sw25-cc-badge good" id="cc-eq-defense-summary">防護點：0 ｜ 迴避修正：+0</span>
+            <span class="sw25-cc-badge good" id="cc-eq-defense-summary">防護點：0 ｜ 裝備迴避修正：+0</span>
           </h3>
 
-          <div class="sw25-cc-equip-box" id="cc-armor-box">
-            <div class="sw25-cc-equip-grid">
-              <div class="sw25-cc-field">
-                <label>鎧甲狀態</label>
-                <label style="display:flex; align-items:center; gap:6px; color:var(--cc-text); font-size:0.84rem; padding:6px 0; cursor:pointer;">
-                  <input type="checkbox" id="cc-eq-armor-equipped" /> 裝備中
-                </label>
-              </div>
-              <div class="sw25-cc-field"><label>鎧甲名稱</label><input type="text" id="cc-eq-armor-name" placeholder="例：鎖子甲 / 軟皮甲" /></div>
-              <div class="sw25-cc-field"><label>必筋</label><input type="number" id="cc-eq-armor-req" /></div>
-              <div class="sw25-cc-field"><label>迴避修正</label><input type="number" id="cc-eq-armor-eva" /></div>
-              <div class="sw25-cc-field"><label>防護點</label><input type="number" id="cc-eq-armor-def" /></div>
-            </div>
+          <!-- 鎧甲清單 -->
+          <div style="margin-bottom:14px;">
+            <div style="font-size:0.84rem; color:var(--cc-muted); margin-bottom:6px;">鎧甲清單（單選切換裝備中）</div>
+            <table class="sw25-cc-table">
+              <thead>
+                <tr>
+                  <th style="width:52px;">裝備</th>
+                  <th style="width:80px;">類型</th>
+                  <th class="left">鎧甲名稱</th>
+                  <th style="width:65px;">必筋</th>
+                  <th style="width:80px;">迴避修正</th>
+                  <th style="width:70px;">防護點</th>
+                  <th style="width:65px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="cc-armors-tbody"></tbody>
+            </table>
           </div>
 
-          <div class="sw25-cc-equip-box" id="cc-shield-box">
-            <div class="sw25-cc-equip-grid">
-              <div class="sw25-cc-field">
-                <label>盾牌狀態</label>
-                <label style="display:flex; align-items:center; gap:6px; color:var(--cc-text); font-size:0.84rem; padding:6px 0; cursor:pointer;">
-                  <input type="checkbox" id="cc-eq-shield-equipped" /> 裝備中
-                </label>
-              </div>
-              <div class="sw25-cc-field"><label>盾牌名稱</label><input type="text" id="cc-eq-shield-name" placeholder="例：小圓盾 / 塔盾" /></div>
-              <div class="sw25-cc-field"><label>必筋</label><input type="number" id="cc-eq-shield-req" /></div>
-              <div class="sw25-cc-field"><label>迴避修正</label><input type="number" id="cc-eq-shield-eva" /></div>
-              <div class="sw25-cc-field"><label>防護點</label><input type="number" id="cc-eq-shield-def" /></div>
-            </div>
+          <!-- 盾牌清單 -->
+          <div style="margin-bottom:14px;">
+            <div style="font-size:0.84rem; color:var(--cc-muted); margin-bottom:6px;">盾牌清單（可切換裝備）</div>
+            <table class="sw25-cc-table">
+              <thead>
+                <tr>
+                  <th style="width:52px;">裝備</th>
+                  <th class="left">盾牌名稱</th>
+                  <th style="width:65px;">必筋</th>
+                  <th style="width:80px;">迴避修正</th>
+                  <th style="width:70px;">防護點</th>
+                  <th style="width:65px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="cc-shields-tbody"></tbody>
+            </table>
           </div>
 
           <h3>武器欄位（右手／左手／雙手武裝）</h3>
@@ -3185,7 +3252,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       const cost = getExpCost(sk.expTable, sk.level);
       const isMagic = MAGIC_SKILLS.has(sk.name);
       const isDancer = (sk.name === '舞鬥士' || sk.name === '舞踏家') && sk.level >= 1;
-      const isVitalSmith = (sk.name === '生命工匠' || sk.name === '闘學士') && sk.level >= 1;
+      const isVitalSmith = sk.name === '闘學士' && sk.level >= 1;
       return `
         <tr>
           <td class="left">
@@ -3211,23 +3278,55 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     renderFeatsSection();
     renderAbilityCards();
 
-    const armor = currentChar.equipment.armor;
-    const shield = currentChar.equipment.shield;
-    document.getElementById('cc-eq-armor-equipped').checked = armor.equipped !== false;
-    document.getElementById('cc-eq-armor-name').value = armor.name || '';
-    document.getElementById('cc-eq-armor-req').value = armor.reqStr ?? 0;
-    document.getElementById('cc-eq-armor-eva').value = armor.evasionMod ?? 0;
-    document.getElementById('cc-eq-armor-def').value = armor.defense ?? 0;
-    document.getElementById('cc-armor-box').classList.toggle('equipped', armor.equipped !== false && Boolean(armor.name));
+    // 確保鎧甲與盾牌陣列存在並相容舊存檔
+    const armors = Array.isArray(currentChar.equipment.armors) ? currentChar.equipment.armors : [];
+    if (armors.length === 0 && currentChar.equipment.armor && String(currentChar.equipment.armor.name || '').trim()) {
+      armors.push({ ...currentChar.equipment.armor, equipped: currentChar.equipment.armor.equipped !== false });
+    }
+    currentChar.equipment.armors = armors;
 
-    document.getElementById('cc-eq-shield-equipped').checked = shield.equipped !== false;
-    document.getElementById('cc-eq-shield-name').value = shield.name || '';
-    document.getElementById('cc-eq-shield-req').value = shield.reqStr ?? 0;
-    document.getElementById('cc-eq-shield-eva').value = shield.evasionMod ?? 0;
-    document.getElementById('cc-eq-shield-def').value = shield.defense ?? 0;
-    document.getElementById('cc-shield-box').classList.toggle('equipped', shield.equipped !== false && Boolean(shield.name));
+    const shields = Array.isArray(currentChar.equipment.shields) ? currentChar.equipment.shields : [];
+    if (shields.length === 0 && currentChar.equipment.shield && String(currentChar.equipment.shield.name || '').trim()) {
+      shields.push({ ...currentChar.equipment.shield, equipped: currentChar.equipment.shield.equipped !== false });
+    }
+    currentChar.equipment.shields = shields;
 
-    const totalEvaMod = (armor.equipped ? toSafeNumber(armor.evasionMod, 0) : 0) + (shield.equipped ? toSafeNumber(shield.evasionMod, 0) : 0);
+    // 渲染鎧甲清單（含類型標籤、裝備單選、刪除按鈕）
+    document.getElementById('cc-armors-tbody').innerHTML = armors.length === 0
+      ? `<tr><td colspan="7" style="color:var(--cc-muted); font-size:0.83rem;">尚未持有鎧甲，可從「道具檢索」一鍵加入。</td></tr>`
+      : armors.map((a, idx) => {
+        const isMetal = String(a.category || '').includes('金屬鎧') && !String(a.category || '').includes('非金屬');
+        return `
+          <tr>
+            <td><input type="radio" name="cc-armor-eq-radio" data-cc-ar-eq="${idx}" ${a.equipped !== false ? 'checked' : ''} /></td>
+            <td><span class="sw25-cc-badge ${isMetal ? 'warn' : ''}">${isMetal ? '金屬' : '非金屬'}</span></td>
+            <td class="left"><strong>${escapeHtml(a.name)}</strong></td>
+            <td>${a.reqStr ?? 0}</td>
+            <td>${(a.evasionMod ?? 0) >= 0 ? '+' + (a.evasionMod ?? 0) : a.evasionMod}</td>
+            <td>${a.defense ?? 0}</td>
+            <td><button type="button" class="danger sm" data-cc-del-ar="${idx}">刪除</button></td>
+          </tr>
+        `;
+      }).join('');
+
+    // 渲染盾牌清單（含裝備單選、刪除按鈕）
+    document.getElementById('cc-shields-tbody').innerHTML = shields.length === 0
+      ? `<tr><td colspan="6" style="color:var(--cc-muted); font-size:0.83rem;">尚未持有盾牌，可從「道具檢索」一鍵加入。</td></tr>`
+      : shields.map((s, idx) => `
+          <tr>
+            <td><input type="radio" name="cc-shield-eq-radio" data-cc-sh-eq="${idx}" ${s.equipped !== false ? 'checked' : ''} /></td>
+            <td class="left"><strong>${escapeHtml(s.name)}</strong></td>
+            <td>${s.reqStr ?? 0}</td>
+            <td>${(s.evasionMod ?? 0) >= 0 ? '+' + (s.evasionMod ?? 0) : s.evasionMod}</td>
+            <td>${s.defense ?? 0}</td>
+            <td><button type="button" class="danger sm" data-cc-del-sh="${idx}">刪除</button></td>
+          </tr>
+        `).join('');
+
+    const activeArmor = currentChar.equipment.armor || {};
+    const activeShield = currentChar.equipment.shield || {};
+    const totalEvaMod = (activeArmor.equipped !== false ? toSafeNumber(activeArmor.evasionMod, 0) : 0)
+      + (activeShield.equipped !== false ? toSafeNumber(activeShield.evasionMod, 0) : 0);
     document.getElementById('cc-eq-defense-summary').textContent = `防護點：${totalDefense} ｜ 裝備迴避修正：${totalEvaMod >= 0 ? '+' + totalEvaMod : totalEvaMod}`;
 
     document.getElementById('cc-weapons-tbody').innerHTML = (currentChar.equipment.weapons || []).map((w, idx) => `
@@ -3795,22 +3894,46 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
     }, {});
   });
 
-  ['armor', 'shield'].forEach(part => {
-    document.getElementById(`cc-eq-${part}-equipped`).addEventListener('change', e => {
-      commit(c => { c.equipment[part].equipped = e.target.checked; }, {});
-    });
-    document.getElementById(`cc-eq-${part}-name`).addEventListener('change', e => {
-      commit(c => { c.equipment[part].name = e.target.value; }, {});
-    });
-    document.getElementById(`cc-eq-${part}-req`).addEventListener('change', e => {
-      commit(c => { c.equipment[part].reqStr = toSafeNumber(e.target.value, 0); }, {});
-    });
-    document.getElementById(`cc-eq-${part}-eva`).addEventListener('change', e => {
-      commit(c => { c.equipment[part].evasionMod = toSafeNumber(e.target.value, 0); }, {});
-    });
-    document.getElementById(`cc-eq-${part}-def`).addEventListener('change', e => {
-      commit(c => { c.equipment[part].defense = toSafeNumber(e.target.value, 0); }, {});
-    });
+  // 鎧甲清單：切換裝備 & 刪除
+  document.getElementById('cc-armors-tbody').addEventListener('change', e => {
+    const eqIdx = e.target.dataset.ccArEq;
+    if (eqIdx === undefined) return;
+    const targetIdx = Number(eqIdx);
+    commit(c => {
+      c.equipment.armors = c.equipment.armors || [];
+      c.equipment.armors.forEach((a, i) => { a.equipped = (i === targetIdx); });
+      c.equipment.armor = c.equipment.armors[targetIdx] || { name: '', category: '防具-非金屬鎧甲', reqStr: 0, evasionMod: 0, defense: 0, equipped: false };
+    }, {});
+  });
+
+  document.getElementById('cc-armors-tbody').addEventListener('click', e => {
+    const delIdx = e.target.dataset.ccDelAr;
+    if (delIdx === undefined) return;
+    commit(c => {
+      c.equipment.armors.splice(Number(delIdx), 1);
+      c.equipment.armor = c.equipment.armors.find(a => a.equipped !== false) || { name: '', category: '防具-非金屬鎧甲', reqStr: 0, evasionMod: 0, defense: 0, equipped: false };
+    }, {});
+  });
+
+  // 盾牌清單：切換裝備 & 刪除
+  document.getElementById('cc-shields-tbody').addEventListener('change', e => {
+    const eqIdx = e.target.dataset.ccShEq;
+    if (eqIdx === undefined) return;
+    const targetIdx = Number(eqIdx);
+    commit(c => {
+      c.equipment.shields = c.equipment.shields || [];
+      c.equipment.shields.forEach((s, i) => { s.equipped = (i === targetIdx); });
+      c.equipment.shield = c.equipment.shields[targetIdx] || { name: '', category: '防具-盾', reqStr: 0, evasionMod: 0, defense: 0, equipped: false };
+    }, {});
+  });
+
+  document.getElementById('cc-shields-tbody').addEventListener('click', e => {
+    const delIdx = e.target.dataset.ccDelSh;
+    if (delIdx === undefined) return;
+    commit(c => {
+      c.equipment.shields.splice(Number(delIdx), 1);
+      c.equipment.shield = c.equipment.shields.find(s => s.equipped !== false) || { name: '', category: '防具-盾', reqStr: 0, evasionMod: 0, defense: 0, equipped: false };
+    }, {});
   });
 
   document.getElementById('cc-btn-add-wp').addEventListener('click', () => {
