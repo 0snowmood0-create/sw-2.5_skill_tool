@@ -20,6 +20,7 @@ if (demonActionSimSection && Array.isArray(ruleSections) && !ruleSections.some(s
 }
 // 頁面載入時啟用「技能檢索 / 道具檢索」卡片上的「+ 角色卡」快捷按鈕
 const renderPayloadCache = new Map();
+window.sw25RenderPayloadCache = renderPayloadCache;
 // ==================== 頁面狀態記憶鍵值 ====================
 const STORAGE_KEY_MAIN_TAB = 'sw25_active_main_tab';
 const STORAGE_KEY_RULE_SUBTAB = 'sw25_active_rule_subtab';
@@ -480,7 +481,32 @@ window.togglePinByUid = function(uid) {
     if (!payload) return;
     window.togglePinDataItem(encodeURIComponent(JSON.stringify(payload)));
 };
+window.addCardToCharSheetByUid = function(uid, btnEl) {
+    const payload = renderPayloadCache.get(uid);
+    if (!payload) return;
 
+    const handler =
+        window.addCardToActiveCharacter ||
+        window.addFeatToActiveCharacter ||
+        window.quickAddToCharSheet ||
+        window.addItemToCharacterSheet;
+
+    if (typeof handler === 'function') {
+        handler(payload);
+    } else {
+        document.dispatchEvent(new CustomEvent('sw25:add-to-charsheet', { detail: payload }));
+    }
+
+    if (btnEl) {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = '<i class="fa-solid fa-check"></i> 已加入';
+        btnEl.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/40');
+        setTimeout(() => {
+            btnEl.innerHTML = orig;
+            btnEl.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/40');
+        }, 1200);
+    }
+};
 window.togglePinDataItem = function(encodedData) {
     const payload = JSON.parse(decodeURIComponent(encodedData));
     const list = getCustomItems();
@@ -1073,10 +1099,22 @@ export function renderCombatFeatCard(feat) {
                         ${feat.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${feat.nameJp})</span>` : ''}
                     </h3>
                 </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addCardToCharSheetByUid('${escapedUid}', this)"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all shrink-0">
+                    <i class="fa-solid fa-user-plus"></i> 角色卡
+                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addCardToCharSheetByUid('${escapedUid}', this)"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all shrink-0">
+                    <i class="fa-solid fa-user-plus"></i> 角色卡
+                </button>
                 <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
                     class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
+            </div>
+            </div>
             </div>
 
             <div class="p-4 space-y-3">
@@ -1826,10 +1864,16 @@ function createSkillCardHTML(b) {
                         ${b.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${b.nameJp})</span>` : ''}
                     </h3>
                 </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addCardToCharSheetByUid('${escapedUid}', this)"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all shrink-0">
+                    <i class="fa-solid fa-user-plus"></i> 角色卡
+                </button>
                 <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
                     class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
+            </div>
             </div>
 
             <div class="p-4 space-y-3">
