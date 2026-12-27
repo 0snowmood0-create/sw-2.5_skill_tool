@@ -1104,16 +1104,10 @@ export function renderCombatFeatCard(feat) {
                     class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all shrink-0">
                     <i class="fa-solid fa-user-plus"></i> 角色卡
                 </button>
-                <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="addCardToCharSheetByUid('${escapedUid}', this)"
-                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all shrink-0">
-                    <i class="fa-solid fa-user-plus"></i> 角色卡
-                </button>
                 <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
                     class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
-            </div>
             </div>
             </div>
 
@@ -2780,7 +2774,9 @@ const featTreeState = {
 };
 
 function getCombatFeatsForTree() {
-    const dataset = (typeof allSkillsData !== 'undefined' && Array.isArray(allSkillsData)) ? allSkillsData : [];
+    const dataset = (typeof allSkillsData !== 'undefined' && Array.isArray(allSkillsData))
+        ? allSkillsData
+        : [];
 
     return dataset
         .filter(item => isCombatFeatItem(item))
