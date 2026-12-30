@@ -1,4 +1,4 @@
-// SW2.5 槍類武器資料集 (共 30 筆)
+// SW2.5 槍類武器資料集 (共 41 筆 - 完全依原始截圖校對)
 export const spearWeaponsData = [
   {
     "name": "標槍",
@@ -7,7 +7,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 5,
-    "acc": -1,
+    "acc": "-1",
     "power": 10,
     "crit": 10,
     "addDamage": "-",
@@ -22,7 +22,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H投",
     "req_str": 10,
-    "acc": -1,
+    "acc": "-1",
     "power": 15,
     "crit": 10,
     "addDamage": "-",
@@ -37,7 +37,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 20,
     "crit": 10,
     "addDamage": "-",
@@ -67,7 +67,7 @@ export const spearWeaponsData = [
     "rank": "B",
     "usage": "1H兩",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
@@ -101,20 +101,20 @@ export const spearWeaponsData = [
     "power": 20,
     "crit": 10,
     "addDamage": "+1",
-    "price": "9000 G",
-    "element": "刃 魔法武器",
-    "effect": "命中時1D給予裝備者效果\n見右表，解除裝備效果消滅",
+    "price": "9,000 G",
+    "element": "魔法武器 刃",
+    "effect": "命中時於手番結束強制擲 1D 賦予裝備者對應魔法效果並強制消耗 MP（不足轉為 HP 確定傷害；已受相同效果則無效且不耗 MP；賦予屬性類效果強制覆寫；無法自行解除，強制解除達成值 20，卸下裝備即消失；不可製成妖精武器）",
     "subTable": [
       {
         "roll": 1,
         "effectName": "魔化武器",
-        "detail": "武器、拳、爪等強化，物理攻擊+1",
+        "detail": "武器、拳、爪等強化，物理攻擊 +1",
         "mpCost": 2
       },
       {
         "roll": 2,
         "effectName": "火焰武器",
-        "detail": "賦予武器炎屬性，傷害+2",
+        "detail": "賦予武器炎屬性，傷害 +2",
         "mpCost": 2
       },
       {
@@ -126,19 +126,19 @@ export const spearWeaponsData = [
       {
         "roll": 4,
         "effectName": "寒冰武器",
-        "detail": "賦予武器水*冰屬性，傷害+3",
+        "detail": "賦予武器水・冰屬性，傷害 +3",
         "mpCost": 2
       },
       {
-        "roll": 8,
+        "roll": 5,
         "effectName": "防護術 II",
-        "detail": "目標所承受的物理傷害、魔法傷害-3 點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
+        "detail": "目標所承受的物理傷害、魔法傷害 -3 點（無法減少「毒」「疾病」「詛咒」屬性傷害）",
         "mpCost": 3
       },
       {
         "roll": 6,
         "effectName": "風怒武器",
-        "detail": "賦予攻擊風屬性、C-1，傷害+2",
+        "detail": "賦予攻擊風屬性、C值 -1，傷害 +2",
         "mpCost": 2
       }
     ]
@@ -154,20 +154,20 @@ export const spearWeaponsData = [
     "power": 25,
     "crit": 10,
     "addDamage": "+1",
-    "price": "9000 G",
-    "element": "刃 魔法武器",
-    "effect": "命中時1D給予裝備者效果\n見右表，解除裝備效果消滅",
+    "price": "9,000 G",
+    "element": "魔法武器 刃",
+    "effect": "命中時於手番結束強制擲 1D 賦予裝備者對應魔法效果並強制消耗 MP（不足轉為 HP 確定傷害；已受相同效果則無效且不耗 MP；賦予屬性類效果強制覆寫；無法自行解除，強制解除達成值 20，卸下裝備即消失；不可製成妖精武器）",
     "subTable": [
       {
         "roll": 1,
         "effectName": "魔化武器",
-        "detail": "武器、拳、爪等強化，物理攻擊+1",
+        "detail": "武器、拳、爪等強化，物理攻擊 +1",
         "mpCost": 2
       },
       {
         "roll": 2,
         "effectName": "火焰武器",
-        "detail": "賦予武器炎屬性，傷害+2",
+        "detail": "賦予武器炎屬性，傷害 +2",
         "mpCost": 2
       },
       {
@@ -179,19 +179,19 @@ export const spearWeaponsData = [
       {
         "roll": 4,
         "effectName": "寒冰武器",
-        "detail": "賦予武器水*冰屬性，傷害+3",
+        "detail": "賦予武器水・冰屬性，傷害 +3",
         "mpCost": 2
       },
       {
-        "roll": 8,
+        "roll": 5,
         "effectName": "防護術 II",
-        "detail": "目標所承受的物理傷害、魔法傷害-3 點。但無法減少帶有「毒」「疾病」「詛咒」等任一屬性的傷害。",
+        "detail": "目標所承受的物理傷害、魔法傷害 -3 點（無法減少「毒」「疾病」「詛咒」屬性傷害）",
         "mpCost": 3
       },
       {
         "roll": 6,
         "effectName": "風怒武器",
-        "detail": "賦予攻擊風屬性、C-1，傷害+2",
+        "detail": "賦予攻擊風屬性、C值 -1，傷害 +2",
         "mpCost": 2
       }
     ]
@@ -203,7 +203,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H",
     "req_str": 8,
-    "acc": -1,
+    "acc": "-1",
     "power": 13,
     "crit": 9,
     "addDamage": "-",
@@ -218,7 +218,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H投",
     "req_str": 12,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "crit": 10,
     "addDamage": "-",
@@ -233,7 +233,7 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 15,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
@@ -263,11 +263,11 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 25,
     "crit": 10,
     "addDamage": "-",
-    "price": "1200 G",
+    "price": "1,200 G",
     "element": "刃",
     "effect": ""
   },
@@ -278,28 +278,28 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H騎",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
-    "price": "1200 G",
+    "price": "1,200 G",
     "element": "刃",
     "effect": ""
   },
   {
     "name": "傘槍",
-    "nameJp": "バラソルスピア",
+    "nameJp": "パラソルスピア",
     "category": "槍",
     "rank": "A",
     "usage": "2H",
     "req_str": 20,
-    "acc": -1,
+    "acc": "-1",
     "power": 40,
     "crit": 10,
     "addDamage": "-",
     "price": "600 G",
     "element": "刃",
-    "effect": "主動作前用輔助動作決定是否開傘，開傘命中-1，迴避+1"
+    "effect": "主動作前可用補助動作開合傘面；張開時命中力判定 -1、迴避力判定 +1"
   },
   {
     "name": "長柄槍 (1H兩)",
@@ -308,11 +308,11 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "1H兩",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
-    "price": "1750 G",
+    "price": "1,750 G",
     "element": "刃",
     "effect": ""
   },
@@ -323,13 +323,73 @@ export const spearWeaponsData = [
     "rank": "A",
     "usage": "2H",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
-    "price": "1750 G",
+    "price": "1,750 G",
     "element": "刃",
     "effect": ""
+  },
+  {
+    "name": "天界騎槍 (1H)",
+    "nameJp": "セレスティアルランス",
+    "category": "槍",
+    "rank": "A",
+    "usage": "1H",
+    "req_str": 15,
+    "acc": "+1",
+    "power": 20,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "37,000 G",
+    "element": "魔法武器 刃 銀製",
+    "effect": "銀製（詳細見規則書 P.96）"
+  },
+  {
+    "name": "天界騎槍 (1H騎)",
+    "nameJp": "セレスティアルランス",
+    "category": "槍",
+    "rank": "A",
+    "usage": "1H騎",
+    "req_str": 15,
+    "acc": "+1",
+    "power": 30,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "37,000 G",
+    "element": "魔法武器 刃 銀製",
+    "effect": "銀製（詳細見規則書 P.96）"
+  },
+  {
+    "name": "寒冰長槍 (1H兩)",
+    "nameJp": "アイススピア",
+    "category": "槍",
+    "rank": "A",
+    "usage": "1H兩",
+    "req_str": 18,
+    "acc": "-",
+    "power": 28,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "11,000 G",
+    "element": "魔法武器 刃",
+    "effect": "屬性武器（水・冰）+1／消費 MP 1"
+  },
+  {
+    "name": "寒冰長槍 (2H)",
+    "nameJp": "アイススピア",
+    "category": "槍",
+    "rank": "A",
+    "usage": "2H",
+    "req_str": 18,
+    "acc": "+1",
+    "power": 33,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "11,000 G",
+    "element": "魔法武器 刃",
+    "effect": "屬性武器（水・冰）+1／消費 MP 1"
   },
   {
     "name": "闊頭槍",
@@ -338,11 +398,11 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 7,
-    "acc": -1,
+    "acc": "-1",
     "power": 22,
     "crit": 10,
     "addDamage": "-",
-    "price": "1990 G",
+    "price": "1,990 G",
     "element": "刃",
     "effect": ""
   },
@@ -353,13 +413,13 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H兩",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 33,
     "crit": 10,
     "addDamage": "-",
-    "price": "7930 G",
+    "price": "7,930 G",
     "element": "刃 銀製",
-    "effect": ""
+    "effect": "銀製"
   },
   {
     "name": "秘銀槍 (2H)",
@@ -368,13 +428,13 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 18,
-    "acc": -1,
+    "acc": "-1",
     "power": 43,
     "crit": 10,
     "addDamage": "-",
-    "price": "7930 G",
+    "price": "7,930 G",
     "element": "刃 銀製",
-    "effect": ""
+    "effect": "銀製"
   },
   {
     "name": "重型強槍 (1H)",
@@ -383,11 +443,11 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 35,
     "crit": 10,
     "addDamage": "-",
-    "price": "8280 G",
+    "price": "8,280 G",
     "element": "刃",
     "effect": ""
   },
@@ -398,11 +458,11 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H騎",
     "req_str": 25,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
-    "price": "8280 G",
+    "price": "8,280 G",
     "element": "刃",
     "effect": ""
   },
@@ -413,11 +473,11 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "1H兩",
     "req_str": 30,
-    "acc": -1,
+    "acc": "-1",
     "power": 45,
     "crit": 10,
     "addDamage": "-",
-    "price": "12800 G",
+    "price": "12,800 G",
     "element": "刃",
     "effect": ""
   },
@@ -428,13 +488,103 @@ export const spearWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 30,
-    "acc": -1,
+    "acc": "-1",
     "power": 55,
     "crit": 10,
     "addDamage": "-",
-    "price": "12800 G",
+    "price": "12,800 G",
     "element": "刃",
     "effect": ""
+  },
+  {
+    "name": "殺龍大槍 (1H)",
+    "nameJp": "竜殺しの大槍",
+    "category": "槍",
+    "rank": "S",
+    "usage": "1H",
+    "req_str": 34,
+    "acc": "-",
+    "power": 44,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "28,600 G",
+    "element": "魔法武器 刃",
+    "effect": "補助動作消耗 5 點 MP 使槍尖旋轉產生毒素，10 秒（1 輪）內 C值 -1；此狀態下對龍（一般原則為分類：幻獸且名稱含「ドラゴン」者）命中並造成傷害時，該部位迴避力判定 -4（達成值 25 毒屬性，持續 3 分／18 輪，不累積）"
+  },
+  {
+    "name": "殺龍大槍 (1H騎)",
+    "nameJp": "竜殺しの大槍",
+    "category": "槍",
+    "rank": "S",
+    "usage": "1H騎",
+    "req_str": 34,
+    "acc": "-",
+    "power": 54,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "28,600 G",
+    "element": "魔法武器 刃",
+    "effect": "補助動作消耗 5 點 MP 使槍尖旋轉產生毒素，10 秒（1 輪）內 C值 -1；此狀態下對龍（一般原則為分類：幻獸且名稱含「ドラゴン」者）命中並造成傷害時，該部位迴避力判定 -4（達成值 25 毒屬性，持續 3 分／18 輪，不累積）"
+  },
+  {
+    "name": "星界騎槍 (1H)",
+    "nameJp": "アストラルランス",
+    "category": "槍",
+    "rank": "S",
+    "usage": "1H",
+    "req_str": 20,
+    "acc": "+1",
+    "power": 30,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "77,000 G",
+    "element": "魔法武器 刃 銀製",
+    "effect": "銀製（詳細見規則書 P.96）"
+  },
+  {
+    "name": "星界騎槍 (1H騎)",
+    "nameJp": "アストラルランス",
+    "category": "槍",
+    "rank": "S",
+    "usage": "1H騎",
+    "req_str": 20,
+    "acc": "+1",
+    "power": 40,
+    "crit": 10,
+    "addDamage": "+2",
+    "price": "77,000 G",
+    "element": "魔法武器 刃 銀製",
+    "effect": "銀製（詳細見規則書 P.96）"
+  },
+  {
+    "name": "冰川長槍 (1H兩)",
+    "nameJp": "グレイシャルスピア",
+    "category": "槍",
+    "rank": "S",
+    "usage": "1H兩",
+    "req_str": 24,
+    "acc": "-",
+    "power": 39,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "30,000 G",
+    "element": "魔法武器 刃",
+    "effect": "屬性武器（水・冰）+2／消費 MP 2"
+  },
+  {
+    "name": "冰川長槍 (2H)",
+    "nameJp": "グレイシャルスピア",
+    "category": "槍",
+    "rank": "S",
+    "usage": "2H",
+    "req_str": 24,
+    "acc": "+1",
+    "power": 44,
+    "crit": 10,
+    "addDamage": "+1",
+    "price": "30,000 G",
+    "element": "魔法武器 刃",
+    "effect": "屬性武器（水・冰）+2／消費 MP 2"
   },
   {
     "name": "愛克列爾",
@@ -447,9 +597,9 @@ export const spearWeaponsData = [
     "power": 27,
     "crit": 10,
     "addDamage": "+1",
-    "price": "61000 G",
-    "element": "魔法武器，刃",
-    "effect": "投擲時，賦予雷屬性魔法傷害，一天一次"
+    "price": "61,000 G",
+    "element": "魔法武器 刃",
+    "effect": "每日首次用於投擲攻擊時（僅限 1 次），造成的傷害自動轉為雷屬性魔法傷害；不可與戰鬥特技《影矢》同時投擲狀態不同的 2 支（若為當日首次投擲則 2 支皆視為發動效果；不可製成妖精武器）"
   },
   {
     "name": "德瑞拉克斯槍 (1H兩)",
@@ -462,8 +612,8 @@ export const spearWeaponsData = [
     "power": 42,
     "crit": 10,
     "addDamage": "+1",
-    "price": "54000 G",
-    "element": "魔法武器，刃",
+    "price": "54,000 G",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -477,8 +627,8 @@ export const spearWeaponsData = [
     "power": 47,
     "crit": 10,
     "addDamage": "+3",
-    "price": "54000 G",
-    "element": "魔法武器，刃",
+    "price": "54,000 G",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -492,8 +642,8 @@ export const spearWeaponsData = [
     "power": 45,
     "crit": 10,
     "addDamage": "+1",
-    "price": "67000 G",
-    "element": "魔法武器，刃",
+    "price": "67,000 G",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -507,8 +657,8 @@ export const spearWeaponsData = [
     "power": 55,
     "crit": 10,
     "addDamage": "+1",
-    "price": "67000 G",
-    "element": "魔法武器，刃",
+    "price": "67,000 G",
+    "element": "魔法武器 刃",
     "effect": ""
   },
   {
@@ -522,8 +672,23 @@ export const spearWeaponsData = [
     "power": 65,
     "crit": 10,
     "addDamage": "+3",
-    "price": "68000 G",
-    "element": "魔法武器，刃",
+    "price": "68,000 G",
+    "element": "魔法武器 刃",
     "effect": ""
+  },
+  {
+    "name": "提坦之穿光玉",
+    "nameJp": "ティダンの穿光玉",
+    "category": "槍",
+    "rank": "SS",
+    "usage": "不明",
+    "req_str": "不明",
+    "acc": "不明",
+    "power": "不明",
+    "crit": "不明",
+    "addDamage": "不明",
+    "price": "取引不能",
+    "element": "魔法武器",
+    "effect": "詳細見規則書 P.80"
   }
 ];

@@ -1,49 +1,54 @@
-// SW2.5 生活費、住宿費、餐費與移動費用資料集 (共 19 筆)
+// SW2.5 生活費、住宿費、餐費與移動費用資料集（共 21 筆，依「SW2.5 道具圖檔整理表 - 生活費」矯正）
 export const livingExpensesData = [
   {
-    "name": "住在自家自己煮",
+    "name": "自家住居並自炊",
     "nameJp": "自宅住まいで自炊",
     "category": "生活與住宿",
     "subCategory": "生活費",
     "usage": "-",
-    "price": "10~",
-    "effect": "節儉的生活10~、體面的生活30~"
+    "price": "10G～",
+    "era": "現在",
+    "effect": "質素生活 10G～、一般水準生活 30G～。"
   },
   {
-    "name": "住宿不含餐(1日)",
-    "nameJp": "素泊まり(1日)",
+    "name": "純住宿（1 日）",
+    "nameJp": "素泊まり（1日）",
     "category": "生活與住宿",
     "subCategory": "住宿費",
     "usage": "-",
-    "price": "15~",
-    "effect": "馬廄角落15~、標準房30~、套房100~"
+    "price": "15G～",
+    "era": "現在",
+    "effect": "馬廄角落 15G～、標準房 30G～、套房 100G～。"
   },
   {
-    "name": "住宿不含餐(1週)",
-    "nameJp": "素泊まり(1週間)",
+    "name": "純住宿（1 週）",
+    "nameJp": "素泊まり（1週間）",
     "category": "生活與住宿",
     "subCategory": "住宿費",
     "usage": "-",
-    "price": "150~",
-    "effect": "餐費另計。預付制，標準的150~"
+    "price": "150G～",
+    "era": "現在",
+    "effect": "不含餐費。採預付（前払い）制；僅限標準房（150G～）。"
   },
   {
-    "name": "麥酒",
+    "name": "麥酒（愛爾啤酒）",
     "nameJp": "エール",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "1~",
-    "effect": "1杯的價格。1桶300~"
+    "price": "1G～",
+    "era": "現在",
+    "effect": "1 杯的價格。"
   },
   {
-    "name": "酒",
+    "name": "葡萄酒",
     "nameJp": "ワイン",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "2~",
-    "effect": "1杯的價格。1瓶20~"
+    "price": "2G～",
+    "era": "現在",
+    "effect": "1 杯的價格；整瓶為 20G～。"
   },
   {
     "name": "蒸餾酒",
@@ -51,124 +56,158 @@ export const livingExpensesData = [
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "3~",
-    "effect": "1杯的價格。1瓶30~"
+    "price": "3G～",
+    "era": "現在",
+    "effect": "1 杯的價格；整瓶為 30G～。"
   },
   {
-    "name": "一餐",
-    "nameJp": "食事(1食分)",
+    "name": "餐點（1 餐份）",
+    "nameJp": "食事（1食分）",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "3~",
-    "effect": "輕食3~、午餐8~、晚餐15~"
+    "price": "3G～",
+    "era": "現在",
+    "effect": "輕食 3G～、午餐套餐 8G～、晚餐 15G～。"
   },
   {
-    "name": "保存食(1日)",
-    "nameJp": "保存食(1日)",
+    "name": "保存食（1 日份）",
+    "nameJp": "保存食（1日分）",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "10~",
-    "effect": "肉乾、果乾等"
+    "price": "10G～",
+    "era": "現在",
+    "effect": "肉乾、果乾等。"
   },
   {
-    "name": "保存食(1週)",
-    "nameJp": "保存食(1週間分)",
+    "name": "保存食（1 週份）",
+    "nameJp": "保存食（1週間分）",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "50~",
-    "effect": "經濟包"
+    "price": "50G～",
+    "era": "現在",
+    "effect": "優惠組合價。"
   },
   {
     "name": "營養膠囊",
-    "nameJp": "営養カプセル",
+    "nameJp": "栄養カプセル",
     "category": "生活與住宿",
     "subCategory": "餐費",
     "usage": "-",
-    "price": "100~",
-    "effect": "符民專用。食用1顆後可以1週不進食"
+    "price": "100G～",
+    "era": "現在",
+    "effect": "符文民（ルーンフォーク）專用，1 粒即可 1 週無需進食。"
   },
   {
-    "name": "菸草絲",
+    "name": "菸絲",
     "nameJp": "刻み煙草",
     "category": "生活與住宿",
     "subCategory": "嗜好品",
     "usage": "-",
-    "price": "10~",
-    "effect": "菸斗和煙管使用的菸草，10次的份量"
+    "price": "10G～",
+    "era": "現在",
+    "effect": "填入菸斗或菸管抽吸之菸草，10 次份。"
   },
   {
-    "name": "菸草卷",
+    "name": "捲菸",
     "nameJp": "巻き煙草",
     "category": "生活與住宿",
     "subCategory": "嗜好品",
     "usage": "-",
-    "price": "24~",
-    "effect": "12支"
+    "price": "24G～",
+    "era": "現在",
+    "effect": "12 支裝。"
   },
   {
-    "name": "菸斗/煙管",
-    "nameJp": "パイプ/煙管",
+    "name": "菸斗／菸管",
+    "nameJp": "パイプ／煙管",
     "category": "生活與住宿",
     "subCategory": "嗜好品",
     "usage": "1H",
-    "price": "75~",
-    "effect": ""
+    "price": "75G～",
+    "era": "現在",
+    "effect": "-"
   },
   {
-    "name": "鐵煙管",
+    "name": "鐵菸管",
     "nameJp": "鉄煙管",
     "category": "生活與住宿",
     "subCategory": "嗜好品",
     "usage": "1H",
-    "price": "225+20名譽點",
-    "effect": "可以當作<釘頭錘/投擲>B階的武器<小錘>使用的堅固鐵製煙管"
+    "price": "225 G + 20名譽點",
+    "era": "現在",
+    "effect": "緊急時可作為武器（等同〈槌子／投擲〉B 級武器〈木槌（マレット）〉）使用的堅固鐵製菸管。"
   },
   {
-    "name": "共乘馬車",
-    "nameJp": "乗合馬車",
+    "name": "共乘馬車車資",
+    "nameJp": "乗合馬車運賃",
     "category": "生活與住宿",
     "subCategory": "移動費用",
     "usage": "-",
-    "price": "10 G",
-    "effect": "1小時能到達的程度，長距離時每1小時+5G"
+    "price": "10G",
+    "era": "現在",
+    "effect": "約 1 小時可抵達之距離；若為長距離，每增加 1 小時需 +5G。"
   },
   {
-    "name": "魔動列車運費",
+    "name": "魔動列車車資",
     "nameJp": "魔動列車運賃",
     "category": "生活與住宿",
     "subCategory": "移動費用",
     "usage": "-",
-    "price": "20~",
-    "effect": "二等包廂1~2小時行程，一等50~"
+    "price": "20G～",
+    "era": "現在",
+    "effect": "二等包廂座（ボックス席）約 1～2 小時行程之價格；距離拉長則按比例增額。一等座為 50G～。"
   },
   {
-    "name": "飛船運費",
+    "name": "飛空船船資",
     "nameJp": "飛空船運賃",
     "category": "生活與住宿",
     "subCategory": "移動費用",
     "usage": "-",
-    "price": "500~",
-    "effect": "以每日的旅程計價。只有運費。飛船的船室基本上為個室或少數人共用"
+    "price": "500G～",
+    "era": "現在",
+    "effect": "旅程每 1 日之價格，僅含船資。"
   },
   {
-    "name": "包馬車",
+    "name": "包租運貨馬車",
     "nameJp": "荷馬車チャーター",
     "category": "生活與住宿",
     "subCategory": "移動費用",
     "usage": "-",
-    "price": "500~",
-    "effect": "含車夫的1日旅程。乘坐為1名旅客和其行囊。2人乘坐750G、4人乘坐1000G，當多日的時候還要負擔馬車伕的餐費"
+    "price": "500G～",
+    "era": "現在",
+    "effect": "含車夫之每日包租價格。可載運旅客 1 人及其全套行李；2 人座 750G、4 人座 1,000G。若行程跨日，須另行支付車夫食費等開銷。"
   },
   {
-    "name": "包小型飛船",
+    "name": "包租小型飛空船",
     "nameJp": "小型飛空船チャーター",
     "category": "生活與住宿",
     "subCategory": "移動費用",
     "usage": "-",
-    "price": "20000~",
-    "effect": "含1名機師操控飛船。(沒有在租借飛船)包含機師的餐費的一日的價格"
+    "price": "20,000G～",
+    "era": "現在",
+    "effect": "由 1 組船員團隊操船（不單獨出租飛空船本體）。已包含船員食費等所有經費之每日包租價格。"
+  },
+  {
+    "name": "包租馴鹿雪橇",
+    "nameJp": "トナカイソリチャーター",
+    "category": "生活與住宿",
+    "subCategory": "移動費用",
+    "usage": "-",
+    "price": "750G～",
+    "era": "現在",
+    "effect": "已包含御者雇用費與食費、馴鹿飼料等經費之每日包租價格，供旅客 1 人＋隨身行李搭乘；旅客 2 人為 1,500G、4 人為 2,500G。"
+  },
+  {
+    "name": "包租犬拉雪橇",
+    "nameJp": "犬ゾリチャーター",
+    "category": "生活與住宿",
+    "subCategory": "移動費用",
+    "usage": "-",
+    "price": "1,000G～",
+    "era": "現在",
+    "effect": "已包含御者雇用費與各項經費之每日包租價格，供旅客 1 人＋隨身行李搭乘；旅客 2 人為 2,000G、4 人為 4,000G。"
   }
 ];

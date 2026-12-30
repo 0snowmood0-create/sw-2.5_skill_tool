@@ -55,7 +55,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4 font-bold text-amber-400">輕戰士 (Fencer)</td>
                                 <td class="py-2.5 px-2 text-center text-cyan-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">命中 / 迴避 / 追加傷害</td>
-                                <td class="py-2.5 px-4">輕裝高速技巧派，武器與防具必筋上限減半，但所有武器 C 值（爆擊值）-1，擅長高迴避與高爆擊爆發。</td>
+                                <td class="py-2.5 px-4">輕裝高速技巧派，武器與防具必筋必須在自身筋力一半以下（小數點無條件進位），但所有武器 C 值（爆擊值）-1，擅長高迴避與高爆擊爆發。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-amber-400">射手 (Shooter)</td>
@@ -70,7 +70,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4">可使用所有近戰、投擲與拳鬥士武器（必筋無減半），但防具限拳鬥士可裝備且不可用盾；Lv1 額外獲得 1 格指定宣言特技欄，Lv7 自動習得《舞い流し》、Lv13 自動習得《バトルマスター》。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
-                                <td class="py-2.5 px-4 font-bold text-amber-400">生命工匠 (Vitalsmith)</td>
+                                <td class="py-2.5 px-4 font-bold text-amber-400">闘學士 (Vitalsmith)</td>
                                 <td class="py-2.5 px-2 text-center text-amber-300 font-bold">A</td>
                                 <td class="py-2.5 px-3 text-zinc-400">命中 / 迴避 / 魔物知識(限定)</td>
                                 <td class="py-2.5 px-4">以運動生理學鑽研格鬥技的「闘學士」，限用〈格鬥〉武器與拳鬥士防具（禁盾且無《追加攻擊》）；可對生物類魔物進行知識判定，並隨等級自動習得專屬招式「闘理」進行弱點與關節打擊。</td>
@@ -195,7 +195,7 @@ export const ruleSections = [
                                 <td class="py-2.5 px-4 font-bold text-emerald-300">遊俠 (Ranger)</td>
                                 <td class="py-2.5 px-2 text-center text-cyan-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">野外求生 / 藥草加值</td>
-                                <td class="py-2.5 px-4">自然環境專家，大幅提升救命草與魔香草的回復量（可加智力加值），並擅長追蹤與野外生存。</td>
+                                <td class="py-2.5 px-4">自然環境專家，大幅提升救命草與魔香草的回復量（藥草可加靈巧加值，藥水可加智力加值），並擅長追蹤與野外生存。</td>
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-emerald-300">賢者 (Sage)</td>
@@ -241,7 +241,7 @@ export const ruleSections = [
                             </tr>
                             <tr class="hover:bg-zinc-800/40">
                                 <td class="py-2.5 px-4 font-bold text-red-400">暗獵者 (Dark Hunter)</td>
-                                <td class="py-2.5 px-2 text-center text-amber-300 font-bold">A</td>
+                                <td class="py-2.5 px-2 text-center text-amber-300 font-bold">B</td>
                                 <td class="py-2.5 px-3 text-zinc-400">操氣（消耗 HP/MP）</td>
                                 <td class="py-2.5 px-4">專精討伐特定強敵的賞金獵人，消耗 HP 或 MP 發動「操氣」強化爆發傷害，並支援武器/射擊雙修。</td>
                             </tr>
@@ -823,7 +823,7 @@ export const ruleSections = [
               </div>
             </div>
             <p class="text-xs text-zinc-300 leading-relaxed">
-              藉由裝備〈妖精使的寶石〉並以「妖精語」呼喚契約妖精，借用自然屬性與純能量力量的魔法體系。
+              藉由裝備〈妖精使的寶石〉並以「妖精語」呼喚契約妖精，借用自然屬性與純能量力量的魔法體系。妖精魔法分為<strong class="text-amber-300">基本妖精魔法</strong>（隨時可用，上限等同妖精使技能等級）、<strong class="text-amber-300">屬性妖精魔法</strong>（土、水・冰、炎、風、光、闇 6 系統，依契約模式選擇 3～6 個）與<strong class="text-amber-300">特殊妖精魔法</strong>（僅限全系統契約模式可用）。
             </p>
           </div>
   
@@ -855,16 +855,66 @@ export const ruleSections = [
                 </table>
               </div>
               <ul class="list-disc list-inside space-y-1 text-zinc-400">
-                <li>〈妖精使的寶石〉視為「裝備部位任意」飾品，需依契約模式將 3 至 6 顆寶石分別裝備於不同部位。</li>
-                <li><strong class="text-amber-300">〈寶石盒〉：</strong>可將 4 顆寶石組合為一件裝備使用的飾品。</li>
-                <li><strong class="text-amber-300">〈華美的寶石飾品〉：</strong>可將 6 顆寶石組合為一件裝備使用的飾品。</li>
+                <li>〈妖精使的寶石〉視為「裝備部位任意」飾品，需依契約模式將 3 至 6 顆寶石分別裝備於不同部位；購得更貴的寶石後，較便宜的寶石可<strong class="text-zinc-200">以半價出售</strong>。</li>
+                <li>〈妖精使的寶石〉為<strong class="text-zinc-200">該妖精使專用</strong>，借用他人寶石無法行使自身妖精魔法，但可預先準備備用寶石。</li>
+                <li><strong class="text-amber-300">〈寶石盒〉：</strong>可將 4 顆寶石組合為一件裝備使用的飾品（3 系統或 4 系統契約 1 個即可；全系統契約需再加 2 顆寶石或改用 2 個寶石盒）。</li>
+                <li><strong class="text-amber-300">〈華美的寶石飾品〉：</strong>可將 6 顆寶石組合為一件裝備使用的飾品，無需在意系統選擇。</li>
               </ul>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
+            <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
+              <i class="fa-solid fa-wand-sparkles mr-2 text-amber-500"></i>2. 每日契約、系統選擇與階級限制
+            </h3>
+            <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-3 text-xs leading-relaxed">
+              <p>妖精使每天<strong class="text-amber-300">上午 6:00（日出）</strong>與妖精契約，決定當日可使用的屬性系統與階級上限（基本妖精魔法不受此表限制，上限為妖精使技能等級）：</p>
+              <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                <li><strong class="text-amber-300">4 系統選擇（基本）：</strong>6 系統任選 4 個，可使用與妖精使技能等級相同的階級。</li>
+                <li><strong class="text-amber-300">3 系統選擇（需技能 Lv.3 以上）：</strong>6 系統任選 3 個，可使用高於自身技能等級的屬性魔法階級（Lv.15 無選擇意義）。</li>
+                <li><strong class="text-amber-300">全系統選擇（需技能 Lv.3 以上）：</strong>選擇全部 6 系統並可使用「特殊妖精魔法」，但屬性魔法階級受限（表內為 <span class="text-amber-300">屬性階級 &amp; 特殊階級</span>）。</li>
+                <li><strong class="text-amber-300">【召喚妖精】限制：</strong>僅能召喚當日已選系統屬性的妖精；召喚多屬性的「古代種妖精」時，須將其所有屬性皆選為系統。</li>
+              </ul>
+              <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse border border-zinc-800">
+                  <thead>
+                    <tr class="bg-zinc-900 text-amber-400 border-b border-zinc-800">
+                      <th class="p-1.5 border-r border-zinc-800">技能 Lv.</th>
+                      <th class="p-1.5 border-r border-zinc-800">4 系統 (基本)</th>
+                      <th class="p-1.5 border-r border-zinc-800">3 系統</th>
+                      <th class="p-1.5">全系統 (屬性&amp;特殊)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-800 text-zinc-300">
+                    <tr><td class="p-1 border-r border-zinc-800">1</td><td class="p-1 border-r border-zinc-800">1</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">－</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">2</td><td class="p-1 border-r border-zinc-800">2</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">－</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">3</td><td class="p-1 border-r border-zinc-800">3</td><td class="p-1 border-r border-zinc-800">4</td><td class="p-1">2&amp;1</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">4</td><td class="p-1 border-r border-zinc-800">4</td><td class="p-1 border-r border-zinc-800">5</td><td class="p-1">3&amp;1</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">5</td><td class="p-1 border-r border-zinc-800">5</td><td class="p-1 border-r border-zinc-800">6</td><td class="p-1">4&amp;1</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">6</td><td class="p-1 border-r border-zinc-800">6</td><td class="p-1 border-r border-zinc-800">8</td><td class="p-1">4&amp;2</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">7</td><td class="p-1 border-r border-zinc-800">7</td><td class="p-1 border-r border-zinc-800">9</td><td class="p-1">5&amp;2</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">8</td><td class="p-1 border-r border-zinc-800">8</td><td class="p-1 border-r border-zinc-800">10</td><td class="p-1">6&amp;2</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">9</td><td class="p-1 border-r border-zinc-800">9</td><td class="p-1 border-r border-zinc-800">12</td><td class="p-1">6&amp;3</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">10</td><td class="p-1 border-r border-zinc-800">10</td><td class="p-1 border-r border-zinc-800">13</td><td class="p-1">7&amp;3</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">11</td><td class="p-1 border-r border-zinc-800">11</td><td class="p-1 border-r border-zinc-800">14</td><td class="p-1">8&amp;3</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">12</td><td class="p-1 border-r border-zinc-800">12</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">8&amp;4</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">13</td><td class="p-1 border-r border-zinc-800">13</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">9&amp;4</td></tr>
+                    <tr class="bg-zinc-900/40"><td class="p-1 border-r border-zinc-800">14</td><td class="p-1 border-r border-zinc-800">14</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1">10&amp;4</td></tr>
+                    <tr><td class="p-1 border-r border-zinc-800">15</td><td class="p-1 border-r border-zinc-800">15</td><td class="p-1 border-r border-zinc-800">－</td><td class="p-1">10&amp;5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-zinc-400 space-y-1">
+                <p class="font-semibold text-zinc-300">妖精喜好的寶石（依色彩外觀為主，單顆寶石不可兼任 2 屬性；高階妖精偏好更華麗昂貴的寶石）：</p>
+                <p><strong class="text-zinc-200">土：</strong>黃～褐色（黃玉、金綠玉、琥珀等）｜<strong class="text-zinc-200">水・冰：</strong>藍色（藍鑽、藍寶石、海藍寶石、水蛋白石、堇青石等）｜<strong class="text-zinc-200">炎：</strong>紅・橙色（紅寶石、尖晶石、石榴石、火蛋白石、日光石等）</p>
+                <p><strong class="text-zinc-200">風：</strong>綠色（祖母綠、碧璽、硬玉、橄欖石等）｜<strong class="text-zinc-200">光：</strong>無色透明或星光／貓眼光條（鑽石、鋯石、月長石、星光紅／藍寶石、貓眼石等）｜<strong class="text-zinc-200">闇：</strong>黑色、多色混合或變色寶石（黑瑪瑙、蛋白石、縞瑪瑙、變色寶石等）</p>
+              </div>
             </div>
           </div>
   
           <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
             <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
-              <i class="fa-solid fa-shield-halved mr-2 text-amber-500"></i>2. 行使條件、鎧甲限制與屬性分類
+              <i class="fa-solid fa-shield-halved mr-2 text-amber-500"></i>3. 行使條件、鎧甲限制與屬性分類
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
               <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-2">
@@ -1850,49 +1900,174 @@ export const ruleSections = [
                 <span class="text-xs bg-amber-950/80 text-amber-300 px-2.5 py-1 rounded border border-amber-800 font-bold">經驗表 B</span>
               </div>
             </div>
-            <p class="text-xs text-zinc-300 leading-relaxed">
-              可單手操縱騎獸（空手可使用武器/盾牌）、以輔助動作乘降、依照「冒險者等級」強化騎獸，且每提升 1 級可學習 1 招「騎藝」。可執行急救、受身、騎乘、弱點隱蔽、地圖製作與魔物知識判定（無法識破弱點）。
+            <p class="text-xs text-zinc-300 leading-relaxed mb-3">
+              騎士技能習得者稱為「騎手」，可騎乘各種動物、幻獸與魔動機械等，並進行騎乘戰鬥。可執行：應急包紮判定（⇒62頁）、受身判定（⇒63頁）、騎乘判定（⇒63頁）、弱點隱蔽判定（⇒64頁）、地圖製作判定（⇒64頁）、魔物知識判定（⇒64頁）。其中受身＋騎乘為「騎士運動判定組合」；弱點隱蔽＋地圖製作＋魔物知識為「騎士知識判定組合（⇒67頁，※無法看穿弱點）」。可隸屬騎士公會（⇒325頁）租借/購買騎獸與裝備；規則常涉及名譽點（⇒159頁）、名譽物品（⇒160頁）與不名譽點（⇒165頁）。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-zinc-950 p-3.5 rounded-lg border border-zinc-800 mb-3">
+              <div>
+                <div class="font-bold text-amber-400 mb-1">【用語定義】</div>
+                <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                  <li><strong>騎乘：</strong>跨坐於馬、搭乘魔動機車等移動行為；1 名角色無法同時騎乘多匹馬或多輛魔動機車。</li>
+                  <li><strong>搭乘者：</strong>騎乘或嘗試騎乘角色的總稱。</li>
+                  <li><strong>騎手：</strong>搭乘者中習得騎士技能者，可執行專屬行為並獲特典。</li>
+                  <li><strong>騎獸：</strong>搭乘者騎乘的馬、魔動機車或其他種類。</li>
+                  <li><strong>騎藝：</strong>隨騎士技能等級提升獲得的特殊能力。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-bold text-amber-400 mb-1">【魔物知識判定特別注意】</div>
+                <p class="text-zinc-300 leading-relaxed">
+                  以「騎士技能等級＋知力獎勵」為基準值可做魔物知識判定，但<strong>無法看穿魔物「弱點」</strong>（含自動成功在內，再高達成值也僅能參照魔物資料）。雙修博學與騎士且騎士等級較高時，原則以騎士判定；但若將骰面套用至博學判定仍達弱點值以上，則可看穿弱點並套用效果（自動成功亦同）。
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-zinc-950 p-3.5 rounded-lg border border-zinc-800">
+              <div>
+                <div class="font-bold text-amber-400 mb-1">【弱點隱蔽判定】</div>
+                <p class="text-zinc-300 leading-relaxed">
+                  以「騎士技能等級＋知力獎勵」為基準值，於戰鬥準備 PC 進行「魔物知識判定」時執行。敵陣營基準值取：①博學技能且有資料者之資料；②其餘會用魔法魔物之「魔力」。敵陣營為能動側、騎手為受動側，取最大達成值比拚：敵方勝出則弱點生效；平手或騎手較高則不生效；無①②對象則自動隱蔽。
+                </p>
+              </div>
+              <div>
+                <div class="font-bold text-amber-400 mb-1">【騎藝習得條件與特性】</div>
+                <p class="text-zinc-300 leading-relaxed">
+                  每習得 1 級騎士技能可從騎藝清單（⇒234頁）選 1 項。設最低技能等級（5 或 10）者依<strong>成長後等級</strong>判斷，達標後可自由改選較低階或無限制者；有前提者須先取得前提。騎藝為<strong>非魔法</strong>（不觸發魔力感知/搜尋，原則不受魔法擴大特技加成；《鎖定目標》《鷹眼》可間接強化【踐踏】）；無法自行解除，原則不被他人強制解除；【威嚇】（⇒234頁）精神效果可依解除手段移除（非驅散魔法/魔法破除）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
+            <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
+              <i class="fa-solid fa-person-falling mr-2 text-amber-500"></i>1. 騎乘規則、手番、乘降、雙載與落馬
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
+                <div class="font-bold text-amber-400 text-sm">【搭乘者/騎手條件、特典與手番】</div>
+                <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                  <li>無騎士技能搭乘者僅能騎乘並操縱【馬】【戰馬】【魔動迷你機車】【魔動機車】4 種，須雙手握韁繩/操縱桿且無法指示騎獸。</li>
+                  <li>騎手可騎乘所有騎獸，但須達「適正等級」（⇒137頁）最低值。</li>
+                  <li>搭乘者全般：依騎獸移動方式與速度同步移動。騎手特典：依「冒險者等級」強化騎獸（⇒138頁，不超過適正上限）、單手操縱（空手可用 1H 武器/盾/道具）、套用騎藝（⇒145頁）、公會租借與裝備。</li>
+                  <li>手番同時處理、同座標同步移動；騎手與騎獸各自整套動作分開進行不可交錯。手番內下馬解除騎乘，原則騎獸不可再動（【遠隔指示】⇒234頁例外）。</li>
+                  <li>騎獸具獨立知覺，雙方知覺可判斷才可指示；6 級以上精靈/矮人種族特徵（⇒150頁）騎乘時預設給騎獸（若單手觸碰他人則不給騎獸）。</li>
+                  <li>未騎乘但近處（射程：接觸）單手握韁繩可比照騎乘做騎乘判定；騎獸離手依騎獸資料基準值或騎獸等級判定。</li>
+                </ul>
+              </div>
+              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
+                <div class="font-bold text-amber-400 text-sm">【武器限制、乘降、雙載與落馬】</div>
+                <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                  <li>騎乘時<strong>無法使用〈格鬥〉武器攻擊</strong>；握韁繩/操縱桿之手不可持武/道具（可裝 1H 拳但不可攻擊）。</li>
+                  <li>乘降：騎手為<strong>輔助動作</strong>，非騎手為<strong>主動作</strong>；1 回合限 1 次乘或降（自身移動後上車；轉倒狀態自身與騎獸皆無法上車）。</li>
+                  <li><strong>落馬（⇒138頁）</strong>：搭乘者或騎獸轉倒即落馬，解除騎乘並轉倒，受落馬落下傷害（⇒124頁，最低 2m，可受身）。宣告移動前/非自身手番為前次移動 1/5（無條件進位）；宣告後為宣告距離 1/5（無條件進位）。基本戰鬥：不移～1區 2m、2區 4m。</li>
+                  <li><strong>雙載（同乘者）</strong>：上下車為主動作；全員判定 -4、同乘者雙手不可用且除下車外無主/輔動作、手番同步；轉倒即落馬。</li>
+                  <li><strong>「搭載」能力</strong>：無法載同乘者，改為搭載狀態（無懲罰、手番可插他人手番、可執行限制移動動作、入主/出輔、轉倒落馬）。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bg-zinc-950 p-3.5 rounded-lg border border-zinc-800 text-xs text-zinc-300 space-y-1">
+              <div><span class="font-bold text-amber-400">【騎獸動作與前提/擴展】</span>主動作近接/特殊能力、輔助動作指定動作；特殊能力預設通常移動可用，射擊/魔法為限制移動。「前提」須已學騎藝方可用；「擴展」可直接用，已學騎藝獲更佳效果。多部位騎獸每手番預設僅能對 1 個部位下達主/輔動作（需【獅子奮迅】【八面六臂】⇒235、236頁）。</div>
+              <div><span class="font-bold text-amber-400">【一體性判定】</span>視為 1 體（騎手1＋部位數）：移動妨礙、無準備脫離亂戰、〈投擲〉、形狀：突破、全員同受效果。視為分開：1體全、1體X、術者。可任選：廣域術者、貫通。強制解除（轉倒/喪失意識/強制移動分離）皆落馬。</div>
+              <div><span class="font-bold text-amber-400">【騎藝【踐踏】處理】</span>排除自身與騎獸/騎手；全體移至終點並視為已動作（1.依序輔動 → 2.結算突破 → 3.依序剩餘動作）；撞牆/墜崖全體受創＋落馬（不重複算落馬傷）。</div>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
+            <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
+              <i class="fa-solid fa-file-contract mr-2 text-amber-500"></i>2. 騎獸分類、租借、所有權、購買、升格與維持費
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
+                <div class="font-bold text-amber-400 text-sm">【分類、租借、所有權與野生騎獸】</div>
+                <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                  <li>分類：<strong>動物</strong>（多為馬、便宜好上手）、<strong>幻獸</strong>（含飛行/多部位、部分具高智慧與魔法、適正高）、<strong>魔動機</strong>（載具、無意志、免食宿、封印/解放耗 1 MP）。</li>
+                  <li>租借：公會購〈騎獸契約證〉（動/幻）或〈騎獸契約球體〉（魔動機）可無償多次借用；同種限 1 份，不同種可各租 1 隻。契約證具生物特徵綁定，遺失補發同額、同種靠近干擾只留 1 張。</li>
+                  <li>維持費：PC 食宿時依部位數付等額維持費；魔動機與雕像化（⇒141頁）免維持費。</li>
+                  <li>市售馬/機車：無契約、不可雕像化/收納或升格。無契約之已調教動/幻獸暫認主；公會魔動機需契約球體，市售【魔動迷你機車】【魔動機車】及魔動機術【汽車】【汽車Ⅱ】【天空機車】免契約可操縱。</li>
+                  <li>野生生物：未調教不可作騎獸；GM 特准心意相通可向公會申請無償〈騎獸專屬證〉，〈騎獸縮小札Ⅰ～Ⅲ〉亦僅限心意相通者雕像化。</li>
+                </ul>
+              </div>
+              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
+                <div class="font-bold text-amber-400 text-sm">【購買專有騎獸、所有權與死亡/修復】</div>
+                <ul class="list-disc list-inside space-y-1 text-zinc-300">
+                  <li>〈騎獸專屬證/球體〉為常時契約（持有無上限、可同行；轉讓須原與新所有者同赴公會作廢重發），不受公會同種租借限制。</li>
+                  <li>特典：免歸還、死亡/破壞不獲惡評稱號、全部位最大 HP +10、可裝專有武具/飾品/追加武裝；名譽點騎獸僅能購買。</li>
+                  <li>動/幻獸：核心 HP ≤ 0 需生死判定（失敗死亡；蘇生需 GM/PC 同意且增污穢 ⇒148頁）；非核心 HP ≤ 0 生死失敗為「部位缺損」，須〈部位再生秘藥〉回復。</li>
+                  <li>魔動機：HP 歸 0 直接「破壞」（全部位 ≤ 0 完全破壞），須〈修復工具組〉回 HP 1。</li>
+                  <li>問題歸還：租借騎獸死亡、部位缺損/破壞歸還或無法歸還，皆視為不名譽並獲「惡評騎手稱號」（歸還前先治癒/修復可免稱號）。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border border-zinc-800 rounded-lg overflow-hidden">
+                <thead class="bg-zinc-950 text-amber-400">
+                  <tr>
+                    <th class="p-2.5 border-b border-zinc-800">升格前騎獸</th>
+                    <th class="p-2.5 border-b border-zinc-800">升格後騎獸</th>
+                    <th class="p-2.5 border-b border-zinc-800">價格 (G) / 名譽點</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800 bg-zinc-900/60">
+                  <tr><td class="p-2">馬 (ホース) / 快速馬</td><td class="p-2">戰馬 (ウォーホース) / 名馬</td><td class="p-2">7,500 / 30</td></tr>
+                  <tr><td class="p-2">戰馬 (ウォーホース) / 名馬</td><td class="p-2">傳說之馬 (レジェンドホース) / 勇將馬</td><td class="p-2">15,000 / 40</td></tr>
+                  <tr><td class="p-2">傳說之馬 (レジェンドホース) / 勇將馬</td><td class="p-2">神駿之馬 (ディバインホース) / 馬王</td><td class="p-2">40,000 / 50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-zinc-400">
+              ※ 購買之【馬】【戰馬】【傳說之馬】與名譽款〈快速馬〉〈名馬〉〈勇將馬〉可於騎士公會付費升格（名譽款須補差額名譽點），次團生效且〈騎獸專屬證〉沿用。
             </p>
           </div>
-  
+
           <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
             <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
-              <i class="fa-solid fa-person-falling mr-2 text-amber-500"></i>1. 騎乘行動、乘降與落馬規則
+              <i class="fa-solid fa-box-open mr-2 text-amber-500"></i>3. 騎獸攜行（雕像化 / 封入與解放）
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
               <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
-                <div class="font-bold text-amber-400 text-sm">【騎乘行動與武器限制】</div>
-                <ul class="list-disc list-inside space-y-1 text-zinc-300">
-                  <li>移動力完全以騎獸為主；騎乘者與騎獸共用回合、同座標且同步移動。</li>
-                  <li>騎手與騎獸各自整套動作分開進行（不可交錯）。騎乘時<strong>無法使用〈格鬥〉武器</strong>。</li>
-                  <li>無騎手技能者僅能騎乘［馬/戰馬/迷你魔動機車/魔動機車］，且必須雙手握住韁繩/操縱桿。</li>
-                </ul>
+                <div class="font-bold text-amber-400 text-sm">【動物・幻獸雕像化】</div>
+                <p>對擁有所有權之動/幻獸貼附〈騎獸契約證〉〈騎獸專屬證〉（<strong>主動作</strong>）或〈騎獸縮小符Ⅰ～Ⅲ〉（<strong>輔助動作</strong>）可縮為掌心大小，時間不流逝（失所有權不解除）；撕下解除（非所有權者亦可）。縮小符彼此魔力干擾，同時間僅能攜帶 1 隻。</p>
               </div>
               <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
-                <div class="font-bold text-amber-400 text-sm">【乘降與落馬墜落傷害】</div>
-                <ul class="list-disc list-inside space-y-1 text-zinc-300">
-                  <li>騎手以<strong>輔助動作</strong>乘降（非騎手為主動作），1 回合限 1 次乘或降。</li>
-                  <li>騎獸跌倒時騎乘者落馬並承受墜落傷害（距離為當回合移動距離 1/5 無條件進位，最低 2m，可進行受身判定）。</li>
-                  <li>複數部位騎獸每回合預設僅能擇一部位行動（需搭配【勢如破竹】等騎藝方可多部位動作）。</li>
-                </ul>
+                <div class="font-bold text-amber-400 text-sm">【魔動機封入與解放】</div>
+                <p>僅限所有權騎手握球體消耗 1 MP（封入、解放各耗 1 MP）。〈騎獸契約球體〉〈騎獸專屬球體〉為<strong>主動作</strong>；〈魔動機車收納球體〉為<strong>輔助動作</strong>且無干擾限制，可攜帶多輛。</p>
               </div>
             </div>
           </div>
-  
-          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-4">
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-3">
             <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
-              <i class="fa-solid fa-file-contract mr-2 text-amber-500"></i>2. 騎獸租借、購買與維持費
+              <i class="fa-solid fa-triangle-exclamation mr-2 text-amber-500"></i>4. 惡評騎手稱號一覽與處置
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
-                <div class="font-bold text-amber-400 text-sm">【租借與維持費】</div>
-                <p>購買〈騎獸契約證〉後可無償多次租借該種騎獸。PC 用餐住宿時，騎獸每個部位皆須支付等額維持費（魔動機與雕像化免維持費）。跑團結束無法歸還或 HP ≤ 0 將獲得「不名譽稱號」。</p>
-              </div>
-              <div class="bg-zinc-950 p-4 rounded-lg border border-zinc-800 space-y-1.5">
-                <div class="font-bold text-amber-400 text-sm">【購買專有騎獸特典】</div>
-                <p>獲得〈騎獸專有證/機石〉，所有部位最大 HP +10、可裝備專有裝備與追加武裝、無歸還義務且死亡不扣不名譽；名譽點騎獸僅能購買獲得。</p>
-              </div>
+            <p class="text-xs text-zinc-400">
+              首次違規得 “殺馬者”，再犯惡化；傳遍大陸公會分部。追加費用＝原價×倍率；同時獲不名譽點（⇒165頁）。可消耗名譽點抵銷並逐階歸還稱號（可一次退 2 階以上）；歸還後再犯仍會獲得/惡化。
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border border-zinc-800 rounded-lg overflow-hidden">
+                <thead class="bg-zinc-950 text-amber-400">
+                  <tr>
+                    <th class="p-2.5 border-b border-zinc-800">稱號</th>
+                    <th class="p-2.5 border-b border-zinc-800">追加費用倍率</th>
+                    <th class="p-2.5 border-b border-zinc-800">不名譽點（累積）</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800 bg-zinc-900/60">
+                  <tr><td class="p-2">“殺馬者” (馬殺し)</td><td class="p-2">0.2 倍</td><td class="p-2">20</td></tr>
+                  <tr><td class="p-2">“棄乘混蛋 / 棄乘惡女” (乗り捨て野郎 / 女)</td><td class="p-2">0.5 倍</td><td class="p-2">30 (50)</td></tr>
+                  <tr><td class="p-2">“搞垮公會者” (組合潰し)</td><td class="p-2">1 倍</td><td class="p-2">50 (100)</td></tr>
+                  <tr><td class="p-2">“騎獸死神” (騎獣の死神)</td><td class="p-2">2 倍</td><td class="p-2">100 (200)</td></tr>
+                  <tr><td class="p-2">“乘屍者” (屍乗り)</td><td class="p-2">暫時禁止出入公會</td><td class="p-2">150 (350)</td></tr>
+                </tbody>
+              </table>
             </div>
+          </div>
+
+          <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-xl space-y-2">
+            <h3 class="text-base font-bold text-amber-400 border-b border-zinc-800 pb-2 flex items-center">
+              <i class="fa-solid fa-user-shield mr-2 text-amber-500"></i>5. GM 指南：團內騎獸處理
+            </h3>
+            <p class="text-xs text-zinc-300 leading-relaxed">
+              極窄通道或闖入民宅需留意合理性，但若全程封殺騎獸會讓玩家覺得技能白費。雕像化/收納攜帶方便，屋內遇蠻族襲擊緊急叫出通常無妨；玩家設法把敵人引到騎獸可用之處，只要不致劇本崩壞建議積極採用。單次團或特殊戰役若全程限制騎獸，建議 PC 習得前先與 GM 討論。
+            </p>
           </div>
         </div>
       `,

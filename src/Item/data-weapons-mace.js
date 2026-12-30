@@ -1,4 +1,4 @@
-// SW2.5 釘頭槌類武器資料集 (共 24 筆)
+// SW2.5 釘頭槌類武器資料集 (共 25 筆 - 完全依原始截圖校對)
 export const maceWeaponsData = [
   {
     "name": "小錘",
@@ -12,7 +12,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "20 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -27,7 +27,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "120 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -42,7 +42,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "220 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -57,7 +57,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "330 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -72,7 +72,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "330 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -87,7 +87,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "440 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -102,11 +102,11 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "640 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
-    "name": "空心锤",
+    "name": "空心槌",
     "nameJp": "ホロウハンマー",
     "category": "釘頭槌",
     "rank": "B",
@@ -116,9 +116,9 @@ export const maceWeaponsData = [
     "power": 0,
     "crit": 12,
     "addDamage": "-",
-    "price": "7000 G",
-    "element": "打擊 魔法武器",
-    "effect": "此武器造成的傷害一半(無條件進位)適用於HP剩下的一辦適用於MP"
+    "price": "7,000 G",
+    "element": "魔法武器 打",
+    "effect": "命中造成的適用傷害，一半（無條件進位）扣減 HP，另一半（無條件捨去）扣減 MP"
   },
   {
     "name": "戰錘",
@@ -132,8 +132,23 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "460 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
+  },
+  {
+    "name": "帕拉斯沙鈴錘",
+    "nameJp": "パラスマラカ",
+    "category": "釘頭槌",
+    "rank": "A",
+    "usage": "1H",
+    "req_str": 9,
+    "acc": "+1",
+    "power": 19,
+    "crit": 12,
+    "addDamage": "-",
+    "price": "1,360 G",
+    "element": "打",
+    "effect": "特殊樂器，作為武器使用時可生成 ⤴ 或 ⤵ 樂素 1 個（演奏判定 -4）"
   },
   {
     "name": "鋼頭錘",
@@ -147,7 +162,7 @@ export const maceWeaponsData = [
     "crit": 12,
     "addDamage": "-",
     "price": "710 G",
-    "element": "打擊",
+    "element": "打",
     "effect": ""
   },
   {
@@ -161,8 +176,8 @@ export const maceWeaponsData = [
     "power": 28,
     "crit": 12,
     "addDamage": "-",
-    "price": "1080 G",
-    "element": "打擊",
+    "price": "1,080 G",
+    "element": "打",
     "effect": ""
   },
   {
@@ -176,8 +191,8 @@ export const maceWeaponsData = [
     "power": 38,
     "crit": 12,
     "addDamage": "-",
-    "price": "1080 G",
-    "element": "打擊",
+    "price": "1,080 G",
+    "element": "打",
     "effect": ""
   },
   {
@@ -191,24 +206,9 @@ export const maceWeaponsData = [
     "power": 43,
     "crit": 12,
     "addDamage": "-",
-    "price": "1220 G",
-    "element": "打擊",
+    "price": "1,220 G",
+    "element": "打",
     "effect": ""
-  },
-  {
-    "name": "帕拉斯鐵釘槌",
-    "nameJp": "パラスマラカ",
-    "category": "釘頭槌",
-    "rank": "A",
-    "usage": "1H",
-    "req_str": 9,
-    "acc": "+1",
-    "power": 19,
-    "crit": 12,
-    "addDamage": "-",
-    "price": "1360 G",
-    "element": "打擊",
-    "effect": "特殊樂器"
   },
   {
     "name": "魔幻剋星",
@@ -221,9 +221,24 @@ export const maceWeaponsData = [
     "power": 50,
     "crit": 12,
     "addDamage": "-",
-    "price": "16500 G",
-    "element": "打擊 魔法武器",
-    "effect": "克制傷+2(不死族，魔法生物，魔動機)"
+    "price": "16,500 G",
+    "element": "魔法武器 打",
+    "effect": "屠殺者 +2（不死族、魔法生物、魔動機）"
+  },
+  {
+    "name": "操炎之玄翁",
+    "nameJp": "操炎の玄翁",
+    "category": "釘頭槌",
+    "rank": "A",
+    "usage": "1H",
+    "req_str": 30,
+    "acc": "+3",
+    "power": 40,
+    "crit": 12,
+    "addDamage": "+2",
+    "price": "取引不能",
+    "element": "魔法武器 打",
+    "effect": "鍛冶相關行為判定 +6；裝備或手持時每 10 秒（1 輪，戰鬥中為手番開始時）受「抵抗：必中、威力 40／C值 10（僅此、無追加）」炎屬性魔法傷害（暴擊時改為詛咒屬性）；武器命中時追加「威力 40／C值 10（僅此）」炎屬性魔法傷害（暴擊時改為詛咒屬性）"
   },
   {
     "name": "戰棍",
@@ -232,11 +247,11 @@ export const maceWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 5,
-    "acc": 2,
+    "acc": "+2",
     "power": 15,
     "crit": 12,
     "addDamage": "-",
-    "price": "1360 G",
+    "price": "1,360 G",
     "element": "打",
     "effect": ""
   },
@@ -247,11 +262,11 @@ export const maceWeaponsData = [
     "rank": "S",
     "usage": "1H",
     "req_str": 15,
-    "acc": 2,
+    "acc": "+2",
     "power": 25,
     "crit": 12,
     "addDamage": "-",
-    "price": "7200 G",
+    "price": "7,200 G",
     "element": "打 銀製",
     "effect": ""
   },
@@ -262,17 +277,17 @@ export const maceWeaponsData = [
     "rank": "S",
     "usage": "2H",
     "req_str": 30,
-    "acc": 2,
+    "acc": "+2",
     "power": 30,
     "crit": 12,
     "addDamage": "-",
-    "price": "10800 G",
+    "price": "10,800 G",
     "element": "打",
     "effect": ""
   },
   {
     "name": "卡門釘棒 (1H兩)",
-    "nameJp": "カーメンキャㇱバー",
+    "nameJp": "カーメンキャッパー",
     "category": "釘頭槌",
     "rank": "S",
     "usage": "1H兩",
@@ -281,13 +296,13 @@ export const maceWeaponsData = [
     "power": 33,
     "crit": 12,
     "addDamage": "+1",
-    "price": "38000 G",
-    "element": "打 魔法武器，",
-    "effect": "命中的對象魔力-2(詛咒屬性，抵抗:必中，目標25，持續1回合)"
+    "price": "38,000 G",
+    "element": "魔法武器 打",
+    "effect": "命中的對象 10 秒（1 回合）內所有魔力 -2（最低 0；詛咒屬性，抵抗：必中，達成值 25，不累積）"
   },
   {
     "name": "卡門釘棒 (2H)",
-    "nameJp": "カーメンキャㇱバー",
+    "nameJp": "カーメンキャッパー",
     "category": "釘頭槌",
     "rank": "S",
     "usage": "2H",
@@ -296,9 +311,9 @@ export const maceWeaponsData = [
     "power": 43,
     "crit": 12,
     "addDamage": "+1",
-    "price": "38000 G",
-    "element": "打 魔法武器，",
-    "effect": "命中的對象魔力-2(詛咒屬性，抵抗:必中，目標25，持續1回合)"
+    "price": "38,000 G",
+    "element": "魔法武器 打",
+    "effect": "命中的對象 10 秒（1 回合）內所有魔力 -2（最低 0；詛咒屬性，抵抗：必中，達成值 25，不累積）"
   },
   {
     "name": "血腥莉莉",
@@ -311,12 +326,12 @@ export const maceWeaponsData = [
     "power": 34,
     "crit": 12,
     "addDamage": "+1",
-    "price": "50000 G",
-    "element": "打擊 魔法武器",
+    "price": "50,000 G",
+    "element": "魔法武器 打",
     "effect": ""
   },
   {
-    "name": "斯卡路執行者 (1H兩)",
+    "name": "骷髏執行者 (1H兩)",
     "nameJp": "スカルスラッジャー",
     "category": "釘頭槌",
     "rank": "SS",
@@ -326,12 +341,12 @@ export const maceWeaponsData = [
     "power": 40,
     "crit": 12,
     "addDamage": "+1",
-    "price": "63000 G",
-    "element": "打擊 魔法武器",
-    "effect": "克制傷+3(人族，蠻族，動物、幻獸)"
+    "price": "63,000 G",
+    "element": "魔法武器 打",
+    "effect": "屠殺者 +3（人族、蠻族、動物、幻獸）"
   },
   {
-    "name": "斯卡路執行者 (2H)",
+    "name": "骷髏執行者 (2H)",
     "nameJp": "スカルスラッジャー",
     "category": "釘頭槌",
     "rank": "SS",
@@ -341,9 +356,9 @@ export const maceWeaponsData = [
     "power": 50,
     "crit": 12,
     "addDamage": "+3",
-    "price": "63000 G",
-    "element": "打擊 魔法武器",
-    "effect": "克制傷+3(人族，蠻族，動物、幻獸)"
+    "price": "63,000 G",
+    "element": "魔法武器 打",
+    "effect": "屠殺者 +3（人族、蠻族、動物、幻獸）"
   },
   {
     "name": "追擊者",
@@ -356,8 +371,8 @@ export const maceWeaponsData = [
     "power": 68,
     "crit": 12,
     "addDamage": "+3",
-    "price": "65000 G",
-    "element": "打擊 魔法武器",
+    "price": "65,000 G",
+    "element": "魔法武器 打",
     "effect": ""
   }
 ];

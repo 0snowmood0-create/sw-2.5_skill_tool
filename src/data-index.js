@@ -1,4 +1,5 @@
-// ==================== 各職業技能與魔法資料匯入 ====================
+// ==================== 各職業技能與魔法資料匯入（已改由 GAS 載入，暫時註解保留） ====================
+/*
 import { bardSongsData } from './data-bards.js';
 import { magitechData } from './data-magitech.js';
 import { sorcererData } from './data-sorcerer.js';
@@ -27,7 +28,7 @@ import { nonmetalArmorData } from './Item/data-armor-nonmetal.js';
 import { geographsData } from './Item/data-geographs.js';
 import { golemsData } from './Item/data-golems.js';
 import { grimoiresData } from './Item/data-grimoires.js';
-import { herbsPotionsData } from './Item/data-herbs-potions.js';
+import { herbsPotionsData, alchemyMaterialCardsData } from './Item/data-herbs-potions.js';
 import { generalItemsData } from './Item/data-items-general.js';
 import { livingExpensesData } from './Item/data-living-expenses.js';
 import { shieldsData } from './Item/data-shields.js';
@@ -51,6 +52,7 @@ import {
   mountMagitechData,
   mountEquipmentData,
 } from './Item/data-mounts.js';
+*/
 
 const asArray = (val) => (Array.isArray(val) ? val : []);
 const toTaggedItems = (val, category) =>

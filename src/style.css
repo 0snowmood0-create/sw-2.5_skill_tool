@@ -1,86 +1,162 @@
-body { background-color: #121215; color: #e4e4e7; font-family: 'Noto Sans TC', sans-serif; }
-.tab-active { border-bottom: 3px solid #f59e0b; color: #fbbf24; font-weight: bold; }
-.custom-scrollbar::-webkit-scrollbar { width: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: #18181b; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+/* ================= 全域基礎設定與共用元件 ================= */
 
-/* 戰鬥特技專用卡片 CSS */
+/* 網頁整體背景（深黑灰）、預設文字顏色（淺灰白）與思源黑體字型 */
+body { background-color: #121215; color: #e4e4e7; font-family: 'Noto Sans TC', sans-serif; }
+
+/* 主導覽列分頁「目前選中」狀態：底部琥珀色底線、亮黃字體加粗 */
+.tab-active { border-bottom: 3px solid #f59e0b; color: #fbbf24; font-weight: bold; }
+
+/* 自訂捲動條樣式（套用於設有 .custom-scrollbar 的長清單或內容區塊） */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }           /* 捲動條寬度 */
+.custom-scrollbar::-webkit-scrollbar-track { background: #18181b; } /* 捲動條軌道底色 */
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; } /* 捲動條滑塊顏色與圓角 */
+
+
+/* ================= 戰鬥特技專用卡片 CSS（白底亮色卡片風格） ================= */
+
+/* 單張戰鬥特技的外框容器：白底、細灰邊框、圓角與微陰影 */
 .combat-feat-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  }
-  
-  .feat-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px solid #f1f5f9;
-    padding-bottom: 10px;
-  }
-  
-  .feat-title-group h3 {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  
-  .feat-jp-name {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    margin-left: 6px;
-  }
-  
-  .feat-type-badge {
-    font-size: 0.75rem;
-    padding: 2px 10px;
-    border-radius: 9999px;
-    border: 1px solid #cbd5e1;
-    background-color: #f8fafc;
-    color: #475569;
-    font-weight: 600;
-  }
-  
-  /* 特技類型專用配色 */
-  .feat-type-badge.type-被動 { background-color: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-  .feat-type-badge.type-宣言 { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
-  .feat-type-badge.type-主動作 { background-color: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
-  .feat-type-badge.type-自動 { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-  
-  .feat-meta-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background-color: #f8fafc;
-    padding: 10px;
-    border-radius: 8px;
-    margin: 12px 0;
-    font-size: 0.8125rem;
-  }
-  
-  .feat-meta-label {
-    color: #64748b;
-    font-size: 0.75rem;
-    display: block;
-  }
-  
-  .feat-summary-box {
-    background-color: #fffbeb;
-    border-left: 3px solid #f59e0b;
-    padding: 8px 12px;
-    border-radius: 0 6px 6px 0;
-    font-size: 0.8125rem;
-    color: #78350f;
-    margin-bottom: 12px;
-  }
-  
-  .feat-effect-body {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: #334155;
-    white-space: pre-line;
-  }
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* 卡片頂部標題列：左側放名稱、右側放特技類型標籤，底部帶分隔線 */
+.feat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+/* 特技中文主標題 */
+.feat-title-group h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 特技日文原名副標（緊跟在中文標題右側） */
+.feat-jp-name {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-left: 6px;
+}
+
+/* 特技類型膠囊標籤的基礎樣式（右上角徽章） */
+.feat-type-badge {
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* 特技類型標籤依分類切換的專用配色 */
+.feat-type-badge.type-被動 { background-color: #f1f5f9; color: #334155; border-color: #cbd5e1; } /* 常時／被動：冷灰色系 */
+.feat-type-badge.type-宣言 { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; } /* 宣言特技：琥珀黃色系 */
+.feat-type-badge.type-主動作 { background-color: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; } /* 主動作：紫色系 */
+.feat-type-badge.type-自動 { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; } /* 自動習得：薄荷綠色系 */
+
+/* 特技前置條件／適用武器／風險等雙欄資訊網格區塊 */
+.feat-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 0.8125rem;
+}
+
+/* 雙欄資訊網格內的小標題標籤（如「習得條件」、「對象」） */
+.feat-meta-label {
+  color: #64748b;
+  font-size: 0.75rem;
+  display: block;
+}
+
+/* 特技一句話重點摘要框（暖黃底色＋左側琥珀色強調線） */
+.feat-summary-box {
+  background-color: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.8125rem;
+  color: #78350f;
+  margin-bottom: 12px;
+}
+
+/* 特技詳細效果內文（保留換行符號 white-space: pre-line） */
+.feat-effect-body {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-line;
+}
+
+
+/* ================= 種族介紹專用 CSS（深色主題卡片風格） ================= */
+
+/* 種族快速跳轉／篩選按鈕列（自動換行排列） */
+.race-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* 單個種族跳轉按鈕（預設深灰底色） */
+.race-nav-btn {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background-color: #27272a;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+/* 滑鼠移過種族按鈕時的高亮效果（半透明琥珀底＋亮黃文字） */
+.race-nav-btn:hover {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+/* 單一種族介紹的外框卡片容器（深黑灰底色＋細邊框） */
+.race-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* 種族卡片頂部標題列（左右分散對齊＋底部分隔線） */
+.race-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #27272a;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+/* 種族名稱主標題（亮琥珀黃色） */
+.race-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0;
+}

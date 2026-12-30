@@ -31,6 +31,7 @@
             }
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 font-sans">
     <!-- 頁頭 Header -->
@@ -41,12 +42,13 @@
                 <h1 class="text-xl md:text-2xl font-bold font-title text-amber-500 tracking-wider">SW2.5 速查對照表</h1> 
             </div>
             
-            <!-- 一級主頁籤導覽列 (同一層平鋪) -->
+            <!-- 一級主頁籤導覽列 (同一層平鋪，只放 button) -->
             <nav class="flex gap-2 text-sm md:text-base overflow-x-auto custom-scrollbar pb-1 max-w-full">
                 <button id="tab-races" onclick="switchMainTab('races')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-users mr-1"></i>種族
                 </button>
-                <button id="tab-bards" onclick="switchMainTab('bards')" class="main-tab-btn py-2 px-3 rounded-lg transition-all font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 whitespace-nowrap">
+                <!-- 將預設的 active 樣式移除，統一由 JS 初始化決定 -->
+                <button id="tab-bards" onclick="switchMainTab('bards')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>技能檢索
                 </button>
                 <button id="tab-items" onclick="switchMainTab('items')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
@@ -76,13 +78,17 @@
                 <button id="tab-char-sheet" onclick="switchMainTab('char-sheet')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-id-card mr-1"></i>角色卡
                 </button>
+                <button id="tab-fairy_tools" onclick="switchMainTab('fairy_tools')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
+                    <i class="fa-solid fa-calculator mr-1"></i>妖精魔法管理工具
+                </button>
                 <button id="tab-custom" onclick="switchMainTab('custom')" class="main-tab-btn py-2 px-3 rounded-lg text-zinc-400 hover:text-amber-400 transition-all border border-transparent whitespace-nowrap">
                     <i class="fa-solid fa-star mr-1.5 text-amber-400"></i>自定義頁面 <span id="custom-badge-count" class="ml-1 text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-full">0</span>
                 </button>
             </nav>
         </div>
-            <!-- 全域規則檢索區塊 (建議放在 #rule-subtabs-nav 上方) -->
-            <div class="relative mb-4">
+
+        <!-- 全域規則檢索區塊 -->
+        <div class="relative mb-4 max-w-7xl mx-auto px-4">
             <div class="relative flex items-center">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-zinc-400 text-sm"></i>
                 <input 
@@ -102,8 +108,10 @@
             </div>
 
             <!-- 即時搜尋結果下拉清單 -->
-            <div id="global-search-results" class="hidden absolute z-50 w-full mt-2 bg-zinc-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-96 overflow-y-auto divide-y divide-zinc-800/80">
-                <!-- 搜尋結果由 JS 動態渲染 -->
+            <div id="global-search-results" class="hidden absolute z-50 w-full left-0 px-4 mt-2">
+                <div class="bg-zinc-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-96 overflow-y-auto divide-y divide-zinc-800/80">
+                    <!-- 搜尋結果由 JS 動態渲染 -->
+                </div>
             </div>
         </div>
     </header>
@@ -111,8 +119,8 @@
     <!-- 主內容區 Main Container -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
 
-        <!-- ==================== TAB 1: 技能檢索介面 ==================== -->
-        <section id="sec-bards" class="space-y-6">
+        <!-- ==================== TAB 1: 技能檢索介面 (預設先隱藏，避免重整時閃爍) ==================== -->
+        <section id="sec-bards" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-4 gap-4 shadow-md">
                 <div class="md:col-span-2 relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-zinc-500"></i>
@@ -139,7 +147,7 @@
                         <option value="典籍魔導士">祕奧魔法</option>
                         <option value="練體士">練技</option>
                         <option value="戰鬥特技">戰鬥特技</option>
-                        <option value="闘理">闘理（生命工匠）</option>
+                        <option value="闘理">闘理（闘學士）</option>
                         <option value="咒詛魔法">咒詛魔法（咒法師）</option>
                         <option value="召異魔法">召異魔法（魔神使）</option>
                     </select>
@@ -173,7 +181,6 @@
 
             <div id="bard-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
-
         <!-- ==================== TAB 2: 道具與裝備檢索介面 ==================== -->
         <section id="sec-items" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-md">
@@ -194,13 +201,14 @@
                             <option value="彈藥/消耗品">彈藥/消耗品</option>
                             <option value="樂器/吟遊詩人">樂器/吟遊詩人</option>
                             <option value="魔像/強化物件">魔像/強化物件</option>
+                            <option value="魔動兵裝">魔動兵裝</option>
                             <option value="地貌儀">地貌儀</option>
                         </optgroup>
                         <optgroup label="武器分類">
                             <option value="武器-劍">武器-劍</option>
                             <option value="武器-斧">武器-斧</option>
                             <option value="武器-槍">武器-槍</option>
-                            <option value="武器-鈍器/錘">武器-鈍器/錘</option>
+                            <option value="武器-釘頭槌">武器-釘頭槌</option>
                             <option value="武器-戰錘">武器-戰錘</option>
                             <option value="武器-長杖">武器-長杖</option>
                             <option value="武器-弓">武器-弓</option>
@@ -253,6 +261,9 @@
                 <button onclick="switchRuleSubTab('magitech_prosthetic_rules')" id="sec-magitech_prosthetic_rules" class="rule-subtab-btn px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:text-amber-400 whitespace-nowrap transition-all">
                     <i class="fa-solid fa-gears mr-1"></i> 魔導義肢規則
                 </button>
+                <button onclick="switchRuleSubTab('magitech_armament_rules')" id="subtab-magitech_armament_rules" class="rule-subtab-btn px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:text-amber-400 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-gears mr-1"></i> 魔動兵裝規則
+                </button>
                 <button onclick="switchRuleSubTab('sorcerer_rules')" id="subtab-sorcerer_rules" class="rule-subtab-btn px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:text-amber-400 whitespace-nowrap transition-all">
                     <i class="fa-solid fa-hand-sparkles mr-1"></i> 操靈魔法
                 </button>
@@ -299,7 +310,7 @@
                     <i class="fa-solid fa-shoe-prints mr-1"></i> 舞鬥士
                 </button>
                 <button onclick="switchRuleSubTab('vitalsmith_rules')" id="subtab-vitalsmith_rules" class="rule-subtab-btn px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:text-amber-400 whitespace-nowrap transition-all">
-                    <i class="fa-solid fa-hand-fist mr-1"></i> 生命工匠
+                    <i class="fa-solid fa-hand-fist mr-1"></i> 闘學士
                 </button>
                 <button onclick="switchRuleSubTab('witch_rules')" id="subtab-witch_rules" class="rule-subtab-btn px-3 py-1.5 rounded-lg text-sm bg-zinc-800 text-zinc-400 hover:text-amber-400 whitespace-nowrap transition-all">
                     <i class="fa-solid fa-wand-sparkles mr-1"></i> 咒詛魔法
