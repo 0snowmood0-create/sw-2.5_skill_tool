@@ -19,11 +19,8 @@ import { enhancerData } from './data-enhancer.js';
 import { combatFeatsData, passiveFeatsData, majorActionFeatsData, autoFeatsData } from './data-combatFeats.js';
 import { vitalsmithSkillsData } from './data-vitalsmith.js';
 import { witchSkillsData } from './data-witch.js';
-import { demonData } from './data-demon.js';
-*/
-
-// ==================== 道具與裝備資料匯入（已改由 GAS 載入，暫時註解保留） ====================
-/*
+import { demonData} from './data-demon.js';
+// ==================== 道具與裝備資料匯入 (請務必確認 ./Item/ 路徑與檔名正確) ====================
 import { accessoriesData } from './Item/data-accessories.js';
 import { ammoItemsData } from './Item/data-ammo.js';
 import { metalArmorData } from './Item/data-armor-metal.js';
@@ -39,7 +36,7 @@ import { skillItemsData } from './Item/data-skill-items.js';
 import { specialInstrumentsData } from './Item/data-special-instruments.js';
 import { axeWeaponsData } from './Item/data-weapons-axe.js';
 import { bowWeaponsData } from './Item/data-weapons-bow.js';
-import { crossbowWeaponsData } from './Item/data-weapons-crossbow.js';
+import { crossbowWeaponsData } from './Item/data-weapons-crossbow.js'; // 若檔名為 data-crossbows.js 請改為 './Item/data-crossbows.js'
 import { firearmWeaponsData } from './Item/data-weapons-firearm.js';
 import { flailWeaponsData } from './Item/data-weapons-flail.js';
 import { grapplingWeaponsData } from './Item/data-weapons-grappling.js';
@@ -49,8 +46,6 @@ import { staffWeaponsData } from './Item/data-weapons-staff.js';
 import { swordWeaponsData } from './Item/data-weapons-sword.js';
 import { throwingWeaponsData } from './Item/data-weapons-throwing.js';
 import { warhammerWeaponsData } from './Item/data-weapons-warhammer.js';
-import { magitechWeaponData, magitechWeaponCategoryRules } from './Item/data-magitech_weapon.js';
-import { magitechArmamentData } from './Item/data-magitech-armament.js';
 import {
   mountAnimalData,
   mountMythicalData,
@@ -59,188 +54,102 @@ import {
 } from './Item/data-mounts.js';
 */
 
-export const magitechWeaponCategoryRules = {};
+const asArray = (val) => (Array.isArray(val) ? val : []);
+const toTaggedItems = (val, category) =>
+  asArray(val).map((item) => ({ ...item, category }));
 
-// ==================== 全域陣列（由 GAS Web App 填入） ====================
-export let allSkillsData = [];
-export let allItemsData = [];
+const allGolemItems = [
+  ...asArray(golemsData?.golems),
+  ...asArray(golemsData?.enhancements),
+];
 
-// ==================== GAS 部署網址 ====================
-export const GAS_SKILLS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw67XIHAiG9CXVD2usujtL0GjuEI5WExd4wDvhQHi3zRw37lnVmSz85ZZ_34GZtr0A8rw/exec';
-export const GAS_ITEMS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwNnc2IPgjABSTEbvQs7XOLuLFzOa3mOdl_h5ft3abTNrDSKALe9mx2t1L-2652w7AX/exec';
+// ==================== 整合導出 allSkillsData ====================
+export const allSkillsData = [
+  ...(typeof bardSongsData !== 'undefined' ? bardSongsData : []),
+  ...(typeof magitechData !== 'undefined' ? magitechData : []),
+  ...(typeof sorcererData !== 'undefined' ? sorcererData : []),
+  ...(typeof sorceryData !== 'undefined' ? sorceryData : []),
+  ...(typeof wizardData !== 'undefined' ? wizardData : []),
+  ...(typeof divineData !== 'undefined' ? divineData : []),
+  ...(typeof specialDivineSpellsData !== 'undefined' ? specialDivineSpellsData : []),
+  ...(typeof fairyData !== 'undefined' ? fairyData : []),
+  ...(typeof alchemistData !== 'undefined' ? alchemistData : []),
+  ...(typeof bibliomancerSpellsData !== 'undefined' ? bibliomancerSpellsData : []),
+  ...(typeof darkhunterData !== 'undefined' ? darkhunterData : []),
+  ...(typeof druidData !== 'undefined' ? druidData : []),
+  ...(typeof warLeaderData !== 'undefined' ? warLeaderData : []),
+  ...(typeof geomancerData !== 'undefined' ? geomancerData : []),
+  ...(typeof abyssgazerData !== 'undefined' ? abyssgazerData : []),
+  ...(typeof riderData !== 'undefined' ? riderData : []),
+  ...(typeof enhancerData !== 'undefined' ? enhancerData : []),
+  ...(typeof combatFeatsData !== 'undefined' ? combatFeatsData : []),
+  ...(typeof passiveFeatsData !== 'undefined' ? passiveFeatsData : []),
+  ...(typeof majorActionFeatsData !== 'undefined' ? majorActionFeatsData : []),
+  ...(typeof autoFeatsData !== 'undefined' ? autoFeatsData : []),
+  ...(typeof vitalsmithSkillsData !== 'undefined' ? vitalsmithSkillsData : []),
+  ...(typeof witchSkillsData !== 'undefined' ? witchSkillsData : []),
+  ...(typeof demonData !== 'undefined' ? demonData : []),
+  // 道具與裝備陣列
+  ...(typeof accessoriesData !== 'undefined' ? accessoriesData : []),
+  ...(typeof ammoItemsData !== 'undefined' ? ammoItemsData : []),
+  ...(typeof metalArmorData !== 'undefined' ? metalArmorData : []),
+  ...(typeof nonmetalArmorData !== 'undefined' ? nonmetalArmorData : []),
+  ...(typeof geographsData !== 'undefined' ? geographsData : []),
+  ...allGolemItems,
+  ...(typeof grimoiresData !== 'undefined' ? grimoiresData : []),
+  ...(typeof herbsPotionsData !== 'undefined' ? herbsPotionsData : []),
+  ...(typeof generalItemsData !== 'undefined' ? generalItemsData : []),
+  ...(typeof livingExpensesData !== 'undefined' ? livingExpensesData : []),
+  ...(typeof shieldsData !== 'undefined' ? shieldsData : []),
+  ...(typeof skillItemsData !== 'undefined' ? skillItemsData : []),
+  ...(typeof specialInstrumentsData !== 'undefined' ? specialInstrumentsData : []),
+  ...(typeof axeWeaponsData !== 'undefined' ? axeWeaponsData : []),
+  ...(typeof bowWeaponsData !== 'undefined' ? bowWeaponsData : []),
+  ...(typeof crossbowWeaponsData !== 'undefined' ? crossbowWeaponsData : []),
+  ...(typeof firearmWeaponsData !== 'undefined' ? firearmWeaponsData : []),
+  ...(typeof flailWeaponsData !== 'undefined' ? flailWeaponsData : []),
+  ...(typeof grapplingWeaponsData !== 'undefined' ? grapplingWeaponsData : []),
+  ...(typeof maceWeaponsData !== 'undefined' ? maceWeaponsData : []),
+  ...(typeof spearWeaponsData !== 'undefined' ? spearWeaponsData : []),
+  ...(typeof staffWeaponsData !== 'undefined' ? staffWeaponsData : []),
+  ...(typeof swordWeaponsData !== 'undefined' ? swordWeaponsData : []),
+  ...(typeof throwingWeaponsData !== 'undefined' ? throwingWeaponsData : []),
+  ...(typeof warhammerWeaponsData !== 'undefined' ? warhammerWeaponsData : []),
+  ...(typeof mountAnimalData !== 'undefined' ? mountAnimalData : []),
+  ...(typeof mountMythicalData !== 'undefined' ? mountMythicalData : []),
+  ...(typeof mountMagitechData !== 'undefined' ? mountMagitechData : []),
+  ...(typeof mountEquipmentData !== 'undefined' ? mountEquipmentData : []),
+];
 
-// ==================== 快取與輔助工具 ====================
-const SKILLS_CACHE_KEY = 'sw25_skills_cache_v1';
-const ITEMS_CACHE_KEY = 'sw25_items_cache_v1';
-const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 小時內優先使用本機快取
-const FETCH_TIMEOUT_MS = 15000;
-
-const HIDDEN_EXTRA_KEYS = new Set([
-  'powerTable',
-  'tableName',
-  'raw',
-  'sourceSheet',
-  'sourceSchema',
-  'sourceId',
-]);
-
-function readCache(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(key, data, updatedAt = new Date().toISOString()) {
-  try {
-    localStorage.setItem(key, JSON.stringify({
-      savedAt: Date.now(),
-      updatedAt,
-      data,
-    }));
-  } catch (e) {
-    console.warn(`[Cache] 寫入 ${key} 失敗（可能超過 localStorage 容量）:`, e);
-  }
-}
-
-async function fetchJsonWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      cache: 'no-store',
-      redirect: 'follow',
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function appendQuery(url, key, val) {
-  const sep = url.includes('?') ? '&' : '?';
-  return `${url}${sep}${encodeURIComponent(key)}=${encodeURIComponent(val)}`;
-}
-
-function cleanSkillItem(item) {
-  if (!item || typeof item !== 'object') return null;
-  if (item.extra && typeof item.extra === 'object' && !Array.isArray(item.extra)) {
-    const cleaned = {};
-    for (const [k, v] of Object.entries(item.extra)) {
-      if (HIDDEN_EXTRA_KEYS.has(k)) continue;
-      if (v === null || v === undefined || v === '') continue;
-      if (typeof v === 'object' && !Array.isArray(v)) continue;
-      cleaned[k] = v;
-    }
-    return { ...item, extra: cleaned };
-  }
-  return item;
-}
-
-// ==================== 技能資料寫入與載入 ====================
-export function setGasSkillsData(payload) {
-  let flatSkills = [];
-
-  if (Array.isArray(payload)) {
-    flatSkills = payload;
-  } else if (payload && typeof payload === 'object') {
-    if (Array.isArray(payload.data)) {
-      flatSkills = payload.data;
-    } else if (payload.data && typeof payload.data === 'object') {
-      flatSkills = Object.values(payload.data).flat();
-    } else {
-      flatSkills = Object.values(payload).filter(Array.isArray).flat();
-    }
-  }
-
-  allSkillsData = flatSkills.map(cleanSkillItem).filter(Boolean);
-}
-
-export async function loadGasSkillsData(url = GAS_SKILLS_WEB_APP_URL, { force = false } = {}) {
-  const cached = readCache(SKILLS_CACHE_KEY);
-  if (Array.isArray(cached?.data) && cached.data.length > 0 && allSkillsData.length === 0) {
-    allSkillsData = cached.data;
-  }
-
-  if (!url || url.includes('請填入你的技能表部署ID')) {
-    console.warn('[GAS Skills] 尚未設定有效的 GAS_SKILLS_WEB_APP_URL');
-    return allSkillsData;
-  }
-
-  const isFresh = cached && (Date.now() - (cached.savedAt || 0) < CACHE_TTL_MS);
-  if (!force && isFresh && allSkillsData.length > 0) {
-    return allSkillsData;
-  }
-
-  const targetUrl = force ? appendQuery(url, 'refresh', '1') : url;
-  const payload = await fetchJsonWithTimeout(targetUrl);
-
-  setGasSkillsData(payload);
-  writeCache(SKILLS_CACHE_KEY, allSkillsData, payload?.updatedAt);
-  return allSkillsData;
-}
-
-// ==================== 道具資料寫入與載入 ====================
-export function setGasItemsData(payload) {
-  allItemsData = payload;
-}
-
-export async function loadGasItemsData(
-  url = GAS_ITEMS_WEB_APP_URL,
-  { includeManifestSheets = true, force = false } = {}
-) {
-  const cached = readCache(ITEMS_CACHE_KEY);
-  if (cached?.data && (!allItemsData || (Array.isArray(allItemsData) && allItemsData.length === 0))) {
-    allItemsData = cached.data;
-  }
-
-  if (!url) return allItemsData;
-
-  const isFresh = cached && (Date.now() - (cached.savedAt || 0) < CACHE_TTL_MS);
-  if (!force && isFresh && allItemsData) {
-    return allItemsData;
-  }
-
-  const targetUrl = force ? appendQuery(url, 'refresh', '1') : url;
-  const payload = await fetchJsonWithTimeout(targetUrl);
-
-  // 相容 doGet() 全量 { data: { 分頁: [...] } } 或 { items: [...] }
-  if (payload?.data && typeof payload.data === 'object') {
-    setGasItemsData(payload);
-    writeCache(ITEMS_CACHE_KEY, payload, payload.updatedAt);
-    return allItemsData;
-  }
-  if (Array.isArray(payload?.items)) {
-    setGasItemsData(payload.items);
-    writeCache(ITEMS_CACHE_KEY, payload.items, payload.updatedAt);
-    return allItemsData;
-  }
-
-  // 若只回傳 manifest，則逐分頁抓回
-  if (includeManifestSheets && Array.isArray(payload?.sheets)) {
-    const merged = {};
-    await Promise.all(
-      payload.sheets.map(async (s) => {
-        let sheetUrl = appendQuery(url, 'sheet', s.name);
-        if (force) sheetUrl = appendQuery(sheetUrl, 'refresh', '1');
-        try {
-          const j = await fetchJsonWithTimeout(sheetUrl);
-          merged[s.name] = Array.isArray(j?.items) ? j.items : [];
-        } catch {
-          merged[s.name] = [];
-        }
-      })
-    );
-    const wrapped = { data: merged };
-    setGasItemsData(wrapped);
-    writeCache(ITEMS_CACHE_KEY, wrapped, payload.updatedAt);
-    return allItemsData;
-  }
-
-  return allItemsData;
-}
+// ==================== 統一標記分類並合併為全域道具陣列 ====================
+export const allItemsData = [
+  ...(typeof accessoriesData !== 'undefined' ? accessoriesData.map(i => ({ ...i, category: '飾品裝備' })) : []),
+  ...(typeof ammoItemsData !== 'undefined' ? ammoItemsData.map(i => ({ ...i, category: '彈藥/消耗品' })) : []),
+  ...(typeof axeWeaponsData !== 'undefined' ? axeWeaponsData.map(i => ({ ...i, category: '武器-斧' })) : []),
+  ...(typeof bowWeaponsData !== 'undefined' ? bowWeaponsData.map(i => ({ ...i, category: '武器-弓' })) : []),
+  ...(typeof crossbowWeaponsData !== 'undefined' ? crossbowWeaponsData.map(i => ({ ...i, category: '武器-弩' })) : []),
+  ...(typeof flailWeaponsData !== 'undefined' ? flailWeaponsData.map(i => ({ ...i, category: '武器-連枷' })) : []),
+  ...toTaggedItems(allGolemItems, '魔像/強化物件'),
+  ...(typeof grapplingWeaponsData !== 'undefined' ? grapplingWeaponsData.map(i => ({ ...i, category: '武器-格鬥/抓握' })) : []),
+  ...(typeof firearmWeaponsData !== 'undefined' ? firearmWeaponsData.map(i => ({ ...i, category: '武器-魔導槍' })) : []),
+  ...(typeof grimoiresData !== 'undefined' ? grimoiresData.map(i => ({ ...i, category: '魔導書' })) : []),
+  ...(typeof skillItemsData !== 'undefined' ? skillItemsData.map(i => ({ ...i, category: '技能道具' })) : []),
+  ...(typeof specialInstrumentsData !== 'undefined' ? specialInstrumentsData.map(i => ({ ...i, category: '樂器/吟遊詩人' })) : []),
+  ...(typeof generalItemsData !== 'undefined' ? generalItemsData.map(i => ({ ...i, category: '一般冒險道具' })) : []),
+  ...(typeof livingExpensesData !== 'undefined' ? livingExpensesData.map(i => ({ ...i, category: '生活與交通工具' })) : []),
+  ...(typeof maceWeaponsData !== 'undefined' ? maceWeaponsData.map(i => ({ ...i, category: '武器-鈍器/錘' })) : []),
+  ...(typeof metalArmorData !== 'undefined' ? metalArmorData.map(i => ({ ...i, category: '防具-金屬鎧甲' })) : []),
+  ...(typeof nonmetalArmorData !== 'undefined' ? nonmetalArmorData.map(i => ({ ...i, category: '防具-非金屬鎧甲' })) : []),
+  ...(typeof herbsPotionsData !== 'undefined' ? herbsPotionsData.map(i => ({ ...i, category: '藥水/練金卡片' })) : []),
+  ...(typeof shieldsData !== 'undefined' ? shieldsData.map(i => ({ ...i, category: '防具-盾牌' })) : []),
+  ...(typeof spearWeaponsData !== 'undefined' ? spearWeaponsData.map(i => ({ ...i, category: '武器-槍' })) : []),
+  ...(typeof staffWeaponsData !== 'undefined' ? staffWeaponsData.map(i => ({ ...i, category: '武器-長杖' })) : []),
+  ...(typeof swordWeaponsData !== 'undefined' ? swordWeaponsData.map(i => ({ ...i, category: '武器-劍' })) : []),
+  ...(typeof throwingWeaponsData !== 'undefined' ? throwingWeaponsData.map(i => ({ ...i, category: '武器-投擲' })) : []),
+  ...(typeof warhammerWeaponsData !== 'undefined' ? warhammerWeaponsData.map(i => ({ ...i, category: '武器-戰錘' })) : []),
+  ...(typeof geographsData !== 'undefined' ? geographsData.map(i => ({ ...i, category: '地貌儀' })) : []),
+  ...(typeof mountAnimalData !== 'undefined' ? mountAnimalData.map(i => ({ ...i, category: '騎獸-動物' })) : []),
+  ...(typeof mountMythicalData !== 'undefined' ? mountMythicalData.map(i => ({ ...i, category: '騎獸-幻獸' })) : []),
+  ...(typeof mountMagitechData !== 'undefined' ? mountMagitechData.map(i => ({ ...i, category: '騎獸-魔動機' })) : []),
+  ...(typeof mountEquipmentData !== 'undefined' ? mountEquipmentData.map(i => ({ ...i, category: '騎獸裝備與道具' })) : []),
+];
