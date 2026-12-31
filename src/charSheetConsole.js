@@ -4363,12 +4363,4 @@ window.renderCharSheetConsole = renderCharSheetConsole;
 window.addCardToActiveCharacter = addCardToActiveCharacter;
 window.addCardToCharacter = addCardToCharacter;
 window.exportCharacterToPrintableExcel = exportCharacterToPrintableExcel;
-window.initCharSheetQuickAddObserver = initCharSheetQuickAddObserver;
 window.racesData = racesData;
-
-// 自動啟動「加入角色卡」按鈕注入監聽器
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initCharSheetQuickAddObserver());
-} else {
-  initCharSheetQuickAddObserver();
-}
