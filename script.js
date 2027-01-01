@@ -58,6 +58,7 @@ function isCombatFeatItem(b) {
 }
 
 // ==================== GAS 道具匯出資料正規化對應 ====================
+// ==================== GAS 道具匯出資料正規化對應 ====================
 const SHEET_TO_ITEM_CATEGORY = {
     '劍': '武器-劍',
     '斧': '武器-斧',
@@ -104,10 +105,10 @@ function pickRaw(raw, keys) {
 
 export function normalizeGasItemRow(entry) {
     if (!entry || typeof entry !== 'object') return null;
-  // 若已經是舊版扁平 item schema，直接保留相容
-  if (!entry.raw && !entry.fields && entry.name && entry.category) return entry;
+    // 若已經是舊版扁平 item schema，直接保留相容
+    if (!entry.raw && !entry.fields && entry.name && entry.category) return entry;
 
-  const raw = entry.fields || entry.raw || {};
+    const raw = entry.fields || entry.raw || {};
     const sheet = String(entry.sheet || '').trim();
     const schema = String(entry.schema || 'raw').trim();
     const category =
@@ -121,20 +122,20 @@ export function normalizeGasItemRow(entry) {
     ).trim();
     if (!name) return null;
 
-    const nameJp = pickRaw(raw, ['日文名稱', '原文', 'nameJp']);
-    const subCategory = pickRaw(raw, ['子分類', '部位', '種類', 'subCategory']);
-    const usage = pickRaw(raw, ['用法', 'usage']);
-    const reqStr = pickRaw(raw, ['必力', '必要筋力', 'reqStr', 'req_str']);
+    const nameJp = pickRaw(raw, ['日文原文', '日文原名', '日文名稱', '原文', 'nameJp']);
+    const subCategory = pickRaw(raw, ['細分類／部位', '裝備部位', '強化類別', '子分類', '部位', '種類', '分類', 'subCategory']);
+    const usage = pickRaw(raw, ['用法／規格', '用法', 'usage']);
+    const reqStr = pickRaw(raw, ['必筋', '必力', '必要筋力', 'reqStr', 'req_str']);
     const hitMod = pickRaw(raw, ['命中', '命中修正', 'hitMod']);
-    const power = pickRaw(raw, ['威力', '打擊點', 'power']);
+    const power = pickRaw(raw, ['威力', '打擊點', '威力／防護／數值', 'power']);
     const critValue = pickRaw(raw, ['C值', '決定值', 'critValue']);
     const rank = pickRaw(raw, ['Rank', '階級', 'rank']);
     const defense = pickRaw(raw, ['防護點', '防護', 'defense']);
     const evasion = pickRaw(raw, ['迴避', '迴避力', 'evasion']);
-    const price = pickRaw(raw, ['價格', '價格(G)', '價格 (G)', '市價', '單價', 'price']);
+    const price = pickRaw(raw, ['價格(G)', '價格 (G)', '基本交易價格', '基本價格', '購買價格', '價格', '市價', '單價', 'price']);
     const summary = pickRaw(raw, ['概要', '簡述', 'summary']);
-    const effect = pickRaw(raw, ['備註與效果', '效果與備註', '效果', '說明', '解說', 'effect']);
-    const note = pickRaw(raw, ['備註', 'note']);
+    const effect = pickRaw(raw, ['備註與效果', '效果與概要', '效果與備註', '效果', '說明', '解說', 'effect']);
+    const note = pickRaw(raw, ['備註／頁碼', '備註', 'note']);
 
     // 騎獸逐級數值（若試算表有 JSON 欄）
     let levels;
@@ -152,16 +153,23 @@ export function normalizeGasItemRow(entry) {
     }
 
     const mappedKeys = new Set([
-        '中文名稱', '道具名稱（繁中）', '名稱', 'name', '日文名稱', '原文', 'nameJp',
-        '分類', '類別', 'category', '子分類', '部位', '種類', 'subCategory',
-        '用法', 'usage', '必力', '必要筋力', 'reqStr', 'req_str',
-        '命中', '命中修正', 'hitMod', '威力', '打擊點', 'power',
-        'C值', '決定值', 'critValue', 'Rank', '階級', 'rank',
-        '防護點', '防護', 'defense', '迴避', '迴避力', 'evasion',
-        '價格', '價格(G)', '價格 (G)', '市價', '單價', 'price',
+        '中文名稱', '道具名稱（繁中）', '名稱', 'name',
+        '日文原文', '日文原名', '日文名稱', '原文', 'nameJp',
+        '分類', '類別', 'category',
+        '細分類／部位', '裝備部位', '強化類別', '子分類', '部位', '種類', 'subCategory',
+        '用法／規格', '用法', 'usage',
+        '必筋', '必力', '必要筋力', 'reqStr', 'req_str',
+        '命中', '命中修正', 'hitMod',
+        '威力', '打擊點', '威力／防護／數值', 'power',
+        'C值', '決定值', 'critValue',
+        'Rank', '階級', 'rank',
+        '防護點', '防護', 'defense',
+        '迴避', '迴避力', 'evasion',
+        '價格(G)', '價格 (G)', '基本交易價格', '基本價格', '購買價格', '價格', '市價', '單價', 'price',
         '概要', '簡述', 'summary',
-        '備註與效果', '效果與備註', '效果', '說明', '解說', 'effect',
-        '備註', 'note', 'levelsJson', 'levels'
+        '備註與效果', '效果與概要', '效果與備註', '效果', '說明', '解說', 'effect',
+        '備註／頁碼', '備註', 'note',
+        'levelsJson', 'levels'
     ]);
 
     const extra = {
@@ -208,7 +216,6 @@ export function normalizeGasItemRow(entry) {
     Object.keys(normalized).forEach(k => normalized[k] === undefined && delete normalized[k]);
     return normalized;
 }
-
 // 取得攤平並正規化後的道具陣列（相容舊版 golemsData 與 GAS 匯出格式）
 function getNormalizedItemsDataset() {
     if (typeof allItemsData === 'undefined') return [];
@@ -239,6 +246,7 @@ function getNormalizedItemsDataset() {
 
     return rawList.map(normalizeGasItemRow).filter(Boolean);
 }
+
 let cachedGlobalSearchDb = null;
 let gasRefreshScheduled = false;
 
@@ -307,6 +315,7 @@ function scheduleBackgroundGasRefresh(delayMs = 800) {
         setTimeout(run, delayMs);
     }
 }
+
 // 判斷是否為魔導武器或魔導義肢（支援 category / subCategory / tags / 名稱判定）
 function isMagitechWeaponItem(item) {
     if (!item) return false;
@@ -333,26 +342,26 @@ function isMagitechProsthesisItem(item) {
         Boolean(item.isMagitechProsthesis || item.extra?.isMagitechProsthesis)
     );
 }
-
-// ==================== 道具分類雙向等效群組（完全對齊 HTML 階層選單與資料集所有名稱） ====================
+// ==================== 道具分類雙向等效群組（完全對齊 HTML 階層選單與 GAS 32 表名稱） ====================
 const ITEM_CATEGORY_EQUIVALENT_GROUPS = [
     // 冒險與通用道具
-    ['一般冒險道具', '一般道具', '冒險道具', '特殊道具'],
+    ['一般冒險道具', '一般道具', '冒險道具', '特殊道具', '個人專用'],
     ['魔導書'],
-    ['技能道具', '冒險技能用道具', '職業道具', '聖印', '發動體', '魔動機'],
-    ['生活與交通工具', '生活與住宿', '交通工具', '照明', '工具'],
+    ['技能道具', '冒險技能道具', '冒險技能用道具', '職業道具', '聖印', '發動體', '魔動機', '魔神招喚'],
+    ['生活與交通工具', '生活費', '生活與住宿', '交通工具', '照明', '工具'],
     ['藥水/煉金卡片', '藥水 / 煉金卡片', '藥水/練金卡片', '藥水 / 練金卡片', '藥水', '練金卡片', '煉金卡片', '藥草', '藥品'],
-    ['彈藥/消耗品', '箭矢子彈', '彈藥', '消耗品', '箭矢', '子彈'],
+    ['彈藥/消耗品', '箭矢-子彈', '箭矢子彈', '彈藥', '消耗品', '箭矢', '子彈'],
     ['樂器/吟遊詩人', '特殊樂器', '樂器', '吟遊詩人'],
-    ['魔像/強化物件', '魔像', '魔像強化道具', '魔像強化物件', '魔像素材'],
+    ['魔像/強化物件', '魔像', '裝備強化', '魔像強化道具', '魔像強化物件', '魔像素材'],
+    ['魔動兵裝', '魔導兵裝'],
     ['地貌儀'],
 
     // 武器分類
     ['武器-劍', '劍'],
     ['武器-斧', '斧'],
     ['武器-槍', '槍'],
-    ['武器-釘頭槌','釘頭槌'],
-    ['武器-戰錘', '戰錘'],
+    ['武器-釘頭槌', '釘頭槌'],
+    ['武器-戰錘', '戰錘', '戰槌'],
     ['武器-長杖', '長杖', '杖'],
     ['武器-弓', '弓'],
     ['武器-弩', '十字弓', '弩'],
@@ -370,7 +379,7 @@ const ITEM_CATEGORY_EQUIVALENT_GROUPS = [
 
     // 飾品與騎獸
     ['飾品裝備', '裝飾品', '飾品'],
-    ['騎獸', '騎獸裝備', '騎獸契約書', '騎獸縮小符']
+    ['騎獸', '騎獸與騎獸裝飾品', '騎獸-動物', '騎獸-幻獸', '騎獸-魔動機', '騎獸裝備與道具', '騎獸裝備', '騎獸契約書', '騎獸縮小符']
 ];
 
 const ITEM_CATEGORY_LOOKUP = (() => {
