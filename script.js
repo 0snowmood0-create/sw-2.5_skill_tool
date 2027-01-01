@@ -3117,17 +3117,17 @@ function updateFeatTreeContent() {
     };
 
     bodyEl.innerHTML = `
-        <div class="lg:col-span-9 bg-zinc-900 border border-zinc-800 rounded-xl p-3 overflow-x-auto custom-scrollbar">
-            <div class="grid grid-cols-9 gap-2.5 min-w-[1260px]">
+        <div class="lg:col-span-9 bg-zinc-900 border border-zinc-800 rounded-xl p-3 overflow-x-auto custom-scrollbar min-w-0">
+            <div class="grid grid-cols-9 gap-2 min-w-[1380px]">
                 ${buckets.map(bucket => {
                     const colItems = allFeats.filter(f => getFeatLevelBucket(f.level) === bucket);
                     const label = bucket === 0 ? '無需求 / 0' : `Lv ${bucket}`;
                     return `
-                        <div class="flex flex-col gap-2">
+                        <div class="flex flex-col gap-2 min-w-0">
                             <div class="bg-zinc-950 border border-zinc-800 rounded-lg py-1.5 px-2 text-center text-xs font-bold text-amber-400 sticky top-0 z-10">
                                 ${label} (${colItems.length})
                             </div>
-                            <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-2 min-w-0">
                                 ${colItems.map(feat => {
                                     let ringClass = 'border-zinc-800 hover:border-amber-500/60';
                                     if (featTreeState.selectedName === feat.name) ringClass = 'border-amber-400 ring-2 ring-amber-400/40';
@@ -3136,32 +3136,40 @@ function updateFeatTreeContent() {
 
                                     const dimClass = matchedSet.has(feat.name) ? '' : 'opacity-25';
                                     const leftBorder = borderMap[feat.type] || 'border-l-blue-500';
-                                    const escapedName = feat.name.replace(/'/g, "\\'");
+                                    const escapedName = String(feat.name || '').replace(/'/g, "\\'");
+
+                                    const featCategory = feat.category || '戰鬥特技';
+                                    const uid = getItemUniqueId('feat', feat.name, featCategory);
+                                    const pinned = isItemPinned(uid);
+                                    renderPayloadCache.set(uid, {
+                                        id: uid,
+                                        itemType: 'feat',
+                                        data: { ...feat, category: featCategory }
+                                    });
+                                    const escapedUid = uid.replace(/'/g, "\\'");
 
                                     return `
-                                        <div onclick="selectFeatTreeItem('${escapedName}')"
-                                            class="bg-zinc-950/90 border border-l-4 ${leftBorder} ${ringClass} ${dimClass} rounded-lg p-2 cursor-pointer transition-all flex flex-col justify-between gap-1.5">
-                                            <div>
-                                                <div class="flex justify-between items-start gap-1 text-xs font-bold text-zinc-100">
-                                                    <span>${feat.name}</span>
-                                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">${feat.type}</span>
-                                                </div>
-                                                <div class="text-[11px] text-amber-300/90 mt-1 break-words">前提：${feat.prerequisite}</div>
-                                                <div class="text-[11px] text-zinc-400 mt-1 line-clamp-2">${feat.summary}</div>
-                                            </div>
-                                            <div class="flex justify-end pt-0.5">
-                                            <div class="flex items-center gap-1.5 shrink-0">
-                                            <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
-                                                class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
-                                                <i class="fa-solid fa-user-plus mr-1"></i>角色卡
-                                            </button>
-                                            <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
-                                                class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
-                                                <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-                                            </button>
+                                    <div onclick="selectFeatTreeItem('${escapedName}')"
+                                    class="bg-zinc-950/90 border border-l-4 ${leftBorder} ${ringClass} ${dimClass} rounded-lg p-2 cursor-pointer transition-all flex flex-col justify-between gap-2 min-w-0 overflow-hidden">
+                                    <div class="min-w-0">
+                                        <div class="flex justify-between items-start gap-1 text-xs font-bold text-zinc-100">
+                                            <span class="break-words min-w-0">${feat.name}</span>
+                                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 shrink-0">${feat.type}</span>
                                         </div>
-                                            </div>
-                                        </div>
+                                        <div class="text-[11px] text-amber-300/90 mt-1 break-words">前提：${feat.prerequisite}</div>
+                                        <div class="text-[11px] text-zinc-400 mt-1 line-clamp-2 break-words">${feat.summary}</div>
+                                    </div>
+                                    <div class="flex flex-col items-stretch gap-1 w-full pt-1.5 border-t border-zinc-800/70">
+                                        <button type="button" onclick="event.stopPropagation(); addPayloadToCharSheet('${escapedUid}', event)"
+                                            class="w-full text-[11px] px-2 py-1 rounded bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all text-center whitespace-nowrap">
+                                            <i class="fa-solid fa-user-plus mr-1"></i>角色卡
+                                        </button>
+                                        <button type="button" data-pin-id="${uid}" onclick="event.stopPropagation(); togglePinByUid('${escapedUid}')"
+                                            class="w-full text-[11px] px-2 py-1 rounded ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all text-center whitespace-nowrap">
+                                            <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star mr-1"></i>${pinned ? '已收藏' : '收藏'}
+                                        </button>
+                                    </div>
+                                </div>
                                     `;
                                 }).join('')}
                             </div>
@@ -3171,16 +3179,16 @@ function updateFeatTreeContent() {
             </div>
         </div>
 
-        <aside class="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3 text-xs lg:sticky lg:top-24">
+        <aside class="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3 text-xs lg:sticky lg:top-24 min-w-0">
             <h3 class="text-sm font-bold text-amber-400 border-b border-zinc-800 pb-2">特技詳情與連鎖</h3>
             ${selectedFeat ? `
                 <div class="space-y-2">
                     <div class="flex items-start justify-between gap-2">
-                        <div class="text-sm font-bold text-zinc-100">
+                        <div class="text-sm font-bold text-zinc-100 break-words">
                             ${selectedFeat.name}
                             ${selectedFeat.nameJp ? `<span class="text-xs text-zinc-500 font-mono font-normal">(${selectedFeat.nameJp})</span>` : ''}
                         </div>
-                        <button type="button" onclick="addFeatTreeItemToCharSheet('${selectedFeat.name.replace(/'/g, "\\'")}', event)"
+                        <button type="button" onclick="addFeatTreeItemToCharSheet('${String(selectedFeat.name || '').replace(/'/g, "\\'")}', event)"
                             class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/70 transition-colors shrink-0">
                             <i class="fa-solid fa-user-plus mr-1"></i>+ 角色卡
                         </button>
@@ -3194,7 +3202,7 @@ function updateFeatTreeContent() {
                         <div class="text-sky-400 font-bold mb-1">前置特技（${rel.prereqs.length}）</div>
                         <div class="flex flex-wrap gap-1.5">
                             ${rel.prereqs.length
-                                ? rel.prereqs.map(p => `<button type="button" onclick="selectFeatTreeItem('${p.name.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-sky-300 border border-sky-500/40">← ${p.name}</button>`).join('')
+                                ? rel.prereqs.map(p => `<button type="button" onclick="selectFeatTreeItem('${String(p.name || '').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-sky-300 border border-sky-500/40">← ${p.name}</button>`).join('')
                                 : '<span class="text-zinc-500">無前置特技</span>'}
                         </div>
                     </div>
@@ -3203,7 +3211,7 @@ function updateFeatTreeContent() {
                         <div class="text-emerald-400 font-bold mb-1">可解鎖後續（${rel.nexts.length}）</div>
                         <div class="flex flex-wrap gap-1.5">
                             ${rel.nexts.length
-                                ? rel.nexts.map(n => `<button type="button" onclick="selectFeatTreeItem('${n.name.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/40">→ ${n.name}</button>`).join('')
+                                ? rel.nexts.map(n => `<button type="button" onclick="selectFeatTreeItem('${String(n.name || '').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/40">→ ${n.name}</button>`).join('')
                                 : '<span class="text-zinc-500">無後續特技</span>'}
                         </div>
                     </div>
