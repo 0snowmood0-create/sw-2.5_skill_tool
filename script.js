@@ -269,9 +269,14 @@ function invalidateGlobalSearchCache() {
 
 async function refreshSkillsFromGas(url = GAS_SKILLS_WEB_APP_URL) {
     if (!url || url.includes('請填入你的技能表部署ID')) return;
+    gasLoadingState.skills = true;
+    gasLoadingState.skillsError = '';
+    renderGasStatusBanner('skills-gas-status', 'skills');
+
     try {
         await loadGasSkillsData(url);
         invalidateGlobalSearchCache();
+        gasLoadingState.lastUpdatedAt = Date.now();
 
         const secBards = document.getElementById('sec-bards');
         if (secBards && !secBards.classList.contains('hidden')) {
@@ -284,15 +289,28 @@ async function refreshSkillsFromGas(url = GAS_SKILLS_WEB_APP_URL) {
         }
     } catch (err) {
         console.warn('[GAS Skills] 載入失敗:', err);
+        gasLoadingState.skillsError = err?.message || '逾時或網路異常';
+    } finally {
+        gasLoadingState.skills = false;
+        renderGasStatusBanner('skills-gas-status', 'skills');
+        const secBards = document.getElementById('sec-bards');
+        if (secBards && !secBards.classList.contains('hidden') && currentFilteredSkills.length === 0) {
+            renderBardSongs(true);
+        }
     }
 }
 
 async function refreshItemsFromGas(url = GAS_ITEMS_WEB_APP_URL) {
     if (!url) return;
+    gasLoadingState.items = true;
+    gasLoadingState.itemsError = '';
+    renderGasStatusBanner('items-gas-status', 'items');
+
     try {
         await loadGasItemsData(url);
         invalidateItemCache();
         invalidateGlobalSearchCache();
+        gasLoadingState.lastUpdatedAt = Date.now();
 
         const secItems = document.getElementById('sec-items');
         if (secItems && !secItems.classList.contains('hidden')) {
@@ -300,9 +318,59 @@ async function refreshItemsFromGas(url = GAS_ITEMS_WEB_APP_URL) {
         }
     } catch (err) {
         console.warn('[GAS Items] 載入失敗:', err);
+        gasLoadingState.itemsError = err?.message || '逾時或網路異常';
+    } finally {
+        gasLoadingState.items = false;
+        renderGasStatusBanner('items-gas-status', 'items');
+        const secItems = document.getElementById('sec-items');
+        if (secItems && !secItems.classList.contains('hidden') && currentFilteredItems.length === 0) {
+            renderItemsPage(true);
+        }
     }
 }
+const gasLoadingState = {
+    skills: false,
+    items: false,
+    skillsError: '',
+    itemsError: '',
+    lastUpdatedAt: null
+};
 
+function renderGasStatusBanner(targetId, kind) {
+    const host = document.getElementById(targetId);
+    if (!host) return;
+
+    const isLoading = gasLoadingState[kind];
+    const errorMsg = kind === 'skills' ? gasLoadingState.skillsError : gasLoadingState.itemsError;
+
+    if (isLoading) {
+        host.innerHTML = `
+            <div class="mb-3 px-3.5 py-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-notch fa-spin text-amber-400"></i>
+                    正在從 GAS 同步${kind === 'skills' ? '技能／魔法' : '道具／裝備'}資料，先顯示目前可用資料…
+                </span>
+                <span class="text-amber-400/80 font-mono">SYNCING</span>
+            </div>
+        `;
+        return;
+    }
+
+    if (errorMsg) {
+        host.innerHTML = `
+            <div class="mb-3 px-3.5 py-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between gap-2">
+                <span><i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400"></i>GAS 同步失敗（${errorMsg}），目前為本地／既有資料。</span>
+                <button type="button" onclick="${kind === 'skills' ? 'refreshSkillsFromGas()' : 'refreshItemsFromGas()'}"
+                    class="px-2.5 py-1 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-100 border border-rose-600/60 shrink-0">
+                    重試
+                </button>
+            </div>
+        `;
+        return;
+    }
+
+    host.innerHTML = '';
+}
 function scheduleBackgroundGasRefresh(delayMs = 800) {
     if (gasRefreshScheduled) return;
     if (!GAS_SKILLS_WEB_APP_URL && !GAS_ITEMS_WEB_APP_URL) return;
@@ -1054,6 +1122,16 @@ function renderItemsPage(isNewSearch = false) {
     }
 
     if (currentFilteredItems.length === 0) {
+        if (gasLoadingState.items) {
+            container.innerHTML = `
+                <div class="col-span-full text-center py-12 bg-zinc-900/50 rounded-xl border border-amber-500/30">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-amber-400 mb-3"></i>
+                    <p class="text-amber-200 text-sm font-medium">正在從 GAS 讀取道具與裝備資料…</p>
+                    <p class="text-zinc-500 text-xs mt-1">首次喚醒試算表可能需要幾秒鐘。</p>
+                </div>
+            `;
+            return;
+        }
         container.innerHTML = `
             <div class="col-span-full text-center py-12 bg-zinc-900/50 rounded-xl border border-zinc-800">
                 <i class="fa-solid fa-box-open text-4xl text-zinc-600 mb-3"></i>
