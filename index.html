@@ -108,10 +108,10 @@
             </div>
 
             <!-- 即時搜尋結果下拉清單 -->
-            <div id="global-search-results" class="hidden absolute z-50 w-full left-0 px-4 mt-2">
-                <div class="bg-zinc-900 border border-amber-500/40 rounded-xl shadow-2xl max-h-96 overflow-y-auto divide-y divide-zinc-800/80">
-                    <!-- 搜尋結果由 JS 動態渲染 -->
-                </div>
+            <div id="global-search-results"
+                class="absolute left-0 right-0 top-full mt-2 z-50 bg-zinc-950 border border-zinc-700 rounded-xl shadow-2xl max-h-[70vh] overflow-y-auto divide-y divide-zinc-800">
+                ...
+            </div>
             </div>
         </div>
     </header>
@@ -120,6 +120,7 @@
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
 
         <!-- ==================== TAB 1: 技能檢索介面 (預設先隱藏，避免重整時閃爍) ==================== -->
+        <div id="skills-gas-status"></div>
         <section id="sec-bards" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-4 gap-4 shadow-md">
                 <div class="md:col-span-2 relative">
@@ -182,6 +183,7 @@
             <div id="bard-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
         <!-- ==================== TAB 2: 道具與裝備檢索介面 ==================== -->
+        <div id="items-gas-status"></div>
         <section id="sec-items" class="space-y-6 hidden">
             <div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-md">
                 <div class="md:col-span-2 relative">
@@ -191,56 +193,56 @@
                 </div>
                 <div>
                     <select id="item-category-filter" onchange="filterItems()" class="w-full bg-zinc-800 border border-zinc-700 text-zinc-200 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-500 text-sm">
-                        <option value="">所有道具與裝備分類</option>
+                        <option value="">所有道具與裝備分類（32 表）</option>
                         <optgroup label="冒險與通用道具">
-                            <option value="一般冒險道具">一般冒險道具</option>
+                            <option value="一般道具">一般道具</option>
+                            <option value="冒險道具">冒險道具</option>
+                            <option value="冒險技能道具">冒險技能道具</option>
+                            <option value="藥品">藥品</option>
+                            <option value="生活費">生活費</option>
+                            <option value="個人專用">個人專用</option>
+                            <option value="特殊樂器">特殊樂器</option>
                             <option value="魔導書">魔導書</option>
-                            <option value="技能道具">技能道具</option>
-                            <option value="生活與交通工具">生活與交通工具</option>
-                            <option value="藥水/練金卡片">藥水/練金卡片</option>
-                            <option value="彈藥/消耗品">彈藥/消耗品</option>
-                            <option value="樂器/吟遊詩人">樂器/吟遊詩人</option>
-                            <option value="魔像/強化物件">魔像/強化物件</option>
-                            <option value="魔動兵裝">魔動兵裝</option>
                             <option value="地貌儀">地貌儀</option>
+                            <option value="魔導兵裝">魔導兵裝</option>
+                            <option value="魔像">魔像</option>
+                            <option value="魔神招喚">魔神招喚</option>
                         </optgroup>
-                        <optgroup label="武器分類">
-                            <option value="武器-劍">武器-劍</option>
-                            <option value="武器-斧">武器-斧</option>
-                            <option value="武器-槍">武器-槍</option>
-                            <option value="武器-釘頭槌">武器-釘頭槌</option>
-                            <option value="武器-戰錘">武器-戰錘</option>
-                            <option value="武器-長杖">武器-長杖</option>
-                            <option value="武器-弓">武器-弓</option>
-                            <option value="武器-弩">武器-弩</option>
-                            <option value="武器-魔導槍">武器-魔導槍</option>
-                            <option value="武器-魔導武器">武器-魔導武器</option>
-                            <option value="武器-連枷">武器-連枷</option>
-                            <option value="武器-格鬥/抓握">武器-格鬥/抓握</option>
-                            <option value="武器-投擲">武器-投擲</option>
+                        <optgroup label="武器與彈藥">
+                            <option value="劍">劍</option>
+                            <option value="斧">斧</option>
+                            <option value="槍">槍</option>
+                            <option value="戰槌">戰槌</option>
+                            <option value="釘頭槌">釘頭槌</option>
+                            <option value="連枷">連枷</option>
+                            <option value="杖">杖</option>
+                            <option value="格鬥">格鬥</option>
+                            <option value="投擲">投擲</option>
+                            <option value="弓">弓</option>
+                            <option value="十字弓">十字弓</option>
+                            <option value="魔導槍">魔導槍</option>
+                            <option value="魔導武器">魔導武器</option>
+                            <option value="箭矢-子彈">箭矢-子彈</option>
                         </optgroup>
-                        <optgroup label="防具與飾品">
-                            <option value="防具-金屬鎧甲">防具-金屬鎧甲</option>
-                            <option value="防具-非金屬鎧甲">防具-非金屬鎧甲</option>
-                            <option value="防具-盾牌">防具-盾牌</option>
-                            <option value="飾品裝備">飾品裝備</option>
+                        <optgroup label="防具、強化與飾品">
+                            <option value="金屬鎧">金屬鎧</option>
+                            <option value="非金屬鎧">非金屬鎧</option>
+                            <option value="盾">盾</option>
+                            <option value="裝備強化">裝備強化</option>
+                            <option value="裝飾品">裝飾品</option>
                         </optgroup>
-                        <optgroup label="騎獸與騎獸裝備">
-                            <option value="騎獸-動物">騎獸-動物</option>
-                            <option value="騎獸-幻獸">騎獸-幻獸</option>
-                            <option value="騎獸-魔動機">騎獸-魔動機</option>
-                            <option value="騎獸裝備與道具">騎獸裝備與道具</option>
+                        <optgroup label="騎獸">
+                            <option value="騎獸與騎獸裝飾品">騎獸與騎獸裝飾品</option>
                         </optgroup>
                     </select>
                 </div>
-            </div>
 
             <div class="flex justify-between items-center text-xs text-zinc-400 px-1">
                 <span>顯示結果：<strong id="item-count" class="text-amber-400">0</strong> 筆資料</span>
             </div>
 
             <!-- 道具卡片渲染容器 -->
-            <div id="item-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div id="item-list" class="w-full min-w-0">
         </section>
         <!-- ==================== TAB 3: 技能規則與獨立規則頁面 ==================== -->
         <section id="sec-rules" class="space-y-6 hidden">
