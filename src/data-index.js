@@ -1,5 +1,4 @@
-// ==================== 各職業技能與魔法資料匯入（已改由 GAS 載入，暫時註解保留） ====================
-/*
+// ==================== 各職業技能與魔法資料匯入 ====================
 import { bardSongsData } from './data-bards.js';
 import { magitechData } from './data-magitech.js';
 import { sorcererData } from './data-sorcerer.js';
@@ -20,10 +19,8 @@ import { combatFeatsData, passiveFeatsData, majorActionFeatsData, autoFeatsData 
 import { vitalsmithSkillsData } from './data-vitalsmith.js';
 import { witchSkillsData } from './data-witch.js';
 import { demonData } from './data-demon.js';
-*/
 
-// ==================== 道具與裝備資料匯入（已改由 GAS 載入，暫時註解保留） ====================
-/*
+// ==================== 道具與裝備資料匯入 ====================
 import { accessoriesData } from './Item/data-accessories.js';
 import { ammoItemsData } from './Item/data-ammo.js';
 import { metalArmorData } from './Item/data-armor-metal.js';
@@ -57,190 +54,152 @@ import {
   mountMagitechData,
   mountEquipmentData,
 } from './Item/data-mounts.js';
-*/
 
-export const magitechWeaponCategoryRules = {};
+export { magitechWeaponCategoryRules };
 
-// ==================== 全域陣列（由 GAS Web App 填入） ====================
-export let allSkillsData = [];
-export let allItemsData = [];
+// ==================== 通用工具函式 ====================
+const asArray = (val) => (Array.isArray(val) ? val : []);
+const toTaggedItems = (val, category, force = false) =>
+  asArray(val).map((item) => ({
+    ...item,
+    category: force ? category : (item.category || category),
+  }));
 
-// ==================== GAS 部署網址 ====================
-export const GAS_SKILLS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw67XIHAiG9CXVD2usujtL0GjuEI5WExd4wDvhQHi3zRw37lnVmSz85ZZ_34GZtr0A8rw/exec';
-export const GAS_ITEMS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwNnc2IPgjABSTEbvQs7XOLuLFzOa3mOdl_h5ft3abTNrDSKALe9mx2t1L-2652w7AX/exec';
+// ==================== 特殊資料正規化 ====================
+// 1. 魔像資料
+const allGolemItems = [
+  ...asArray(golemsData?.golems),
+  ...asArray(golemsData?.enhancements),
+];
 
-// ==================== 快取與輔助工具 ====================
-const SKILLS_CACHE_KEY = 'sw25_skills_cache_v1';
-const ITEMS_CACHE_KEY = 'sw25_items_cache_v1';
-const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 小時內優先使用本機快取
-const FETCH_TIMEOUT_MS = 15000;
+// 2. 魔導武器（補齊卡片欄位別名 + 完整顯示機構特徵、第二形態共通能力與個體備註）
+const magitechRuleByZhCategory = Object.values(magitechWeaponCategoryRules || {}).reduce((acc, rule) => {
+  acc[rule.category] = rule;
+  return acc;
+}, {});
 
-const HIDDEN_EXTRA_KEYS = new Set([
-  'powerTable',
-  'tableName',
-  'raw',
-  'sourceSheet',
-  'sourceSchema',
-  'sourceId',
-]);
+const formattedMagitechWeapons = asArray(magitechWeaponData).map((item) => {
+  const rule = magitechRuleByZhCategory[item.category];
+  const traitsList = rule?.secondFormCommonTraits || rule?.secondFormTraits || [];
+  const secondFormText = traitsList.length > 0
+    ? traitsList.map((t) => `【${t.name}】${t.description}`).join('\n')
+    : '';
 
-function readCache(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
+  const fullDescription = [
+    rule?.description ? `◆ 機構特徵：${rule.description}` : '',
+    secondFormText ? `◆ 第二形態解說：\n${secondFormText}` : '',
+    item.remarks ? `◆ 個別備註：${item.remarks}` : '',
+  ].filter(Boolean).join('\n\n');
 
-function writeCache(key, data, updatedAt = new Date().toISOString()) {
-  try {
-    localStorage.setItem(key, JSON.stringify({
-      savedAt: Date.now(),
-      updatedAt,
-      data,
-    }));
-  } catch (e) {
-    console.warn(`[Cache] 寫入 ${key} 失敗（可能超過 localStorage 容量）:`, e);
-  }
-}
+  const hitValue = item.hitMod ?? 0;
+  const formattedAcc = hitValue >= 0 ? `+${hitValue}` : `${hitValue}`;
+  const formattedPower = item.extraDamageMod
+    ? `${item.power}${item.extraDamageMod > 0 ? `+${item.extraDamageMod}` : item.extraDamageMod}`
+    : item.power;
 
-async function fetchJsonWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      cache: 'no-store',
-      redirect: 'follow',
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
+  return {
+    ...item,
+    isMagitechWeapon: true,
+    subCategory: item.category,
+    category: '武器-魔導武器',
+    // 對齊主程式 renderItemCard 讀取的欄位名稱
+    req_str: item.reqStr,
+    acc: formattedAcc,
+    power: formattedPower,
+    crit: item.critValue,
+    req: [item.remarks, item.isSecondForm ? '第二形態' : ''].filter(Boolean).join(' / ') || '魔動機術／魔導武器',
+    // 保留原有別名相容性
+    strReq: item.reqStr,
+    requiredStrength: item.reqStr,
+    accuracy: hitValue,
+    hit: hitValue,
+    critical: item.critValue,
+    cValue: item.critValue,
+    extraDamage: item.extraDamageMod ?? 0,
+    description: item.description || fullDescription,
+    effect: item.effect || fullDescription,
+    secondFormDescription: secondFormText,
+  };
+});
 
-function appendQuery(url, key, val) {
-  const sep = url.includes('?') ? '&' : '?';
-  return `${url}${sep}${encodeURIComponent(key)}=${encodeURIComponent(val)}`;
-}
+// 3. 藥草、藥水與煉金卡片（統一 category 為 '藥水/煉金卡片' 並自動補齊 id）
+const formattedHerbsPotions = asArray(herbsPotionsData).map((item, idx) => ({
+  ...item,
+  id: item.id || `herb_potion_${String(idx + 1).padStart(2, '0')}`,
+  category: '藥水/煉金卡片',
+  subCategory: item.subCategory || '藥草藥水',
+}));
 
-function cleanSkillItem(item) {
-  if (!item || typeof item !== 'object') return null;
-  if (item.extra && typeof item.extra === 'object' && !Array.isArray(item.extra)) {
-    const cleaned = {};
-    for (const [k, v] of Object.entries(item.extra)) {
-      if (HIDDEN_EXTRA_KEYS.has(k)) continue;
-      if (v === null || v === undefined || v === '') continue;
-      if (typeof v === 'object' && !Array.isArray(v)) continue;
-      cleaned[k] = v;
-    }
-    return { ...item, extra: cleaned };
-  }
-  return item;
-}
+const formattedAlchemyCards = asArray(alchemyMaterialCardsData).map((item, idx) => ({
+  ...item,
+  id: item.id || `alchemy_card_${String(idx + 1).padStart(2, '0')}`,
+  category: '藥水/煉金卡片',
+  subCategory: item.subCategory || '煉金卡片',
+}));
 
-// ==================== 技能資料寫入與載入 ====================
-export function setGasSkillsData(payload) {
-  let flatSkills = [];
+// ==================== 統一標記分類並合併為全域道具陣列 ====================
+export const allItemsData = [
+  ...toTaggedItems(accessoriesData, '飾品裝備'),
+  ...toTaggedItems(ammoItemsData, '彈藥/消耗品'),
+  ...toTaggedItems(axeWeaponsData, '武器-斧'),
+  ...toTaggedItems(bowWeaponsData, '武器-弓'),
+  ...toTaggedItems(crossbowWeaponsData, '武器-弩'),
+  ...toTaggedItems(flailWeaponsData, '武器-連枷'),
+  ...toTaggedItems(allGolemItems, '魔像/強化物件'),
+  ...toTaggedItems(grapplingWeaponsData, '武器-格鬥/抓握'),
+  ...toTaggedItems(firearmWeaponsData, '武器-魔導槍'),
+  ...formattedMagitechWeapons,
+  ...toTaggedItems(grimoiresData, '魔導書'),
+  ...toTaggedItems(skillItemsData, '技能道具'),
+  ...toTaggedItems(specialInstrumentsData, '樂器/吟遊詩人'),
+  ...toTaggedItems(generalItemsData, '一般冒險道具'),
+  ...toTaggedItems(livingExpensesData, '生活與交通工具'),
+  ...toTaggedItems(maceWeaponsData, '武器-釘頭槌'),
+  ...toTaggedItems(metalArmorData, '防具-金屬鎧甲'),
+  ...toTaggedItems(nonmetalArmorData, '防具-非金屬鎧甲'),
+  ...formattedHerbsPotions,
+  ...formattedAlchemyCards,
+  ...toTaggedItems(shieldsData, '防具-盾牌'),
+  ...toTaggedItems(spearWeaponsData, '武器-槍'),
+  ...toTaggedItems(staffWeaponsData, '武器-長杖'),
+  ...toTaggedItems(swordWeaponsData, '武器-劍'),
+  ...toTaggedItems(throwingWeaponsData, '武器-投擲'),
+  ...toTaggedItems(warhammerWeaponsData, '武器-戰錘'),
+  ...toTaggedItems(geographsData, '地貌儀'),
+  ...toTaggedItems(mountAnimalData, '騎獸-動物'),
+  ...toTaggedItems(mountMythicalData, '騎獸-幻獸'),
+  ...toTaggedItems(mountMagitechData, '騎獸-魔動機'),
+  ...toTaggedItems(mountEquipmentData, '騎獸裝備與道具'),
+  ...toTaggedItems(magitechArmamentData, '魔動兵裝'),
+];
 
-  if (Array.isArray(payload)) {
-    flatSkills = payload;
-  } else if (payload && typeof payload === 'object') {
-    if (Array.isArray(payload.data)) {
-      flatSkills = payload.data;
-    } else if (payload.data && typeof payload.data === 'object') {
-      flatSkills = Object.values(payload.data).flat();
-    } else {
-      flatSkills = Object.values(payload).filter(Array.isArray).flat();
-    }
-  }
-
-  allSkillsData = flatSkills.map(cleanSkillItem).filter(Boolean);
-}
-
-export async function loadGasSkillsData(url = GAS_SKILLS_WEB_APP_URL, { force = false } = {}) {
-  const cached = readCache(SKILLS_CACHE_KEY);
-  if (Array.isArray(cached?.data) && cached.data.length > 0 && allSkillsData.length === 0) {
-    allSkillsData = cached.data;
-  }
-
-  if (!url || url.includes('請填入你的技能表部署ID')) {
-    console.warn('[GAS Skills] 尚未設定有效的 GAS_SKILLS_WEB_APP_URL');
-    return allSkillsData;
-  }
-
-  const isFresh = cached && (Date.now() - (cached.savedAt || 0) < CACHE_TTL_MS);
-  if (!force && isFresh && allSkillsData.length > 0) {
-    return allSkillsData;
-  }
-
-  const targetUrl = force ? appendQuery(url, 'refresh', '1') : url;
-  const payload = await fetchJsonWithTimeout(targetUrl);
-
-  setGasSkillsData(payload);
-  writeCache(SKILLS_CACHE_KEY, allSkillsData, payload?.updatedAt);
-  return allSkillsData;
-}
-
-// ==================== 道具資料寫入與載入 ====================
-export function setGasItemsData(payload) {
-  allItemsData = payload;
-}
-
-export async function loadGasItemsData(
-  url = GAS_ITEMS_WEB_APP_URL,
-  { includeManifestSheets = true, force = false } = {}
-) {
-  const cached = readCache(ITEMS_CACHE_KEY);
-  if (cached?.data && (!allItemsData || (Array.isArray(allItemsData) && allItemsData.length === 0))) {
-    allItemsData = cached.data;
-  }
-
-  if (!url) return allItemsData;
-
-  const isFresh = cached && (Date.now() - (cached.savedAt || 0) < CACHE_TTL_MS);
-  if (!force && isFresh && allItemsData) {
-    return allItemsData;
-  }
-
-  const targetUrl = force ? appendQuery(url, 'refresh', '1') : url;
-  const payload = await fetchJsonWithTimeout(targetUrl);
-
-  // 相容 doGet() 全量 { data: { 分頁: [...] } } 或 { items: [...] }
-  if (payload?.data && typeof payload.data === 'object') {
-    setGasItemsData(payload);
-    writeCache(ITEMS_CACHE_KEY, payload, payload.updatedAt);
-    return allItemsData;
-  }
-  if (Array.isArray(payload?.items)) {
-    setGasItemsData(payload.items);
-    writeCache(ITEMS_CACHE_KEY, payload.items, payload.updatedAt);
-    return allItemsData;
-  }
-
-  // 若只回傳 manifest，則逐分頁抓回
-  if (includeManifestSheets && Array.isArray(payload?.sheets)) {
-    const merged = {};
-    await Promise.all(
-      payload.sheets.map(async (s) => {
-        let sheetUrl = appendQuery(url, 'sheet', s.name);
-        if (force) sheetUrl = appendQuery(sheetUrl, 'refresh', '1');
-        try {
-          const j = await fetchJsonWithTimeout(sheetUrl);
-          merged[s.name] = Array.isArray(j?.items) ? j.items : [];
-        } catch {
-          merged[s.name] = [];
-        }
-      })
-    );
-    const wrapped = { data: merged };
-    setGasItemsData(wrapped);
-    writeCache(ITEMS_CACHE_KEY, wrapped, payload.updatedAt);
-    return allItemsData;
-  }
-
-  return allItemsData;
-}
+// ==================== 整合導出 allSkillsData ====================
+export const allSkillsData = [
+  // 職業技能與魔法
+  ...asArray(bardSongsData),
+  ...asArray(magitechData),
+  ...asArray(sorcererData),
+  ...asArray(sorceryData),
+  ...asArray(wizardData),
+  ...asArray(divineData),
+  ...asArray(specialDivineSpellsData),
+  ...asArray(fairyData),
+  ...asArray(alchemistData),
+  ...asArray(bibliomancerSpellsData),
+  ...asArray(darkhunterData),
+  ...asArray(druidData),
+  ...asArray(warLeaderData),
+  ...asArray(geomancerData),
+  ...asArray(abyssgazerData),
+  ...asArray(riderData),
+  ...asArray(enhancerData),
+  ...asArray(combatFeatsData),
+  ...asArray(passiveFeatsData),
+  ...asArray(majorActionFeatsData),
+  ...asArray(autoFeatsData),
+  ...asArray(vitalsmithSkillsData),
+  ...asArray(witchSkillsData),
+  ...asArray(demonData),
+  // 道具與裝備（直接複用已正規化完成的全域道具陣列）
+  ...allItemsData,
+];
