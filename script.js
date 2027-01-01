@@ -1272,7 +1272,7 @@ export function renderItemCard(item) {
         pickItemField(item, ['subCategory', 'type', '細分類／部位', '裝備部位', '部位', '種類'], '')
     ).trim();
 
-    const itemRank = pickItemField(item, ['rank', 'grade', 'Rank', '階級']);
+    const itemRank = pickItemField(item, ['階級', 'rank', 'grade', 'Rank']);
     const itemUsage = pickItemField(item, ['usage', '用法／規格', '用法']);
     const itemReq = pickItemField(item, ['req', '適正等級/適用分類', '需求', '裝備條件']);
     const itemReqStr = pickItemField(item, ['reqStr', 'req_str', '必筋', '必力', '必要筋力']);
@@ -1354,7 +1354,7 @@ export function renderItemCard(item) {
             (subType && subType !== itemCategory)
         ) ? renderAttrRow([
             ['分類', weaponCategory, 'text-cyan-300 font-medium'],
-            ['Rank', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
+            ['階級', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
             ['需求', itemReq || (isMagitechWeapon ? '魔動機術／魔導武器' : '－'), 'text-amber-300 font-medium', true]
         ], 'border-t border-zinc-800/60 bg-zinc-950/80') : '';
 
@@ -1384,7 +1384,7 @@ export function renderItemCard(item) {
     } else if (isArmor) {
         attrTableHTML =
             renderAttrRow([
-                ['Rank', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
+                ['階級', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
                 ['必力', itemReqStr ?? '－', 'text-amber-300 whitespace-nowrap'],
                 ['迴避', itemEvasion ?? '－', 'text-emerald-300 whitespace-nowrap', true]
             ], 'border-b border-zinc-800/60') +
@@ -1558,7 +1558,7 @@ export function renderItemCard(item) {
 
         const extraPairs = [
             cleanSubType ? ['類型', cleanSubType] : null,
-            itemRank ? ['Rank', itemRank] : null,
+            itemRank ? ['階級', itemRank] : null,
             itemUsage ? ['用法', itemUsage] : null,
             itemReq ? ['需求', itemReq] : null,
             (reqLv !== undefined && reqLv > 0) ? ['必要等級', `Lv ${reqLv}`] : null,
