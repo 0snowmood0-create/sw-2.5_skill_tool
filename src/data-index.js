@@ -188,6 +188,7 @@ export async function loadGasSkillsData(url = GAS_SKILLS_WEB_APP_URL, { force = 
 // ==================== 道具資料寫入與載入 ====================
 export function setGasItemsData(payload) {
   allItemsData = payload;
+  extractMountDatabaseFromItems(payload);
 }
 
 export async function loadGasItemsData(
@@ -243,4 +244,39 @@ export async function loadGasItemsData(
   }
 
   return allItemsData;
+}
+// ==================== 從 GAS 道具資料提取騎獸清單並同步到全域 ====================
+export let mountDatabase = [];
+
+export function extractMountDatabaseFromItems(payload = allItemsData) {
+  let flat = [];
+
+  if (Array.isArray(payload)) {
+    flat = payload;
+  } else if (payload?.data && typeof payload.data === 'object') {
+    for (const [sheetName, items] of Object.entries(payload.data)) {
+      if (!Array.isArray(items)) continue;
+      // 符合「騎獸」分頁名稱的整批收入；其餘分頁只挑分類含騎獸/騎乘的項目
+      if (/騎獸|騎乘|mount/i.test(sheetName)) {
+        flat.push(...items);
+      } else {
+        flat.push(...items.filter(it => {
+          const text = `${it?.category || ''} ${it?.subCategory || ''} ${it?.type || ''}`;
+          return /騎獸|騎乘|mount/i.test(text);
+        }));
+      }
+    }
+  } else if (Array.isArray(payload?.items)) {
+    flat = payload.items.filter(it => {
+      const text = `${it?.category || ''} ${it?.subCategory || ''} ${it?.type || ''}`;
+      return /騎獸|騎乘|mount/i.test(text);
+    });
+  }
+
+  mountDatabase = flat;
+  if (typeof window !== 'undefined') {
+    window.mountDatabase = flat;
+    window.SW25_MOUNT_DATABASE = flat;
+  }
+  return flat;
 }
