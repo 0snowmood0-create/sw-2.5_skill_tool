@@ -1,4 +1,11 @@
-import { allSkillsData, allItemsData } from './src/data-index.js';
+import {
+    allSkillsData,
+    allItemsData,
+    loadGasSkillsData,
+    GAS_SKILLS_WEB_APP_URL,
+    loadGasItemsData,
+    GAS_ITEMS_WEB_APP_URL
+} from './src/data-index.js';
 import { ruleSections } from './src/rules.js';
 import { racesContent } from './src/racesData.js'; 
 import { otherRulesContent } from './src/otherRulesData.js'; 
@@ -12,8 +19,7 @@ if (demonActionSimSection && Array.isArray(ruleSections) && !ruleSections.some(s
     ruleSections.push(demonActionSimSection);
 }
 // 頁面載入時啟用「技能檢索 / 道具檢索」卡片上的「+ 角色卡」快捷按鈕
-initCharSheetQuickAddObserver();
-
+const renderPayloadCache = new Map();
 // ==================== 頁面狀態記憶鍵值 ====================
 const STORAGE_KEY_MAIN_TAB = 'sw25_active_main_tab';
 const STORAGE_KEY_RULE_SUBTAB = 'sw25_active_rule_subtab';
@@ -51,7 +57,6 @@ function isCombatFeatItem(b) {
     return featCategories.includes(b.category) || (!b.category && ['被動', '宣言', '主動作', '自動'].includes(subType));
 }
 
-<<<<<<< HEAD
 // ==================== GAS 道具匯出資料正規化對應 ====================
 const SHEET_TO_ITEM_CATEGORY = {
     '劍': '武器-劍',
@@ -220,21 +225,32 @@ export function normalizeGasItemRow(entry) {
 }
 
 // 取得攤平並正規化後的道具陣列（相容舊版 golemsData 與 GAS 匯出格式）
-=======
-// 取得攤平後的道具陣列（相容 allItemsData 內含 golemsData: { golems, enhancements }）
->>>>>>> origin/main
 function getNormalizedItemsDataset() {
     if (typeof allItemsData === 'undefined') return [];
+
+    let rawList = [];
     if (Array.isArray(allItemsData)) {
-        return allItemsData.flatMap(entry => {
+        rawList = allItemsData.flatMap(entry => {
             if (!entry) return [];
             if (Array.isArray(entry.golems) || Array.isArray(entry.enhancements)) {
                 return [...(entry.golems || []), ...(entry.enhancements || [])];
             }
+            if (Array.isArray(entry.items)) {
+                return entry.items;
+            }
             return [entry];
         });
+    } else if (allItemsData && typeof allItemsData === 'object') {
+        if (allItemsData.data && typeof allItemsData.data === 'object') {
+            // 相容 GAS doGet() 全量回傳 { updatedAt, data: { [sheetName]: rows } }
+            rawList = Object.values(allItemsData.data).flat();
+        } else if (Array.isArray(allItemsData.items)) {
+            // 相容 GAS doGet(?sheet=xxx) 單分頁回傳 { sheet, schema, items: [...] }
+            rawList = allItemsData.items;
+        } else {
+            rawList = [...(allItemsData.golems || []), ...(allItemsData.enhancements || [])];
+        }
     }
-<<<<<<< HEAD
 
     return rawList.map(normalizeGasItemRow).filter(Boolean);
 }
@@ -281,15 +297,9 @@ async function refreshSkillsFromGas(url = GAS_SKILLS_WEB_APP_URL) {
         if (secBards && !secBards.classList.contains('hidden') && currentFilteredSkills.length === 0) {
             renderBardSongs(true);
         }
-=======
-    if (allItemsData && typeof allItemsData === 'object') {
-        return [...(allItemsData.golems || []), ...(allItemsData.enhancements || [])];
->>>>>>> origin/main
     }
-    return [];
 }
 
-<<<<<<< HEAD
 async function refreshItemsFromGas(url = GAS_ITEMS_WEB_APP_URL) {
     if (!url) return;
     gasLoadingState.items = true;
@@ -382,8 +392,6 @@ function scheduleBackgroundGasRefresh(delayMs = 800) {
     }
 }
 
-=======
->>>>>>> origin/main
 // 判斷是否為魔導武器或魔導義肢（支援 category / subCategory / tags / 名稱判定）
 function isMagitechWeaponItem(item) {
     if (!item) return false;
@@ -516,26 +524,48 @@ function syncItemCategorySelectOptions(dataset) {
 
 // ==================== 自定義頁面（收藏與快捷牌組）核心管理 ====================
 const CUSTOM_STORAGE_KEY = 'sw25_custom_deck_v1';
+// 產生穩定的唯一 ID（供收藏功能、按鈕 data-pin-id 與快取使用）
+function getItemUniqueId(type, name, category = '') {
+    const safeType = String(type || 'item').trim();
+    const safeCat = String(category || '').trim();
+    const safeName = String(name || '').trim();
+    return `${safeType}_${safeCat}_${safeName}`.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g, '_');
+}
+
+// 更新導覽列「自定義頁面」的收藏數量徽章
+function updateCustomBadgeCount() {
+    const badge = document.getElementById('custom-deck-count') || document.getElementById('custom-badge-count');
+    if (!badge) return;
+    const count = getCustomItems().length;
+    badge.textContent = count;
+    badge.classList.toggle('hidden', count === 0);
+}
+let cachedCustomItems = null;
+let cachedCustomIdSet = null;
 
 function getCustomItems() {
+    if (cachedCustomItems !== null) return cachedCustomItems;
     try {
-        return JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY)) || [];
+        cachedCustomItems = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY)) || [];
     } catch {
-        return [];
+        cachedCustomItems = [];
     }
+    cachedCustomIdSet = new Set(cachedCustomItems.map(item => item.id));
+    return cachedCustomItems;
 }
 
 function saveCustomItems(list) {
+    cachedCustomItems = list;
+    cachedCustomIdSet = new Set(list.map(item => item.id));
     localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(list));
     updateCustomBadgeCount();
 }
 
-function updateCustomBadgeCount() {
-    const badge = document.getElementById('custom-badge-count');
-    if (badge) badge.textContent = getCustomItems().length;
+function isItemPinned(id) {
+    if (cachedCustomIdSet === null) getCustomItems();
+    return cachedCustomIdSet.has(id);
 }
 
-<<<<<<< HEAD
 window.togglePinByUid = function(uid) {
     const payload = renderPayloadCache.get(uid);
     if (!payload) return;
@@ -543,15 +573,6 @@ window.togglePinByUid = function(uid) {
 };
 window.addPayloadToCharSheet = function(uid, event) {
     if (event) event.stopPropagation();
-=======
-function getItemUniqueId(type, name, category = '') {
-    return `${type}::${category}::${name}`;
-}
-
-function isItemPinned(id) {
-    return getCustomItems().some(item => item.id === id);
-}
->>>>>>> origin/main
 
     const cached = renderPayloadCache.get(uid);
     if (!cached) return;
@@ -737,7 +758,9 @@ window.switchMainTab = function(tabName, updateHistory = true) {
         if (typeof window.filterBardSongs === 'function') window.filterBardSongs();
     } else if (tabName === 'items') {
         if (secItems) secItems.classList.remove('hidden');
-        if (typeof window.filterItems === 'function') window.filterItems();
+        if (!cachedNormalizedItems) {
+            executeItemFilter(); // 第一次進入直接執行，不等 200ms
+        }
     } else {
         if (secRules) secRules.classList.remove('hidden');
 
@@ -999,7 +1022,7 @@ function executeSkillFilter() {
 let itemDebounceTimer = null;
 let currentFilteredItems = [];
 let currentItemPage = 1;
-const itemPageSize = 30;
+const itemPageSize = 15;
 let cachedNormalizedItems = null;
 let itemCategorySynced = false;
 
@@ -1010,6 +1033,29 @@ window.filterItems = function() {
     }, 200);
 };
 
+function buildItemSearchText(item) {
+    const extraValues = (item.extra && typeof item.extra === 'object')
+        ? Object.values(item.extra).filter(v => typeof v !== 'object').join(' ')
+        : '';
+
+    return [
+        item.name,
+        item.nameJp,
+        item.category,
+        getSkillSubType(item),
+        item.effect,
+        item.skills,
+        item.lore,
+        item.note,
+        item.req,
+        item.summary,
+        item.description,
+        item.price,
+        item.cost,
+        extraValues
+    ].filter(Boolean).join(' ').toLowerCase();
+}
+
 function executeItemFilter() {
     const searchInput = document.getElementById('item-search');
     const categoryFilter = document.getElementById('item-category-filter');
@@ -1018,11 +1064,14 @@ function executeItemFilter() {
 
     if (!container) return;
 
-    const latestDataset = getNormalizedItemsDataset();
-    if (!cachedNormalizedItems || cachedNormalizedItems.length !== latestDataset.length) {
-        cachedNormalizedItems = latestDataset;
+    if (!cachedNormalizedItems) {
+        cachedNormalizedItems = getNormalizedItemsDataset().map(item => ({
+            ...item,
+            _searchText: buildItemSearchText(item)
+        }));
         itemCategorySynced = false;
     }
+
     const dataset = cachedNormalizedItems;
 
     if (!itemCategorySynced && dataset.length > 0) {
@@ -1054,28 +1103,7 @@ function executeItemFilter() {
             }
         }
 
-        const extraValues = (item.extra && typeof item.extra === 'object') ? Object.values(item.extra).join(' ') : '';
-        const levelsText = item.levels ? JSON.stringify(item.levels) : '';
-        const searchableText = [
-            item.name,
-            item.nameJp,
-            item.category,
-            getSkillSubType(item),
-            item.effect,
-            item.skills,
-            item.lore,
-            levelsText,
-            item.note,
-            item.req,
-            item.summary,
-            item.description,
-            item.price,
-            item.cost,
-            extraValues
-        ].filter(Boolean).join(' ').toLowerCase();
-
-        const matchesQuery = !rawQuery || searchableText.includes(rawQuery);
-
+        const matchesQuery = !rawQuery || (item._searchText || '').includes(rawQuery);
         return matchesCategory && matchesQuery;
     });
 
@@ -1154,7 +1182,8 @@ export function renderCombatFeatCard(feat) {
 
     const uid = getItemUniqueId('feat', feat.name, feat.category);
     const pinned = isItemPinned(uid);
-    const payload = encodeURIComponent(JSON.stringify({ id: uid, itemType: 'feat', data: feat }));
+    renderPayloadCache.set(uid, { id: uid, itemType: 'feat', data: feat });
+    const escapedUid = uid.replace(/'/g, "\\'");
 
     return `
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col">
@@ -1171,7 +1200,6 @@ export function renderCombatFeatCard(feat) {
                         ${feat.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${feat.nameJp})</span>` : ''}
                     </h3>
                 </div>
-<<<<<<< HEAD
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
                         class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
@@ -1182,12 +1210,6 @@ export function renderCombatFeatCard(feat) {
                         <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                     </button>
                 </div>
-=======
-                <button data-pin-id="${uid}" onclick="togglePinDataItem('${payload}')"
-                    class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
-                    <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-                </button>
->>>>>>> origin/main
             </div>
 
             <div class="p-4 space-y-3">
@@ -1306,12 +1328,8 @@ export function renderItemCard(item) {
 
     const uid = getItemUniqueId('item', itemName, itemCategory);
     const pinned = isItemPinned(uid);
-<<<<<<< HEAD
     renderPayloadCache.set(uid, { id: uid, itemType: 'item', data: normalizedItem });
     const escapedUid = uid.replace(/'/g, "\\'");
-=======
-    const payload = encodeURIComponent(JSON.stringify({ id: uid, itemType: 'item', data: item }));
->>>>>>> origin/main
 
     const renderAttrRow = (pairs, extraClass = '') => `
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5 px-3 min-w-0 ${extraClass}">
@@ -1611,7 +1629,6 @@ export function renderItemCard(item) {
                     ${itemNameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${itemNameJp})</span>` : ''}
                 </h3>
             </div>
-<<<<<<< HEAD
 <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
                     class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
@@ -1622,12 +1639,6 @@ export function renderItemCard(item) {
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
             </div>
-=======
-            <button data-pin-id="${uid}" onclick="togglePinDataItem('${payload}')"
-                class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
-                <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-            </button>
->>>>>>> origin/main
         </div>
 
         <div class="p-4 space-y-3 min-w-0">
@@ -1707,7 +1718,8 @@ function createSkillCardHTML(b) {
 
     const uid = getItemUniqueId('skill', b.name, b.category);
     const pinned = isItemPinned(uid);
-    const payload = encodeURIComponent(JSON.stringify({ id: uid, itemType: 'skill', data: b }));
+    renderPayloadCache.set(uid, { id: uid, itemType: 'skill', data: b });
+    const escapedUid = uid.replace(/'/g, "\\'");
 
     const categoryBadgeHTML = b.category ? `<span class="text-xs px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${badgeColor}">${b.category}</span>` : '';
     const typeBadgeHTML = (subType && subType !== b.category && !isDivine)
@@ -1752,10 +1764,14 @@ function createSkillCardHTML(b) {
         pet: '寵物',
         condition: '條件／對象',
         targetValue: '目標值',
-        bonusCost: '追加消耗'
+        bonusCost: '追加消耗',
+        tableName: '對照表',
+        powerTable: '威力表',
+        sourceSheet: '來源分頁',
+        sourceSchema: '資料結構',
+        sourceId: '來源編號'
     };
 
-<<<<<<< HEAD
     const HIDDEN_EXTRA_KEYS = new Set([
         'sourceSheet',
         'sourceSchema',
@@ -1776,8 +1792,6 @@ function createSkillCardHTML(b) {
         return String(val).trim();
     }
 
-=======
->>>>>>> origin/main
     function renderExtraGrid(entries, colorClass = 'text-emerald-300') {
         const valid = entries.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
         if (!valid.length) return '';
@@ -1989,20 +2003,14 @@ function createSkillCardHTML(b) {
     }
 
     const remainingExtraEntries = Object.entries(extra)
-<<<<<<< HEAD
         .filter(([k, v]) => {
             if (renderedExtraKeys.has(k) || HIDDEN_EXTRA_KEYS.has(k)) return false;
             return formatExtraValue(v) !== '';
         })
         .map(([k, v]) => [EXTRA_LABELS[k] || k, formatExtraValue(v)]);
-=======
-    .filter(([k, v]) => !renderedExtraKeys.has(k) && v !== undefined && v !== null && String(v).trim() !== '')
-    .map(([k, v]) => [EXTRA_LABELS[k] || k, v]);
->>>>>>> origin/main
 
-const remainingExtraHTML = renderExtraGrid(remainingExtraEntries, 'text-cyan-300');
+    const remainingExtraHTML = renderExtraGrid(remainingExtraEntries, 'text-cyan-300');
 
-<<<<<<< HEAD
     const expansionText = (extra.expansion || b.expansion || '').trim();
     const expansionHTML = expansionText ? `
         <div class="space-y-1 pt-2 border-t border-zinc-800/60">
@@ -2010,19 +2018,9 @@ const remainingExtraHTML = renderExtraGrid(remainingExtraEntries, 'text-cyan-300
                 <i class="fa-solid fa-angles-up mr-1.5 text-xs text-amber-500"></i>擴張效果：
             </div>
             <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-amber-950/20 px-3 py-2 rounded border border-amber-900/30">${expansionText}</p>
-=======
-const expansionText = (extra.expansion || b.expansion || '').trim();
-const expansionHTML = expansionText ? `
-    <div class="space-y-1 pt-2 border-t border-zinc-800/60">
-        <div class="text-xs font-bold text-amber-400 flex items-center">
-            <i class="fa-solid fa-angles-up mr-1.5 text-xs text-amber-500"></i>擴張效果：
->>>>>>> origin/main
         </div>
-        <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-amber-950/20 px-3 py-2 rounded border border-amber-900/30">${expansionText}</p>
-    </div>
-` : '';
+    ` : '';
 
-<<<<<<< HEAD
     return `
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col min-w-0">
             <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-start gap-3 min-w-0">
@@ -2046,36 +2044,9 @@ const expansionHTML = expansionText ? `
                     class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
-=======
-return `
-    <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col">
-        <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-center gap-3">
-            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                ${categoryBadgeHTML}
-                ${typeBadgeHTML}
-                ${godBadgeHTML}
-                ${reqLevelHTML}
-                ${tagsHTML}
-                <h3 class="text-base font-bold text-amber-400 ml-1">
-                    <i class="fa-solid ${icon} mr-1 text-amber-500"></i>${b.name}
-                    ${b.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${b.nameJp})</span>` : ''}
-                </h3>
-            </div>
-            <button data-pin-id="${uid}" onclick="togglePinDataItem('${payload}')"
-                class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
-                <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-            </button>
-        </div>
-
-        <div class="p-4 space-y-3">
-            <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs">
-                ${middleTableHTML}
-                ${remainingExtraHTML}
->>>>>>> origin/main
             </div>
             </div>
 
-<<<<<<< HEAD
             <div class="p-4 space-y-3 min-w-0">
                 <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs min-w-0">
                     ${middleTableHTML}
@@ -2088,20 +2059,12 @@ return `
                             <i class="fa-solid fa-bookmark mt-0.5 text-xs shrink-0"></i><span>概要：${b.summary || ''}</span>
                         </div>
                         <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${(b.effect || '').trim()}</p>
-=======
-            <div class="space-y-2">
-                <div class="space-y-1">
-                    <div class="text-xs font-bold text-amber-500 flex items-center">
-                        <i class="fa-solid fa-bookmark mr-1.5 text-xs"></i>概要：${b.summary || ''}
->>>>>>> origin/main
                     </div>
-                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${(b.effect || '').trim()}</p>
+                    ${expansionHTML}
                 </div>
-                ${expansionHTML}
             </div>
         </div>
-    </div>
-`;
+    `;
 }
 
 // ==================== 8. 技能 DOM 渲染與捲動懶載入 ====================
@@ -2162,20 +2125,22 @@ window.addEventListener('scroll', () => {
 // ==================== 9. 頁面初始化 ====================
 document.addEventListener('DOMContentLoaded', () => {
     updateCustomBadgeCount();
-    const initialItems = getNormalizedItemsDataset();
-    if (initialItems.length > 0) {
-        cachedNormalizedItems = initialItems;
-        syncItemCategorySelectOptions(initialItems);
-        itemCategorySynced = true;
-    }
     restoreLastActiveTab();
     initCharSheetQuickAddObserver();
+    scheduleBackgroundGasRefresh(0);
 });
 
 // ==================== 全域即時檢索系統（規則 + 技能 + 道具） ====================
 function getSearchableDatabase() {
+    if (cachedGlobalSearchDb) return cachedGlobalSearchDb;
+
     const db = [];
-    const standaloneRuleIds = ['advanced_combat_rules', 'power_table_rules', 'sec-advanced_combat_rules', 'sec-power_table_rules'];
+    const standaloneRuleIds = [
+        'advanced_combat_rules',
+        'power_table_rules',
+        'sec-advanced_combat_rules',
+        'sec-power_table_rules'
+    ];
 
     if (Array.isArray(ruleSections)) {
         ruleSections.forEach(sec => {
@@ -2186,22 +2151,21 @@ function getSearchableDatabase() {
             }
 
             const isStandalone = standaloneRuleIds.includes(sec.id);
+            const plainText = (sec.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
             db.push({
                 id: sec.id,
                 type: isStandalone ? 'main_tab' : 'rule_subtab',
                 badge: isStandalone ? '獨立規則' : '技能規則',
                 title: extractedTitle,
+                lowerTitle: String(extractedTitle || '').toLowerCase(),
                 icon: sec.icon || 'fa-solid fa-book-open',
-                plainText: (sec.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+                plainText,
+                lowerText: plainText.toLowerCase()
             });
         });
     }
 
-<<<<<<< HEAD
-=======
-    // 2. 系統模組（種族、強化、名譽等）
->>>>>>> origin/main
     const extraModules = [
         { id: 'races', title: '種族圖鑑與種族特徵', icon: 'fa-solid fa-users', content: typeof racesContent !== 'undefined' ? racesContent : '' },
         { id: 'other_rules', title: '其他規則與判定總覽', icon: 'fa-solid fa-book-bookmark', content: typeof otherRulesContent !== 'undefined' ? otherRulesContent : '' },
@@ -2211,25 +2175,23 @@ function getSearchableDatabase() {
 
     extraModules.forEach(mod => {
         if (mod.content) {
+            const plainText = mod.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
             db.push({
                 id: mod.id,
                 type: 'main_tab',
                 badge: '系統模組',
                 title: mod.title,
+                lowerTitle: mod.title.toLowerCase(),
                 icon: mod.icon,
-                plainText: mod.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+                plainText,
+                lowerText: plainText.toLowerCase()
             });
         }
     });
 
-<<<<<<< HEAD
     const normalizedItems = cachedNormalizedItems || getNormalizedItemsDataset();
-=======
-    // 3. 技能、魔法、戰鬥特技（來自 allSkillsData，排除已獨立於道具檢索的裝備）
->>>>>>> origin/main
     const itemIdSet = new Set(
-        (typeof getNormalizedItemsDataset === 'function' ? getNormalizedItemsDataset() : [])
-            .map(i => `${i.category || ''}::${i.name || ''}`)
+        normalizedItems.map(i => `${i.category || ''}::${i.name || ''}`)
     );
 
     if (typeof allSkillsData !== 'undefined' && Array.isArray(allSkillsData)) {
@@ -2239,24 +2201,27 @@ function getSearchableDatabase() {
             const isItem = itemIdSet.has(key);
             const subType = getSkillSubType(s);
             const extraText = (s.extra && typeof s.extra === 'object') ? Object.values(s.extra).join(' ') : '';
+            const title = s.nameJp ? `${s.name} (${s.nameJp})` : s.name;
+            const plainText = [s.summary, s.effect, s.description, subType, s.prerequisite, extraText]
+                .filter(Boolean)
+                .join(' ')
+                .replace(/\s+/g, ' ')
+                .trim();
 
             db.push({
                 id: s.name,
                 type: isItem ? 'item_entry' : 'skill_entry',
                 badge: s.category || (isItem ? '道具裝備' : '技能'),
-                title: s.nameJp ? `${s.name} (${s.nameJp})` : s.name,
+                title,
+                lowerTitle: title.toLowerCase(),
                 rawName: s.name,
                 icon: isItem ? 'fa-solid fa-box-open' : 'fa-solid fa-wand-magic-sparkles',
-                plainText: [s.summary, s.effect, s.description, subType, s.prerequisite, extraText]
-                    .filter(Boolean)
-                    .join(' ')
-                    .replace(/\s+/g, ' ')
-                    .trim()
+                plainText,
+                lowerText: plainText.toLowerCase()
             });
         });
     }
 
-<<<<<<< HEAD
     const addedItemKeys = new Set(
         db.filter(x => x.type === 'item_entry').map(x => `${x.badge}::${x.rawName}`)
     );
@@ -2283,8 +2248,6 @@ function getSearchableDatabase() {
     });
 
     cachedGlobalSearchDb = db;
-=======
->>>>>>> origin/main
     return db;
 }
 
