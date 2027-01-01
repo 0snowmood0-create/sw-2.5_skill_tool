@@ -1,6 +1,5 @@
 import { renderCompanionManager } from './companionManager.js';
 import { racesData } from './racesData.js';
-import { mountDatabase } from './Item/data-mounts.js';
 // SW2.5 冒險者角色卡跑團控制台（單檔 JS 模組，可直接掛載至 #rules-container 或指定容器）
 const STORAGE_KEY = 'sw25_character_sheets_v1';
 const ACTIVE_ID_KEY = 'sw25_active_character_id_v1';
@@ -2624,7 +2623,7 @@ const CONSOLE_TEMPLATE = `
                 <option value="戰士|A">戰士 (表A)</option>
                 <option value="拳鬥士|A">拳鬥士 (表A)</option>
                 <option value="舞鬥士|A">舞鬥士 (表A / 特技+1)</option>
-                <option value="闘學士|A"> (表A / 闘理・格闘)</option>
+                <option value="闘學士|A">闘學士 (表A / 闘理・格闘)</option>
                 <option value="輕戰士|B">輕戰士 (表B)</option>
                 <option value="射手|B">射手 (表B)</option>
               </optgroup>
@@ -3481,7 +3480,7 @@ export function renderCharSheetConsole(targetContainerId = 'rules-container') {
       const sk = (currentChar?.skills || []).find(s => /騎手|ライダー|rider/i.test(s?.name || ''));
       return sk?.level ?? window.currentRiderLevel ?? null;
     },
-    mountDatabase: mountDatabase || window.mountDatabase || [],
+    mountDatabase: (typeof mountDatabase !== 'undefined' && Array.isArray(mountDatabase) ? mountDatabase : null) || window.mountDatabase || [],
     onRollLog: (msg) => appendLog(`🐾 ${msg}`)
   });
 

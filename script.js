@@ -78,17 +78,17 @@ const SHEET_TO_ITEM_CATEGORY = {
     '非金屬鎧': '防具-非金屬鎧甲',
     '盾': '防具-盾牌',
     '箭矢-子彈': '彈藥/消耗品',
-    '裝備強化': '魔像/強化物件',
+    '裝備強化': '裝備強化',
     '裝飾品': '飾品裝備',
     '一般道具': '一般冒險道具',
-    '藥品': '藥水/練金卡片',
+    '藥品': '藥水/煉金卡片',
     '生活費': '生活與交通工具',
     '冒險道具': '一般冒險道具',
     '冒險技能道具': '技能道具',
+    '魔像': '魔像',
     '個人專用': '一般冒險道具',
     '地貌儀': '地貌儀',
-    '魔導兵裝': '魔動兵裝',
-    '魔像': '魔像/強化物件',
+    '魔導兵裝': '魔導兵裝',
     '魔神招喚': '技能道具',
     '騎獸與騎獸裝飾品': '騎獸'
 };
@@ -104,13 +104,13 @@ function pickRaw(raw, keys) {
 
 export function normalizeGasItemRow(entry) {
     if (!entry || typeof entry !== 'object') return null;
-  // 若已經是舊版扁平 item schema，直接保留相容
-  if (!entry.raw && !entry.fields && entry.name && entry.category) return entry;
+    // 若已經是舊版扁平 item schema，直接保留相容
+    if (!entry.raw && !entry.fields && entry.name && entry.category) return entry;
 
-  const raw = entry.fields || entry.raw || {};
+    const raw = entry.fields || entry.raw || {};
     const sheet = String(entry.sheet || '').trim();
     const schema = String(entry.schema || 'raw').trim();
-    const category =
+    let category =
         SHEET_TO_ITEM_CATEGORY[sheet] ||
         pickRaw(raw, ['分類', '類別', 'category']) ||
         sheet ||
@@ -121,21 +121,29 @@ export function normalizeGasItemRow(entry) {
     ).trim();
     if (!name) return null;
 
-    const nameJp = pickRaw(raw, ['日文名稱', '原文', 'nameJp']);
-    const subCategory = pickRaw(raw, ['子分類', '部位', '種類', 'subCategory']);
-    const usage = pickRaw(raw, ['用法', 'usage']);
-    const reqStr = pickRaw(raw, ['必力', '必要筋力', 'reqStr', 'req_str']);
+    // 將「冒險技能道具」分頁中的原質卡改歸類到「藥水/煉金卡片」
+    if (name.includes('原質卡')) {
+        category = '藥水/煉金卡片';
+    }
+
+    const nameJp = pickRaw(raw, ['日文原名', '日文原文', '日文名稱', '原文', 'nameJp']);
+    const subCategory = pickRaw(raw, ['細分類／部位', '裝備部位', '子分類', '部位', '種類', 'subCategory']);
+    const usage = pickRaw(raw, ['用法／規格', '用法', 'usage']);
+    const reqStr = pickRaw(raw, ['必筋', '必力', '必要筋力', 'reqStr', 'req_str']);
     const hitMod = pickRaw(raw, ['命中', '命中修正', 'hitMod']);
-    const power = pickRaw(raw, ['威力', '打擊點', 'power']);
+    const power = pickRaw(raw, ['威力／防護／數值', '威力', '打擊點', 'power']);
     const critValue = pickRaw(raw, ['C值', '決定值', 'critValue']);
     const rank = pickRaw(raw, ['Rank', '階級', 'rank']);
     const defense = pickRaw(raw, ['防護點', '防護', 'defense']);
     const evasion = pickRaw(raw, ['迴避', '迴避力', 'evasion']);
-    const price = pickRaw(raw, ['價格', '價格(G)', '價格 (G)', '市價', '單價', 'price']);
+    const price = pickRaw(raw, ['基本交易價格', '價格(G)', '價格 (G)', '基本價格', '購買價格', '價格', '市價', '單價', 'price']);
     const summary = pickRaw(raw, ['概要', '簡述', 'summary']);
-    const effect = pickRaw(raw, ['備註與效果', '效果與備註', '效果', '說明', '解說', 'effect']);
-    const note = pickRaw(raw, ['備註', 'note']);
-
+    const effect = pickRaw(raw, ['效果與概要', '備註與效果', '效果與備註', '效果', '說明', '解說', 'effect']);
+    const note = pickRaw(raw, ['備註／頁碼', '備註', 'note']);
+    const rentalPrice = pickRaw(raw, [
+        '租借價格/再生秘藥', '租賃價格', '租賃費', '租賃', '租金', '租借價格',
+        'rentalPrice', 'leasePrice', 'rent'
+    ]);
     // 騎獸逐級數值（若試算表有 JSON 欄）
     let levels;
     const levelsRaw = pickRaw(raw, ['levelsJson', 'levels']);
@@ -150,18 +158,24 @@ export function normalizeGasItemRow(entry) {
             }
         }
     }
-
     const mappedKeys = new Set([
-        '中文名稱', '道具名稱（繁中）', '名稱', 'name', '日文名稱', '原文', 'nameJp',
-        '分類', '類別', 'category', '子分類', '部位', '種類', 'subCategory',
-        '用法', 'usage', '必力', '必要筋力', 'reqStr', 'req_str',
-        '命中', '命中修正', 'hitMod', '威力', '打擊點', 'power',
-        'C值', '決定值', 'critValue', 'Rank', '階級', 'rank',
-        '防護點', '防護', 'defense', '迴避', '迴避力', 'evasion',
-        '價格', '價格(G)', '價格 (G)', '市價', '單價', 'price',
+        '中文名稱', '道具名稱（繁中）', '名稱', 'name',
+        '日文原名', '日文原文', '日文名稱', '原文', 'nameJp',
+        '分類', '類別', 'category',
+        '細分類／部位', '裝備部位', '子分類', '部位', '種類', 'subCategory',
+        '用法／規格', '用法', 'usage',
+        '必筋', '必力', '必要筋力', 'reqStr', 'req_str',
+        '命中', '命中修正', 'hitMod',
+        '威力／防護／數值', '威力', '打擊點', 'power',
+        'C值', '決定值', 'critValue',
+        'Rank', '階級', 'rank',
+        '防護點', '防護', 'defense',
+        '迴避', '迴避力', 'evasion',
+        '基本交易價格', '價格(G)', '價格 (G)', '基本價格', '購買價格', '價格', '市價', '單價', 'price',
         '概要', '簡述', 'summary',
-        '備註與效果', '效果與備註', '效果', '說明', '解說', 'effect',
-        '備註', 'note', 'levelsJson', 'levels'
+        '效果與概要', '備註與效果', '效果與備註', '效果', '說明', '解說', 'effect',
+        '備註／頁碼', '備註', 'note',
+        'levelsJson', 'levels'
     ]);
 
     const extra = {
@@ -198,6 +212,7 @@ export function normalizeGasItemRow(entry) {
         defense,
         evasion,
         price,
+        rentalPrice: rentalPrice !== undefined ? String(rentalPrice).trim() : undefined,
         summary: summary !== undefined ? String(summary).trim() : undefined,
         effect: effect !== undefined ? String(effect).trim() : undefined,
         note: note !== undefined ? String(note).trim() : undefined,
@@ -239,6 +254,7 @@ function getNormalizedItemsDataset() {
 
     return rawList.map(normalizeGasItemRow).filter(Boolean);
 }
+
 let cachedGlobalSearchDb = null;
 let gasRefreshScheduled = false;
 
@@ -307,6 +323,7 @@ function scheduleBackgroundGasRefresh(delayMs = 800) {
         setTimeout(run, delayMs);
     }
 }
+
 // 判斷是否為魔導武器或魔導義肢（支援 category / subCategory / tags / 名稱判定）
 function isMagitechWeaponItem(item) {
     if (!item) return false;
@@ -337,22 +354,24 @@ function isMagitechProsthesisItem(item) {
 // ==================== 道具分類雙向等效群組（完全對齊 HTML 階層選單與資料集所有名稱） ====================
 const ITEM_CATEGORY_EQUIVALENT_GROUPS = [
     // 冒險與通用道具
-    ['一般冒險道具', '一般道具', '冒險道具', '特殊道具'],
+    ['一般冒險道具', '一般道具', '冒險道具', '特殊道具', '個人專用'],
     ['魔導書'],
-    ['技能道具', '冒險技能用道具', '職業道具', '聖印', '發動體', '魔動機'],
-    ['生活與交通工具', '生活與住宿', '交通工具', '照明', '工具'],
+    ['技能道具', '冒險技能道具', '冒險技能用道具', '職業道具', '聖印', '發動體', '魔動機', '魔神招喚'],
+    ['生活與交通工具', '生活與住宿', '生活費', '交通工具', '照明', '工具'],
     ['藥水/煉金卡片', '藥水 / 煉金卡片', '藥水/練金卡片', '藥水 / 練金卡片', '藥水', '練金卡片', '煉金卡片', '藥草', '藥品'],
-    ['彈藥/消耗品', '箭矢子彈', '彈藥', '消耗品', '箭矢', '子彈'],
+    ['彈藥/消耗品', '箭矢-子彈', '箭矢子彈', '彈藥', '消耗品', '箭矢', '子彈'],
     ['樂器/吟遊詩人', '特殊樂器', '樂器', '吟遊詩人'],
-    ['魔像/強化物件', '魔像', '魔像強化道具', '魔像強化物件', '魔像素材'],
+    ['裝備強化', '強化物件'],
+    ['魔像', '魔像/強化物件', '魔像強化道具', '魔像強化物件', '魔像素材'],
     ['地貌儀'],
+    ['魔導兵裝', '魔動兵裝'],
 
     // 武器分類
     ['武器-劍', '劍'],
     ['武器-斧', '斧'],
     ['武器-槍', '槍'],
-    ['武器-釘頭槌','釘頭槌'],
-    ['武器-戰錘', '戰錘'],
+    ['武器-釘頭槌', '釘頭槌'],
+    ['武器-戰錘', '戰錘', '戰槌'],
     ['武器-長杖', '長杖', '杖'],
     ['武器-弓', '弓'],
     ['武器-弩', '十字弓', '弩'],
@@ -370,64 +389,68 @@ const ITEM_CATEGORY_EQUIVALENT_GROUPS = [
 
     // 飾品與騎獸
     ['飾品裝備', '裝飾品', '飾品'],
-    ['騎獸', '騎獸裝備', '騎獸契約書', '騎獸縮小符']
+    ['騎獸與騎獸裝飾品', '騎獸', '騎獸裝備', '騎獸契約書', '騎獸縮小符']
 ];
+
+const normalizeCategoryKey = (v) => String(v || '').trim().replace(/\s+/g, '');
 
 const ITEM_CATEGORY_LOOKUP = (() => {
     const map = new Map();
     ITEM_CATEGORY_EQUIVALENT_GROUPS.forEach(group => {
-        const set = new Set(group);
-        group.forEach(name => map.set(name, set));
+        const set = new Set();
+        group.forEach(name => {
+            set.add(name);
+            set.add(normalizeCategoryKey(name));
+        });
+        group.forEach(name => {
+            map.set(name, set);
+            map.set(normalizeCategoryKey(name), set);
+        });
     });
     return map;
 })();
 
 function getEquivalentCategories(selectedValue) {
     if (!selectedValue) return null;
-    if (ITEM_CATEGORY_LOOKUP.has(selectedValue)) {
-        return ITEM_CATEGORY_LOOKUP.get(selectedValue);
-    }
-    // 相容前綴（例如選了「武器-XXX」也同時匹配「XXX」，反之亦然）
-    const stripped = selectedValue.replace(/^(武器|防具)-/, '');
-    const set = new Set([selectedValue, stripped, `武器-${stripped}`, `防具-${stripped}`]);
-    return set;
+    const raw = String(selectedValue).trim();
+    const norm = normalizeCategoryKey(raw);
+
+    if (ITEM_CATEGORY_LOOKUP.has(raw)) return ITEM_CATEGORY_LOOKUP.get(raw);
+    if (ITEM_CATEGORY_LOOKUP.has(norm)) return ITEM_CATEGORY_LOOKUP.get(norm);
+
+    const stripped = norm.replace(/^(武器|防具)-/, '');
+    return new Set([raw, norm, stripped, `武器-${stripped}`, `防具-${stripped}`]);
 }
 
-// 只在原有階層選單缺少「魔導武器 / 魔導義肢」時精準插入對應 <optgroup>，絕不往底部亂塞未分組選項
+function appendOptionIfMissing(selectEl, optgroups, value, groupKeyword) {
+    const existing = new Set(Array.from(selectEl.options).map(o => normalizeCategoryKey(o.value)));
+    if (existing.has(normalizeCategoryKey(value))) return;
+
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value;
+
+    const targetGroup = groupKeyword
+        ? optgroups.find(g => (g.label || '').includes(groupKeyword))
+        : null;
+    (targetGroup || selectEl).appendChild(opt);
+}
+
+// 只在原有階層選單缺少對應選項時精準插入對應 <optgroup>，絕不往底部亂塞未分組選項
 function syncItemCategorySelectOptions(dataset) {
     const categoryFilter = document.getElementById('item-category-filter');
     if (!categoryFilter || !Array.isArray(dataset) || dataset.length === 0) return;
 
-    const existingValues = new Set(Array.from(categoryFilter.options).map(opt => opt.value));
     const optgroups = Array.from(categoryFilter.querySelectorAll('optgroup'));
 
-    const hasMagitechWeapon = dataset.some(isMagitechWeaponItem);
-    const hasMagitechProsthesis = dataset.some(isMagitechProsthesisItem);
-
-    if (hasMagitechWeapon && !existingValues.has('武器-魔導武器') && !existingValues.has('魔導武器')) {
-        const weaponGroup = optgroups.find(g => (g.label || '').includes('武器'));
-        const opt = document.createElement('option');
-        opt.value = '武器-魔導武器';
-        opt.textContent = '武器-魔導武器';
-        if (weaponGroup) {
-            weaponGroup.appendChild(opt);
-        } else {
-            categoryFilter.appendChild(opt);
-        }
-        existingValues.add('武器-魔導武器');
+    if (dataset.some(isMagitechWeaponItem)) {
+        appendOptionIfMissing(categoryFilter, optgroups, '武器-魔導武器', '武器');
     }
-
-    if (hasMagitechProsthesis && !existingValues.has('魔導義肢')) {
-        const armorGroup = optgroups.find(g => (g.label || '').includes('防具'));
-        const opt = document.createElement('option');
-        opt.value = '魔導義肢';
-        opt.textContent = '魔導義肢';
-        if (armorGroup) {
-            armorGroup.appendChild(opt);
-        } else {
-            categoryFilter.appendChild(opt);
-        }
-        existingValues.add('魔導義肢');
+    if (dataset.some(isMagitechProsthesisItem)) {
+        appendOptionIfMissing(categoryFilter, optgroups, '魔導義肢', '防具');
+    }
+    if (dataset.some(d => normalizeCategoryKey(d?.category) === '魔像' || d?.extra?.sourceSheet === '魔像')) {
+        appendOptionIfMissing(categoryFilter, optgroups, '魔像', '魔像');
     }
 }
 
@@ -480,7 +503,33 @@ window.togglePinByUid = function(uid) {
     if (!payload) return;
     window.togglePinDataItem(encodeURIComponent(JSON.stringify(payload)));
 };
+window.addPayloadToCharSheet = function(uid, event) {
+    if (event) event.stopPropagation();
 
+    const cached = renderPayloadCache.get(uid);
+    if (!cached) return;
+
+    const payload = {
+        itemType: cached.itemType || 'item',
+        type: cached.itemType || 'item',
+        category: cached.data?.category || (cached.itemType === 'item' ? '道具' : '技能'),
+        data: cached.data,
+        ...(cached.itemType === 'feat' ? { feat: cached.data } : {}),
+        ...(cached.itemType === 'item' ? { item: cached.data } : {})
+    };
+
+    const handler =
+        window.addCardToActiveCharacter ||
+        window.addItemToCharacterSheet ||
+        window.quickAddToCharSheet ||
+        window.addFeatToActiveCharacter;
+
+    if (typeof handler === 'function') {
+        handler(payload);
+    } else {
+        document.dispatchEvent(new CustomEvent('sw25:add-to-charsheet', { detail: payload }));
+    }
+};
 window.togglePinDataItem = function(encodedData) {
     const payload = JSON.parse(decodeURIComponent(encodedData));
     const list = getCustomItems();
@@ -1073,10 +1122,16 @@ export function renderCombatFeatCard(feat) {
                         ${feat.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${feat.nameJp})</span>` : ''}
                     </h3>
                 </div>
-                <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
-                    class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
-                    <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
+                        class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-user-plus mr-1"></i>角色卡
+                    </button>
+                    <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
+                        class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
+                        <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
+                    </button>
+                </div>
             </div>
 
             <div class="p-4 space-y-3">
@@ -1105,173 +1160,245 @@ export function renderCombatFeatCard(feat) {
 }
 
 // ==================== 6. 道具與裝備專用卡片 HTML 生成 ====================
-export function renderItemCard(item) {
-    const subType = getSkillSubType(item);
-    const isMagitechWeapon = isMagitechWeaponItem(item);
-    const isMagitechProsthesis = isMagitechProsthesisItem(item);
-    const isWeapon = isMagitechWeapon || ["劍", "槍", "斧", "打擊", "拋射", "格鬥", "扔擲", "魔動機槍", "魔導武器","杖", "弓", "十字弓", "連枷", "釘頭槌", "槍械", "武器-劍", "武器-斧", "武器-槍", "武器-鈍器/錘", "武器-戰錘", "武器-長杖", "武器-弓", "武器-弩", "武器-魔導槍", "武器-魔導武器", "武器-連枷", "武器-格鬥/抓握", "武器-投擲"].includes(item.category);
-    const isArmor = ["非金屬鎧", "金屬鎧", "盾", "防具-金屬鎧甲", "防具-非金屬鎧甲", "防具-盾牌"].includes(item.category);
-    const isAccessory =
-        item.category === "裝飾品" ||
-        item.category === "飾品裝備" ||
-        (typeof subType === "string" && (subType.includes("裝飾") || subType === "裝飾品"));
-    const isGeograph = item.category === "地貌儀" || (item.name && item.name.includes("地貌儀"));
-    const isMount = item.category && item.category.startsWith("騎獸");
-    const isGrimoire =
-        item.category === "魔導書" ||
-        (typeof item.effect === "string" && item.effect.includes("<魔導書>")) ||
-        (item.rank !== undefined && item.usage !== undefined && !isWeapon && !isArmor && !isMagitechProsthesis);
+function pickItemField(item, keys, fallback = undefined) {
+    if (!item || typeof item !== 'object') return fallback;
+    const sources = [
+        item,
+        item.fields && typeof item.fields === 'object' ? item.fields : null,
+        item.extra && typeof item.extra === 'object' ? item.extra : null,
+        item.raw && typeof item.raw === 'object' ? item.raw : null
+    ].filter(Boolean);
 
-    const uid = getItemUniqueId('item', item.name, item.category);
+    for (const src of sources) {
+        for (const key of keys) {
+            const val = src[key];
+            if (val !== undefined && val !== null && String(val).trim() !== '') {
+                return val;
+            }
+        }
+    }
+    return fallback;
+}
+
+export function renderItemCard(item) {
+    if (!item || typeof item !== 'object') return '';
+
+    const itemName = String(
+        pickItemField(item, ['name', '道具名稱（繁中）', '中文名稱', '名稱'], '未命名道具')
+    ).trim();
+    const itemNameJp = pickItemField(item, ['nameJp', '日文原名', '日文原文', '日文名稱', '原文']);
+    const itemCategory = String(
+        pickItemField(item, ['category', '類別', '分類', 'sheet', 'sourceSheet'], '道具')
+    ).trim();
+    const subType = String(
+        pickItemField(item, ['subCategory', 'type', '細分類／部位', '裝備部位', '部位', '種類'], '')
+    ).trim();
+
+    const itemRank = pickItemField(item, ['rank', 'grade', 'Rank', '階級']);
+    const itemUsage = pickItemField(item, ['usage', '用法／規格', '用法']);
+    const itemReq = pickItemField(item, ['req', '適正等級/適用分類', '需求', '裝備條件']);
+    const itemReqStr = pickItemField(item, ['reqStr', 'req_str', '必筋', '必力', '必要筋力']);
+    const itemHit = pickItemField(item, ['hitMod', 'acc', '命中', '命中修正']);
+    const itemPower = pickItemField(item, ['power', '威力／防護／數值', '威力', '打擊點']);
+    const itemCrit = pickItemField(item, ['critValue', 'crit', 'C值', '決定值']);
+    const itemDefense = pickItemField(item, ['defense', '防護點', '防護']);
+    const itemEvasion = pickItemField(item, ['evasion', '迴避', '迴避力']);
+    const itemRange = pickItemField(item, ['range', '射程', '範圍']);
+    const itemPrice = pickItemField(item, [
+        'price', '基本交易價格', '價格(G)', '價格 (G)', '基本價格', '購買價格', '價格', '市價', '單價'
+    ]);
+    const itemSummary = pickItemField(item, ['summary', '概要', '簡述']);
+    const itemEffect = pickItemField(item, [
+        'effect', 'description', '效果與概要', '備註與效果', '效果與備註', '效果', '說明', '解說'
+    ]);
+    const itemNote = pickItemField(item, ['note', '備註／頁碼', '備註']);
+    const itemSkills = pickItemField(item, ['skills', '特殊能力']);
+    const itemLore = pickItemField(item, ['lore', '解說']);
+
+    const normalizedItem = {
+        ...item,
+        name: itemName,
+        nameJp: itemNameJp,
+        category: itemCategory,
+        subCategory: subType
+    };
+
+    const isMagitechWeapon = isMagitechWeaponItem(normalizedItem);
+    const isMagitechProsthesis = isMagitechProsthesisItem(normalizedItem);
+    const isWeapon = isMagitechWeapon || [
+        '劍', '槍', '斧', '打擊', '拋射', '格鬥', '扔擲', '魔動機槍', '魔導武器',
+        '杖', '弓', '十字弓', '連枷', '釘頭槌', '槍械',
+        '武器-劍', '武器-斧', '武器-槍', '武器-鈍器/錘', '武器-戰錘', '武器-長杖',
+        '武器-弓', '武器-弩', '武器-魔導槍', '武器-魔導武器', '武器-連枷',
+        '武器-格鬥/抓握', '武器-投擲'
+    ].includes(itemCategory);
+    const isArmor = [
+        '非金屬鎧', '金屬鎧', '盾',
+        '防具-金屬鎧甲', '防具-非金屬鎧甲', '防具-盾牌'
+    ].includes(itemCategory);
+    const isAccessory =
+        itemCategory === '裝飾品' ||
+        itemCategory === '飾品裝備' ||
+        subType.includes('裝飾') ||
+        subType === '裝飾品';
+    const isGeograph = itemCategory === '地貌儀' || itemName.includes('地貌儀');
+    const isMount = itemCategory.startsWith('騎獸');
+    const isGrimoire =
+        itemCategory === '魔導書' ||
+        (typeof itemEffect === 'string' && itemEffect.includes('<魔導書>')) ||
+        (itemRank !== undefined && itemUsage !== undefined && !isWeapon && !isArmor && !isMagitechProsthesis);
+
+    const uid = getItemUniqueId('item', itemName, itemCategory);
     const pinned = isItemPinned(uid);
-    renderPayloadCache.set(uid, { id: uid, itemType: 'item', data: item });
+    renderPayloadCache.set(uid, { id: uid, itemType: 'item', data: normalizedItem });
     const escapedUid = uid.replace(/'/g, "\\'");
+
+    const renderAttrRow = (pairs, extraClass = '') => `
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5 px-3 min-w-0 ${extraClass}">
+            ${pairs.map(([label, val, valClass = 'text-zinc-200', alignRight = false]) => `
+                <div class="flex items-baseline gap-1.5 min-w-0 ${alignRight ? 'ml-auto text-right' : ''}">
+                    <span class="text-zinc-500 font-medium shrink-0 whitespace-nowrap">${label}</span>
+                    <span class="${valClass} font-bold break-words min-w-0">${val}</span>
+                </div>
+            `).join('')}
+        </div>
+    `;
 
     let attrTableHTML = '';
     let mountDetailHTML = '';
 
     if (isWeapon) {
-        const reqStr = item.reqStr ?? item.req_str ?? '－';
-        const hitMod = item.hitMod ?? item.acc ?? '+0';
-        const critValue = item.critValue ?? item.crit ?? '－';
-        const weaponRank = item.rank ?? '－';
-        const weaponCategory = subType || item.category || '－';
-
+        const weaponCategory = subType || itemCategory || '－';
         const weaponSubRow = (
             isMagitechWeapon ||
-            item.rank ||
-            item.req ||
-            (subType && subType !== item.category)
-        ) ? `
-            <div class="grid grid-cols-8 border-t border-zinc-800/60 py-1.5 px-3 bg-zinc-950/80 text-xs">
-                <span class="text-zinc-500 font-medium">分類</span>
-                <span class="col-span-2 text-center text-cyan-300 font-medium">${weaponCategory}</span>
-                <span class="text-zinc-500 font-medium text-center">Rank</span>
-                <span class="text-center text-purple-300 font-bold">${weaponRank}</span>
-                <span class="text-zinc-500 font-medium text-center">需求</span>
-                <span class="col-span-2 text-right text-amber-300 font-medium">${item.req || (isMagitechWeapon ? '魔動機術／魔導武器' : '－')}</span>
-            </div>
-        ` : '';
+            itemRank ||
+            itemReq ||
+            (subType && subType !== itemCategory)
+        ) ? renderAttrRow([
+            ['分類', weaponCategory, 'text-cyan-300 font-medium'],
+            ['Rank', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
+            ['需求', itemReq || (isMagitechWeapon ? '魔動機術／魔導武器' : '－'), 'text-amber-300 font-medium', true]
+        ], 'border-t border-zinc-800/60 bg-zinc-950/80') : '';
 
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">用法</span>
-                <span class="text-center text-cyan-300 font-bold">${item.usage || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">必力</span>
-                <span class="text-center text-amber-300 font-bold">${reqStr}</span>
-                <span class="text-zinc-500 font-medium text-center">命中</span>
-                <span class="text-right text-emerald-300 font-bold">${hitMod}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">威力</span>
-                <span class="text-center text-pink-400 font-bold">${item.power ?? '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">C值</span>
-                <span class="text-center text-purple-300 font-bold">${critValue}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="text-right text-amber-400 font-bold">${item.price ?? '－'}</span>
-            </div>
-            ${weaponSubRow}
-        `;
+        attrTableHTML =
+            renderAttrRow([
+                ['用法', itemUsage || '－', 'text-cyan-300 whitespace-nowrap'],
+                ['必力', itemReqStr ?? '－', 'text-amber-300 whitespace-nowrap'],
+                ['命中', itemHit ?? '+0', 'text-emerald-300 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['威力', itemPower ?? '－', 'text-pink-400 whitespace-nowrap'],
+                ['C值', itemCrit ?? '－', 'text-purple-300 whitespace-nowrap'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'bg-zinc-900/40') +
+            weaponSubRow;
     } else if (isMagitechProsthesis) {
-        const partSlot = getExtraField(item, 'part', '') || getExtraField(item, 'slot', '') || subType || '指定肢體部位';
-        const reqInfo = item.req || getExtraField(item, 'prerequisite', '－');
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">部位</span>
-                <span class="col-span-2 text-center text-cyan-300 font-bold">${partSlot}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="col-span-2 text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">裝備條件</span>
-                <span class="col-span-5 text-right text-emerald-300 font-medium">${reqInfo}</span>
-            </div>
-        `;
+        const partSlot = pickItemField(item, ['part', 'slot', '裝備部位', '部位'], '') || subType || '指定肢體部位';
+        const reqInfo = itemReq || pickItemField(item, ['prerequisite', '前提條件'], '－');
+        attrTableHTML =
+            renderAttrRow([
+                ['部位', partSlot, 'text-cyan-300'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['裝備條件', reqInfo, 'text-emerald-300 font-medium', true]
+            ], 'bg-zinc-900/40');
     } else if (isArmor) {
-        const armorRank = item.rank ?? '－';
-        const reqStr = item.req_str ?? item.reqStr ?? '－';
-        const evasion = item.evasion ?? '－';
-        const defense = item.defense ?? '0';
-
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">Rank</span>
-                <span class="text-center text-purple-300 font-bold">${armorRank}</span>
-                <span class="text-zinc-500 font-medium text-center">必力</span>
-                <span class="text-center text-amber-300 font-bold">${reqStr}</span>
-                <span class="text-zinc-500 font-medium text-center">迴避</span>
-                <span class="text-right text-emerald-300 font-bold">${evasion}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">防護點</span>
-                <span class="text-center text-emerald-400 font-bold">${defense}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="col-span-3 text-right text-amber-400 font-bold">${item.price ?? '－'}</span>
-            </div>
-        `;
+        attrTableHTML =
+            renderAttrRow([
+                ['Rank', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
+                ['必力', itemReqStr ?? '－', 'text-amber-300 whitespace-nowrap'],
+                ['迴避', itemEvasion ?? '－', 'text-emerald-300 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['防護點', itemDefense ?? '0', 'text-emerald-400 whitespace-nowrap'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'bg-zinc-900/40');
     } else if (isGrimoire) {
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">階級</span>
-                <span class="text-center text-purple-300 font-bold">${item.rank || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">用法</span>
-                <span class="text-center text-cyan-300 font-bold">${item.usage || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">類別</span>
-                <span class="col-span-5 text-emerald-300 font-medium">${item.category || '魔導書'}</span>
-            </div>
-        `;
+        attrTableHTML =
+            renderAttrRow([
+                ['階級', itemRank ?? '－', 'text-purple-300 whitespace-nowrap'],
+                ['用法', itemUsage ?? '－', 'text-cyan-300 whitespace-nowrap'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['類別', itemCategory || '魔導書', 'text-emerald-300 font-medium', true]
+            ], 'bg-zinc-900/40');
     } else if (isGeograph) {
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">範圍</span>
-                <span class="col-span-3 text-cyan-300 font-medium">${item.range || '－'}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">天/地/人脈</span>
-                <span class="col-span-5 text-emerald-300 font-medium">天:${item.sky_limit || 0} / 地:${item.earth_limit || 0} / 人:${item.human_limit || 0}</span>
-            </div>
-        `;
-    } else if (isMount) {
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">條件</span>
-                <span class="col-span-5 text-right text-cyan-300 font-bold">${item.req || '－'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">價格</span>
-                <span class="col-span-5 text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-        `;
+        const skyLimit = pickItemField(item, ['sky_limit', '天脈'], 0);
+        const earthLimit = pickItemField(item, ['earth_limit', '地脈'], 0);
+        const humanLimit = pickItemField(item, ['human_limit', '人脈'], 0);
+        attrTableHTML =
+            renderAttrRow([
+                ['範圍', itemRange ?? '－', 'text-cyan-300 font-medium'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['天/地/人脈', `天:${skyLimit} / 地:${earthLimit} / 人:${humanLimit}`, 'text-emerald-300 font-medium', true]
+            ], 'bg-zinc-900/40');
+     } else if (isMount) {
+        const rawRentalPrice = pickItemField(item, [
+            'rentalPrice',
+            '租借價格/再生秘藥',
+            'rentPrice',
+            'rental',
+            'rent',
+            'leasePrice',
+            '租賃價格',
+            '租賃(G)',
+            '租賃 (G)',
+            '租賃費',
+            '租賃',
+            '租金',
+            '租借價格'
+        ]);
+        const rentalPriceText =
+            rawRentalPrice !== undefined &&
+            rawRentalPrice !== null &&
+            String(rawRentalPrice).trim() !== ''
+                ? String(rawRentalPrice).trim()
+                : '－';
+
+        attrTableHTML =
+            renderAttrRow([
+                ['條件', itemReq ?? '－', 'text-cyan-300', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60 bg-zinc-900/40') +
+            renderAttrRow([
+                ['租賃價格', rentalPriceText, 'text-emerald-300 whitespace-nowrap', true]
+            ], 'bg-zinc-950/60');
+
+        const levelsSource = pickItemField(item, ['levels', 'levelsJson'], {});
+        const parsedLevels = typeof levelsSource === 'string'
+            ? (() => { try { return JSON.parse(levelsSource); } catch { return {}; } })()
+            : (levelsSource || {});
 
         const levelList = Array.isArray(item.levelList) && item.levelList.length > 0
             ? item.levelList
-            : Object.keys(item.levels || {}).map(Number).sort((a, b) => a - b);
+            : Object.keys(parsedLevels).map(Number).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
 
         const levelsTableHTML = levelList.length > 0
             ? `
                 <div class="rounded-lg border border-amber-900/40 bg-zinc-950/70 overflow-hidden">
-                    <div class="px-3 py-1.5 bg-amber-950/30 border-b border-amber-900/30 flex items-center justify-between text-xs">
-                        <span class="font-bold text-amber-300">
+                    <div class="px-3 py-1.5 bg-amber-950/30 border-b border-amber-900/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-amber-300 whitespace-nowrap">
                             <i class="fa-solid fa-layer-group mr-1.5"></i>逐級數值（Lv ${levelList[0]}～${levelList[levelList.length - 1]}）
                         </span>
                         <span class="text-zinc-400 font-mono">${levelList.map(lv => `Lv${lv}`).join(' / ')}</span>
                     </div>
                     <div class="divide-y divide-zinc-800/70">
                         ${levelList.map(lv => {
-                            const parts = (item.levels && (item.levels[lv] || item.levels[String(lv)])) || [];
+                            const rawParts = parsedLevels[lv] || parsedLevels[String(lv)] || [];
+                            const parts = Array.isArray(rawParts) ? rawParts : [];
                             return `
                                 <div class="p-2.5 space-y-1.5">
                                     <div class="text-xs font-bold text-cyan-300">Lv ${lv}</div>
                                     <div class="overflow-x-auto">
                                         <table class="w-full text-[11px] text-left border-collapse">
                                             <thead>
-                                                <tr class="text-zinc-500 border-b border-zinc-800">
+                                                <tr class="text-zinc-500 border-b border-zinc-800 whitespace-nowrap">
                                                     <th class="py-1 pr-2">部位</th>
                                                     <th class="py-1 px-1.5">攻擊</th>
                                                     <th class="py-1 px-1.5 text-center">命中</th>
@@ -1288,13 +1415,13 @@ export function renderItemCard(item) {
                                                     <tr>
                                                         <td class="py-1 pr-2 text-amber-200 font-sans font-medium whitespace-nowrap">${p.name || '－'}</td>
                                                         <td class="py-1 px-1.5 text-zinc-300 font-sans whitespace-nowrap">${p.attackName || '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-emerald-300">${p.hit ?? '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-pink-300">${p.dmg || '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-cyan-300">${p.eva ?? '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-purple-300">${p.def ?? '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-rose-300">${p.hp ?? p.maxHp ?? '－'}</td>
-                                                        <td class="py-1 px-1.5 text-center text-sky-300">${p.mp ?? p.maxMp ?? '－'}</td>
-                                                        <td class="py-1 pl-1.5 text-right text-zinc-300">${p.lifeResist ?? 0}/${p.mindResist ?? 0}</td>
+                                                        <td class="py-1 px-1.5 text-center text-emerald-300 whitespace-nowrap">${p.hit ?? '－'}</td>
+                                                        <td class="py-1 px-1.5 text-center text-pink-300 whitespace-nowrap">${p.dmg || '－'}</td>
+                                                        <td class="py-1 px-1.5 text-center text-cyan-300 whitespace-nowrap">${p.eva ?? '－'}</td>
+                                                        <td class="py-1 px-1.5 text-center text-purple-300 whitespace-nowrap">${p.def ?? '－'}</td>
+                                                        <td class="py-1 px-1.5 text-center text-rose-300 whitespace-nowrap">${p.hp ?? p.maxHp ?? '－'}</td>
+                                                        <td class="py-1 px-1.5 text-center text-sky-300 whitespace-nowrap">${p.mp ?? p.maxMp ?? '－'}</td>
+                                                        <td class="py-1 pl-1.5 text-right text-zinc-300 whitespace-nowrap">${p.lifeResist ?? 0}/${p.mindResist ?? 0}</td>
                                                     </tr>
                                                 `).join('')}
                                             </tbody>
@@ -1308,80 +1435,80 @@ export function renderItemCard(item) {
             `
             : '';
 
-        const skillsHTML = item.skills
+        const skillsHTML = itemSkills
             ? `
                 <div class="rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs space-y-1">
                     <div class="font-bold text-amber-400"><i class="fa-solid fa-sparkles mr-1.5"></i>特殊能力</div>
-                    <p class="text-zinc-300 leading-relaxed whitespace-pre-line">${String(item.skills).trim()}</p>
+                    <p class="text-zinc-300 leading-relaxed whitespace-pre-line break-words">${String(itemSkills).trim()}</p>
                 </div>
             `
             : '';
 
-        const loreHTML = item.lore
+        const loreHTML = itemLore
             ? `
                 <div class="rounded-lg border border-zinc-800/70 bg-zinc-950/40 px-3 py-2 text-xs space-y-1">
                     <div class="font-bold text-zinc-400"><i class="fa-solid fa-book-open mr-1.5"></i>解說</div>
-                    <p class="text-zinc-300 leading-relaxed whitespace-pre-line">${String(item.lore).trim()}</p>
+                    <p class="text-zinc-300 leading-relaxed whitespace-pre-line break-words">${String(itemLore).trim()}</p>
                 </div>
             `
             : '';
 
         mountDetailHTML = `${levelsTableHTML}${skillsHTML}${loreHTML}`;
     } else if (isAccessory) {
-        const rawSlot = (item.slot || subType || "").trim();
-        const slotLabel = (!rawSlot || rawSlot === "裝飾品") ? "通用／不限" : rawSlot;
-        attrTableHTML = `
-            <div class="grid grid-cols-6 border-b border-zinc-800/60 py-1.5 px-3 text-xs">
-                <span class="text-zinc-500 font-medium">部位</span>
-                <span class="col-span-3 text-cyan-300 font-bold">${slotLabel}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="text-right text-amber-400 font-bold">${item.price || '－'}</span>
-            </div>
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">分類</span>
-                <span class="col-span-5 text-emerald-300 font-medium">${item.category || '裝飾品'}</span>
-            </div>
-        `;
+        const rawSlot = String(pickItemField(item, ['slot', '裝備部位', '部位'], '') || subType || '').trim();
+        const slotLabel = (!rawSlot || rawSlot === '裝飾品') ? '通用／不限' : rawSlot;
+        attrTableHTML =
+            renderAttrRow([
+                ['部位', slotLabel, 'text-cyan-300'],
+                ['價格', itemPrice ?? '－', 'text-amber-400 whitespace-nowrap', true]
+            ], 'border-b border-zinc-800/60') +
+            renderAttrRow([
+                ['分類', itemCategory || '裝飾品', 'text-emerald-300 font-medium', true]
+            ], 'bg-zinc-900/40');
     } else {
-        const reqLv = getSkillLevel(item);
-        const priceSML = getExtraField(item, 'priceSmallMediumLarge', '');
-        const normalMat = getExtraField(item, 'normalMaterial', '');
-        const superiorMat = getExtraField(item, 'superiorMaterial', '');
+        const reqLv = getSkillLevel(normalizedItem);
+        const priceSML = pickItemField(item, ['priceSmallMediumLarge', '大小型價格'], '');
+        const normalMat = pickItemField(item, ['normalMaterial', '一般素材'], '');
+        const superiorMat = pickItemField(item, ['superiorMaterial', '上位素材'], '');
+        const rawCost = pickItemField(item, ['cost', '消耗'], '');
+        const safePrice = itemPrice || priceSML || (
+            typeof rawCost === 'string' && rawCost.startsWith('價格')
+                ? rawCost.replace(/^價格.*?：/, '')
+                : '非賣品'
+        );
+        const cleanSubType = (subType && subType !== itemCategory && subType !== itemName) ? subType : '';
 
         const extraPairs = [
-            subType && subType !== item.category ? ['類型', subType] : null,
-            (item.rank || item.grade) ? ['Rank', item.rank || item.grade] : null,
-            item.usage ? ['用法', item.usage] : null,
-            item.req ? ['需求', item.req] : null,
-            reqLv !== undefined && reqLv > 0 ? ['必要等級', `Lv ${reqLv}`] : null,
+            cleanSubType ? ['類型', cleanSubType] : null,
+            itemRank ? ['Rank', itemRank] : null,
+            itemUsage ? ['用法', itemUsage] : null,
+            itemReq ? ['需求', itemReq] : null,
+            (reqLv !== undefined && reqLv > 0) ? ['必要等級', `Lv ${reqLv}`] : null,
             item.slotsUsed !== undefined ? ['部位使用數', item.slotsUsed] : null,
             item.mpCost !== undefined ? ['消耗 MP', item.mpCost] : null,
             item.maxMp !== undefined ? ['最大 MP', item.maxMp] : null,
-            item.cost && item.cost !== '－' ? ['消耗／價格', item.cost] : null,
+            (rawCost && rawCost !== '－') ? ['消耗／價格', rawCost] : null,
             normalMat ? ['一般素材', normalMat] : null,
-            superiorMat ? ['上位素材', superiorMat] : null,
+            superiorMat ? ['上位素材', superiorMat] : null
         ].filter(Boolean);
 
         const extraRowsHTML = extraPairs.length > 0
-            ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-zinc-800/60 py-1.5 px-3 text-xs">
+            ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 border-t border-zinc-800/60 py-1.5 px-3 text-xs min-w-0">
                 ${extraPairs.map(([label, val]) => `
-                    <div class="flex justify-between gap-2">
-                        <span class="text-zinc-500 font-medium shrink-0">${label}</span>
-                        <span class="text-cyan-300 font-medium text-right">${val}</span>
+                    <div class="flex items-baseline justify-between gap-2 min-w-0">
+                        <span class="text-zinc-500 font-medium shrink-0 whitespace-nowrap">${label}</span>
+                        <span class="text-cyan-300 font-medium text-right break-words min-w-0">${val}</span>
                     </div>
                 `).join('')}
                </div>`
             : '';
 
-        attrTableHTML = `
-            <div class="grid grid-cols-6 py-1.5 px-3 bg-zinc-900/40 text-xs">
-                <span class="text-zinc-500 font-medium">類別</span>
-                <span class="col-span-2 text-center text-cyan-300 font-medium">${item.category || '道具'}</span>
-                <span class="text-zinc-500 font-medium text-center">價格</span>
-                <span class="col-span-2 text-right text-amber-400 font-bold">${item.price || priceSML || (item.cost && item.cost.startsWith('價格') ? item.cost.replace(/^價格.*?：/, '') : '非賣品')}</span>
-            </div>
-            ${extraRowsHTML}
-        `;
+        attrTableHTML =
+            renderAttrRow([
+                ['類別', itemCategory || '道具', 'text-cyan-300 font-medium'],
+                ['價格', safePrice, 'text-amber-400 whitespace-nowrap', true]
+            ], 'bg-zinc-900/40') +
+            extraRowsHTML;
     }
 
     const badgeStyle = isMount
@@ -1403,50 +1530,56 @@ export function renderItemCard(item) {
         : 'fa-box-open';
 
     return `
-        <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col">
-        <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs px-2 py-0.5 rounded border ${badgeStyle} font-medium">
-                    ${item.category || '道具'}
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col min-w-0">
+        <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-start gap-3 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span class="text-xs px-2 py-0.5 rounded border ${badgeStyle} font-medium whitespace-nowrap shrink-0">
+                    ${itemCategory || '道具'}
                 </span>
-                ${isMagitechWeapon && item.category !== '魔導武器' ? `
-                    <span class="text-xs px-2 py-0.5 rounded border bg-purple-950/80 text-purple-300 border-purple-700/80 font-medium">
+                ${isMagitechWeapon && itemCategory !== '魔導武器' ? `
+                    <span class="text-xs px-2 py-0.5 rounded border bg-purple-950/80 text-purple-300 border-purple-700/80 font-medium whitespace-nowrap shrink-0">
                         魔導武器
                     </span>
                 ` : ''}
-                ${isMagitechProsthesis && item.category !== '魔導義肢' ? `
-                    <span class="text-xs px-2 py-0.5 rounded border bg-cyan-950/80 text-cyan-300 border-cyan-700/80 font-medium">
+                ${isMagitechProsthesis && itemCategory !== '魔導義肢' ? `
+                    <span class="text-xs px-2 py-0.5 rounded border bg-cyan-950/80 text-cyan-300 border-cyan-700/80 font-medium whitespace-nowrap shrink-0">
                         魔導義肢
                     </span>
                 ` : ''}
-                <h3 class="text-base font-bold text-amber-400 ml-1">
-                    <i class="fa-solid ${itemIcon} mr-1.5 text-amber-500"></i>${item.name}
-                    ${item.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${item.nameJp})</span>` : ''}
+                <h3 class="text-base font-bold text-amber-400 break-words min-w-0">
+                    <i class="fa-solid ${itemIcon} mr-1.5 text-amber-500"></i>${itemName}
+                    ${itemNameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${itemNameJp})</span>` : ''}
                 </h3>
             </div>
-            <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
-                class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
-                <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
-            </button>
+<div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-user-plus mr-1"></i>角色卡
+                </button>
+                <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
+                    class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
+                    <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
+                </button>
+            </div>
         </div>
 
-        <div class="p-4 space-y-3">
-            <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs">
+        <div class="p-4 space-y-3 min-w-0">
+            <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs min-w-0">
                 ${attrTableHTML}
             </div>
 
-            <div class="space-y-2">
-                ${item.summary ? `
-                    <div class="text-xs font-bold text-amber-500 flex items-center">
-                        <i class="fa-solid fa-bookmark mr-1.5 text-xs"></i>概要：${item.summary}
+            <div class="space-y-2 min-w-0">
+                ${itemSummary ? `
+                    <div class="text-xs font-bold text-amber-500 flex items-start gap-1.5 break-words">
+                        <i class="fa-solid fa-bookmark mt-0.5 text-xs shrink-0"></i><span>概要：${itemSummary}</span>
                     </div>
                 ` : ''}
-                ${(item.effect || item.description) ? `
-                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${String(item.effect || item.description).trim()}</p>
+                ${itemEffect ? `
+                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${String(itemEffect).trim()}</p>
                 ` : ''}
                 ${mountDetailHTML}
-                ${item.note ? `
-                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-zinc-950/60 px-3 py-2 rounded border border-amber-900/30 font-mono">${String(item.note).trim()}</p>
+                ${itemNote ? `
+                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-zinc-950/60 px-3 py-2 rounded border border-amber-900/30 font-mono">${String(itemNote).trim()}</p>
                 ` : ''}
             </div>
         </div>
@@ -1510,24 +1643,24 @@ function createSkillCardHTML(b) {
     renderPayloadCache.set(uid, { id: uid, itemType: 'skill', data: b });
     const escapedUid = uid.replace(/'/g, "\\'");
 
-    const categoryBadgeHTML = b.category ? `<span class="text-xs px-2 py-0.5 rounded border shrink-0 ${badgeColor}">${b.category}</span>` : '';
+    const categoryBadgeHTML = b.category ? `<span class="text-xs px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${badgeColor}">${b.category}</span>` : '';
     const typeBadgeHTML = (subType && subType !== b.category && !isDivine)
-        ? `<span class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded border border-zinc-700 font-medium shrink-0">${subType}</span>`
+        ? `<span class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded border border-zinc-700 font-medium shrink-0 whitespace-nowrap">${subType}</span>`
         : '';
     const godName = b.god || (isDivine && subType ? subType : '');
     const godBadgeHTML = godName
-        ? `<span class="text-xs bg-amber-950/80 text-amber-300 px-2 py-0.5 rounded border border-amber-700/80 font-medium shrink-0"><i class="fa-solid fa-ankh mr-1 text-[10px]"></i>${godName}</span>`
+        ? `<span class="text-xs bg-amber-950/80 text-amber-300 px-2 py-0.5 rounded border border-amber-700/80 font-medium shrink-0 whitespace-nowrap"><i class="fa-solid fa-ankh mr-1 text-[10px]"></i>${godName}</span>`
         : '';
     const reqLevelHTML = (reqLv !== undefined && reqLv > 0)
-        ? `<span class="text-xs bg-zinc-800/80 text-zinc-400 px-2 py-0.5 rounded border border-zinc-700/60 shrink-0">Req: Lv ${reqLv}</span>`
+        ? `<span class="text-xs bg-zinc-800/80 text-zinc-400 px-2 py-0.5 rounded border border-zinc-700/60 shrink-0 whitespace-nowrap">Req: Lv ${reqLv}</span>`
         : '';
 
     const rawTags = Array.isArray(extra.tags) ? extra.tags : (Array.isArray(b.tags) ? b.tags : []);
     const tagsHTML = rawTags.map(tag => {
         if (tag === "輔助動作" || tag === "補助動作" || tag === "隨動作") {
-            return `<span class="text-xs bg-emerald-950/90 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/80 font-bold shrink-0" title="輔助動作"><i class="fa-solid fa-forward mr-1 text-[10px]"></i>${tag}</span>`;
+            return `<span class="text-xs bg-emerald-950/90 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/80 font-bold shrink-0 whitespace-nowrap" title="輔助動作"><i class="fa-solid fa-forward mr-1 text-[10px]"></i>${tag}</span>`;
         }
-        return `<span class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded border border-zinc-700 shrink-0">${tag}</span>`;
+        return `<span class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded border border-zinc-700 shrink-0 whitespace-nowrap">${tag}</span>`;
     }).join('');
 
     const costVal = b.cost || b.row1_val1 || '－';
@@ -1561,13 +1694,12 @@ function createSkillCardHTML(b) {
         sourceId: '來源編號'
     };
 
-    // 不在卡片上直接顯示的內部欄位（避免使用者看到原始鍵名或 JSON 結構）
     const HIDDEN_EXTRA_KEYS = new Set([
         'sourceSheet',
         'sourceSchema',
         'sourceId',
         'raw',
-        'powerTable' // 若有需要可在卡片下方做獨立格式化區塊，不在 key-value 格印 [object Object]
+        'powerTable'
     ]);
 
     function formatExtraValue(val) {
@@ -1577,21 +1709,20 @@ function createSkillCardHTML(b) {
                 const items = val.map(v => (typeof v === 'object' ? '' : String(v).trim())).filter(Boolean);
                 return items.join('、');
             }
-            return ''; // 避免印出 [object Object]
+            return '';
         }
-        const str = String(val).trim();
-        return str;
+        return String(val).trim();
     }
 
     function renderExtraGrid(entries, colorClass = 'text-emerald-300') {
         const valid = entries.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '');
         if (!valid.length) return '';
         return `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 py-1.5 px-3 bg-zinc-950/60 border-t border-zinc-800/60 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 py-1.5 px-3 bg-zinc-950/60 border-t border-zinc-800/60 text-xs min-w-0">
                 ${valid.map(([k, v]) => `
-                    <div class="flex justify-between items-center gap-2">
-                        <span class="text-zinc-500 font-medium shrink-0">${k}</span>
-                        <span class="${colorClass} font-medium text-right break-words">${v}</span>
+                    <div class="flex justify-between items-baseline gap-2 min-w-0">
+                        <span class="text-zinc-500 font-medium shrink-0 whitespace-nowrap">${k}</span>
+                        <span class="${colorClass} font-medium text-right break-words min-w-0">${v}</span>
                     </div>
                 `).join('')}
             </div>
@@ -1792,13 +1923,13 @@ function createSkillCardHTML(b) {
             </div>
         `;
     }
+
     const remainingExtraEntries = Object.entries(extra)
-    .filter(([k, v]) => {
-        if (renderedExtraKeys.has(k) || HIDDEN_EXTRA_KEYS.has(k)) return false;
-        const formatted = formatExtraValue(v);
-        return formatted !== '';
-    })
-    .map(([k, v]) => [EXTRA_LABELS[k] || k, formatExtraValue(v)]);
+        .filter(([k, v]) => {
+            if (renderedExtraKeys.has(k) || HIDDEN_EXTRA_KEYS.has(k)) return false;
+            return formatExtraValue(v) !== '';
+        })
+        .map(([k, v]) => [EXTRA_LABELS[k] || k, formatExtraValue(v)]);
 
     const remainingExtraHTML = renderExtraGrid(remainingExtraEntries, 'text-cyan-300');
 
@@ -1808,42 +1939,48 @@ function createSkillCardHTML(b) {
             <div class="text-xs font-bold text-amber-400 flex items-center">
                 <i class="fa-solid fa-angles-up mr-1.5 text-xs text-amber-500"></i>擴張效果：
             </div>
-            <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-amber-950/20 px-3 py-2 rounded border border-amber-900/30">${expansionText}</p>
+            <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-amber-950/20 px-3 py-2 rounded border border-amber-900/30">${expansionText}</p>
         </div>
     ` : '';
 
     return `
-        <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col">
-            <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-center gap-3">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-lg hover:border-zinc-700 transition-all flex flex-col min-w-0">
+            <div class="p-4 bg-zinc-950/60 border-b border-zinc-800 flex justify-between items-start gap-3 min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                     ${categoryBadgeHTML}
                     ${typeBadgeHTML}
                     ${godBadgeHTML}
                     ${reqLevelHTML}
                     ${tagsHTML}
-                    <h3 class="text-base font-bold text-amber-400 ml-1">
+                    <h3 class="text-base font-bold text-amber-400 break-words min-w-0">
                         <i class="fa-solid ${icon} mr-1 text-amber-500"></i>${b.name}
                         ${b.nameJp ? `<span class="text-xs text-zinc-500 font-normal ml-1 font-mono">(${b.nameJp})</span>` : ''}
                     </h3>
                 </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
+                    class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-user-plus mr-1"></i>角色卡
+                </button>
                 <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
-                    class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all shrink-0">
+                    class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
                     <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
                 </button>
             </div>
+            </div>
 
-            <div class="p-4 space-y-3">
-                <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs">
+            <div class="p-4 space-y-3 min-w-0">
+                <div class="bg-zinc-950 rounded-lg border border-zinc-800/80 overflow-hidden text-xs min-w-0">
                     ${middleTableHTML}
                     ${remainingExtraHTML}
                 </div>
 
-                <div class="space-y-2">
+                <div class="space-y-2 min-w-0">
                     <div class="space-y-1">
-                        <div class="text-xs font-bold text-amber-500 flex items-center">
-                            <i class="fa-solid fa-bookmark mr-1.5 text-xs"></i>概要：${b.summary || ''}
+                        <div class="text-xs font-bold text-amber-500 flex items-start gap-1.5 break-words">
+                            <i class="fa-solid fa-bookmark mt-0.5 text-xs shrink-0"></i><span>概要：${b.summary || ''}</span>
                         </div>
-                        <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${(b.effect || '').trim()}</p>
+                        <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line break-words bg-zinc-950/30 px-3 py-2 rounded border border-zinc-800/40">${(b.effect || '').trim()}</p>
                     </div>
                     ${expansionHTML}
                 </div>
@@ -1927,7 +2064,6 @@ function getSearchableDatabase() {
         'sec-power_table_rules'
     ];
 
-    // 1. 規則章節
     if (Array.isArray(ruleSections)) {
         ruleSections.forEach(sec => {
             let extractedTitle = sec.title;
@@ -1952,7 +2088,6 @@ function getSearchableDatabase() {
         });
     }
 
-    // 2. 系統模組
     const extraModules = [
         { id: 'races', title: '種族圖鑑與種族特徵', icon: 'fa-solid fa-users', content: typeof racesContent !== 'undefined' ? racesContent : '' },
         { id: 'other_rules', title: '其他規則與判定總覽', icon: 'fa-solid fa-book-bookmark', content: typeof otherRulesContent !== 'undefined' ? otherRulesContent : '' },
@@ -1976,7 +2111,6 @@ function getSearchableDatabase() {
         }
     });
 
-    // 3. 技能、魔法、戰鬥特技（沿用已快取的正規化道具集合）
     const normalizedItems = cachedNormalizedItems || getNormalizedItemsDataset();
     const itemIdSet = new Set(
         normalizedItems.map(i => `${i.category || ''}::${i.name || ''}`)
@@ -2010,7 +2144,6 @@ function getSearchableDatabase() {
         });
     }
 
-    // 4. 補上道具與裝備資料（避免只存在於 allItemsData / GAS 的裝備搜不到）
     const addedItemKeys = new Set(
         db.filter(x => x.type === 'item_entry').map(x => `${x.badge}::${x.rawName}`)
     );
@@ -2087,7 +2220,7 @@ window.handleGlobalRuleSearch = function(query) {
     });
 
     matches.sort((a, b) => b.score - a.score);
-    const displayMatches = matches.slice(0, 30); // 避免關鍵字太短時一次渲染過多 DOM
+    const displayMatches = matches.slice(0, 30);
     resultsContainer.classList.remove('hidden');
 
     if (displayMatches.length === 0) {
@@ -2669,7 +2802,7 @@ window.renderCustomPage = function() {
             else baseCard = createSkillCardHTML(entry.data);
 
             return `
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 min-w-0">
                     ${baseCard}
                     <div class="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 flex items-center gap-2">
                         <i class="fa-solid fa-pen text-amber-500/70 text-xs"></i>
@@ -2768,7 +2901,7 @@ function normalizeFeatBaseName(name) {
     return (name || '')
       .replace(/「舞」|\(浪\)|（浪）|\(新技能\)|（新技能）|\/\*\*/g, '')
       .trim();
-  }
+}
 
 function getFeatTreeRelations(feat, allFeats) {
     const p = feat.prerequisite || '';
@@ -2880,7 +3013,6 @@ window.resetFeatTreeFilters = function() {
     updateFeatTreeContent();
 };
 
-// 只局部更新「符合數量」與「下方習得樹＋側邊詳情」，絕不重繪搜尋框
 function updateFeatTreeContent() {
     const bodyEl = document.getElementById('ft-tree-body');
     const countEl = document.getElementById('ft-match-count');
@@ -2940,10 +3072,16 @@ function updateFeatTreeContent() {
                                                 <div class="text-[11px] text-zinc-400 mt-1 line-clamp-2">${feat.summary}</div>
                                             </div>
                                             <div class="flex justify-end pt-0.5">
-                                                <button type="button" onclick="addFeatTreeItemToCharSheet('${escapedName}', event)"
-                                                    class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-colors">
-                                                    <i class="fa-solid fa-user-plus mr-1"></i>角色卡
-                                                </button>
+                                            <div class="flex items-center gap-1.5 shrink-0">
+                                            <button type="button" onclick="addPayloadToCharSheet('${escapedUid}', event)"
+                                                class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 transition-all whitespace-nowrap">
+                                                <i class="fa-solid fa-user-plus mr-1"></i>角色卡
+                                            </button>
+                                            <button data-pin-id="${uid}" onclick="togglePinByUid('${escapedUid}')"
+                                                class="text-xs px-2.5 py-1 rounded-lg ${pinned ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-300 border-zinc-700'} border transition-all whitespace-nowrap">
+                                                <i class="${pinned ? 'fa-solid text-amber-400' : 'fa-regular'} fa-star"></i> ${pinned ? '已收藏' : '收藏'}
+                                            </button>
+                                        </div>
                                             </div>
                                         </div>
                                     `;
@@ -3412,7 +3550,6 @@ export function initDemonActionSimulator(tableData) {
 
         const displayName = getDemonDisplayName(d);
 
-        // 送還減值手動微調按鈕
         const penDecBtn = document.getElementById('btn-penalty-dec');
         if (penDecBtn) {
             penDecBtn.onclick = () => {
@@ -3483,7 +3620,6 @@ export function initDemonActionSimulator(tableData) {
                     addLog(`召喚失敗：剩餘 MP 不足 ${d.summonCostMp} 點。`, 'rose');
                     return;
                 }
-                // 召喚成功後自動累積 -1 送還減值（上限 -8）
                 state.summonPenaltyStack = Math.max(-8, state.summonPenaltyStack - 1);
                 addLog(`指定召喚【${displayName}】（Lv.${d.level}），消耗 MP ${d.summonCostMp} 點（送還減值累積為 ${state.summonPenaltyStack}），必須供物：${d.summonOffering}。`, 'cyan');
                 renderCard();
@@ -3507,7 +3643,7 @@ export function initDemonActionSimulator(tableData) {
 
                 if (success) {
                     adjustMp(d.summonCostMp);
-                    state.summonPenaltyStack = 0; // 送還成功後自動重置累積減值
+                    state.summonPenaltyStack = 0;
                     addLog(`送還【${displayName}】成功（2d=${dice2d} + 基準${base} = ${achieved} vs 精神抵抗 ${d.mentalResist}），返還召喚 MP ${d.summonCostMp} 點並重置送還減值為 0。`, 'emerald');
                 } else {
                     const selfDmg = d.level + roll2d();
