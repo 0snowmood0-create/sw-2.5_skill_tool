@@ -1,64 +1,3 @@
-// ==================== 各職業技能與魔法資料匯入（已改由 GAS 載入，暫時註解保留） ====================
-/*
-import { bardSongsData } from './data-bards.js';
-import { magitechData } from './data-magitech.js';
-import { sorcererData } from './data-sorcerer.js';
-import { sorceryData } from './data-sorcery.js';
-import { wizardData } from './data-wizard.js';
-import { divineData, specialDivineSpellsData } from './data-divine.js';
-import { fairyData } from './data-fairy.js';
-import { alchemistData } from './data-alchemist.js';
-import { bibliomancerSpellsData } from './data-bibliomancer.js';
-import { darkhunterData } from './data-darkhunter.js';
-import { druidData } from './data-druid.js';
-import { warLeaderData } from './data-warLeader.js';
-import { geomancerData } from './data-geomancer.js';
-import { abyssgazerData } from './data-abyssgazer.js';
-import { riderData } from './data-rider.js';
-import { enhancerData } from './data-enhancer.js';
-import { combatFeatsData, passiveFeatsData, majorActionFeatsData, autoFeatsData } from './data-combatFeats.js';
-import { vitalsmithSkillsData } from './data-vitalsmith.js';
-import { witchSkillsData } from './data-witch.js';
-import { demonData } from './data-demon.js';
-*/
-
-// ==================== 道具與裝備資料匯入（已改由 GAS 載入，暫時註解保留） ====================
-/*
-import { accessoriesData } from './Item/data-accessories.js';
-import { ammoItemsData } from './Item/data-ammo.js';
-import { metalArmorData } from './Item/data-armor-metal.js';
-import { nonmetalArmorData } from './Item/data-armor-nonmetal.js';
-import { geographsData } from './Item/data-geographs.js';
-import { golemsData } from './Item/data-golems.js';
-import { grimoiresData } from './Item/data-grimoires.js';
-import { herbsPotionsData, alchemyMaterialCardsData } from './Item/data-herbs-potions.js';
-import { generalItemsData } from './Item/data-items-general.js';
-import { livingExpensesData } from './Item/data-living-expenses.js';
-import { shieldsData } from './Item/data-shields.js';
-import { skillItemsData } from './Item/data-skill-items.js';
-import { specialInstrumentsData } from './Item/data-special-instruments.js';
-import { axeWeaponsData } from './Item/data-weapons-axe.js';
-import { bowWeaponsData } from './Item/data-weapons-bow.js';
-import { crossbowWeaponsData } from './Item/data-weapons-crossbow.js';
-import { firearmWeaponsData } from './Item/data-weapons-firearm.js';
-import { flailWeaponsData } from './Item/data-weapons-flail.js';
-import { grapplingWeaponsData } from './Item/data-weapons-grappling.js';
-import { maceWeaponsData } from './Item/data-weapons-mace.js';
-import { spearWeaponsData } from './Item/data-weapons-spear.js';
-import { staffWeaponsData } from './Item/data-weapons-staff.js';
-import { swordWeaponsData } from './Item/data-weapons-sword.js';
-import { throwingWeaponsData } from './Item/data-weapons-throwing.js';
-import { warhammerWeaponsData } from './Item/data-weapons-warhammer.js';
-import { magitechWeaponData, magitechWeaponCategoryRules } from './Item/data-magitech_weapon.js';
-import { magitechArmamentData } from './Item/data-magitech-armament.js';
-import {
-  mountAnimalData,
-  mountMythicalData,
-  mountMagitechData,
-  mountEquipmentData,
-} from './Item/data-mounts.js';
-*/
-
 export const magitechWeaponCategoryRules = {};
 
 // ==================== 全域陣列（由 GAS Web App 填入） ====================
@@ -73,7 +12,8 @@ export const GAS_ITEMS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw
 const SKILLS_CACHE_KEY = 'sw25_skills_cache_v1';
 const ITEMS_CACHE_KEY = 'sw25_items_cache_v1';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 小時內優先使用本機快取
-const FETCH_TIMEOUT_MS = 15000;
+const FETCH_TIMEOUT_MS = 35000; // 行動網路與 GAS 冷啟動拉長到 35 秒
+const ITEM_SHEET_CONCURRENCY = 3; // 一次最多同時抓 3 張表，避免塞車
 
 const HIDDEN_EXTRA_KEYS = new Set([
   'powerTable',
@@ -192,7 +132,7 @@ export function setGasItemsData(payload) {
 
 export async function loadGasItemsData(
   url = GAS_ITEMS_WEB_APP_URL,
-  { includeManifestSheets = true, force = false } = {}
+  { includeManifestSheets = true, force = false, onProgress = null } = {}
 ) {
   const cached = readCache(ITEMS_CACHE_KEY);
   if (cached?.data && (!allItemsData || (Array.isArray(allItemsData) && allItemsData.length === 0))) {
@@ -202,14 +142,17 @@ export async function loadGasItemsData(
   if (!url) return allItemsData;
 
   const isFresh = cached && (Date.now() - (cached.savedAt || 0) < CACHE_TTL_MS);
-  if (!force && isFresh && allItemsData) {
+  if (!force && isFresh && allItemsData && Object.keys(allItemsData?.data || allItemsData).length > 0) {
     return allItemsData;
   }
 
-  const targetUrl = force ? appendQuery(url, 'refresh', '1') : url;
-  const payload = await fetchJsonWithTimeout(targetUrl);
+  // 第一階段：明確要求 manifest（只拿 32 張表名稱，體積極小、秒回）
+  let manifestUrl = appendQuery(url, 'action', 'manifest');
+  if (force) manifestUrl = appendQuery(manifestUrl, 'refresh', '1');
 
-  // 相容 doGet() 全量 { data: { 分頁: [...] } } 或 { items: [...] }
+  const payload = await fetchJsonWithTimeout(manifestUrl, FETCH_TIMEOUT_MS);
+
+  // 相容舊版 GAS：如果後端沒實作 manifest、直接回傳整包 data
   if (payload?.data && typeof payload.data === 'object') {
     setGasItemsData(payload);
     writeCache(ITEMS_CACHE_KEY, payload, payload.updatedAt);
@@ -221,21 +164,41 @@ export async function loadGasItemsData(
     return allItemsData;
   }
 
-  // 若只回傳 manifest，則逐分頁抓回
+  // 第二階段：拿到 manifest 後，分批抓取各分頁（每次最多 3 張）
   if (includeManifestSheets && Array.isArray(payload?.sheets)) {
-    const merged = {};
-    await Promise.all(
-      payload.sheets.map(async (s) => {
-        let sheetUrl = appendQuery(url, 'sheet', s.name);
-        if (force) sheetUrl = appendQuery(sheetUrl, 'refresh', '1');
-        try {
-          const j = await fetchJsonWithTimeout(sheetUrl);
-          merged[s.name] = Array.isArray(j?.items) ? j.items : [];
-        } catch {
-          merged[s.name] = [];
-        }
-      })
-    );
+    const sheets = payload.sheets;
+    const merged = (allItemsData?.data && typeof allItemsData.data === 'object')
+      ? { ...allItemsData.data }
+      : {};
+    let done = 0;
+
+    for (let i = 0; i < sheets.length; i += ITEM_SHEET_CONCURRENCY) {
+      const batch = sheets.slice(i, i + ITEM_SHEET_CONCURRENCY);
+      await Promise.all(
+        batch.map(async (s) => {
+          let sheetUrl = appendQuery(url, 'sheet', s.name);
+          if (force) sheetUrl = appendQuery(sheetUrl, 'refresh', '1');
+          try {
+            const j = await fetchJsonWithTimeout(sheetUrl, FETCH_TIMEOUT_MS);
+            if (Array.isArray(j?.items)) {
+              merged[s.name] = j.items;
+            }
+          } catch (err) {
+            console.warn(`[GAS Items] 分頁「${s.name}」載入失敗，保留既有快取:`, err);
+            if (!Array.isArray(merged[s.name])) merged[s.name] = [];
+          } finally {
+            done += 1;
+            if (typeof onProgress === 'function') {
+              onProgress(done, sheets.length, s.name);
+            }
+          }
+        })
+      );
+
+      // 每抓完一批就先更新全域資料，讓畫面邊抓邊有東西看
+      setGasItemsData({ data: merged });
+    }
+
     const wrapped = { data: merged };
     setGasItemsData(wrapped);
     writeCache(ITEMS_CACHE_KEY, wrapped, payload.updatedAt);
